@@ -1,0 +1,90 @@
+---
+title: "Job descriptions: position and personal"
+description: How a job description is written once per position, copied for each person in it, amended by their manager, approved by HR and signed, and when a copy goes out of date.
+module: hr
+pageType: concept
+roles: [everyone, line-manager, hr]
+tags: [job descriptions]
+keywords: [JD, job description, role profile, job profile, position description, duties, responsibilities, amend job description, personal copy, version, re-issue, sign job description]
+related: [hr/workflows/job-description, hr/how-to/hr/position-job-description, hr/how-to/line-managers/amend-a-job-description, hr/how-to/hr/approve-a-job-description, hr/how-to/hr/send-job-description-for-signature, hr/how-to/everyone/sign-my-job-description, hr/calculations/job-description-status, hr/concepts/positions-and-reporting-lines]
+sidebar: { order: 2 }
+sources:
+  - tritel_hr/models/jd.py
+  - tritel_hr/models/jd_heading.py
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/models/jd_hr.py
+  - tritel_hr/models/jd_position_preview.py
+  - tritel_hr/data/jd_headings.xml
+  - tritel_hr/security/jd_rules.xml
+  - tritel_hr/views/jd_menus.xml
+  - tritel_hr/views/jd_person_views.xml
+  - tritel_hr/views/jd_position_views.xml
+  - tritel_hr/views/jd_heading_views.xml
+  - tritel_hr/report/jd_report.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+Every job description starts as a **position job description**: HR writes it once for a position, for example Head of Sales, under a fixed set of headings. HR approves it, and every person who holds that position then gets their own **personal job description**: a copy of the approved text with their own reporting lines filled in.
+
+The person's manager can amend their copy, for example to add a responsibility only they carry, and must say why. HR approves the copy and sends it for signature: the person signs first, then their manager, then HR. The signed PDF is filed with the employee's documents, where they can see it on the portal.
+
+When the position text changes, or the person moves, changes manager, department or dotted line, a signed copy no longer matches. It is then **out of date**, and HR re-issues it.
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_hr:model:tritel.jd.heading, tritel_hr:model:tritel.jd.position, tritel_hr:selection:tritel.jd.position.state, tritel_hr:model:tritel.jd.person, tritel_hr:model:tritel.jd.section, tritel_hr:report:action_report_person_jd, tritel_hr:menu:menu_jd_root
+  H["Headings (Configuration)"] --> P["Position job description, Head of Sales v2 (HR)"]
+  S["Structure: reports to, dotted line, department"] --> C
+  P -->|"Create for everyone in this position"| C["Employee A's personal job description, 2.0"]
+  C -->|"Send to manager"| M["Manager amends it and says why"]
+  M -->|"Send to HR for approval"| A["HR approves"]
+  A -->|"Send for signature"| G["Signed: person, manager (or for the Board), HR"]
+  G --> D["Signed PDF filed: employee documents, My Documents"]
+  X["New version, or the person moves"] -.->|"Out of date"| R["HR re-issues: a new draft"]
+  G -.-> X
+  R --> M
+```
+
+## Headings
+
+Every job description has the same headings, in the same order. Five come with the system:
+
+| Heading | What goes under it (the guidance shown to whoever writes it) |
+|---|---|
+| **Purpose of the role** | Why the role exists, in two or three sentences. |
+| **Key responsibilities** | What the person does, one responsibility per bullet. |
+| **How success is measured** | The results the role is judged on; match the accountability targets. |
+| **Requirements** | Qualifications, experience and skills needed. |
+| **Working relationships** | Filled in from the Structure Editor: reports to, dotted line, department. Add who they work with. |
+
+HR officers manage the list under **Employees › Configuration › Headings**. A heading ticked **From the structure** (Working relationships) is written by the system. On a position it reads, for example, *Reports to the Managing Director. Part of Department A. Positions reporting to it: Account Manager.* On a personal copy it names the people: *Reports to Employee B, Head of Sales. Part of Department A.*
+
+## Position job descriptions and versions
+
+A position has one job description per version: **v1**, **v2** and so on. Each version is **Draft** while HR writes it, then **Approved**. Approving a new version makes the previous approved one **Superseded**. Only a draft can be edited, and a position has one draft at a time. HR starts the next draft with **New version**.
+
+On the position form, the **Job description** button shows where it stands, for example *v1 approved · v2 draft*, or *None yet*.
+
+## Personal job descriptions
+
+A **personal job description** is one person's copy of an approved version. Its version label is the position version, then a copy number: Employee A's first copy of version 2 is **2.0**; a copy re-issued from the same version is **2.1**. The copy keeps the person's **Reports to**, **Dotted line to** and **Department** as they were when it was made, and those go into Working relationships and onto the PDF.
+
+- **Amended:** each heading on the copy is marked **amended** or **as the position** on the **Changes against the position** tab, with added lines and struck-out lines. A copy with any amended heading needs a reason before the manager can send it to HR.
+- **For the Board:** someone with no manager (the top of the organisation) has no manager step. HR approves the copy directly, and a board member signs it **For the Board** in the manager's place. The PDF then says *Reports to: The Board*.
+- **Out of date:** an approved, sent or signed copy that no longer matches the position or the person. The copy shows a red banner, *Out of date: … HR re-issues it.* See [Job description status and "out of date"](/hr/calculations/job-description-status/).
+
+## Who sees what
+
+| Who | Sees |
+|---|---|
+| Everyone | **Employees › Job Descriptions › Personal Job Descriptions**: their own copy and the copies of everyone below them in the reporting lines. Anyone can comment on a copy they can see. |
+| Line managers (anyone above the person) | The same, and can amend a copy while it is **Draft** or **With manager**. |
+| HR officers (Employees › Officer) | Every copy and every position text, **Coverage**, **Position Job Descriptions** and **Headings**. They approve, return, send for signature, remind, re-issue and cancel. |
+
+## Tasks
+
+- HR: [Write and approve a position job description](/hr/how-to/hr/position-job-description/), [Preview a position's job description for a person](/hr/how-to/hr/preview-a-position/), [Approve or return a personal job description](/hr/how-to/hr/approve-a-job-description/), [Send a job description for signature](/hr/how-to/hr/send-job-description-for-signature/), [Track job descriptions with Coverage](/hr/how-to/hr/job-description-coverage/), [Re-issue an out-of-date job description](/hr/how-to/hr/reissue-a-job-description/).
+- Line managers: [Review and amend your team member's job description](/hr/how-to/line-managers/amend-a-job-description/).
+- Everyone: [Read and sign my job description](/hr/how-to/everyone/sign-my-job-description/).
+
+Every status and who moves it is on the [job description workflow](/hr/workflows/job-description/).

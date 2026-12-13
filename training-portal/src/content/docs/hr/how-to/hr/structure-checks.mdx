@@ -1,0 +1,53 @@
+---
+title: Fix what the structure checks flag
+description: What each structure check in the Organisation Clean-up means (same title twice, archived but still held, no position, nobody holds it, no head, no job description, no personal email or mobile and more) and how to fix it.
+module: hr
+pageType: how-to
+roles: [hr-admin, hr]
+tags: [org structure, reports]
+keywords: [structure checks, data quality, clean up, org chart problems, missing position, vacant position, no manager, department head, duplicate job title, personal email, personal phone, missing job description, tidy up]
+where: [Employees, Employees, Organisation Clean-up]
+before:
+  - The Organisation Clean-up is for HR administrators (<strong>Employees › Administrator</strong>). HR officers fix most findings on the employee, position or department forms once an administrator passes them on.
+related: [hr/how-to/hr/organisation-clean-up, hr/how-to/hr/structure-editor, hr/how-to/hr/structure-departments, hr/concepts/positions-and-reporting-lines, hr/concepts/job-descriptions, hr/how-to/hr/job-description-coverage]
+sidebar: { order: 5 }
+sources:
+  - tritel_hr/models/structure.py
+  - tritel_hr/models/jd_hr.py
+  - tritel_hr/models/contract_text.py
+  - tritel_hr/static/src/structure_cleanup/structure_cleanup.xml
+  - tritel_hr/static/src/structure_cleanup/structure_cleanup.js
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+The **Structure checks** tab of the Organisation Clean-up lists things in the structure and on employee records that need tidying. Only the first check stops you applying a draft; the others are reminders. Work through them after a reorganisation, or before sending contracts and job descriptions.
+
+<Illustration name="hr/structure-checks" caption="The Structure checks tab, grouped by check. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Employees › Employees › Organisation Clean-up** and click the **Structure checks** tab. The number on the tab is how many findings there are; *No structure issues found.* means none.
+2. Findings are grouped under each check's name, with a count. Each row names the position, person or department, and a detail.
+3. Click a row to open it: a position or person opens its form; a department opens in the Structure Editor, in the **Departments** view, with that department selected. Fix it using the table below, then come back and click **Refresh**.
+
+## What each check means
+
+| Check | What it means | What to do |
+|---|---|---|
+| **Same title twice in a department (blocks Apply)** | The open draft would leave two positions with the same title in one department, which Odoo doesn't allow. The detail describes each one, for example *new position, vacant* or *held by Employee C*. Shown only while a draft is open. | Rename one of them in the Structure Editor (or rename or archive the existing position), then apply. |
+| **Archived but still held** | Somebody still holds a position that was archived. It is still part of the structure. The detail names the holders. | Give the holders another position in the Structure Editor, or restore the position. Applying a draft brings back any archived position someone holds in it. |
+| **No position** | The employee has no position (**Job Position**). They get no proposed manager. The detail shows their department. | Place them in a position in the Structure Editor (**Place someone here**). |
+| **Position in another department** | The employee's department isn't their position's department. The detail reads *Account Manager (Department A) · works in Department B*. | Apply their **Department changes** row in the Clean-up (with a draft open), or move the position to their department in the Structure Editor. |
+| **Nobody holds it** | An active position has no active holder. | Place someone in it, or remove it in the Structure Editor if it isn't needed. A position kept open for recruitment can stay. |
+| **No head** | The department has no **Manager**. | In the Structure Editor, choose a **Head position** for the department that exactly one person holds, then apply. |
+| **Nobody in it** | No employee is in the department or any department inside it. | Archive it in the Structure Editor if it is no longer used. |
+| **Inside a department with the same name** | A department sits inside a department with the same name, usually a duplicate. | Move its positions to the right department, then archive the duplicate. |
+| **No job description** | The employee has no job description. The detail says why, for example *Account Manager has no job description yet.* or *No position yet: place them in the Structure Editor first.* | See [Job descriptions](/hr/concepts/job-descriptions/) and [Coverage](/hr/how-to/hr/job-description-coverage/). |
+| **No personal email** | No personal email for the employee, used in generated contracts. The detail says where to add it: *Email on their private address (Private Information tab); used in contracts*, or *No private address yet (Private Information tab); its email is used in contracts*. | Add the email on the **Private Information** tab of the employee form. |
+| **No personal mobile** | The same for a personal mobile. | Add a phone or mobile on the **Private Information** tab. |
+
+:::note[Good to know]
+- **No head** looks at the department's **Manager**, not at its head position. A department whose head position is vacant, or held by several people, keeps no manager after applying and stays on the list.
+- The checks cover the whole company as it is now, not the draft, except **Same title twice in a department**, which looks at the draft.
+:::

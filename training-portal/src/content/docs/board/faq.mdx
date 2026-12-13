@@ -5,7 +5,7 @@ module: board
 pageType: faq
 roles: [board, md]
 tags: [faq, portal]
-keywords: [FAQ, help, why, board pack, directors, revenue, net position, organisation score, cheque, signatory, commission, confidential, MD review, sign off, payroll]
+keywords: [FAQ, help, why, target setting, board pack, directors, revenue, net position, organisation score, cheque, signatory, commission, confidential, MD review, sign off, payroll]
 related: [board/index, board/who-can-do-what, board/calculations/organisation-score, board/calculations/financial-position, board/calculations/md-review-figures]
 sidebar: { order: 3 }
 sources:
@@ -23,12 +23,15 @@ sources:
   - e_board/models/purchase_order.py
   - e_board/models/sale_order.py
   - e_board/security/security.xml
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_accountability_framework/models/accountability_target_setting.py
+  - tritel_portal_home/models/res_users.py
+  - e_board/models/res_users.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 ## How do I get to the board portal?
 
-Sign in with the account from your invitation. Board members land on **E-Board** straight away; you can also go to **/my/board**. See [Invite a board member](/board/how-to/invite-board-members/).
+Sign in with the account from your invitation. Board members land on **E-Board** straight away, because the Board is their only portal; you can also go to **/my/board**. If you have other portals too, open the **Board** tile on the portal home, or use the **Portals** button at the right of the breadcrumb bar on any portal page. See [Invite a board member](/board/how-to/invite-board-members/).
 
 ## Why didn't the accountability figures change when I picked a quarter?
 
@@ -37,6 +40,10 @@ They build up over the year, so the quarter buttons only choose which period to 
 ## The Organisation Score is 57% but the label says Meets Expectations. Which is right?
 
 Both. The score is the plain result so far. The label judges running totals, such as revenue, against what is expected by now. See [Organisation score and rating](/board/calculations/organisation-score/).
+
+## What is the target-setting card, and why does it ignore the year I picked?
+
+At the start of a new period HR chases managers until everyone has agreed targets. While that is under way, the **Performance** tab shows a card such as **FY 2027 target setting**: the share of staff with agreed targets, how many days are left to the deadline, and one chip per department. It always shows the period being set, so the year, quarter and **As at** choices don't change it. It disappears once target setting for that period is over. See [Read the Performance tab](/board/how-to/read-performance/).
 
 ## Does Revenue include VAT?
 

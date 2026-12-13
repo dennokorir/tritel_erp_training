@@ -1,0 +1,66 @@
+---
+title: Company Spend
+description: The year's posted spend for the whole company, split into projects, departments, other cost accounts and untagged spend, with cards for delivery projects, department budgets, untagged spend and unsorted cost accounts, and a month-by-month table.
+module: projects
+pageType: report
+roles: [md, head-delivery, delivery-finance, finance]
+tags: [budgets, reports, finance]
+keywords: [company spend, total spend, spend by department, spend by project, untagged spend, overheads, opex, year to date spend, MD dashboard, spend against budget, cost overview]
+where: [Budgets, Company Spend]
+related: [projects/finance/budgets/budgets-in-tritel, projects/finance/budgets/budget-overview, projects/finance/budgets/department-budgets, projects/finance/budgets/spend-taggers, projects/finance/cost-accounts/tag-untagged-spend, board/how-to/read-performance]
+sidebar: { order: 22 }
+sources:
+  - tritel_project_delivery/models/spend_coverage.py
+  - tritel_project_delivery/static/src/company_spend/company_spend.xml
+  - tritel_project_delivery/static/src/company_spend/company_spend.js
+  - tritel_project_delivery/views/spend_coverage_views.xml
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/models/department_tracking.py
+  - tritel_project_delivery/models/department_budget.py
+  - tritel_project_delivery/models/bank_spend.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**Company Spend** answers "where did the money go this year?" for the whole company. It adds up every expense posted in the year and splits it by the kind of cost account it sits on: a project's, a department's, another cost account, or none. Next to it, it shows how the delivery projects and the department budgets stand.
+
+## Where to open it
+
+| Menu | Who sees it |
+|---|---|
+| **Budgets › Company Spend** | The MD (who is given **Company Spend viewer** automatically) and the Head of Delivery |
+| **Accounting › Budgets › Overview › Company Spend** | Delivery Finance and accounting managers |
+
+<Illustration name="projects/fin-company-spend" caption="Company Spend for 2027 at the end of March. The numbers match the list below." />
+
+## Reading the screen
+
+1. **The year**: click **‹** or **›** to move a year back or forward. It opens on the current year.
+2. **Spent in 2027**: every expense line posted in the year, before VAT, in KES.
+3. **The split**: one bar in four parts, **Projects**, **Departments**, **Other cost accounts** and **Untagged**, with each part's share.
+4. **Projects**: **Spent** on project cost accounts; **Committed (delivery projects)**, confirmed orders not yet billed on delivery projects still in delivery; **Over budget**, how many delivery projects are **Over plan**. **Budget Overview ›** opens [Budget Overview](/projects/finance/budgets/budget-overview/).
+5. **Departments**: the year's approved department budgets, **Budget (2 approved)**, **Expected by today**, **Actual · committed**, then the departments **Over** budget (red) and **Ahead of plan** (amber). **Department Budgets ›** opens the list.
+6. **Untagged**: **Spent, no cost account** and its **Share of spend**, amber above 10%. **Untagged Spend ›** opens [Untagged Spend](/projects/finance/cost-accounts/tag-untagged-spend/).
+7. **Other cost accounts**: spend on cost accounts that are neither a project's nor a department's, with *Cost accounts on no project and not a department: sort them out.* **Cost Accounts to Sort Out ›** opens the list.
+8. **By month**: a chart and a table of each month's spend in the four parts, with the year's totals.
+
+## What counts
+
+- **Spent** counts posted lines on expense accounts dated in the year: bills, bank and petty-cash payments, journal entries and depreciation. It leaves out the accounts listed in **Leave out expense accounts** in Delivery Settings (such as bank charges) and exchange differences.
+- A line split between cost accounts counts in each, by its share.
+- **Projects** counts every project's cost account, delivery or not, including archived projects.
+- **Departments** counts the department accounts, whether or not they have a budget.
+
+The board portal shows the same split, for the period the board picks, in a **Spend against budget** card. See [Read the Performance tab](/board/how-to/read-performance/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Company Spend is for finance, the Head of Delivery and the MD.* | You have none of those roles. | Ask Delivery Finance for the figures. |
+
+:::note[Good to know]
+- **Ahead of plan** on this screen (and on the board card) looks at **Actual** only: a department is listed when what it has posted is more than 15% above **Expected by today**. The department budget's own **Tracking** tab adds **Committed** to **Actual** before comparing. A department can therefore be **Ahead of plan** on one and not the other.
+- **Over budget** on the **Projects** card counts delivery projects marked **Over plan** on any budget line, closed ones included. **Committed (delivery projects)** counts only projects still in delivery.
+- A high **Untagged** share makes every budget look better than it is: that money has been spent but counts against no budget. See [Spend taggers and heads of department](/projects/finance/budgets/spend-taggers/).
+:::

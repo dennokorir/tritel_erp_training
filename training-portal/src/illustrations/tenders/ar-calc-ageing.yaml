@@ -1,0 +1,19 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_tender_tracker:wizard:tritel.ar.collections
+type: calc
+title: Ageing buckets
+desc: Worked example on 31 March 2027 for Customer A's three open invoices. KES 400,000 due 15 April 2027 is Current, KES 300,000 due 10 March 2027 is 21 days overdue (1–30), and KES 150,000 still owed on an invoice due 30 November 2026 is 121 days overdue (90+). Total Receivable KES 850,000, Total Overdue KES 450,000 (53% of the portfolio) and 90+ Days Exposure KES 150,000.
+source: tritel_tender_tracker/models/ar_collections.py (get_dashboard_data, _bucket); static/src/ar_collections/dashboard/tritel_ar_dashboard.js (kpiOverduePct)
+heading: Customer A on 31 March 2027
+inputs:
+  - {label: "INV/2027/0031, due 15 Apr 2027", value: "KES 400,000 owed"}
+  - {label: "INV/2027/0012, due 10 Mar 2027", value: "KES 300,000 owed"}
+  - {label: "INV/2026/0101, due 30 Nov 2026", value: "KES 150,000 owed"}
+steps:
+  - {label: "15 Apr 2027 is not yet due", value: "Current: 400,000"}
+  - {label: "31 Mar − 10 Mar = 21 days late", value: "1–30: 300,000"}
+  - {label: "31 Mar 2027 − 30 Nov 2026 = 121 days late", value: "90+: 150,000"}
+  - {label: "Total Receivable: 400,000 + 300,000 + 150,000", value: "850,000"}
+  - {label: "Total Overdue: 300,000 + 150,000 (53% of portfolio)", value: "450,000"}
+result: {label: 90+ Days Exposure, value: "KES 150,000", tone: bad}
+note: Only what is still owed counts. An invoice due today is Current; one day late is 1–30.

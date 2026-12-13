@@ -1,0 +1,46 @@
+---
+title: Sign my employment contract
+description: Open the email from Sign, read your contract, initial each page and sign it, or refuse it with a reason, and find your signed copy afterwards.
+module: hr
+pageType: how-to
+roles: [everyone]
+tags: [contracts, signing]
+keywords: [sign contract, employment contract, e-signature, signing email, initials, refuse contract, decline, signed contract copy, contract renewal, odoo sign link]
+where: [Email, Sign document]
+before:
+  - HR has sent your contract for signature. The email goes to your work email (or your private email if you have no work email).
+related: [hr/concepts/contracts-through-sign, hr/how-to/everyone/my-documents, hr/how-to/everyone/sign-my-job-description, getting-started/my-actions]
+sidebar: { order: 21 }
+sources:
+  - tritel_hr/models/contract_sign.py
+  - tritel_hr/report/contract_sign_report.xml
+  - tritel_sign/models/sign_request.py
+  - tritel_sign/models/my_actions.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+When HR sends your employment contract, Odoo Sign emails you a link. You sign first; then the person who signs for the company signs (and a witness, if HR chose one). You put your initials at the foot of every page and sign on the signature page at the end.
+
+<Illustration name="hr/sign-email-contract" caption="The email and the signing page. The numbers match the steps below." />
+
+## Steps
+
+1. Open the email *Please sign your contract: Fixed-Term* (the contract type is in the subject) and click **Sign document**. HR's message, if any, is in the email. You can also open it from **My Actions › Documents to sign**.
+2. Read the whole contract. Then click **Click to start**: Sign takes you to each box in turn, your initials at the foot of every contract page (next to the company's) and, on the **SIGNATURES** page at the end, your signature and the date.
+3. In **Adopt Your Signature**, choose **Auto**, **Draw** or **Load** for your signature, and click **Sign all** to use it in every box of the same kind (or **Sign** for this box only). Do the same for your initials.
+4. When every box is filled, click **Validate & Send Completed Document**.
+5. If something in the contract is wrong, don't sign: click **Refuse Document**, write the reason in the box, and click **Refuse**.
+
+## What happens next
+
+- After you sign, the next person is emailed: the company signatory (or, for the MD, a board member), then the witness if there is one.
+- When everyone has signed, Sign emails you the signed contract. It is also on the portal under **My Documents › Contracts** (see [View and download My Documents](/hr/how-to/everyone/my-documents/)).
+- If you refuse, nobody else is asked to sign. HR sees your reason on the contract, sorts it out with you, and sends a new request.
+- Until you sign, Sign emails you a reminder every few days (*Reminder: Please sign your contract: Fixed-Term*).
+
+:::note[Good to know]
+- The link works until the request expires (14 days after sending, unless HR set another period). After that the link stops working: ask HR to send it again.
+- Only HR (contract managers) can send or cancel a contract signature. If you were sent the wrong document, refuse it with a reason, or tell HR.
+- Your contract may also have a job description to sign: that is a separate email (see [Read and sign my job description](/hr/how-to/everyone/sign-my-job-description/)).
+:::

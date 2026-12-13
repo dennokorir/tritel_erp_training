@@ -1,0 +1,111 @@
+---
+title: "Cost accounts: where every expense belongs"
+description: Every expense line must sit on a project's or a department's cost account. What the two kinds are, why untagged spend counts against no budget, and the lists under Accounting › Budgets › Cost accounts that find and fix the gaps.
+module: projects
+pageType: concept
+roles: [delivery-finance, finance, head-delivery, delivery-pm, purchasing, spend-tagger]
+tags: [cost accounts, budgets, finance]
+keywords: [analytic account, cost centre, cost center, department account, project account, untagged spend, no cost account, analytic distribution, tagging, overheads, where does this cost go, Project Budgets, cost account gaps]
+related: [projects/finance/cost-accounts/cost-accounts-at-posting, projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account, projects/finance/cost-accounts/tag-untagged-spend, projects/how-to/approvers/sort-out-cost-accounts, projects/concepts/odoo-budget-and-cost-account, projects/concepts/project-codes]
+sidebar: { order: 1 }
+sources:
+  - tritel_project_delivery/views/cost_account_gaps_views.xml
+  - tritel_project_delivery/views/cost_gaps_screen_views.xml
+  - tritel_project_delivery/views/cost_lock_views.xml
+  - tritel_project_delivery/views/cost_lock_salaries_views.xml
+  - tritel_project_delivery/views/cost_account_sort_views.xml
+  - tritel_project_delivery/views/customer_mismatch_views.xml
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/views/bank_spend_views.xml
+  - tritel_project_delivery/views/spend_tagger_views.xml
+  - tritel_project_delivery/views/spend_coverage_views.xml
+  - tritel_project_delivery/views/department_budget_views.xml
+  - tritel_project_delivery/models/cost_lock.py
+  - tritel_project_delivery/models/project_code.py
+  - tritel_project_delivery/models/bank_spend.py
+  - tritel_project_delivery/models/customer_links.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+A **cost account** is what Odoo calls an analytic account: the label on an order line, bill line, expense or journal item that says who the money was spent for. Tritel keeps two kinds, and every expense must sit on one of them:
+
+- **a project's cost account.** Each project has one, and it carries the project's code, for example **[P26-049] Data Centre Upgrade**. Spend on it counts towards that project's budget. See [Project codes](/projects/concepts/project-codes/).
+- **a department's cost account**, such as the account for Department A. Spend on it is the department's own running cost and counts towards the department's budget. Department accounts are marked with **Department Account** in [Cost Accounts to Sort Out](/projects/how-to/approvers/sort-out-cost-accounts/) and listed under **Accounting › Configuration › Budgets › Department Accounts**, with each account's **Budget owner** and the **HR departments** it covers.
+
+A line with no cost account, or with an account that belongs to neither (an old job's account that never got a project, for example), counts against **no** budget. Budget Tracking, Budget Overview, department budgets and Company Spend all miss it. That is why the system checks cost accounts when a document is posted (see [Cost accounts at posting](/projects/finance/cost-accounts/cost-accounts-at-posting/)), and why finance has a set of lists to find and fix what slipped through.
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_project_delivery:menu:menu_acc_pb_cost_accounts, tritel_project_delivery:menu:menu_acc_pb_cost_gaps, tritel_project_delivery:menu:menu_acc_pb_orders_without_account, tritel_project_delivery:menu:menu_acc_pb_bills_without_account, tritel_project_delivery:menu:menu_acc_pb_cost_lock_overrides, tritel_project_delivery:menu:menu_acc_pb_cost_lock_depreciation, tritel_project_delivery:menu:menu_acc_pb_department_cost_accounts, tritel_project_delivery:menu:menu_acc_pb_customer_mismatches
+  L["An expense line: order, bill, entry, bank line, expense claim"] --> Q{"What cost account is on it?"}
+  Q -->|"A project's"| P["Counts towards the project's budget"]
+  Q -->|"A department's"| D["Counts towards the department's budget"]
+  Q -->|"An account on no project and no department"| S["Cost Accounts to Sort Out"]
+  Q -->|"None"| N["Counts against no budget"]
+  N --> F["Cost Account Gaps, Untagged Spend and the lists below"]
+  S --> P
+  S --> D
+  F --> P
+  F --> D
+```
+
+## Accounting › Budgets › Cost accounts
+
+Delivery Finance and accounting managers find everything about lines and accounts without a home in one section of the Accounting app, **Accounting › Budgets › Cost accounts** (it was under **Accounting › Project Budgets › Tracking** before the menu was renamed):
+
+| Menu item | What it shows | Use it to |
+|---|---|---|
+| **Cost Account Gaps** | One screen for orders and bills with lines without a cost account, in six tiles, with a suggested cost account for each. | [Find and tag orders and bills without a cost account](/projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account/) |
+| **Orders without a cost account** | Purchase orders with at least one line without a cost account. Opens on **To bill**. | Tag them with **Action › Assign Cost Accounts**. |
+| **Bills without a cost account** | Vendor bills and refunds with expense lines (or fixed asset lines) without a cost account. Opens on **Expense lines** and **Posted**. | **Action › Copy cost account from order**, or **Action › Assign Cost Accounts**. |
+| **Orders vs Bills** | Bill lines next to the order lines they come from, with the **Project** behind each. | Spot bills whose cost account differs from their order's. |
+| **Cost Accounts to Sort Out** | Cost accounts that belong to no project and aren't department accounts, with this year's spend and a suggested tender or project. | [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/) |
+| **Customer Mismatches** | Projects whose cost account names another customer, or none. | [Fix customer mismatches](/projects/finance/cost-accounts/fix-customer-mismatches/) |
+| **Posted without a cost account** | Documents finance posted without a cost account, with the reason. | Follow them up. See [Post without a cost account](/projects/finance/cost-accounts/post-without-a-cost-account/). |
+| **Depreciation waiting for a cost account** | Draft depreciation entries the nightly run couldn't post, for example because the asset has no cost account. | Set the cost account on the asset, then post the entry. |
+| **Departments and cost accounts** | Each HR department and the cost account its salaries and expense claims go to. | [Split salaries by department](/projects/finance/cost-accounts/split-salaries-by-department/) |
+
+**Link Projects to Tenders** stays under **Accounting › Budgets › Projects**. See [Link projects to their tenders](/projects/how-to/approvers/link-projects-to-tenders/).
+
+## Other places to find untagged spend
+
+- **Untagged Spend** lists posted expense lines without a cost account from bank and petty-cash statements, vendor bills and journal entries, and suggests where each belongs. Finance opens it from **Accounting › Budgets › Spend › Untagged Spend**; project managers from **Project › Delivery › Projects › Untagged Spend**; spend taggers, heads of department and the Head of Delivery from **Budgets › Untagged Spend**. See [Tag untagged spend](/projects/finance/cost-accounts/tag-untagged-spend/).
+- **Purchase › Reporting** has **Cost Account Gaps** and **Orders without a cost account** for purchase managers, and **Bills without a cost account** for billing users.
+- The **Requests for Quotation** dashboard in Purchase shows a **No cost account** row for purchase managers and finance.
+- A purchase order with lines without a cost account shows a yellow banner: *1 line(s) without a cost account. The spend will not count against any project or department budget. Use Action › Assign Cost Accounts or set the analytic distribution on the lines.*
+- **Project › My Actions** links purchase managers to *Open orders without a cost account*, and Delivery Finance and accounting managers to *Bills without a cost account*.
+
+## Key terms
+
+| Label | Meaning |
+|---|---|
+| **Cost account** | The analytic account on a line. Shown as **[P26-049] Data Centre Upgrade** for a project, or by name for a department. |
+| **Department account** | A cost account marked as a department's own. It gets no project code and never shows in Cost Accounts to Sort Out. |
+| **Without a cost account** | The amount (before VAT) of a document's lines that have no cost account. |
+| **Certain**, **Likely**, **Possible** | How sure a suggestion is. **Certain** means the project code or tender number is in the label, the order behind a bill line has the cost account, or the order's tender has one delivery project. |
+| **Spend tagger** | A role for staff who tag untagged spend to any project or department in **Budgets › Untagged Spend**, without accounting rights. |
+| **Post without a cost account** | A role, held by nobody until finance assigns it, that may post a document without a cost account when it gives a reason. |
+
+## How cost accounts stay right
+
+- A project's cost account carries the project's code, and the code comes off an account when the project stops using it.
+- A project's cost account takes the project's customer when either changes. The account's history says *Customer set to Customer A to match project P26-049 · Data Centre Upgrade.* Accounts shared by several projects are left alone and show in **Customer Mismatches**.
+- When a project's cost account changes, its budget tracking is recounted straight away.
+- Finance can take a wrongly linked account off a project with **Unlink Cost Account**. See [Unlink a cost account from a project](/projects/finance/cost-accounts/unlink-a-cost-account/).
+
+## Tasks that use this
+
+- [Find and tag orders and bills without a cost account](/projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account/)
+- [Tag untagged spend](/projects/finance/cost-accounts/tag-untagged-spend/)
+- [Set the cost account on order lines and bills](/projects/how-to/approvers/assign-cost-accounts/)
+- [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/)
+- [Post without a cost account](/projects/finance/cost-accounts/post-without-a-cost-account/)
+- [Split salaries by department](/projects/finance/cost-accounts/split-salaries-by-department/)
+- [Fix customer mismatches](/projects/finance/cost-accounts/fix-customer-mismatches/)
+- [Unlink a cost account from a project](/projects/finance/cost-accounts/unlink-a-cost-account/)
+- [Split a tender across its projects](/projects/finance/cost-accounts/split-a-tender-across-projects/)
+
+:::note[Good to know]
+- **Departments and cost accounts** is also given to HR managers, but the **Cost accounts** section above it opens only to Delivery Finance and accounting managers, so HR managers don't see it in the menu. They set a department's **Cost account** on the department form in the Employees app instead.
+- Two lists link HR departments to cost accounts: **Departments and cost accounts** (used by **Split by Department** on a salary entry and by expense claims) and the **HR departments** column of **Department Accounts** (used by **Split salaries** in Untagged Spend and by the suggestions). Keep the two in step.
+:::

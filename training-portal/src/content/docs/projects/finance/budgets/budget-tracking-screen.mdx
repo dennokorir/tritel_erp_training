@@ -1,0 +1,60 @@
+---
+title: The Budget Tracking screen
+description: The full-screen view of one delivery project's budget (Planned, Committed, Spent and Left per budget line) where every figure opens the orders, bills and entries behind it, with a chart and an Excel export.
+module: projects
+pageType: report
+roles: [delivery-pm, head-delivery, delivery-finance]
+tags: [budget tracking, budgets, reports]
+keywords: [budget tracking, project budget report, budget vs actual, drill down, what makes up committed, spent breakdown, cost report, export budget, Excel, project spend]
+where: [Project, Delivery, Projects, Delivery Projects]
+related: [projects/concepts/budget-tracking, projects/how-to/delivery-pm/track-the-budget, projects/calculations/tracking-figures, projects/finance/budgets/budget-overview, projects/finance/budgets/check-a-bill-against-the-budget]
+sidebar: { order: 20 }
+sources:
+  - tritel_project_delivery/models/tracking_screen.py
+  - tritel_project_delivery/static/src/budget_tracking/budget_tracking.xml
+  - tritel_project_delivery/static/src/budget_tracking/budget_tracking.js
+  - tritel_project_delivery/controllers/budget_tracking.py
+  - tritel_project_delivery/views/tracking_views.xml
+  - tritel_project_delivery/views/budget_compare_views.xml
+  - tritel_project_delivery/models/budget_compare.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**Budget Tracking** shows one delivery project's approved budget against what is committed and spent, on a full screen. It has the same figures as the project's **Delivery** tab, but every figure can be clicked to see the orders, bills and entries that make it up.
+
+## Where to open it
+
+- On the project's **Delivery** tab, click **Open Budget Tracking** next to **Refresh**.
+- On any version of the Delivery Budget, click the **Budget Tracking** button (it shows **Left 188,000**, or **12,000 over** in red).
+- In **Project › Delivery › Projects › Delivery Projects**, tick one project and pick **Budget Tracking** from the **Action** menu.
+- In [Budget Overview](/projects/finance/budgets/budget-overview/), click a project's code.
+
+It is open to the project's manager, the Head of Delivery and Delivery Finance.
+
+<Illustration name="projects/fin-budget-tracking" caption="Budget Tracking for Data Centre Upgrade: travel is over plan, and a bill is flagged. The numbers match the list below." />
+
+## Reading the screen
+
+1. **The totals**: **Planned**, **Committed**, **Spent** and **Left** for the whole budget. **Left** is red below zero. Above them, the project's status (**On track**, **Fully committed** or **Over plan**) and **Figures as of**.
+2. **One row per budget line** with **Planned**, **Committed**, **Spent**, **Left** and **Status**; **Whole budget** at the bottom. A dash means 0.
+3. **A line over plan** shows a red **Left** and **Over plan**.
+4. **Flagged bills**: *1 bill(s) have a cost account that doesn't follow their order. They are flagged under Spent; open the bill and use Use the Order's.* A flag marks the **Spent** figure they are in.
+5. **The side panel**: click a figure to list what makes it up. **Planned** lists the categories and cost items; **Committed** the confirmed orders not billed yet, with what each line still has to bill; **Spent** the bills and journal entries, a line split across cost accounts at this project's share; **Left** shows the sum Planned − Committed − Spent, each part clickable. Click a document to see its lines, or **Open** to open it.
+6. **Export** downloads an Excel file with the sheets **Summary**, **Documents** and **Lines**.
+
+**Show all lines** lists every line instead of one row per document; **Group by document** goes back. **Show chart** opens a chart of planned spending against spent, month by month, added up over time; **Hide chart** closes it. **Refresh** recounts the figures.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Budget Tracking is open to the project manager, the Head of Delivery and Delivery Finance.* | You aren't the project's manager and have neither role. | Ask the project manager for the figures. |
+| *Data Centre Upgrade has no approved Delivery Budget yet.* | You picked **Budget Tracking** on a project with nothing approved. | Wait until the first budget is approved. |
+| *Select one project to open its Budget Tracking.* | You ticked several projects in the list. | Tick one. |
+
+:::note[Good to know]
+- The figures are recounted as soon as a bill is posted, reset or cancelled, or an order is confirmed, cancelled or changed, as well as every night. **Refresh** recounts them on the spot.
+- The screen has no **Expected by now** or **Forecast at completion**; those stay on the project's **Delivery** tab.
+- Amounts are in KES, before VAT.
+:::

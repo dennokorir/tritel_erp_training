@@ -14,7 +14,8 @@ sources:
   - tritel_hr_leave/models/hr_leave_approval.py
   - tritel_hr_leave/static/src/home/leave_home.xml
   - tritel_hr_leave/static/src/presence/team_presence.xml
-verified_commit: 83d4cd69791094ea2f3440c9ee07e2d7ff0e7a02
+  - tritel_hr_leave/models/leave_uncovered.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -42,7 +43,7 @@ My Team flags each person on their main leave type (the one that builds up month
 | **Not taking leave** | From **October** on, **60%** or more of what was allocated this year is still in **Balance**. |
 | **OK** | None of the above. |
 
-**Balance** is Allocated − Taken − Requested: what can still be requested. See [Balances: allocated, taken, requested](/leave/concepts/balances/).
+**Balance** is Allocated − Taken − Requested − Not covered (approved days no allocation covers): what can still be requested. When Odoo limits it to the working days left before the allocation ends, My Team marks it with **\***. See [Balances: allocated, taken, requested](/leave/concepts/balances/).
 
 <Illustration name="leave/calc-team-flags" caption="14 of 18 days still in balance in November: Not taking leave." />
 

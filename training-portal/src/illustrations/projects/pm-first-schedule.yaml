@@ -1,0 +1,32 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:field:project.project.approved_completion_date, tritel_project_delivery:field:project.project.schedule_open_id, tritel_project_delivery:model:project.schedule.change
+type: screen
+title: A project with no schedule yet
+desc: The Schedule tab of a new delivery project with no approved completion date, showing the Set First Schedule button and the line explaining that a first budget can be submitted once the first schedule is approved, numbered 1.
+source: tritel_project_delivery/views/schedule_change_views.xml (project_form_schedule)
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, My Actions, {label: Delivery, active: true}, Reporting]
+  breadcrumb: [My Delivery Projects, P26-051 · Branch Wi-Fi Rollout]
+blocks:
+  - title: {text: Branch Wi-Fi Rollout, sub: "P26-051 · Customer B"}
+  - tabs: {items: [Description, Delivery, Schedule, Payment Schedule, "Handover & close"], active: Schedule}
+  - columns:
+      - panel: true
+        blocks:
+          - heading: Completion
+          - fields: [[{label: Approved completion date, value: ""}], [{label: First approved completion, value: ""}], [{label: Days after the first approved date, value: "0"}]]
+      - panel: true
+        blocks:
+          - heading: Change
+          - buttons: [{label: Set First Schedule, primary: true, n: 1}]
+          - text: Set the completion date with the first schedule; the Head of Delivery approves it. A first budget can be submitted once it is approved.
+  - heading: Milestones
+  - table:
+      columns: [Name, Date, Payment, Amount, Reached]
+      widths: [3, 1.5, 1.6, 1.4, 1]
+      rows:
+        - [Site survey, "", Work (no payment), "", "No"]
+        - [Installation complete, "", Work (no payment), "", "No"]
+        - [Handover, "", Work (no payment), "", "No"]

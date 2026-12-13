@@ -1,0 +1,64 @@
+---
+title: Chase overdue invoices
+description: Use AR Collections to see which customers owe money past its due date, open a customer's statement and the tender behind an invoice, and log each follow-up so the account manager no longer shows as needing follow-up.
+module: tenders
+pageType: how-to
+roles: [account-manager, finance, head-commercial, head-channel]
+tags: [collections, finance, customers, invoices]
+keywords: [chase payment, debt collection, overdue invoice, aged debtors, customer statement, follow up, log a call, last contact, AR, receivables, ageing]
+where: [Accounting, Customers, AR Collections]
+before:
+  - You are an <strong>Account Manager</strong> or the <strong>Head of Channel</strong> (you see your own customers), or the <strong>Head of Commercial</strong>, a Tender administrator or an accounting administrator (you see everyone). See <a href="/tenders/collections/ar-collections/#who-sees-what">who sees what</a>.
+  - The customer's form names its <strong>Account Manager</strong>, and your user is linked to an employee.
+related: [tenders/collections/ar-collections, tenders/collections/ageing-and-collection-figures, tenders/collections/the-collections-pipeline, tenders/collections/schedule-ar-snapshots, tenders/how-to/customers/log-a-customer-activity]
+sidebar: { order: 2 }
+sources:
+  - tritel_tender_tracker/static/src/ar_collections/dashboard/tritel_ar_dashboard.xml
+  - tritel_tender_tracker/static/src/ar_collections/dashboard/tritel_ar_dashboard.js
+  - tritel_tender_tracker/models/ar_collections.py
+  - tritel_tender_tracker/views/ar_collections_menus.xml
+  - tritel_tender_tracker/security/ar_collections_groups.xml
+  - tritel_project_delivery/models/payment_ar.py
+  - tritel_project_delivery/static/src/payment_ar/payment_ar.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+Use the **By Account Manager** tab of AR Collections to see who owes money past its due date, look at a customer's open invoices and the tender behind each, and record that you have been in touch. Do it at least every 20 days for each customer with money owed, or your name shows under **AMs Needing Follow-up**.
+
+<Illustration name="tenders/ar-dashboard" caption="The By Account Manager tab with Account manager A opened. The numbers match the steps below." />
+
+<Illustration name="tenders/ar-statement" caption="Customer A's statement, with the Linked Tender window open for its second invoice." />
+
+## Steps
+
+1. Open **Accounting › Customers › AR Collections**, or **Tender Manager › AR Collections**. The screen opens on the **By Account Manager** tab.
+2. If you see every account manager, choose **All AMs** for everyone or **My Portfolio** for your own customers. Account managers see only **My Portfolio** and have no toggle.
+3. Read the tiles: **Total Receivable**, **Total Overdue**, **90+ Days Exposure** and **AMs Needing Follow-up**.
+4. Click an account manager's row (or **My Portfolio**'s row) to list their customers. Customers with the most money more than 30 days overdue come first.
+5. For each customer, check the **Status** badge (the oldest bucket they owe money in: **Current**, **1–30d**, **31–60d**, **61–90d** or **90+d**) and **Last Contact** (red when it is more than 20 days ago, **—** when there has never been one).
+6. Click **Statement** on a customer to see their outstanding invoices with **Invoice Date**, **Due Date**, **Amount**, **Outstanding** and **Age**.
+7. Click **ⓘ** on an invoice to open the **Linked Tender** window: the tender's **Status**, **Contract Value**, **Account Manager**, which invoice this is (**Invoice 2 of 4**), what is **Collected**, **Outstanding** and **To Invoice**, and its payment milestones. Click **View Tender →** to open the tender. An invoice with **—** instead of **ⓘ** isn't linked to a tender.
+8. Click **← Back** to return to the account managers.
+9. After you have called, emailed or met the customer, click **Log contact** on the customer's row. Type a short note (*Brief note (optional):*), for example *Promised payment by 15 April*, and click **OK**. The screen shows *Contact logged for Customer A*.
+
+## What happens next
+
+- The note is posted on the customer's chatter. The customer's **Last Contact** becomes today, and so does the account manager's, which takes them off **AMs Needing Follow-up**.
+- Any other message, note or email in the customer's chatter also counts as contact.
+- A payment recorded against an invoice lowers its **Outstanding** straight away; a fully paid invoice leaves the screen.
+- Coming back to AR Collections from a tender keeps the tab, filters, open rows and scroll position you had.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| The screen is empty, or your customers are missing | You see only customers whose **Account Manager** is you, and your user must be linked to that employee. | Check the **Account Manager** on the customer's form, and ask HR to link your user to your employee record. |
+| A customer is under **Unassigned** | The customer has no **Account Manager**. | Set one on the customer's form (*No account manager assigned — assign one on the customer record*). |
+| *No outstanding invoices for this customer.* | Every invoice has been paid since the screen was loaded. | Click **← Back**; the figures reload when you open the screen again. |
+| *Could not log contact: …* | The note couldn't be saved, for example because the connection dropped. | Try again. |
+
+:::note[Good to know]
+- Click **Log contact** on the customer's row. The account manager's row has a **Log contact** button too, but its note doesn't go on that account manager's customers, so it doesn't change their **Last Contact**.
+- Only posted customer invoices count. Draft invoices and credit notes don't appear, so a customer with an open credit note still shows the full invoice as owed.
+:::

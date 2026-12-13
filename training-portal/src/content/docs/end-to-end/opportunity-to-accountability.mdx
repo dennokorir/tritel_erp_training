@@ -9,6 +9,7 @@ keywords: [end to end, process, workflow, handover between teams, how does it co
 related: [end-to-end/index, tenders/how-to/bids/attribute-a-won-tender, accountability/calculations/metric-families, projects/concepts/delivery-kpi, board/how-to/read-performance]
 sidebar: { order: 1 }
 sources:
+  - tritel_project_delivery/models/schedule_change.py
   - tritel_tender_tracker/models/tender_workflow.py
   - tritel_tender_tracker/models/models.py
   - tritel_tender_tracker/models/target.py
@@ -69,7 +70,7 @@ sources:
   - tritel_tender_tracker/wizards/bid_desk_wizards.py
   - tritel_tender_tracker/wizards/tender_summary_wizard.py
   - tritel_project_delivery/models/tender_links.py
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../components/Illustration.astro';
 
@@ -116,8 +117,8 @@ flowchart TD
 %% docs-sync: shows crm_tender:group:group_manager, tritel_accountability_framework:cron:cron_recalculate_scores, tritel_accountability_framework:menu:menu_accountability_metrics, tritel_accountability_framework:view_ext:hr.view_employee_form:page:performance, tritel_project_delivery:cron:ir_cron_refresh_tracking, tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_root, tritel_project_delivery:selection:project.project.delivery_baseline_state, tritel_project_delivery:selection:project.project.handover_state, tritel_project_delivery:view_ext:analytic.view_account_analytic_account_form:button:delivery-project, tritel_project_delivery:view_ext:project.edit_project:button:close-project, tritel_project_delivery:view_ext:project.edit_project:button:handover, tritel_project_delivery:view_ext:project.edit_project:page:delivery, tritel_project_delivery:view_ext:tritel_tender_tracker.view_tender_form:button:open-delivery-project, tritel_project_delivery:view_ext:tritel_tender_tracker.view_tender_form:field:delivery, tritel_project_delivery:wizard:delivery.cost.account.card, tritel_tender_tracker:wizard:tender.summary.wizard
   subgraph DEL["Delivery"]
     D1["Open Delivery Project"]
-    D2["Delivery Budget: costs and dates"]
-    D3["Approve Dates"]
+    D2["First schedule, then Delivery Budget"]
+    D3["Head of Delivery approves both"]
     D4["Record and confirm handover"]
   end
   subgraph FIN["Finance & Accounts"]
@@ -156,8 +157,8 @@ flowchart TD
 | 8 | Account Manager (or whoever the team agrees records results) | Tender, **Won** | **Mark as Won** records the **Award Date**. The linked opportunity is marked won and the won alert email goes out. | [Record the result](/tenders/how-to/bids/record-the-result/) |
 | 9 | Head of Commercial (Account Manager and Bid Liaison); Head of Channel (Technical Presales) | **Tender Manager › My Actions**, **Achievements to attribute** | Each person gets an achievement line on the **Target Achievements** tab with points for **Pipelining**, **Bid Submission Support** and **Post-Submission Influence**. | [Attribute a won tender](/tenders/how-to/bids/attribute-a-won-tender/) |
 | 10 | Delivery PM | Won tender, **Open Delivery Project** | The project is created and linked to the tender, with its project code (for example **P26-049**), a cost account carrying that code, stages, milestones and **Budget v1** in **Draft**, due 14 days after the award date. | [Open a delivery project](/projects/how-to/delivery-pm/open-a-delivery-project/) |
-| 11 | Delivery PM | **Project › Delivery › Projects › My Delivery Projects** | The costs, payment months, completion date and milestones are entered, then **Submit for Approval**. | [Build a Delivery Budget](/projects/how-to/delivery-pm/build-a-baseline/), [Submit for approval](/projects/how-to/delivery-pm/send-for-approval/) |
-| 12 | Head of Delivery; Delivery Finance | **Project › Delivery › To approve › Waiting for Me** (Finance can also use **Accounting › Project Budgets › To approve › Budgets to Approve**) | **Approve Dates** and **Approve Budget**. When both are in, the Delivery Budget is **Approved** and the accounting budget is created. | [Approve dates](/projects/how-to/approvers/approve-dates/), [Approve budget](/projects/how-to/approvers/approve-budget/) |
+| 11 | Delivery PM | **Project › Delivery › Projects › My Delivery Projects** | The completion date is set with **Set First Schedule** on the project's **Schedule** tab and approved by the Head of Delivery. The costs and payment months are entered on the Delivery Budget, then **Submit for Approval**. | [Set the first schedule](/projects/how-to/delivery-pm/set-the-first-schedule/), [Build a Delivery Budget](/projects/how-to/delivery-pm/build-a-baseline/), [Submit for approval](/projects/how-to/delivery-pm/send-for-approval/) |
+| 12 | Head of Delivery; Delivery Finance | **Project › Delivery › To approve › Waiting for Me** (Finance can also use **Accounting › Budgets › To approve › Delivery Budgets to Approve**) | **Approve (Head of Delivery)** and **Approve Budget**. When both are in, the Delivery Budget is **Approved** and the accounting budget is created. | [Approve a schedule change](/projects/how-to/approvers/approve-a-schedule-change/), [Approve budget](/projects/how-to/approvers/approve-budget/) |
 | 13 | Buyers, Finance & Accounts, Delivery Finance | Purchase orders and vendor bills | Orders and bills carry the project's cost account and show as committed and spent, refreshed every night. | [Tag orders to their project](/projects/how-to/approvers/tag-orders-to-a-project/), [Track the budget](/projects/how-to/delivery-pm/track-the-budget/) |
 | 14 | Delivery PM; Head of Delivery | **Record Handover**; **Project › Delivery › Projects › Handovers** | The handover date is recorded and confirmed. Any client delays are logged and approved. | [Record a handover](/projects/how-to/delivery-pm/record-a-handover/), [Confirm a handover](/projects/how-to/approvers/confirm-a-handover/) |
 | 15 | Delivery Finance | Project, **Close Project** | The final cost is confirmed and the result (on time, on budget) is frozen. | [Close or reopen a project](/projects/how-to/approvers/close-a-project/) |

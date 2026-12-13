@@ -1,0 +1,20 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_tender_tracker:mail_template:mail_template_ar_snapshot, tritel_tender_tracker:cron:ir_cron_ar_snapshot
+type: screen
+title: The AR snapshot email
+desc: The AR Collections Snapshot email to Account manager A, greeting them and listing Customer A and Customer B with their amounts still owed in the Current, 1–30d, 31–60d, 61–90d and 90+d columns and a Total row, and the footer line pointing to the live dashboard.
+source: tritel_tender_tracker/data/ar_snapshot_mail_template.xml (mail_template_ar_snapshot); models/ar_collections.py (_cron_send_snapshot)
+frame:
+  app: Email
+  breadcrumb: ["AR Collections Snapshot — Account manager A"]
+blocks:
+  - title: {text: AR Collections Snapshot, sub: "2027-03-29"}
+  - text: "Hi Account manager A, Here is your current AR portfolio snapshot. Amounts in KES."
+  - table:
+      columns: [Customer, Current, 1–30d, 31–60d, 61–90d, 90+d]
+      widths: [2.4, 1.3, 1.3, 1.3, 1.3, 1.3]
+      rows:
+        - [Customer A, "400,000", "300,000", —, —, {text: "150,000", tone: bad}]
+        - [Customer B, "50,000", —, —, —, —]
+        - {cells: [{text: Total, bold: true}, {text: "450,000", bold: true}, {text: "300,000", bold: true}, {text: "0", bold: true}, {text: "0", bold: true}, {text: "150,000", bold: true}]}
+  - text: "This is an automated snapshot from Tritel ERP AR Collections. Log in to view the live dashboard."

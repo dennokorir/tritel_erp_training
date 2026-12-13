@@ -5,7 +5,7 @@ module: board
 pageType: how-to
 roles: [system-admin, accountability-admin]
 tags: [access, portal]
-keywords: [invite director, board access, add board member, portal access, board viewer, onboarding, new director, sign up, board login, e-board]
+keywords: [invite director, board access, add board member, portal access, board viewer, onboarding, new director, sign up, board login, e-board, portal home]
 where: [Contacts, Action, Invite as Board Viewer]
 before:
   - You are a <strong>System administrator</strong> or an <strong>Accountability administrator</strong>. Only these roles see <strong>Invite as Board Viewer</strong>.
@@ -22,7 +22,8 @@ sources:
   - e_board/data/md_review_cron.xml
   - e_board/models/accountability_extensions.py
   - e_board/security/security.xml
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_portal_home/models/res_users.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -42,7 +43,7 @@ Board members use the Board portal as portal users. You invite them from their c
 
 - **A board member with no portal account** gets an email *You're invited to Tritel Executive Board Portal*, with your message and a **Set up my account →** button. They choose a password; when the account is created, the **Board Viewer** role is added. The email says the link is valid for 24 hours.
 - **A board member who already has a portal account** gets the **Board Viewer** role at once and an email *Your board portal access is ready — Tritel* with an **Open Board Portal →** button.
-- When they sign in and open **/my**, they land on the Board portal's **Performance** tab.
+- When they sign in and open **/my**, they land on the Board portal's **Performance** tab: the Board is their only portal, so the portal home is skipped.
 - To make them the Board Reviewer or backup, see [Name the Board Reviewer and backup](/board/how-to/name-the-board-reviewer/).
 
 :::note[Good to know]

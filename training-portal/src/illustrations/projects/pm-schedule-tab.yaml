@@ -1,0 +1,44 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:field:project.project.approved_completion_date, tritel_project_delivery:field:project.project.first_completion_date, tritel_project_delivery:field:project.project.schedule_slip_days
+# docs-sync: shows tritel_project_delivery:field:project.project.schedule_open_id, tritel_project_delivery:field:project.project.schedule_change_ids, tritel_project_delivery:selection:project.schedule.change.kind
+# docs-sync: shows tritel_project_delivery:selection:project.schedule.change.state, tritel_project_delivery:model:project.schedule.change
+type: screen
+title: The project's Schedule tab
+desc: The Schedule tab of a delivery project, with the Request Schedule Change button, the Completion group with the approved and first approved completion dates and the days between them, the editable Milestones list and the History of schedule changes, numbered 1 to 4.
+source: tritel_project_delivery/views/schedule_change_views.xml (project_form_schedule)
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, My Actions, {label: Delivery, active: true}, Reporting]
+  breadcrumb: [My Delivery Projects, P26-049 · Data Centre Upgrade]
+blocks:
+  - title: {text: Data Centre Upgrade, sub: "P26-049 · Customer A"}
+  - tabs: {items: [Description, Delivery, Schedule, Payment Schedule, "Handover & close"], active: Schedule}
+  - columns:
+      - panel: true
+        blocks:
+          - heading: Completion
+            n: 2
+          - fields: [[{label: Approved completion date, value: 15/04/2027}], [{label: First approved completion, value: 31/03/2027}], [{label: Days after the first approved date, value: "15"}]]
+      - panel: true
+        blocks:
+          - heading: Change
+          - buttons: [{label: Request Schedule Change, primary: true, n: 1}]
+  - heading: Milestones
+    n: 3
+  - table:
+      columns: [Name, Date, Payment, Amount, Reached]
+      widths: [3, 1.5, 1.6, 1.4, 1]
+      rows:
+        - [Advance payment, 15/12/2026, Advance, "300,000", {text: "Yes", badge: true, tone: good}]
+        - [Installation complete, 15/03/2027, Work payment, "900,000", "No"]
+        - [Handover, 15/04/2027, Work (no payment), "", "No"]
+        - [Retention release, 15/04/2028, Retention, "75,000", "No"]
+  - heading: History
+    n: 4
+  - table:
+      columns: ["#", Kind, Approved completion now, New completion date, Shift (days), Reason, Status]
+      widths: [0.5, 1.4, 1.8, 1.8, 1.1, 2.4, 1.3]
+      rows:
+        - ["1", First schedule, "", 31/03/2027, "0", "", {text: Approved, badge: true, tone: good}]
+        - ["2", Change, 31/03/2027, 15/04/2027, "15", Late equipment delivery, {text: Approved, badge: true, tone: good}]

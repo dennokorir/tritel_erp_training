@@ -1,0 +1,28 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:model:project.schedule.change, tritel_project_delivery:selection:project.schedule.change.state, tritel_project_delivery:menu:menu_delivery_schedule_changes_mine
+type: screen
+title: A schedule change waiting for approval
+desc: Schedule change 3 waiting for approval, opened from To approve › Schedule Changes, with the Approve (Head of Delivery), Return and Withdraw buttons, the dates and days, the Approvals group, the banner saying the MD approves too, the Reason and the Note for the project manager, numbered 1 to 5.
+source: tritel_project_delivery/views/schedule_change_views.xml (schedule_change_form, action_schedule_changes_mine)
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, My Actions, {label: Delivery, active: true, n: 1}, Reporting]
+  breadcrumb: [Schedule Changes to Approve, "P26-049 · Data Centre Upgrade · schedule change 3"]
+blocks:
+  - buttons: [{label: Approve (Head of Delivery), primary: true, n: 4}, {label: Return, n: 5}, {label: Withdraw}]
+    status: {steps: [Draft, Waiting for approval, Approved], current: Waiting for approval}
+  - title: {text: "P26-049 · Data Centre Upgrade · schedule change 3"}
+  - columns:
+      - panel: false
+        blocks:
+          - heading: Dates
+            n: 2
+          - fields: [[{label: Approved completion now, value: 15/04/2027}], [{label: New completion date, value: 10/05/2027}], [{label: Shift (days), value: "25"}], [{label: First approved completion, value: 31/03/2027}], [{label: Days after the first approved date, value: "40", tone: warn}]]
+      - panel: false
+        blocks:
+          - heading: Approvals
+          - fields: [[{label: Submitted by, value: Employee A}], [{label: Head of Delivery approval, value: ""}], [{label: MD approval, value: ""}], [{label: Approved On, value: ""}]]
+  - note: {text: "More than the set number of days after the first approved completion date: the MD approves this change too.", tone: accent}
+  - fields: [[{label: Reason, value: "Customer A moved the site handover; the server room is ready four weeks later.", n: 3}]]
+  - fields: [[{label: Note for the project manager, value: "Write this before clicking Return."}]]

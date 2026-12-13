@@ -2,7 +2,7 @@
 # Generic words (budget, handover, committed, spent, contingency) are given specific names here
 # so they don't link on other modules' pages.
 - term: Project Delivery
-  definition: The part of the Project app that turns a won tender into a delivery project with an approved Delivery Budget of costs and dates, tracks its spend, and closes it with an on-time and on-budget result.
+  definition: "The part of the Project app that turns a won tender into a delivery project with an approved Delivery Budget of costs and an approved schedule, tracks its spend, and closes it with an on-time and on-budget result."
   module: projects
   see: [projects/index]
 - term: Delivery project
@@ -16,17 +16,17 @@
   see: [projects/how-to/delivery-pm/link-an-existing-project]
 - term: Delivery Budget
   aliases: [baseline, delivery baseline, baseline version, budget version]
-  definition: The plan a delivery project is measured against - its cost items, the months they are paid, the completion date and the milestone dates. Each version is numbered budget v1, v2 and so on; it used to be called the delivery baseline.
+  definition: "The money plan a delivery project is measured against - its cost items and the months they are paid. It runs to the project's approved completion date, which is set by schedule changes, not on the budget. Each version is numbered budget v1, v2 and so on; it used to be called the delivery baseline."
   module: projects
-  see: [projects/concepts/baselines, projects/workflows/baseline]
+  see: [projects/concepts/baselines, projects/workflows/baseline, projects/concepts/project-schedule]
 - term: Original budget
   aliases: [original baseline]
-  definition: Version 1 of a project's Delivery Budget. It needs the dates approved by the Head of Delivery and the budget by Delivery Finance.
+  definition: "Version 1 of a project's Delivery Budget. It can be submitted once the project's first schedule is approved, and is approved by the Head of Delivery and Delivery Finance."
   module: projects
   see: [projects/concepts/baselines]
 - term: Budget revision
   aliases: [Request Revision, baseline revision]
-  definition: A new version of an approved Delivery Budget, copied from it to change the costs or dates. It needs a reason and goes through approval again; the approved version stays in force until then.
+  definition: "A new version of an approved Delivery Budget, copied from it to change the costs. It needs a reason and goes through approval again; the approved version stays in force until then. Dates move through schedule changes instead."
   module: projects
   see: [projects/how-to/delivery-pm/request-a-revision, projects/concepts/baselines]
 - term: Superseded budget
@@ -45,9 +45,9 @@
   module: projects
   see: [projects/how-to/delivery-pm/fix-a-returned-baseline, projects/workflows/baseline]
 - term: Approved completion date
-  definition: The completion date of a project's latest approved Delivery Budget. It becomes the project's end date and, plus approved client delays, the deadline for the on-time result.
+  definition: "The project's completion date, set by its first schedule and moved only by approved schedule changes. It is the project's end date, the date its budgets run to and, plus approved client delays, the deadline for the on-time result."
   module: projects
-  see: [projects/concepts/baselines, projects/concepts/delivery-kpi]
+  see: [projects/concepts/project-schedule, projects/concepts/delivery-kpi]
 - term: Approved delivery budget
   definition: The budget total of a project's latest approved Delivery Budget, contingency included and before VAT. The final cost is compared with it at close.
   module: projects
@@ -103,16 +103,16 @@
   see: [projects/calculations/margin]
 - term: Cost account
   aliases: [analytic account]
-  definition: The analytic account that collects a project's costs. It carries the project code, so it can be found by code. An order, bill or expense counts for the project only when its line carries this account.
+  definition: "The analytic account on a line that says who the money was spent for: a project's (it carries the project code) or a department's. An order, bill, expense or bank line counts against a budget only when it carries one."
   module: projects
-  see: [projects/concepts/odoo-budget-and-cost-account]
+  see: [projects/finance/cost-accounts/cost-accounts, projects/concepts/odoo-budget-and-cost-account]
 - term: Accounting budget
   aliases: [Odoo budget]
   definition: The budget in Accounting created on a project's cost account when a Delivery Budget is approved, with one line per budgetary position per month. A newer approved version replaces it.
   module: projects
   see: [projects/concepts/odoo-budget-and-cost-account, projects/calculations/budget-lines-and-phasing]
 - term: Budgetary position
-  definition: A set of ledger accounts that accounting budgets plan one kind of cost on, such as Direct project costs on 500000. Each budget category is linked to one.
+  definition: A set of ledger accounts that accounting budgets plan one kind of cost on, such as Direct project costs on the cost of sales account. Each budget category is linked to one.
   module: projects
   see: [projects/concepts/odoo-budget-and-cost-account]
 - term: Accounting budget mapping
@@ -121,7 +121,7 @@
   module: projects
   see: [projects/how-to/approvers/delivery-settings]
 - term: Contingency reserve account
-  definition: The ledger account contingency is budgeted on (500900 Project Contingency Reserve). Nobody posts to it, so contingency shows as planned only.
+  definition: The ledger account contingency is budgeted on (Project Contingency Reserve). Nobody posts to it, so contingency shows as planned only.
   module: projects
   see: [projects/concepts/contingency]
 - term: Automatic tagging rule
@@ -155,9 +155,9 @@
   module: projects
   see: [projects/concepts/budget-tracking]
 - term: Budget status
-  definition: A label that names three things. On a project's Delivery tab it says where its Delivery Budget stands (No budget, Budget in draft, Waiting for approval, Approved, Revision pending); in budget tracking and Budget vs Actual it is the project's position against plan (No approved budget, On track, Fully committed, Over plan); on a purchase order it says how the order stands against the accounting budget (Within budget, No cost account, No budget line, Budget planned at 0, Over budget).
+  definition: "A label that names three things. On a project's Delivery tab it says where its Delivery Budget stands (No budget, Budget in draft, Waiting for approval, Approved, Revision pending); in budget tracking it is the project's position against plan (No approved budget, On track, Fully committed, Over plan); on a purchase order or vendor bill it says how the document stands against the accounting budget (Within budget, No cost account, No budget line, Budget planned at 0, Over budget)."
   module: projects
-  see: [projects/workflows/baseline, projects/workflows/budget-status, projects/how-to/approvers/check-an-order-against-the-budget]
+  see: [projects/workflows/baseline, projects/workflows/budget-status, projects/how-to/approvers/check-an-order-against-the-budget, projects/finance/budgets/check-a-bill-against-the-budget]
 - term: Over plan
   definition: A budget line, or a project, whose committed plus spent is more than planned. It does not block anything.
   module: projects
@@ -168,14 +168,14 @@
   see: [projects/workflows/budget-status]
 - term: Over-plan warning
   aliases: [Over the delivery plan]
-  definition: The banner on a purchase order that would take a delivery project's budget line over its plan. The buyer can still confirm, and the project manager is told.
+  definition: "The banner on a purchase order that would take a delivery project's budget line over its plan: Over the delivery plan. You can still confirm; the project manager will be told. (on a request for quotation) or This order's unbilled amount is over the delivery plan. (on a confirmed order). The buyer can still confirm, and the project manager is told."
   module: projects
   see: [projects/concepts/budget-tracking]
-- term: Budget Available
-  aliases: [Left in delivery plan]
-  definition: The smart button on a purchase order for a delivery project, showing what is left of the project's Delivery Budget before VAT. It turns red when the order would take a budget category over its plan.
+- term: Project button
+  aliases: [Budget Available, Left in delivery plan]
+  definition: "The smart button on a purchase order (and on a vendor bill) showing the project it is for, and opening it. On an order for a delivery project it shows what is left of the approved Delivery Budget, or how much the project is over, in red when the project is over budget or the order goes over its delivery plan. It replaced Budget Available."
   module: projects
-  see: [projects/concepts/budget-tracking]
+  see: [projects/how-to/approvers/check-an-order-against-the-budget, projects/reports/project-at-a-glance, projects/concepts/odoo-budget-and-cost-account]
 - term: Project handover
   aliases: [Handover certificate]
   definition: The record of the date the client took over a delivery project's work, with an optional certificate. Only a handover confirmed by the Head of Delivery counts.
@@ -235,11 +235,11 @@
   module: projects
   see: [projects/concepts/project-codes, projects/how-to/approvers/correct-a-project-code]
 - term: Department account
-  definition: A cost account marked as belonging to a department rather than a project. It gets no project code and stays off Cost Accounts to Sort Out.
+  definition: "A cost account marked as belonging to a department rather than a project. It gets no project code, stays off Cost Accounts to Sort Out, and is listed in Accounting › Configuration › Budgets › Department Accounts with its budget owner."
   module: projects
-  see: [projects/how-to/approvers/sort-out-cost-accounts]
+  see: [projects/finance/cost-accounts/cost-accounts, projects/finance/budgets/department-budgets, projects/how-to/approvers/sort-out-cost-accounts]
 - term: Cost Accounts to Sort Out
-  definition: The list of cost accounts that belong to no project and are not marked as department accounts. Delivery Finance, the Head of Delivery or an accounting manager links each to a project, marks it as a department account or archives it.
+  definition: "The list of cost accounts that belong to no project and are not department accounts, biggest spend this year first, with a suggested tender and project. Each is linked to a project, given a new link-only project, marked as a department account or archived."
   module: projects
   see: [projects/how-to/approvers/sort-out-cost-accounts]
 - term: Budget Commitments
@@ -253,9 +253,9 @@
   see: [projects/calculations/purchase-commitments, projects/concepts/odoo-budget-and-cost-account]
 - term: Link only
   aliases: [linked for reference, link-only project]
-  definition: A way of linking a project to its won tender for reference, without making it a delivery project. The tender and the project can be found from each other, but the project gets no stages, Delivery Budget or reminders and the Delivery KPI doesn't measure it.
+  definition: "A way of linking a project to its won tender for reference, without making it a delivery project. The tender and the project can be found from each other, but the project gets no stages, Delivery Budget or reminders and the Delivery KPI doesn't measure it. Create Project in Cost Accounts to Sort Out makes a link-only project from an old job's cost account, so its costs count as project spend."
   module: projects
-  see: [projects/how-to/delivery-pm/link-an-existing-project, projects/how-to/approvers/link-projects-to-tenders]
+  see: [projects/how-to/delivery-pm/link-an-existing-project, projects/how-to/approvers/link-projects-to-tenders, projects/how-to/approvers/sort-out-cost-accounts]
 - term: Link Projects to Tenders
   definition: The list of active projects that have no tender and aren't marked No tender, each with a suggested won tender. The Head of Delivery and Delivery Finance link each one for reference or mark it No tender.
   module: projects
@@ -269,3 +269,155 @@
   definition: A project marked as internal or support work that has no tender. It stays off Link Projects to Tenders; the mark goes only when the project is linked to a tender.
   module: projects
   see: [projects/how-to/approvers/link-projects-to-tenders]
+- term: Department budget
+  aliases: [department budgets, operating budget]
+  definition: "What one department plans to spend in one financial year, by operating category and month. The head of department plans it, Delivery Finance and then the MD approve it, and orders, bills and bank spend on the department account are measured against it."
+  module: projects
+  see: [projects/finance/budgets/department-budgets, projects/finance/budgets/department-budget-approval]
+- term: Operating category
+  aliases: [operating categories]
+  definition: "One of the nine groups a department budget is planned in, such as Staff costs or Travel and transport. Each holds a set of expense accounts, so spend lands in its category from its account alone."
+  module: projects
+  see: [projects/finance/budgets/department-budgets, projects/finance/budgets/set-up-department-budgets]
+- term: Budget owner
+  definition: "The person set on a department account, usually the head of department, who drafts and submits the department's budget and tags spend suggested for the department."
+  module: projects
+  see: [projects/finance/budgets/set-up-department-budgets]
+- term: Department budget spread
+  definition: "How a department budget category's yearly amount is split over the months (the Spread column): Even, Like last year or By month. Expected to date adds up the spread to the current month."
+  module: projects
+  see: [projects/finance/budgets/plan-a-department-budget]
+- term: Expected to date
+  definition: "On a department budget, the monthly spread added up from January to the current month: what should have been spent by now."
+  module: projects
+  see: [projects/finance/budgets/department-tracking-figures]
+- term: Ahead of plan
+  definition: "A department budget category whose committed and actual spend is more than 15% above Expected to date (on Company Spend and the board card, actual spend only). A warning, not a block."
+  module: projects
+  see: [projects/finance/budgets/department-tracking-figures]
+- term: Nearly used
+  definition: "A budget (or category) whose committed and actual spend is at least 90% of it, in Budget Overview and on a department budget's Tracking tab."
+  module: projects
+  see: [projects/finance/budgets/budget-overview, projects/finance/budgets/department-tracking-figures]
+- term: Approve over budget
+  definition: "The MD's button on a request for quotation that takes a department budget category more than the set share over. Until the MD clicks it the order can't be confirmed."
+  module: projects
+  see: [projects/finance/budgets/approve-an-order-over-a-department-budget]
+- term: Budget Overview
+  aliases: [Budget vs Actual]
+  definition: "The screen listing every delivery project with an approved budget (and, for finance and the Head of Delivery, every approved department budget) with Budget, Committed, Actual, Left and a status. It replaced Budget vs Actual."
+  module: projects
+  see: [projects/finance/budgets/budget-overview]
+- term: Budget Tracking screen
+  definition: "A full screen of one delivery project's Planned, Committed, Spent and Left per budget line, where each figure opens the orders, bills and entries behind it."
+  module: projects
+  see: [projects/finance/budgets/budget-tracking-screen]
+- term: Company Spend
+  definition: "The screen showing the year's posted spend for the whole company split into Projects, Departments, Other cost accounts and Untagged, with cards for delivery projects and department budgets. For finance, the Head of Delivery and the MD."
+  module: projects
+  see: [projects/finance/budgets/company-spend]
+- term: Spend tagger
+  definition: "A role for staff without accounting rights who tag untagged spend to any project or department in Budgets › Untagged Spend."
+  module: projects
+  see: [projects/finance/budgets/spend-taggers, projects/finance/cost-accounts/tag-untagged-spend]
+- term: Order vs bill
+  definition: "On a vendor bill line, how its cost account compares with its purchase order line's: Same as the order, On the bill only, No cost account (order has one), Differs from the order, No cost account or No order."
+  module: projects
+  see: [projects/finance/budgets/orders-vs-bills, projects/finance/budgets/check-a-bill-against-the-budget]
+- term: Untagged Spend
+  aliases: [Untagged Bank Spend]
+  definition: "The screen that lists posted bank, petty-cash, bill and journal lines with no cost account, suggests the project or department each belongs to, and tags them."
+  module: projects
+  see: [projects/finance/cost-accounts/tag-untagged-spend]
+- term: Cost Account Gaps
+  definition: "One screen for purchase orders and vendor bills with lines without a cost account, in six tiles, with a suggested cost account for each document."
+  module: projects
+  see: [projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account]
+- term: Cost accounts at posting
+  aliases: [cost account check]
+  definition: "The check that expense lines sit wholly on a project or department cost account before they are posted, reconciled, approved or confirmed. It warns first, then blocks, from the dates in Delivery Settings."
+  module: projects
+  see: [projects/finance/cost-accounts/cost-accounts-at-posting]
+- term: Post without a cost account
+  definition: "A role, held by nobody until a system administrator gives it, that lets finance post a document without a cost account by giving a reason. Such documents are listed under Posted without a cost account."
+  module: projects
+  see: [projects/finance/cost-accounts/post-without-a-cost-account]
+- term: Customer Mismatches
+  definition: "The list of projects whose cost account names another customer, or none. Use project's customer puts the project's customer on the account."
+  module: projects
+  see: [projects/finance/cost-accounts/fix-customer-mismatches]
+- term: Short names
+  definition: "How staff write a customer in statement labels, set on the customer form. Untagged Spend uses them to suggest the customer's projects."
+  module: projects
+  see: [projects/finance/cost-accounts/tag-untagged-spend]
+- term: Contract sum
+  definition: "What the client pays for a project, VAT included, from the tender's confirmed sales order lines assigned to it (or its planned share of the tender until orders are assigned). Percent payment milestones are worked out from it; a tender delivered as several projects is shared out with Split across Projects."
+  module: projects
+  see: [projects/finance/payments/payment-milestones, projects/finance/cost-accounts/split-a-tender-across-projects]
+- term: Tender value
+  definition: "On a delivery project, the tender's expected revenue in the tender's currency. Shown beside the project's own Contract sum; it was labelled Contract value."
+  module: projects
+  see: [projects/concepts/delivery-projects]
+- term: Payment milestone
+  aliases: [payment schedule milestone, billing milestone]
+  definition: "A project milestone that releases a payment from the client - an advance, a work payment, a retention or a recurring fee - with an amount including VAT. Finance invoices it once the project manager marks it reached."
+  module: projects
+  see: [projects/finance/payments/payment-milestones, projects/finance/payments/payment-milestone]
+- term: Payment schedule
+  definition: "A project's payment milestones together, on its Payment Schedule tab. The project manager builds it in Draft; finance confirms it, which locks the amounts and types, and can reopen it with a reason."
+  module: projects
+  see: [projects/finance/payments/payment-milestones, projects/finance/payments/build-a-payment-schedule, projects/finance/payments/confirm-a-payment-schedule]
+- term: Retention milestone
+  aliases: [retention payment]
+  definition: "A payment milestone of type Retention. It is due a set number of days after the confirmed handover (365 unless changed), not on a fixed date."
+  module: projects
+  see: [projects/finance/payments/payment-milestones, projects/concepts/handover-and-close-out]
+- term: Closed short
+  aliases: [close short, Close the Rest]
+  definition: "The part of a payment milestone that will never be delivered or invoiced. The project manager asks with Close the Rest and finance confirms it; the milestone keeps its amount and the closed part is no longer expected."
+  module: projects
+  see: [projects/finance/payments/close-the-rest-of-a-milestone, projects/finance/payments/confirm-a-close-short]
+- term: Expected cash date
+  definition: "When a payment milestone's money should arrive: the latest due date of its open invoices once invoiced, otherwise its due date (or today) plus the days to invoice and the client's payment terms."
+  module: projects
+  see: [projects/finance/payments/payment-milestone-figures]
+- term: Milestone suggestion
+  aliases: [invoice suggestion]
+  definition: "The payment milestone Odoo thinks a customer invoice pays, with a confidence of Certain (linked automatically), Likely or Possible (waiting for finance to Link or reject)."
+  module: projects
+  see: [projects/finance/payments/link-invoices-to-milestones, projects/finance/payments/invoice-suggestions-and-amounts]
+- term: Cash Outlook
+  definition: "The screen of expected cash in and out by month for the next 3, 6 or 12 months, starting from today's bank and cash balance, for finance, the Head of Delivery and the MD."
+  module: projects
+  see: [projects/finance/payments/cash-outlook, projects/finance/payments/cash-outlook-figures]
+- term: First schedule
+  aliases: [Set First Schedule]
+  definition: "Schedule change number 1 on a delivery project: it sets the project's first approved completion date. The project manager submits it and the Head of Delivery approves it; the first Delivery Budget can be submitted once it is approved."
+  module: projects
+  see: [projects/how-to/delivery-pm/set-the-first-schedule, projects/concepts/project-schedule]
+- term: Schedule change
+  aliases: [Request Schedule Change, extension of time]
+  definition: "A request to move a delivery project's approved completion date, with a reason. The Head of Delivery approves it, and the MD too when the new date is more than the set number of days after the first approved one."
+  module: projects
+  see: [projects/concepts/project-schedule, projects/workflows/schedule-change]
+- term: Runs to (Delivery Budget)
+  definition: "The date a Delivery Budget runs to (its Runs to field): always the project's approved completion date. It can't be changed on the budget."
+  module: projects
+  see: [projects/concepts/baselines]
+- term: Days after the first approved date
+  definition: "How far a project's completion date has moved since its first schedule. Above the limit in Delivery Settings, a schedule change also needs the MD."
+  module: projects
+  see: [projects/concepts/project-schedule]
+- term: Gap Closure
+  definition: "Finance's board of 21 kinds of record that need fixing (orders without a cost account, unmatched payments, projects without a schedule, unsigned contracts), counted on a rhythm to show whether each is closing."
+  module: projects
+  see: [projects/finance/gap-closure/gap-closure]
+- term: Gap owner
+  definition: "The person named as Owner of a gap in Gap Closure. They see the gap, get its messages and the Monday summary."
+  module: projects
+  see: [projects/finance/gap-closure/own-a-gap]
+- term: Gap snapshot
+  aliases: [Starting point]
+  definition: "A count of a gap's records on its rhythm, with every record found. The first one is the gap's starting point."
+  module: projects
+  see: [projects/finance/gap-closure/gap-snapshots]

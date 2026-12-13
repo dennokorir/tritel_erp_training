@@ -1,0 +1,17 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:field:project.milestone.expected_cash_date, tritel_project_delivery:field:project.milestone.payment_due_date, tritel_project_delivery:cron:ir_cron_payment_milestone_flags
+type: calc
+title: Expected cash date
+desc: Worked example of the expected cash date of a payment milestone not yet invoiced, due 10 March 2027 and looked at on 1 March 2027, with 7 days to invoice and 30-day payment terms, giving 16 April 2027.
+source: tritel_project_delivery/models/payment_board.py (_refresh_payment_flags, _payment_term_days)
+heading: "P26-049 · Delivery, not yet invoiced"
+inputs:
+  - {label: Payment due, value: "10 Mar 2027"}
+  - {label: Today, value: "1 Mar 2027"}
+  - {label: Days to invoice after reaching, value: "7"}
+  - {label: Payment terms on the order, value: "30 days"}
+steps:
+  - {label: "Start from the later of the due date and today", value: "10 Mar 2027"}
+  - {label: "Add the days to invoice and the payment-term days: 7 + 30", value: "+ 37 days"}
+result: {label: Expected cash, value: "16 Apr 2027", tone: good}
+note: Once the milestone is invoiced, the expected cash date is the latest due date of its open invoices instead.

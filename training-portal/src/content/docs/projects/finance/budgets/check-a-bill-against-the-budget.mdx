@@ -1,0 +1,74 @@
+---
+title: Check a bill against the budget
+description: Read a vendor bill's Budget status, the Order vs bill and Budget columns on its lines and its Budget impact tab, make the bill's cost accounts follow its order, and find bills that need attention.
+module: projects
+pageType: how-to
+roles: [delivery-finance, finance]
+tags: [budgets, cost accounts, finance]
+keywords: [vendor bill, supplier invoice, bill budget, budget impact, over budget, budget status, cost account differs, analytic account, use the order's, update the order, three-way match, orders vs bills]
+where: [Accounting, Vendors, Bills]
+before:
+  - You can open vendor bills in Accounting.
+  - The bill's lines carry a cost account with an approved Delivery Budget or department budget.
+related: [projects/finance/budgets/orders-vs-bills, projects/how-to/approvers/check-an-order-against-the-budget, projects/how-to/approvers/assign-cost-accounts, projects/finance/budgets/delivery-budget-as-a-whole, projects/calculations/purchase-commitments]
+sidebar: { order: 15 }
+sources:
+  - tritel_project_delivery/models/bill_budget.py
+  - tritel_project_delivery/views/bill_budget_views.xml
+  - tritel_project_delivery/models/purchase_budget.py
+  - tritel_project_delivery/wizards/bill_assign_cost_accounts.py
+  - tritel_project_delivery/wizards/bill_assign_cost_accounts_views.xml
+  - tritel_project_delivery/models/tracking_refresh.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Vendor bills and refunds are checked against the budget by the same rule as purchase orders. Check a bill before you post it: a bill that doesn't carry its order's cost account misses the project's or department's budget, and a bill that takes a budget over shows it.
+
+<Illustration name="projects/fin-bill-budget" caption="A draft bill for Vendor A: one line goes over the project's budget and one has lost its order's cost account. The numbers match the steps below." />
+
+## Steps
+
+1. Open the bill from **Accounting › Vendors › Bills**. The **Budget status** badge under the title shows the most serious status of its lines: **Within budget**, **No cost account**, **No budget line**, **Budget planned at 0** or **Over budget**.
+2. If a yellow banner shows, the bill's cost accounts don't follow its purchase order:
+   - *Cost account differs from the order*: click **Use the Order's** to give the bill lines the order's cost account, or **Update the Order** to give the order lines the bill's.
+   - *No cost account (order has one)*: click **Use the Order's**.
+3. On **Invoice Lines**, the **Order vs bill** column compares each line with its order line: **Same as the order**, **On the bill only**, **No cost account (order has one)**, **Differs from the order**, **No cost account** or **No order**. The **Budget** column shows each line's budget status; add it from the column options if you can't see it.
+4. Open the **Budget impact** tab. One row per budget line the bill touches:
+
+   | Column | What it shows |
+   |---|---|
+   | **Budget line** | Cost account and budgetary position, with the budget's name under it. For a delivery budget it adds *whole budget, all months*. |
+   | **Planned** | What the budget plans. For a delivery budget: the whole category, all months together. |
+   | **Billed (other bills)** | What other posted bills and entries have already spent on it. |
+   | **Committed (open orders)** | What confirmed orders still have to bill. |
+   | **This bill** | This bill's amount on it. |
+   | **Left after** | Planned − Billed (other bills) − Committed (open orders) − This bill. |
+
+   Lines with no cost account or no budget line are added at the bottom, *not budgeted*.
+5. To set or split cost accounts on several lines at once, click **Assign Cost Accounts**. See [Set the cost account on order lines and bills](/projects/how-to/approvers/assign-cost-accounts/).
+
+## What happens next
+
+- **Over budget** is a flag only: the bill can still be posted.
+- When you post, reset or cancel a bill, the delivery projects on its cost accounts are recounted straight away, so Budget Tracking and Budget Overview show it at once.
+- When a bill line gets a cost account and its order line has none, the order line gets it too (unless the order is cancelled), and the order's chatter logs *Cost account taken from the bill on 1 line(s):*.
+- **Use the Order's** logs *Cost account taken from the order on 2 line(s).* on the bill.
+
+## Find bills that need attention
+
+In the bill list, the **Budget status** column and, under **Filters**: **Over budget**, **Budget flags** (no cost account, no budget line, planned at 0 or over budget), **No cost account** and **Cost account not as on the order**. **Group By › Budget status** groups them. For every bill line next to its order line, use [Orders vs Bills](/projects/finance/budgets/orders-vs-bills/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Every bill line already follows its order.* | You clicked **Use the Order's** but nothing differs. | Nothing to do. |
+| *No order line to update (the order may be cancelled).* | You clicked **Update the Order** but the order is cancelled, or nothing differs. | Fix the bill instead, with **Use the Order's** or **Assign Cost Accounts**. |
+
+:::note[Good to know]
+- The bill's own amount is counted once: when it is posted, it is taken out of **Billed (other bills)** and shown in **This bill**.
+- A refund counts as a minus amount and gives room back.
+- The **Budget impact** tab and the **Budget** column are worked out when you open the bill. The **Budget status** badge and list column are stored: they update when the bill changes, and every night.
+- A department budget counts a bill against the year its accounting date falls in; a delivery budget counts it against the whole category, whatever its date. See [A delivery budget counts per category as a whole](/projects/finance/budgets/delivery-budget-as-a-whole/).
+:::

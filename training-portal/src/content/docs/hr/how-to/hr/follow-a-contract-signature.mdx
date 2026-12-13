@@ -1,0 +1,67 @@
+---
+title: Follow, remind or cancel a contract signature
+description: Find running contracts without a signed copy, see who a contract is waiting for, send a reminder now, cancel a request, and download the signed copy.
+module: hr
+pageType: how-to
+roles: [hr-admin]
+tags: [contracts, signing]
+keywords: [contract not signed, unsigned contracts, awaiting signature, chase signature, resend signing email, cancel signature request, refused contract, expired request, signed copy, gap closure people, running without a signed copy]
+where: [Employees, Employees, Contracts]
+before:
+  - You are a contract manager (<strong>Contracts › Administrator</strong> in your access rights). Only contract managers see the <strong>Signature</strong> status, its banners and buttons.
+related: [hr/workflows/contract-signature, hr/how-to/hr/send-contract-for-signature, hr/how-to/hr/upload-a-paper-contract, hr/how-to/hr/employee-documents-register, projects/finance/gap-closure/gap-closure, projects/finance/gap-closure/own-a-gap]
+sidebar: { order: 33 }
+sources:
+  - tritel_hr/views/contract_sign_views.xml
+  - tritel_hr/models/contract_sign.py
+  - tritel_project_delivery/data/gap_data.xml
+  - tritel_sign/models/sign_request.py
+  - tritel_sign/models/my_actions.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Once a contract is out for signature, the contract itself shows how far it has got. From there you can send the signing email again, or cancel the request. To find every running contract that still has no signed copy, use the **People** gap on the Gap Closure board, or the contract filters.
+
+<Illustration name="hr/contract-unsigned-list" caption="Running contracts without a signed copy, opened from the People gap. The numbers match steps 1 and 2." />
+
+<Illustration name="hr/contract-awaiting" caption="A contract awaiting signature. The numbers match steps 3 to 6." />
+
+## Steps
+
+1. Open the list of contracts without a signed copy. It has no menu of its own:
+   - On the [Gap Closure board](/projects/finance/gap-closure/gap-closure/) (**Accounting › Budgets › Gap Closure** or **Budgets › Gap Closure**), choose the **People** area and click the card **Running contracts without a signed copy**, then click **Open Where It Is Fixed**. The list *Contracts without a signed copy* opens. You see the board if you own the People gap, or if you see every gap (see [Own a gap](/projects/finance/gap-closure/own-a-gap/)).
+   - If you also use the Payroll app, **Payroll › Contracts › Contracts** lists every contract, with the same filters.
+   - For one person, open the contract from **Employees › Employees › Contracts** (the employee, then the contract).
+2. Use the filters in the search:
+   - **Running without a signed copy**: **Running** contracts whose **Signature** is **Not sent** or **Awaiting signature**. The list from Gap Closure opens with this filter on.
+   - **Awaiting signature**: requests out in Sign now.
+   - **Signed copy filed**: **Signed** or **Signed on paper**.
+
+   The **Signature** column shows each contract's status as a badge. Click a contract to open it.
+3. Read the yellow banner: *Awaiting signature · 1 / 2 signed · waiting for Employee B (For the company) · sent 05/12/2026*. It names whoever's turn it is.
+4. Open the **Signature** tab for the details: **Signature**, **Signs for the company** (or the board member), **Witness**, **Sent for signature on**, **Signature request** (opens the request in Sign) and, for a generated contract, **Generated from**, **Generated on** and **Generated document**.
+5. To chase now rather than wait for the automatic reminder, click **Remind Now**. Sign emails the signing link again to whoever's turn it is.
+6. To stop the request (wrong document, wrong signer), click **Cancel Request** and confirm *Cancel this signature request? The contract goes back to Not sent.* Then fix the contract and send it again.
+
+### When it is signed
+
+The banner turns green: *Signed on 10/12/2026 · the signed copy is on this contract, on the employee and in Documents › HR › Contracts*. On the **Signature** tab, **Signed copy** lists the signed contract and Sign's certificate, each with **File**, **Filed on** and **Download**.
+
+### When it comes back
+
+If a signer refuses, HR cancels, or the request expires, the contract goes back to **Not sent** and a blue banner gives the reason: *Refused by Employee A: reason*, *The signature request was cancelled.* or *The signature request expired.* Sort out the reason, then click **Send for Signature** again.
+
+## What happens next
+
+- **Remind Now** notes *Reminder sent to Employee B (For the company).* in the chatter.
+- Sign also reminds automatically every **Remind every (days)** set when sending (3 by default), and expires the request after **Expires after (days)** (14 by default). The daily Sign job runs early each morning.
+- Contracts with a request out show under **Signatures waiting on others** in the sender's **My Actions**, with how many have signed and when it expires.
+- The **Employee Documents** register shows each employee's contract status too (see [Check who is missing a signed contract or job description](/hr/how-to/hr/employee-documents-register/)).
+
+:::note[Good to know]
+- The green banner says the copy is in *Documents › HR › Contracts*. It is filed in the employee's own folder, **HR › Employees › Employee A › Contracts**.
+- **Running without a signed copy** counts contracts that are **Awaiting signature** as well: they leave the list (and the People gap) only when signed or a paper copy is filed.
+- Need more time on a request that is about to expire? People with access to Sign can open the **Signature request** and change its **Valid until** date while it waits. Otherwise cancel it and send again.
+- The **Contracts** menu under **Employees › Employees** opens one line per employee (Odoo's contract history), without these filters. Use the routes in step 1 to see the filters.
+:::

@@ -1,0 +1,125 @@
+---
+title: Finance and budgets
+description: Where finance work lives across the systems (delivery and department budgets, cost accounts and untagged spend, payment milestones and the Cash Outlook, Gap Closure and AR Collections), who uses each part, and the pages to read in order.
+module: general
+pageType: overview
+roles: [finance, delivery-finance, md, head-delivery, line-manager, head-department, purchasing, spend-tagger, gap-owner]
+tags: [start here, budgets, finance]
+keywords: [finance, accounts, budgets, department budget, project budget, cost account, analytic account, untagged spend, payment milestones, invoicing, cash flow, cash outlook, receivables, collections, debtors, gap closure, Accounting Budgets, Project Budgets, Budgets app]
+related: [projects/finance/budgets/budgets-in-tritel, projects/finance/budgets/budget-menus, projects/finance/cost-accounts/cost-accounts, projects/finance/payments/payment-milestones, projects/finance/gap-closure/gap-closure, tenders/collections/ar-collections, projects/menus, roles/finance-and-accounts]
+sidebar: { order: 0 }
+sources:
+  - tritel_project_delivery/__manifest__.py
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/views/accounting_menus.xml
+  - tritel_project_delivery/views/department_budget_views.xml
+  - tritel_project_delivery/views/spend_coverage_views.xml
+  - tritel_project_delivery/views/cost_account_gaps_views.xml
+  - tritel_project_delivery/views/bank_spend_views.xml
+  - tritel_project_delivery/views/cost_lock_views.xml
+  - tritel_project_delivery/views/payment_board_views.xml
+  - tritel_project_delivery/views/payment_to_invoice_views.xml
+  - tritel_project_delivery/views/cash_outlook_views.xml
+  - tritel_project_delivery/security/cash_outlook_security.xml
+  - tritel_project_delivery/views/gap_views.xml
+  - tritel_tender_tracker/views/ar_collections_menus.xml
+  - tritel_tender_tracker/security/ar_collections_groups.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+Finance work in the systems is spread over the apps where the money moves: delivery projects in **Project**, orders in **Purchase**, bills, invoices and bank lines in **Accounting**. This section brings it together. Its pages sit with the module whose screens they describe (most with Project Delivery, AR Collections with the Tender Manager), so the menus and links you see on them say **Project › Delivery**, **Accounting › Budgets**, **Accounting › Customers** or **Budgets**.
+
+Finance works mostly in **Accounting › Budgets** (called **Accounting › Project Budgets** until December 2026) and **Accounting › Customers**. Heads of department, the MD, the Head of Delivery, spend taggers and gap owners use the separate **Budgets** app instead. Every menu, role by role: [Budget menus by role](/projects/finance/budgets/budget-menus/) and [Project Delivery menus](/projects/menus/).
+
+## How the parts fit together
+
+```mermaid
+flowchart TD
+  T["Won tender"] --> P["Delivery project"]
+  P --> DB["Delivery Budget (per category)"]
+  D["Department account"] --> DEP["Department budget (per category and month)"]
+  PO["Purchase orders, bills, bank and journal lines"] --> CA{"Cost account on every line?"}
+  CA -->|"project's"| DB
+  CA -->|"department's"| DEP
+  CA -->|"none"| U["Untagged Spend and Cost Account Gaps"]
+  U -->|"tagged"| CA
+  DB --> CS["Company Spend and Budget Overview"]
+  DEP --> CS
+  P --> PS["Payment schedule"]
+  PS --> INV["Customer invoices"]
+  INV --> AR["AR Collections"]
+  PS --> CO["Cash Outlook"]
+  U --> GC["Gap Closure"]
+  AR --> GC
+```
+
+Every cost line should carry a **cost account**: a project's or a department's. That is what puts it against the right budget. Lines without one are found and tagged in **Untagged Spend** and **Cost Account Gaps**, and from a set date they can't be posted at all. On the income side, each project's **payment schedule** says when the client pays; finance invoices each milestone when it is reached, follows what is owed in **AR Collections**, and sees the cash month by month in the **Cash Outlook**. **Gap Closure** counts the records that still need fixing, so you can see whether each backlog is closing.
+
+## Budgets
+
+How spend is measured against a plan: a delivery project's **Delivery Budget**, a department's yearly **department budget**, and **Company Spend** for the whole company.
+
+- Start here: [Budgets in Tritel](/projects/finance/budgets/budgets-in-tritel/), [Budget menus by role](/projects/finance/budgets/budget-menus/), [Department budgets](/projects/finance/budgets/department-budgets/), [Department budget approval](/projects/finance/budgets/department-budget-approval/), [Spend taggers and heads of department](/projects/finance/budgets/spend-taggers/).
+- Tasks: [Set up department accounts and categories](/projects/finance/budgets/set-up-department-budgets/), [Plan a department budget](/projects/finance/budgets/plan-a-department-budget/), [Approve a department budget](/projects/finance/budgets/approve-a-department-budget/), [Track a department budget](/projects/finance/budgets/track-a-department-budget/), [Approve an order over a department budget](/projects/finance/budgets/approve-an-order-over-a-department-budget/), [Check a bill against the budget](/projects/finance/budgets/check-a-bill-against-the-budget/), [Compare two budget versions](/projects/finance/budgets/compare-budget-versions/).
+- Delivery budget tasks, with Project Delivery: [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/), [Approve a Delivery Budget's figures](/projects/how-to/approvers/approve-budget/), [Review costs posted after close](/projects/how-to/approvers/review-costs-after-close/), [Track the budget](/projects/how-to/delivery-pm/track-the-budget/).
+- Reports: [The Budget Tracking screen](/projects/finance/budgets/budget-tracking-screen/), [Budget Overview](/projects/finance/budgets/budget-overview/), [Company Spend](/projects/finance/budgets/company-spend/), [Orders vs Bills](/projects/finance/budgets/orders-vs-bills/), [Budget Commitments](/projects/reports/budget-commitments/), [Projects over their approved budget](/projects/reports/projects-over-budget/), [The project form at a glance](/projects/reports/project-at-a-glance/).
+- How it's worked out: [Department budget tracking figures](/projects/finance/budgets/department-tracking-figures/), [A delivery budget counts per category as a whole](/projects/finance/budgets/delivery-budget-as-a-whole/), [Tracking figures](/projects/calculations/tracking-figures/), [How orders count against an accounting budget](/projects/calculations/purchase-commitments/).
+
+## Cost accounts and spend
+
+Every expense line belongs to a project or a department. These pages explain the two kinds of cost account, the check at posting, and the lists that find and fix lines without a home.
+
+- Start here: [Cost accounts: where every expense belongs](/projects/finance/cost-accounts/cost-accounts/), [Cost accounts at posting](/projects/finance/cost-accounts/cost-accounts-at-posting/), [The accounting budget and the cost account](/projects/concepts/odoo-budget-and-cost-account/), [Project codes](/projects/concepts/project-codes/).
+- Tasks: [Find and tag orders and bills without a cost account](/projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account/), [Tag untagged spend](/projects/finance/cost-accounts/tag-untagged-spend/), [Post without a cost account](/projects/finance/cost-accounts/post-without-a-cost-account/), [Split salaries by department](/projects/finance/cost-accounts/split-salaries-by-department/), [Fix customer mismatches](/projects/finance/cost-accounts/fix-customer-mismatches/), [Unlink a cost account from a project](/projects/finance/cost-accounts/unlink-a-cost-account/), [Split a tender across its projects](/projects/finance/cost-accounts/split-a-tender-across-projects/).
+- With Project Delivery: [Set the cost account on order lines and bills](/projects/how-to/approvers/assign-cost-accounts/), [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/), [Tag orders to their project](/projects/how-to/approvers/tag-orders-to-a-project/), [Link projects to their tenders](/projects/how-to/approvers/link-projects-to-tenders/).
+
+## Payments and cash
+
+Project managers set out when the client pays in each project's [payment schedule](/projects/finance/payments/payment-milestones/), finance confirms it, invoices each milestone once it is reached and links the client's invoices to it. The [Payment Milestones](/projects/finance/payments/payment-milestones-board/) board shows the cash waiting on us and on the client, and the [Cash Outlook](/projects/finance/payments/cash-outlook/) the cash in and out month by month from today's bank balance.
+
+- Start here: [Payment milestones and the payment schedule](/projects/finance/payments/payment-milestones/), [Payment milestone status](/projects/finance/payments/payment-milestone/).
+- Tasks: [Build the payment schedule](/projects/finance/payments/build-a-payment-schedule/), [Confirm or reopen a payment schedule](/projects/finance/payments/confirm-a-payment-schedule/), [Mark a payment milestone reached](/projects/finance/payments/mark-a-payment-milestone-reached/), [Invoice a reached payment milestone](/projects/finance/payments/invoice-a-payment-milestone/), [Link invoices to payment milestones](/projects/finance/payments/link-invoices-to-milestones/), [Share one invoice across several milestones](/projects/finance/payments/share-an-invoice-across-milestones/), [Close the rest of a payment milestone](/projects/finance/payments/close-the-rest-of-a-milestone/), [Confirm, return or reopen a close-short](/projects/finance/payments/confirm-a-close-short/).
+- Reports: [Payment Milestones](/projects/finance/payments/payment-milestones-board/), [Cash Outlook](/projects/finance/payments/cash-outlook/).
+- How it's worked out: [Expected cash, flags and status](/projects/finance/payments/payment-milestone-figures/), [How invoices are suggested and shared across milestones](/projects/finance/payments/invoice-suggestions-and-amounts/), [How the Cash Outlook is worked out](/projects/finance/payments/cash-outlook-figures/).
+
+## Gap Closure
+
+Finance's board of the kinds of record that need fixing (orders and bills without a cost account, unmatched payments, projects without a schedule, budget or payment schedule, and more), each counted on its own rhythm so you can see whether it is closing. Gaps for people, such as employee contracts not yet signed, come from HR.
+
+1. [Gap Closure](/projects/finance/gap-closure/gap-closure/)
+2. [Own a gap: snapshot, pause, close and reset](/projects/finance/gap-closure/own-a-gap/)
+3. [Read the Gap Closure board](/projects/finance/gap-closure/gap-closure-board/)
+4. [How gap snapshots count](/projects/finance/gap-closure/gap-snapshots/)
+
+## AR Collections
+
+What customers owe, aged by due date and grouped by account manager, and the collections pipeline of won tenders. Its payment-milestone lines come from Projects' payment schedules.
+
+1. [AR Collections](/tenders/collections/ar-collections/)
+2. [Chase overdue invoices](/tenders/collections/chase-overdue-invoices/)
+3. [Work the collections pipeline](/tenders/collections/the-collections-pipeline/)
+4. [Schedule the AR snapshot email](/tenders/collections/schedule-ar-snapshots/)
+5. [Ageing buckets and collection figures](/tenders/collections/ageing-and-collection-figures/)
+
+## Who uses what
+
+| Who | Where they work | Start with |
+|---|---|---|
+| **Delivery Finance** | **Accounting › Budgets** (everything), **Accounting › Customers**, **Project › Delivery** | [Finance & Accounts learning path](/roles/finance-and-accounts/) |
+| **Accounting managers** | **Accounting › Budgets**: Cash Outlook, Gap Closure, Company Spend, Department Budgets, Untagged Spend and the Cost accounts lists; confirm payment schedules and close-shorts | [Cost accounts: where every expense belongs](/projects/finance/cost-accounts/cost-accounts/) |
+| **Invoicing users** | **Accounting › Customers**: Milestones to Invoice, Payment Milestones, Link Invoices to Milestones, AR Collections | [Invoice a reached payment milestone](/projects/finance/payments/invoice-a-payment-milestone/) |
+| **Buyers and purchase managers** | **Purchase**: cost accounts on order lines, **Purchase › Reporting** (Cost Account Gaps, Orders vs Bills, Budget Commitments) | [Find and tag orders and bills without a cost account](/projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account/) |
+| **Heads of department** | The **Budgets** app: their department budgets and the spend suggested for their departments | [Department budgets](/projects/finance/budgets/department-budgets/) |
+| **The MD** | The **Budgets** app: Company Spend, Department Budgets, Cash Outlook, Gap Closure; approves department budgets and orders far over one | [Approve a department budget](/projects/finance/budgets/approve-a-department-budget/) |
+| **The Head of Delivery** | **Project › Delivery** and the **Budgets** app: Company Spend, Cash Outlook, Gap Closure, Untagged Spend | [Budget Overview](/projects/finance/budgets/budget-overview/) |
+| **Delivery project managers** | **Project › Delivery**: their budgets, Budget Overview, payment schedules, Untagged Spend for their projects | [Build the payment schedule](/projects/finance/payments/build-a-payment-schedule/) |
+| **Spend taggers** | **Budgets › Untagged Spend** | [Spend taggers and heads of department](/projects/finance/budgets/spend-taggers/) |
+| **Gap owners** | **Gap Closure**, for the gaps they own | [Own a gap](/projects/finance/gap-closure/own-a-gap/) |
+| **Account managers** | **Tender Manager › AR Collections**, for their own customers | [Chase overdue invoices](/tenders/collections/chase-overdue-invoices/) |
+
+Who can do what, action by action: [Project Delivery: who can do what](/projects/who-can-do-what/) and [Tenders: who can do what](/tenders/who-can-do-what/#ar-collections).
+
+:::note[Good to know]
+- A Delivery Finance user without access to the Accounting app doesn't see **Accounting › Budgets**, and the **Budgets** app isn't for Delivery Finance, so they reach Cash Outlook and Gap Closure only through Accounting. Ask a system administrator for accounting access if you need them.
+- Some controls are set by date in **Delivery Settings**, such as the cost account check at posting (first a warning, then a block). See [Change the Delivery settings](/projects/how-to/approvers/delivery-settings/).
+:::

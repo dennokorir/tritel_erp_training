@@ -1,0 +1,25 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:client_action:action_structure_cleanup, tritel_hr:field:hr.job.reports_to_id, tritel_hr:field:hr.job.is_department_head, tritel_hr:field:hr.job.holder_names
+type: screen
+title: Structure checks in the Organisation Clean-up
+desc: The Structure checks tab of the Organisation Clean-up, with the findings grouped by check (same title twice, no position, nobody holds it, no head, no personal email), each row naming the position, person or department and a detail, numbered 1 to 3.
+source: tritel_hr/static/src/structure_cleanup/structure_cleanup.xml (checks tab); tritel_hr/models/structure.py (_checks)
+frame:
+  grid: true
+  app: Employees
+  menu: [{label: Employees, active: true}, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Organisation Clean-up]
+blocks:
+  - buttons: [{label: Structure Editor}, {label: Refresh}]
+  - tabs: {items: [Changes 0, Needs a decision 0, Department changes 0], active: none}
+  - tabs: {items: [Dotted line changes 0, Exceptions 0, Structure checks 5], active: Structure checks 5, n: 1}
+  - table:
+      columns: [Check, Name, Detail]
+      widths: [5, 3, 4]
+      rows:
+        - {cells: [{text: "Same title twice in a department (blocks Apply)", bold: true}, '"Account Manager" in Department A', "new position, vacant; held by Employee C"], n: 2}
+        - [{text: No position, bold: true}, Employee D, Department A]
+        - [{text: Nobody holds it, bold: true}, Sales Coordinator, Department A]
+        - [{text: No head, bold: true}, Head Office / Department B, ""]
+        - [{text: No personal email, bold: true}, Employee C, "Email on their private address (Private Information tab); used in contracts"]
+  - note: {text: "Click a row to open it: a position or person opens its form; a department opens in the Structure Editor.", tone: accent, n: 3}

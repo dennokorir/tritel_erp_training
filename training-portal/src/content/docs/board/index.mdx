@@ -5,7 +5,7 @@ module: board
 pageType: overview
 roles: [board, md, accountability-admin, system-admin, finance, everyone]
 tags: [start here, portal]
-keywords: [board portal, e-board, board pack, directors, board of directors, governance, board dashboard, MD appraisal, quarterly review, sign-off, board member login]
+keywords: [board portal, e-board, board pack, directors, board of directors, governance, board dashboard, MD appraisal, quarterly review, sign-off, board member login, portal home, all portals]
 related: [board/concepts/the-board-portal, board/concepts/md-quarterly-review, board/concepts/as-at-figures, board/workflows/md-review, board/how-to/invite-board-members]
 sidebar: { order: 1 }
 sources:
@@ -24,12 +24,13 @@ sources:
   - e_board/models/purchase_order.py
   - e_board/models/sale_order.py
   - e_board/security/security.xml
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_portal_home/models/res_users.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 The **Board portal**, called **E-Board** on screen, is a private part of Tritel's website for the Board of Directors. It gives board members a summary of how the company is doing: sales and purchase invoices, tenders, expenses, what is owed to and by the company, payroll, the profit on won tenders and post-dated cheques waiting for signatures. Board members mostly read. They can also sign cheques, add their own commission or facilitation lines to a won tender's business case, and, for the board member named as **Board Reviewer**, sign off the Managing Director's quarter.
 
-Board members are portal users, not Odoo staff users. When a board member opens the portal home page (**/my**), they land straight on **/my/board**.
+Board members are portal users, not Odoo staff users. When a board member opens the portal (**/my**), they land straight on **/my/board**: the **Board** tile is their only portal, so the portal home is skipped. Someone with more than one portal (a system administrator, for example) sees the portal home and opens the **Board** tile. See [The portal home](/getting-started/logging-in/#the-portal-home).
 
 ## How the parts fit together
 
@@ -37,7 +38,7 @@ Board members are portal users, not Odoo staff users. When a board member opens 
 flowchart TD
 %% docs-sync: shows e_board:field:accountability.config.board_reviewer_user_id, e_board:group:group_board_viewer, e_board:mail_template:mail_template_board_access_granted, e_board:mail_template:mail_template_board_invite, e_board:model:accountability.board.review, e_board:wizard:board.invite.wizard
   I["Invite as Board Viewer (Contacts)"] --> S["Board member sets up an account"]
-  S --> H["/my sends them to /my/board"]
+  S --> H["/my opens /my/board (their only portal)"]
   H --> P["Performance"]
   H --> F["Financial Position"]
   H --> Y["Payroll"]

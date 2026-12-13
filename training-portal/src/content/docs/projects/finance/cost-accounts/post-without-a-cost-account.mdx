@@ -1,0 +1,54 @@
+---
+title: Post without a cost account
+description: As finance staff with the Post without a cost account role, post a bill or journal entry the cost account check has stopped, giving a reason, and follow it up in the Posted without a cost account list.
+module: projects
+pageType: how-to
+roles: [finance, delivery-finance]
+tags: [cost accounts, finance, permissions]
+keywords: [override, post anyway, bypass cost account check, can't be posted yet, accrual, year-end, post with a reason, cost account missing, exception, head of finance]
+where: [Accounting, Accounting, Journal Entries]
+before:
+  - You hold the <strong>Post without a cost account</strong> role. Nobody has it until a system administrator gives it; it is meant for the head of finance.
+  - Cost accounts are checked at posting and the <strong>Block from</strong> date has passed. See <a href="/projects/finance/cost-accounts/cost-accounts-at-posting/">Cost accounts at posting</a>.
+related: [projects/finance/cost-accounts/cost-accounts-at-posting, projects/finance/cost-accounts/cost-accounts, projects/how-to/approvers/assign-cost-accounts]
+sidebar: { order: 12 }
+sources:
+  - tritel_project_delivery/models/cost_lock.py
+  - tritel_project_delivery/views/cost_lock_views.xml
+  - tritel_project_delivery/security/cost_lock_security.xml
+  - tritel_project_delivery/data/gap_data.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Sometimes a document has to be booked before anyone can say which project or department it belongs to, such as a year-end accrual. Once cost accounts are checked at posting, such a document stops. Finance staff who hold the **Post without a cost account** role can post it anyway, giving a reason. The reason stays on the document and the document is listed until its lines get a cost account.
+
+<Illustration name="projects/fin-ca-post-with-reason" caption="Posting a year-end accrual with a reason. The numbers match the steps below." />
+
+## Steps
+
+1. Open the draft bill, credit note or journal entry and click **Confirm** (bills) or **Post** (journal entries).
+2. The check stops it, for example *MISC/2026/12/0004 can't be posted yet.*, with the lines that have no cost account. Because you hold the role, the message has a **Post with a reason** button. Click it.
+3. The **Post without a cost account** window lists the **Documents**. Type the **Reason**, for example why the cost account isn't known yet and who agreed it.
+4. Click **Post with reason**.
+5. The document opens again, posted, with a yellow banner at the top: *Posted without a cost account by Employee A on 05/12/2026 10:15. Reason: …*
+
+## What happens next
+
+- The document's history records *Posted without a cost account by Employee A. Reason: …*.
+- It is listed under **Accounting › Budgets › Cost accounts › Posted without a cost account**, and **Gap Closure** counts it as *Posted without a cost account (finance override)*.
+- Its lines still count against no budget. Give them their cost account as soon as it is known: from the bill with **Assign Cost Accounts**, or in [Untagged Spend](/projects/finance/cost-accounts/tag-untagged-spend/).
+- Reversing the document later is not checked again.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Only finance staff with the "Post without a cost account" role can do this.* | You don't hold the role. | Fix the lines instead, or ask the head of finance. |
+| *Give the reason for posting without a cost account.* | **Reason** is empty. | Type the reason. |
+
+:::note[Good to know]
+- Being an accounting manager isn't enough: the role is separate on purpose, and is held by nobody until a system administrator assigns it.
+- **Post with a reason** is offered on bills, credit notes and journal entries. A bank statement line can't be reconciled this way; it needs its cost account in the reconciliation window. A purchase order can't skip the check either.
+- Only documents still in draft are posted. If the window lists a document that someone posted meanwhile, it is left as it is.
+:::

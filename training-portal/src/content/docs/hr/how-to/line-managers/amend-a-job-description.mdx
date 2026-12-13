@@ -1,0 +1,54 @@
+---
+title: Review and amend your team member's job description
+description: Check the job description HR sent you for someone in your team, amend it for them if needed, say why, and send it to HR for approval.
+module: hr
+pageType: how-to
+roles: [line-manager]
+tags: [job descriptions]
+keywords: [JD, job description, amend, edit job description, review job description, team member, direct report, send to HR, returned by HR, to-do]
+where: [Employees, Job Descriptions, Personal Job Descriptions]
+before:
+  - HR has sent the job description to you. You get a To-Do, <strong>Review the job description of Employee B</strong>.
+  - The person reports to you, directly or further down. You cannot amend your own job description.
+related: [hr/concepts/job-descriptions, hr/workflows/job-description, hr/how-to/hr/approve-a-job-description, hr/how-to/everyone/sign-my-job-description, getting-started/chatter-and-activities]
+sidebar: { order: 1 }
+sources:
+  - tritel_hr/models/jd.py
+  - tritel_hr/views/jd_person_views.xml
+  - tritel_hr/views/jd_position_views.xml
+  - tritel_hr/views/jd_menus.xml
+  - tritel_hr/security/jd_rules.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+HR writes one job description per position. Before your team member's copy is approved, HR sends it to you to check that it fits them. You can change any heading, for example to add a responsibility only they carry, and you say why. Then you send it to HR.
+
+<Illustration name="hr/person-jd-manager" caption="Your team member's job description, with you. The numbers match the steps below." />
+
+## Steps
+
+1. Open the job description: click the To-Do *Review the job description of Employee B*, or go to **Employees › Job Descriptions › Personal Job Descriptions** and use the **Waiting for me** filter. Its status is **With manager**.
+2. Read the **Job description** tab: one card per heading. To change a heading, click its card. The window shows the heading, the guidance in grey and the text; edit the text and save. Below the text, **Changes against the position** shows what you changed. **Working relationships** is filled in from the structure (who they report to, their dotted line and department); you can add who they work with.
+3. Open the **Changes against the position** tab to check your changes. Each heading is marked **amended** or **as the position**; added lines are marked and removed lines are struck out.
+4. If you changed anything, write why in the box under the details, *Why it is amended for this person (needed when anything differs from the position)*.
+5. Click **Send to HR for approval**. If nothing needs changing, just click it.
+
+## What happens next
+
+- The status moves to **To approve**. Your To-Do is closed, and HR gets a To-Do, *Approve the job description of Employee B*.
+- HR either approves it, or returns it to you with a reason. A returned copy comes back as **With manager** with a new To-Do for you; HR's reason is in the To-Do and in a box under the details of the copy. Make the changes and send it again.
+- Once approved, HR sends it for signature. Your team member signs first, then you, then HR: see [Read and sign my job description](/hr/how-to/everyone/sign-my-job-description/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Say why the job description was amended before sending it to HR.* | A heading differs from the position text and the reason box is empty. | Write the reason (step 4) and click **Send to HR for approval** again. |
+| *You can amend this job description only while it is a draft or with you, and only for people who report to you.* | The copy has already gone to HR, or the person is not in your team. | Ask HR to return it to you. |
+| *Only their manager or HR can send this job description for approval.* | It is your own job description, or the person is not in your team, or it is no longer **Draft** or **With manager**. | Ask the person's manager or HR. |
+| *Only HR can change that.* | You tried to change a detail such as the date or the HR responsible. Managers can change only the text and the reason. | Ask HR. |
+
+:::note[Good to know]
+Anyone above the person in the reporting lines can amend their copy and send it to HR, not only their direct manager; the To-Do goes to the direct manager. **Personal Job Descriptions** shows your own copy and the copies of everyone below you. You can comment on any of them in the messages under the form, for example to ask HR a question.
+:::

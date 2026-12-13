@@ -30,7 +30,8 @@ sources:
   - tritel_accountability_framework/views/hr_employee_views.xml
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/wizard/cascade_line_mixin.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_accountability_framework/models/accountability_review_stages.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -55,13 +56,13 @@ You see your own targets under **Accountability › My Performance › My Target
 |---|---|---|---|
 | **Quantitative** | A number to reach: revenue, visits, awards. | **Target Value**, **Unit**, **Direction** (**Higher is Better** or **Lower is Better**). | The actual against the target value, up to 100%. |
 | **Threshold / SLA** | A service level to stay within: response time, compliance rate. | **SLA Direction**, **Compliance Floor**, **Ideal Target (Full Credit)**, and **Upper Bound** for a range. | Each review is scored on the band. The target's score is the average of its signed-off reviews. |
-| **Milestone / Task** | Dated stages to deliver: a rollout, a policy, a certification. | **Scoring Mode**, **Start** and **End** dates, and the stages. | From the confirmed stages, or the manager's **Supervisor Score (0–100)**. |
+| **Milestone / Task** | Dated stages to deliver: a rollout, a policy, a certification. | **Scoring Mode**, **Start** and **End** dates, and the stages. | From the confirmed stages (and, on weighted targets, their stage scores), or the **Supervisor Score (0–100)** the manager enters in a review. |
 
 **SLA Direction** has three options: **At or above floor (quality SLA)**, **At or below ceiling (cost / time SLA)** and **Within range (band compliance)**. **Scoring Mode** for milestone targets is **Weighted milestones (partial credit)**, **Binary — done / not done** or **Supervisor assessment (0–100)**. The exact sums are in [How a target's score is calculated](/accountability/calculations/target-scores/) and [How a milestone target is scored](/accountability/calculations/milestone-scores/).
 
 ### Milestone stages
 
-A milestone target lists its stages, each with a **Start**, a **Due** date and a **Weight (%)**. On weighted targets the stage weights must add up to 100 before the target can be activated. The owner clicks **Mark Done** when a stage is finished. The stage then waits as **Awaiting Confirmation** until their manager clicks **Confirm** (or **Send Back**). Only **Confirmed** stages count towards the score.
+A milestone target lists its stages, each with a **Start**, a **Due** date and a **Weight (%)**. On weighted targets the stage weights must add up to 100 before the target can be activated. The owner clicks **Mark Done** when a stage is finished. The stage then waits as **Awaiting Confirmation** until their manager clicks **Confirm** (or **Send Back**). Only **Confirmed** stages count towards the score. On weighted targets the manager also scores each stage out of 100 when confirming it, and the stage earns that share of its weight: a 40% stage scored 80 earns 32 points. A weighted target counts in its owner's score from the day after its first stage was due, with stages not yet confirmed counting as 0.
 
 ## Manual or metric-driven
 

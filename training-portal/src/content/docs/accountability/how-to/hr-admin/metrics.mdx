@@ -27,7 +27,9 @@ sources:
   - tritel_accountability_framework/security/ir_groups.xml
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/tests/test_menus_by_role.py
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+  - tritel_accountability_framework/models/metric_hook_target_setting.py
+  - tritel_accountability_framework/models/accountability_metric_lock.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -80,5 +82,7 @@ To use the metric, open a target, and in **Data Source** choose it in **Metric**
 - Several metrics (bid desk and bid quality, for example) are not created automatically. An administrator adds them here.
 - Some market-coverage metrics are installed but archived. Use the **Archived** filter to find and restore them.
 - Where the Tender Tracker is installed, **Coded Logic** also offers **Account plans reviewed (Key and Major growth accounts)** and **Awarded value growth vs same period last year (attributed)**. The metrics **Account plans reviewed** and **Awarded value growth vs same quarter last year** are already set up with them: attach them to account managers' targets. See [Account manager KPI](/accountability/calculations/account-manager-kpi/).
+- **Target-setting compliance (direct reports)** is created automatically, as a coded metric. It measures the share of a manager's direct reports whose targets for the period were agreed (at least the period's **Minimum Agreed Targets**, Active or later) by their due date: direct reports covered by their due date ÷ direct reports due × 100. Use it on an SLA target in the new period with a floor of 100. If the period has no target-setting deadline, or nobody was due yet, there is nothing to measure. See [Track target setting](/accountability/how-to/line-managers/track-target-setting/).
+- Once a target uses a metric, its **Actual** is locked everywhere: it comes from the signed-off reviews, where the manager fetches the figure or overrides it with a reason. Typing it gives *'Pipeline coverage' is calculated by its metric (Pipeline value): its actual comes from its signed-off reviews.*
 - "OEM-recognised revenue" counts bookings for the whole company, not per person. Everyone whose target uses it for the same OEM gets the same figure.
 :::

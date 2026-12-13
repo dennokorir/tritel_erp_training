@@ -1,0 +1,53 @@
+---
+title: Sign for the Board
+description: Why a board member signs the job description and contract of the person at the top of the organisation, in what order, and how to sign or refuse from the email.
+module: hr
+pageType: how-to
+roles: [board, md]
+tags: [signing, contracts]
+keywords: [board signer, sign for the board, md contract, managing director contract, md job description, board signature, sign as director, refuse signature, board member sign]
+where: [Email, Sign document]
+before:
+  - You have a board portal login and are the <strong>Board signer</strong> in the Employees settings, or HR picked you when sending a contract.
+related: [hr/concepts/contracts-through-sign, hr/how-to/hr/signers, hr/concepts/job-descriptions, hr/workflows/job-description, board/concepts/the-board-portal]
+sidebar: { order: 1 }
+sources:
+  - tritel_hr/models/contract_sign.py
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/views/jd_settings_views.xml
+  - tritel_hr/views/contract_sign_views.xml
+  - tritel_hr/report/contract_sign_report.xml
+  - tritel_hr/report/jd_report.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Most job descriptions are signed by the person, their line manager and HR, and most contracts by the employee and someone for the company. The person at the top of the organisation, usually the MD, has no line manager in Odoo. So a board member signs **For the Board** in their place:
+
+- on their **job description**, in the manager's place: the person, then **For the Board**, then HR;
+- on their **employment contract**, in the company's place: the employee, then **For the Board**, then a witness if HR chose one. On a contract the board member also initials the foot of every page.
+
+The board member who signs is the **Board signer** set by an administrator. For a contract, HR can pick another board member when sending.
+
+<Illustration name="hr/sign-for-the-board" caption="Signing a contract for the Board. The numbers match the steps below." />
+
+## Steps
+
+1. When it is your turn, you get Sign's email, *Please sign your contract: Permanent* or *Please sign your job description: Managing Director*. Click **Sign document**. You are emailed only after the person has signed.
+2. Read the document. Click **Click to start**: Sign takes you to each of your boxes, the **For the Board** signature and date on the signature page and, on a contract, your initials at the foot of every page.
+3. In **Adopt Your Signature**, choose **Auto**, **Draw** or **Load**, and click **Sign all** (or **Sign** for one box).
+4. Click **Validate & Send Completed Document**.
+5. If the document is not right, click **Refuse Document** instead, write your reason, and click **Refuse**.
+
+## What happens next
+
+- **Job description**: HR signs last. When everyone has signed, the copy is **Signed** and filed for the person.
+- **Contract**: the witness signs next if there is one; otherwise the contract is **Signed** and filed.
+- Sign emails you the signed copy when everyone has signed.
+- If you refuse, HR sees your reason: the job description goes back to **Approved**, the contract back to **Not sent**. HR sorts it out and sends a new request.
+- Sign reminds you every few days until you sign. A contract request expires after 14 days unless HR chose another period.
+
+:::note[Good to know]
+- Only board members can sign for the Board. If HR picks someone else for a contract, Odoo stops the send.
+- If the board signer changes later, documents already signed stay as they are.
+:::

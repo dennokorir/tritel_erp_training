@@ -1,0 +1,34 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:client_action:action_structure_cleanup, tritel_hr:menu:menu_structure_cleanup_employees, tritel_hr:menu:menu_structure_cleanup
+# docs-sync: shows tritel_hr:field:hr.employee.structure_exception, tritel_hr:field:hr.employee.structure_exception_note, tritel_hr:model:hr.structure.draft
+type: screen
+title: The Organisation Clean-up
+desc: The Organisation Clean-up with the summary chips, Accept all and Apply decisions, the tabs, the Current and Proposed chart, and one change with its reason, what moves, the Coach tick box and the Apply and Keep as exception buttons, numbered 1 to 10.
+source: tritel_hr/static/src/structure_cleanup/structure_cleanup.xml (tritel_hr.StructureCleanup)
+frame:
+  grid: true
+  app: Employees
+  menu: [{label: Employees, active: true, n: 1}, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Organisation Clean-up]
+blocks:
+  - buttons: [{label: Structure Editor}, {label: Refresh}]
+  - note: {text: "Open draft from the Structure Editor: 1 position moved, 1 new position; applying makes it live · 2 reporting line(s) don't follow the structure · 1 to apply · 0 to keep as exceptions · 1 need a decision", tone: warn}
+  - buttons: [{label: Accept all, n: 3}, {label: Apply decisions, primary: true, n: 10}]
+  - tabs: {items: [Changes 2, Needs a decision 1, Structure changes 2, Department changes 1], active: Changes 2, n: 3}
+  - tabs: {items: [Dotted line changes 1, Exceptions 0, Structure checks 4], active: none, n: 9}
+  - columns:
+      - panel: true
+        blocks:
+          - buttons: [{label: Current}, {label: Proposed, primary: true, n: 2}]
+          - text: "Employee A · Director"
+          - text: "└ Employee B · Head of Sales"
+          - text: "   └ Employee C · Account Manager"
+          - text: "   └ Employee D · Sales Coordinator"
+      - panel: true
+        blocks:
+          - heading: "Employee C · Account Manager"
+          - text: "Employee A → Employee B   [To apply]"
+          - text: "Account Manager reports to Head of Sales, held by Employee B."
+          - text: "1 leave request(s) waiting for approval · 2 open performance review(s)"
+          - text: "☑ Coach follows the new manager"
+          - buttons: [{label: Apply, n: 3}, {label: Keep as exception, n: 3}]

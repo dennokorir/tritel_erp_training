@@ -1,0 +1,30 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:view_ext:purchase.purchase_order_form:button:approve-over-budget, tritel_project_delivery:field:purchase.order.dept_over_md_approved_by, tritel_project_delivery:field:purchase.order.dept_over_note
+type: screen
+title: An order over a department budget
+desc: A request for quotation that takes Department B's travel budget 25% over, with the red banner saying the MD approves it before it is confirmed, the Budget impact tab, and the Approve over budget and Confirm Order buttons, numbered 1 to 4.
+source: tritel_project_delivery/views/department_tracking_views.xml (purchase_order_form_dept_over), models/department_tracking.py (PurchaseOrderDepartmentGate), models/purchase_budget.py (_budget_impact_render)
+frame:
+  grid: true
+  app: Purchase
+  menu: [{label: Orders, active: true}, Products, Reporting, Configuration]
+  breadcrumb: [Requests for Quotation, P00071]
+blocks:
+  - buttons: [{label: Approve over budget, primary: true, n: 3}, {label: Confirm Order, n: 4}, {label: Cancel}]
+    status: {steps: [RFQ, RFQ Sent, Purchase Order], current: RFQ}
+  - note: {text: "Over a department budget: the MD approves this order before it is confirmed. Department B · Travel and transport: 30,000 over (25%)", tone: bad, n: 1}
+  - title: {text: Request for Quotation P00071}
+  - note: {text: "Over budget", tone: bad}
+  - fields: [[{label: Vendor, value: Vendor A}, {label: Order Deadline, value: "2027-03-10"}]]
+  - tabs: {items: [Products, Budget impact, Other Information], active: Budget impact, n: 2}
+  - table:
+      columns: [Budget line, Planned, Actual, "Committed (other orders)", This order, Left after, ""]
+      widths: [2.8, 1, 1, 2.2, 1, 1.1, 1.4]
+      rows:
+        - {cells: ["Department B · Operating: Travel and transport", "120,000", "70,000", "20,000", "60,000", {text: "-30,000", bold: true}, {text: Over budget, badge: true, tone: bad}], highlight: true}
+  - text: "Department B · FY 2027 · v1"
+  - dialog:
+      title: Confirmation
+      blocks:
+        - text: "Approve this order although it takes a department budget over?"
+        - buttons: [{label: Ok, primary: true}, {label: Cancel}]

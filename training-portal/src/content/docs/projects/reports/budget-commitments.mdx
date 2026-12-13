@@ -5,7 +5,7 @@ module: projects
 pageType: report
 roles: [delivery-finance, delivery-pm, head-delivery, finance]
 tags: [budget tracking, purchase orders, reports]
-keywords: [commitments, committed, open orders, open POs, LPO, RFQ, encumbrance, budget report, pivot, ordered not billed, unbilled orders, vendor commitments]
+keywords: [commitments, department budget commitments, committed, open orders, open POs, LPO, RFQ, encumbrance, budget report, pivot, ordered not billed, unbilled orders, vendor commitments]
 where: [Project, Delivery, Projects, Budget Commitments]
 related: [projects/calculations/purchase-commitments, projects/how-to/approvers/check-an-order-against-the-budget, projects/how-to/approvers/assign-cost-accounts, projects/menus, projects/concepts/project-codes]
 sidebar: { order: 3 }
@@ -13,11 +13,13 @@ sources:
   - tritel_project_delivery/models/purchase_budget.py
   - tritel_project_delivery/views/purchase_budget_views.xml
   - tritel_project_delivery/security/ir.model.access.csv
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/models/department_budget.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
-**Budget Commitments** lists what open purchase orders and requests for quotation still hold against running accounting budgets: money promised to vendors but not billed yet. Use it to see which orders sit behind a budget line's **Committed** and **Draft** figures, by project, vendor or month.
+**Budget Commitments** lists what open purchase orders and requests for quotation still hold against running accounting budgets: money promised to vendors but not billed yet. Use it to see which orders sit behind a budget line's **Committed** and **Draft** figures, by project, department, vendor or month. It covers every running accounting budget: delivery projects' and approved department budgets'.
 
 Each row is **one order line against one budget line**. An order line split between two cost accounts gives two rows. Only order lines that match a budget line by the rule on [How orders count against an accounting budget](/projects/calculations/purchase-commitments/) appear, and only while they still have something to bill: a fully billed line drops out.
 
@@ -26,7 +28,7 @@ Each row is **one order line against one budget line**. An order line split betw
 | Menu | Who sees it |
 |---|---|
 | **Project › Delivery › Projects › Budget Commitments** | Delivery Project Managers, Delivery Finance and Heads of Delivery |
-| **Accounting › Project Budgets › Tracking › Budget Commitments** | Delivery Finance |
+| **Accounting › Budgets › Projects › Budget Commitments** | Delivery Finance |
 | **Purchase › Reporting › Budget Commitments** | Purchase managers |
 
 All three open the same report, for the **whole company**: a project manager sees every project's commitments, not only their own. Filter by project code or cost account to see one project.
@@ -61,11 +63,12 @@ All amounts are before tax, in the company currency. When nothing is open, the r
 
 ## What to do with it
 
-- An order you didn't expect under a project: open it and check its cost accounts. See [Set the cost account on order lines](/projects/how-to/approvers/assign-cost-accounts/).
+- An order you didn't expect under a project: open it and check its cost accounts. See [Set the cost account on order lines and bills](/projects/how-to/approvers/assign-cost-accounts/).
 - A large **Draft** amount: requests for quotation that would take the budget over once confirmed. Check each with [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/).
 - An old **Committed** amount that will never be billed: ask purchasing whether the rest of the order is still needed. It stays committed until it is billed or the order is cancelled.
 
 :::note[Good to know]
 - The report shows only lines that match a budget line. Order lines with no cost account, or with a cost account no running budget covers, aren't in it. Use the **Budget flags** filter on the purchase order list to find those.
 - **Ordered** and **Billed** are filled in only for confirmed orders. For a request for quotation only **Draft** has a figure.
+- On a delivery budget an order counts against the whole cost category, whatever its date, so it is listed against the category's first month's budget line. Its rows still add up to the category's total.
 :::

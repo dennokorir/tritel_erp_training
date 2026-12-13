@@ -1,0 +1,36 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:wizard:delivery.tender.split, tritel_project_delivery:wizard:delivery.tender.split.order, tritel_project_delivery:wizard:delivery.tender.split.line, tritel_project_delivery:wizard:delivery.tender.split.project
+# docs-sync: shows tritel_project_delivery:field:sale.order.delivery_project_id, tritel_project_delivery:field:sale.order.line.delivery_project_id, tritel_project_delivery:selection:project.project.contract_plan_mode
+type: screen
+title: Split across Projects
+desc: A won tender with the Split across Projects button, and the Split across Projects window with the After Apply summary, the Orders tab with each sales order's project, the Planned shares tab with Planned share as and Planned %, and Apply, numbered 1 to 6.
+source: tritel_project_delivery/views/contract_split_views.xml (tender_form_contract_split, tender_split_form), wizards/tender_split.py, models/contract_split.py
+frame:
+  grid: true
+  app: Tender Manager
+  menu: [{label: Tenders, active: true}, My Actions, Configuration]
+  breadcrumb: [All Tenders, Branch Network Framework]
+blocks:
+  - buttons: [{label: Add Delivery Project}, {label: Split across Projects, n: 1}]
+    status: {steps: [Draft, Bidding, Evaluation, Won], current: Won}
+  - dialog:
+      title: Split across Projects
+      blocks:
+        - text: "Each project's contract sum is the orders assigned to it (VAT included). Until a project has orders, its planned share stands in; planned shares must total 100%."
+        - table:
+            columns: [Project, Contract sum now, After Apply, From]
+            widths: [2.6, 1.4, 1.4, 2.2]
+            rows:
+              - ["P26-049 · Data Centre Upgrade", "10,000,000.00", "6,000,000.00", "assigned orders · 60%"]
+              - ["P26-051 · Branch Wi-Fi Rollout", "0.00", "4,000,000.00", "assigned orders · 40%"]
+            n: 5
+        - tabs: {items: [Orders, Split out lines, Planned shares], active: Orders, n: 2}
+        - table:
+            columns: [Order, Date, "Amount (VAT incl.)", Project]
+            widths: [1.2, 1.2, 1.6, 2.6]
+            rows:
+              - [S00101, 2026-09-01, "6,000,000.00", "P26-049 · Data Centre Upgrade"]
+              - {cells: [S00114, 2026-10-15, "4,000,000.00", "P26-051 · Branch Wi-Fi Rollout"], highlight: true, n: 3}
+        - fields:
+            - [{label: Planned share as, value: "% of tender"}, {label: Planned %, value: "40.00", n: 4}]
+        - buttons: [{label: Apply, primary: true, n: 6}, {label: Close}]

@@ -1,0 +1,31 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:wizard:tritel.contract.paper.wizard, tritel_hr:view_ext:hr_contract.hr_contract_view_form:button:upload-signed-copy, tritel_hr:field:hr.contract.contract_signed_on
+# docs-sync: shows tritel_hr:field:hr.contract.contract_signed_attachment_ids, tritel_hr:view_ext:hr_contract.hr_contract_view_form:field:signed-copy, tritel_hr:view_ext:hr_contract.hr_contract_view_form:field:file, tritel_hr:view_ext:hr_contract.hr_contract_view_form:field:filed-on, tritel_hr:view_ext:hr_contract.hr_contract_view_form:button:download
+type: screen
+title: Upload a contract signed on paper
+desc: The Upload Signed Copy window over an employee's contract, with the scanned file, the Signed on date and Upload, then the contract's Signature tab listing the signed copy with Download, numbered 1 to 5.
+source: tritel_hr/views/contract_sign_views.xml (contract_paper_wizard_form, hr_contract_form_contract_sign)
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Contracts, Employee A, CTR-2026-002]
+blocks:
+  - buttons: [{label: Send for Signature, primary: true}, {label: Upload Signed Copy, n: 1}]
+  - dialog:
+      title: Upload Signed Copy
+      blocks:
+        - fields:
+            - [{label: Contract, value: CTR-2026-002}]
+            - [{label: Signed contract (scan), value: "Signed contract - Employee A.pdf", n: 2}]
+            - [{label: Signed on, value: 02/03/2026, n: 3}]
+        - text: "For a contract signed on paper: the scan is filed on the contract, the employee and Documents › HR › Contracts, and the contract shows Signed on paper."
+        - buttons: [{label: Upload, primary: true, n: 4}, {label: Cancel}]
+  - note: {text: "Signed on paper on 02/03/2026 · the signed copy is on this contract, on the employee and in Documents › HR › Contracts", tone: good}
+  - tabs: {items: [Contract Details, Salary Information, Signature], active: Signature, n: 5}
+  - fields: [[{label: Signature, value: Signed on paper}, {label: Signed on, value: 02/03/2026}]]
+  - table:
+      columns: [File, Filed on, ""]
+      widths: [4, 2, 1]
+      rows:
+        - ["Signed contract - Employee A.pdf", "13/12/2026 10:00", {text: Download, tone: accent}]

@@ -1,0 +1,71 @@
+---
+title: Payment Milestones
+description: The Payment Milestones board shows every open payment milestone with its expected cash date, flags and who the cash is waiting on, with tiles, expected cash by month, filters, groupings and a project card.
+module: projects
+pageType: report
+roles: [delivery-pm, head-delivery, delivery-finance, finance]
+tags: [payment milestones, cash, reports]
+keywords: [payment board, cash expected, collections, receivables, waiting on us, waiting on the client, work late, not invoiced, payment overdue, due soon, over-invoiced, collected this quarter, expected cash by month]
+related: [projects/finance/payments/payment-milestones, projects/finance/payments/payment-milestone-figures, projects/finance/payments/mark-a-payment-milestone-reached, projects/finance/payments/invoice-a-payment-milestone, projects/finance/payments/cash-outlook]
+sidebar: { order: 11 }
+sources:
+  - tritel_project_delivery/models/payment_board.py
+  - tritel_project_delivery/models/payment_board_views.py
+  - tritel_project_delivery/static/src/payment_board/payment_board.xml
+  - tritel_project_delivery/static/src/payment_board/payment_board.js
+  - tritel_project_delivery/views/payment_board_views.xml
+  - tritel_project_delivery/data/payment_board_data.xml
+  - tritel_project_delivery/models/milestone_short_close.py
+  - tritel_project_delivery/models/milestone_allocation.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**Payment Milestones** lists every payment milestone of active projects, ranked by the cash it holds up: what is waiting on us to deliver or invoice, what is waiting on the client to pay, and what is coming up.
+
+**Where:** **Project › Delivery › Projects › Payment Milestones** for Delivery project managers, Heads of Delivery and Delivery Finance; **Accounting › Customers › Payment Milestones** for invoicing users. Heads of Delivery and Delivery Finance also have **Project › Delivery › Projects › Payment Milestones (analysis)**: the same milestones as a list, pivot and graph, opening on **Open**.
+
+<Illustration name="projects/fin-pay-board" caption="The Payment Milestones board. The numbers match the list below." />
+
+## What the screen shows
+
+1. **Filters at the top:** **My projects** (projects you manage), a project picker, and *Search milestone, project, customer, invoice*. The search applies to the tiles, the chart and the counts too.
+2. **Tiles**, each with an amount and a count. Click one to list its milestones; click again to go back to all open milestones.
+   - **Cash expected in 30 days**: open milestones whose expected cash date is within 30 days, by outstanding amount.
+   - **Reached, not invoiced** (*waiting on us*).
+   - **Invoiced, overdue** (*waiting on the client*): an invoice past its due date.
+   - **Collected this quarter**: milestones fully paid since the quarter began, by the amount paid.
+3. **Expected cash by month**: six months of bars, stacked **Invoiced**, **Reached, to invoice** and **Planned**, of what is not yet paid. Anything expected earlier counts in this month. Click a bar to list its milestones; a line says, for example, *Showing: Expected cash in Jan 2027 (and earlier)*.
+4. **Chips**, each with a count: **All**, **Open** (the default), **Work late**, **Not invoiced**, **Payment overdue**, **Due soon**, **Over-invoiced**, **Paid** and **Closed short**. **Reset filters** goes back to **Open**, all projects and no search.
+5. **Group by** and **Sort**:
+   - **Who's waiting**: **Waiting on us**, **Waiting on the client**, **Coming up** and **Paid** (**Paid or closed short** when it holds a milestone closed short). Under **All**, the paid group starts folded.
+   - **Date**: *Earlier (overdue)* first, then month by month.
+   - **Project**: largest outstanding first, with the schedule total, outstanding, the next milestone, overdue invoices and any amount closed short on each project's header.
+   - **Tender**: tender, then its projects, then their milestones.
+   - Sort the groups (by **Name**, **Outstanding**, **Next due date** or **Overdue invoices**; not for **Who's waiting**) and the milestones (by **Days late**, **Outstanding**, **Expected cash**, **Due date** or **Status**), high to low or low to high. **Expand all** and **Collapse all** open and fold every group.
+6. **The list**: **Project**, **Milestone** (with its type), **Customer**, **Amount**, **Due**, **Expected cash**, **Status** with its flag and days late, **Invoice**, **Outstanding** and **PM**. A milestone closed short shows how much and why; a pending request shows *Close short requested*. Click a row to open the milestone, an invoice number to open the invoice (invoicing users only), or the project code for the project card.
+
+## The project card
+
+Hover over or click a project code to see the project's card: its customer, tender, sales order, project manager, **Contract value**, **Closed short**, how many milestones are reached, and a bar of the share **Paid**, **Invoiced** and **Reached**. Its buttons are **Show only this project**, **Open project** and **Open tender**.
+
+## What each figure means
+
+- **Outstanding**: the milestone amount less what is closed short and what is paid.
+- **Expected cash**: when the money should arrive. Once invoiced, the latest due date of its open invoices; before that, the payment due date (or today, if later) plus the days to invoice and the client's payment terms.
+- **Days late**: for **Payment overdue**, since the earliest overdue invoice was due; for **Work late**, since the payment due date; for **Not invoiced**, since it was reached.
+
+How each flag and figure is worked out is in [Expected cash, flags and status](/projects/finance/payments/payment-milestone-figures/).
+
+## Good to know
+
+- When grouped by **Project** or **Tender**, a line says how many delivery projects have no payment schedule yet, with **Show them**.
+- The board shows at most 500 rows: *Showing the first 500 of …*. Filter by project or search to narrow it.
+- The board remembers, for you, the grouping, folded groups, sort, chip, **My projects**, project and search you last used.
+- Milestones of archived projects are not shown.
+
+:::note[Good to know]
+- The **Closed short** chip counts milestones closed short and those with a close-short request still waiting.
+- The **Open** filter of **Payment Milestones (analysis)** leaves out only **Paid** milestones, so it includes milestones closed short, unlike the board's **Open** chip.
+- **Collected this quarter** counts only milestones that are **Paid**, not those that ended **Closed short**.
+:::

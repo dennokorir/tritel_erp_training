@@ -1,0 +1,35 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_accountability_framework:menu:menu_accountability_target_setting, tritel_accountability_framework:client_action:accountability_target_setting_action, tritel_accountability_framework:menu:menu_accountability_organisation
+# docs-sync: shows tritel_accountability_framework:cron:cron_target_setting, tritel_accountability_framework:model:accountability.target.setting.reminder, tritel_accountability_framework:selection:accountability.target.setting.reminder.kind
+type: screen
+title: Target Setting
+desc: The Target Setting screen for FY 2027 - the title with the deadline, the period picker, Group by and Remind all managers behind, the status tiles, the filters, and one manager's group with Remind, Propose targets and a table of people with their status, targets, due date, flags and Open, numbered 1 to 6.
+source: tritel_accountability_framework/static/src/target_setting/accountability_target_setting.xml (TargetSetting)
+frame:
+  grid: true
+  app: Accountability
+  menu: [Company Overview, My Performance, My Team, My Actions, {label: Organisation, active: true}]
+  breadcrumb: [Target Setting]
+blocks:
+  - title: {text: "FY 2027: 41 of 50 people have agreed targets", sub: "Deadline Fri 15 Jan 2027 · 12 days left · covered = agreed with at least 3 targets", n: 1}
+  - buttons: [{label: "FY 2027 ▾"}, {label: "Group by manager ▾", n: 2}, {label: "Remind all managers behind (3)", primary: true}]
+  - tiles:
+      - {label: Covered, value: "41", tone: good, n: 3}
+      - {label: "Agreed, under minimum", value: "3", tone: warn}
+      - {label: Drafted only, value: "2", tone: warn}
+      - {label: No targets, value: "2", tone: bad}
+      - {label: Joiners in grace, value: "2", tone: accent}
+      - {label: "Can't take part", value: "1", tone: muted}
+  - search: {placeholder: "Search people, jobs, managers…", facets: [Not covered only], filters: ["Can't take part (1)", "Show exempt staff (2)"], n: 4}
+  - heading: "Employee B · Department A · 4 of 6 covered · Reminded 3 days ago"
+    n: 6
+  - buttons: [{label: Remind Employee}, {label: Propose targets for 2}]
+  - table:
+      columns: [Person, Job position, Status, Targets, Due, Needs attention, ""]
+      widths: [1.6, 1.6, 2, 2, 1, 2.4, 0.8]
+      n: 5
+      rows:
+        - [Employee A, Account Manager, {text: Covered, badge: true, tone: good}, 4 agreed, 28 Dec, "", Open]
+        - [Employee C, Bid Liaison, {text: "Agreed, under minimum", badge: true, tone: warn}, "2 of 3 agreed · 1 drafted", 15 Jan, "", Open]
+        - [Employee D, Account Manager, {text: "Drafted, not agreed", badge: true, tone: warn}, 3 drafted, 15 Jan, "Proposed from FY 2026", Open]
+        - [Employee E, Technical Presales, {text: "Joiner: due 5 Mar", badge: true, tone: accent}, "—", 5 Mar, "Starts Wed 3 Feb 2027", Open]

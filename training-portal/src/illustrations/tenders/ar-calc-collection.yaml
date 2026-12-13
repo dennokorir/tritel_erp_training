@@ -1,0 +1,18 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_tender_tracker:model:tender.initial
+type: calc
+title: A tender's collection figures
+desc: Worked example for TND-2026-001 with a contract of KES 2,000,000 and four posted invoices totalling KES 1,500,000, of which KES 650,000 has been paid. Collected KES 650,000, Outstanding KES 850,000, To Invoice KES 500,000 and Collected 32.5%.
+source: tritel_tender_tracker/models/ar_tender_collection.py (_compute_ar_collection_stats); models/ar_collections.py (get_tender_pipeline)
+heading: TND-2026-001 · Customer A
+inputs:
+  - {label: Contract (Expected Revenue in KES), value: "KES 2,000,000"}
+  - {label: "Posted invoices: 600,000 + 200,000 + 300,000 + 400,000", value: "KES 1,500,000"}
+  - {label: "Paid: 600,000 + 50,000", value: "KES 650,000"}
+steps:
+  - {label: "Collected = invoiced − still owed: 1,500,000 − 850,000", value: "650,000"}
+  - {label: "Outstanding = still owed: 0 + 150,000 + 300,000 + 400,000", value: "850,000"}
+  - {label: "To Invoice = contract − invoiced: 2,000,000 − 1,500,000", value: "500,000"}
+  - {label: "Collected % = 650,000 ÷ 2,000,000 × 100", value: "32.5%"}
+result: {label: "Collected · Outstanding · To Invoice", value: "650,000 · 850,000 · 500,000", tone: good}
+note: To Invoice never goes below zero. Credit notes and draft invoices are left out.

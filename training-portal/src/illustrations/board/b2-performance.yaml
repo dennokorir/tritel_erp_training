@@ -1,8 +1,8 @@
-# docs-sync: verified_commit eec18b485b6c
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows (no tracked code element: layout or general picture)
 type: screen
 title: Board Performance tab
-desc: The Performance tab of the board portal with the year and quarter buttons, the five headline tiles, the As at list, the four organisation tiles, the Strategic Objectives table and the Commercial Performance section, numbered 1 to 7.
+desc: The Performance tab of the board portal with the year and quarter buttons, the five headline tiles, the As at list, the four organisation tiles, the Strategic Objectives table, the target-setting card, the Commercial Performance section and the Spend against budget card, numbered 1 to 7.
 source: e_board/views/portal_e_board_templates.xml (portal_e_board)
 frame:
   app: E-Board
@@ -31,8 +31,18 @@ blocks:
         - [Objective B, "50", "6 of 10", {text: Needs Improvement, badge: true, tone: warn}]
         - [Objective A, "60", "20 of 26", {text: Exceeds Expectations, badge: true, tone: good}]
         - [Objective C, "–", "0 of 4", {text: Not yet measured, badge: true, tone: muted}]
+  - heading: "FY 2027 target setting"
+  - text: "82% · 41 of 50 staff have agreed targets · 12 days to deadline"
+  - buttons: [{label: "Department A 90%"}, {label: "Department B 75%"}, {label: "No department 50%"}]
   - heading: "Commercial Performance — Tenders & Pipeline  ·  Profitability →"
     n: 7
   - columns:
       - {panel: true, blocks: [{heading: "Revenue — Sales Invoices  ·  Sales →"}, {text: "Total Invoiced KES 60.0M · Collected KES 45.0M · Outstanding KES 15.0M"}]}
       - {panel: true, blocks: [{heading: "Procurement — Purchase Invoices  ·  Purchases →"}, {text: "Total Invoiced KES 40.0M · Paid KES 32.0M · Outstanding KES 8.0M"}]}
+  - heading: "Spend against budget  ·  This period: KES 40.0M"
+  - bars:
+      - {label: Projects, value: 50, display: "KES 20.0M"}
+      - {label: Departments, value: 30, display: "KES 12.0M"}
+      - {label: Other cost accounts, value: 15, display: "KES 6.0M"}
+      - {label: Untagged, value: 5, display: "KES 2.0M", tone: muted}
+  - text: "Department budgets 2026: KES 12.0M spent of 30.0M (expected by today 22.5M)."

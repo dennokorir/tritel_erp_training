@@ -1,12 +1,13 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:client_action:action_project_my_actions, tritel_project_delivery:cron:ir_cron_baseline_due, tritel_project_delivery:field:project.project.baseline_due_date
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_projects, tritel_project_delivery:menu:menu_delivery_root
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_settings, tritel_project_delivery:menu:menu_project_my_actions, tritel_project_delivery:model:delivery.settings
 # docs-sync: shows tritel_project_delivery:selection:delivery.settings.cost_account_mode, tritel_project_delivery:selection:project.project.delivery_baseline_state, tritel_project_delivery:view_ext:tritel_tender_tracker.view_tender_form:button:projects
+# docs-sync: shows tritel_project_delivery:selection:delivery.settings.cost_lock_level
 type: screen
 title: Delivery Settings
-desc: The Delivery Settings form, under Project › Delivery › Setup, with the KPI rules, MD approval of revisions and Budgets and cost accounts sections, the Accounting budget mapping section with accounts and positions, and the Apply mapping button, numbered 1 to 6.
-source: tritel_project_delivery/views/delivery_settings_views.xml (delivery_settings_form)
+desc: The Delivery Settings form, under Project › Delivery › Setup, with the KPI rules, MD approval of revisions, Budgets and cost accounts (including the payment milestone settings), Cost accounts at posting, Accounting budget mapping with the Apply mapping button, Department Budgets and Untagged Bank Spend sections, numbered 1 to 9.
+source: tritel_project_delivery/views/delivery_settings_views.xml (delivery_settings_form), views/cost_lock_views.xml, views/cost_lock_salaries_views.xml, views/department_budget_views.xml, views/department_tracking_views.xml, views/spend_coverage_views.xml
 frame:
   grid: true
   app: Project
@@ -33,14 +34,33 @@ blocks:
     n: 4
   - fields:
       - [{label: New cost accounts, value: "◉ A new plan per project, named after it  ○ One shared plan for all delivery projects"}]
-      - [{label: Budget runs past completion (days), value: "180"}, {label: VAT rate (%), value: "16.00"}]
-  - heading: Accounting budget mapping
+      - [{label: Budget runs past completion (days), value: "180"}, {label: Retention due after handover (days), value: "365"}]
+      - [{label: Days to invoice after reaching, value: "7"}, {label: "Flag \"not invoiced\" after (days)", value: "5"}]
+      - [{label: "\"Due soon\" within (days)", value: "14"}, {label: Mark recurring payments reached from, value: 01/12/2026}]
+      - [{label: Collections team, value: Employee C}, {label: VAT rate (%), value: "16.00"}]
+  - heading: Cost accounts at posting
     n: 5
+  - fields:
+      - [{label: Check cost accounts at posting, value: "☑"}, {label: Accounts without the check, value: ""}]
+      - [{label: Warn from, value: 01/12/2026}, {label: Journals without the check, value: ""}]
+      - [{label: Block from, value: 15/12/2026}, {label: Salary accounts, value: Salaries and wages}]
+      - [{label: Today, value: Warning only}]
+  - heading: Accounting budget mapping
+    n: 6
   - columns:
       - blocks:
           - heading: Direct project costs
-          - fields: [[{label: Accounts, value: "500000 Cost of sales"}], [{label: Position, value: Direct project costs}]]
+          - fields: [[{label: Accounts, value: "Cost of sales"}], [{label: Position, value: Direct project costs}]]
       - blocks:
           - heading: Project contingency
-          - fields: [[{label: Reserve account, value: "500900 Project Contingency Reserve"}], [{label: Position, value: Project contingency}]]
-  - buttons: [{label: Apply mapping, primary: true, n: 6}]
+          - fields: [[{label: Reserve account, value: "Project Contingency Reserve"}], [{label: Position, value: Project contingency}]]
+  - buttons: [{label: Apply mapping, primary: true, n: 7}]
+  - heading: Department Budgets
+    n: 8
+  - fields:
+      - [{label: "Department budgets: MD approves from (amount)", value: "0.00"}, {label: "Department budgets: MD approves orders over by (%)", value: "10.00"}]
+  - heading: Untagged Bank Spend
+    n: 9
+  - fields:
+      - [{label: Bank journals, value: "Every bank and cash journal"}, {label: Leave out expense accounts, value: Bank charges}]
+      - [{label: List lines from, value: "Every year"}, {label: Department accounts, value: "Department A, Department B"}]

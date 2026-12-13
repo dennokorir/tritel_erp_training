@@ -1,0 +1,22 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:model:project.schedule.change, tritel_project_delivery:selection:project.schedule.change.kind, tritel_project_delivery:selection:project.schedule.change.state
+# docs-sync: shows tritel_project_delivery:field:project.project.first_completion_date, tritel_project_delivery:field:project.project.schedule_slip_days
+type: screen
+title: A schedule change being prepared
+desc: Schedule change 3 in Draft, with its name, the New completion date, the shift from the approved date, the days after the first approved date, the banner saying the MD approves too, the Reason and the Submit for Approval button, numbered 1 to 5.
+source: tritel_project_delivery/views/schedule_change_views.xml (schedule_change_form)
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, My Actions, {label: Delivery, active: true}, Reporting]
+  breadcrumb: [P26-049 · Data Centre Upgrade, "P26-049 · Data Centre Upgrade · schedule change 3"]
+blocks:
+  - buttons: [{label: Submit for Approval, primary: true, n: 5}, {label: Withdraw}]
+    status: {steps: [Draft, Waiting for approval, Approved], current: Draft}
+  - title: {text: "P26-049 · Data Centre Upgrade · schedule change 3", sub: "Kind: Change", n: 1}
+  - fields:
+      - [{label: Approved completion now, value: 15/04/2027}, {label: Customer, value: Customer A}]
+      - [{label: New completion date, value: 10/05/2027, n: 2}, {label: Shift (days), value: "25"}]
+      - [{label: First approved completion, value: 31/03/2027}, {label: Days after the first approved date, value: "40", tone: warn, n: 3}]
+  - note: {text: "More than the set number of days after the first approved completion date: the MD approves this change too.", tone: accent}
+  - fields: [[{label: Reason, value: "Customer A moved the site handover; the server room is ready four weeks later.", n: 4}]]

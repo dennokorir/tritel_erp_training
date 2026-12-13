@@ -5,7 +5,7 @@ module: tenders
 pageType: overview
 roles: [account-manager, bid-liaison, presales, head-commercial, head-channel, channel-user, tender-admin, everyone]
 tags: [start here, tenders, bid desk, customers]
-keywords: [tender, bid, RFP, RFQ, EOI, prequal, prequalification, pipeline, opportunity, bid desk, tender board, tender tracker, OEM, channel, case study, account plan]
+keywords: [tender, bid, RFP, RFQ, EOI, prequal, prequalification, pipeline, opportunity, bid desk, tender board, tender tracker, OEM, channel, case study, account plan, AR collections, receivables]
 related: [tenders/concepts/account-plans, tenders/concepts/tenders-and-statuses, tenders/concepts/roles-on-a-tender, tenders/concepts/opportunities-and-tenders, tenders/workflows/tender-status, tenders/concepts/the-portal, tenders/channel/index]
 sidebar: { order: 1 }
 sources:
@@ -60,7 +60,9 @@ sources:
   - tritel_tender_tracker/wizards/summary_marketing_wizard_views.xml
   - tritel_tender_tracker/wizards/tender_lost.py
   - tritel_tender_tracker/wizards/tenders_assignment_wizard.py
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+  - tritel_tender_tracker/views/ar_collections_menus.xml
+  - tritel_tender_tracker/models/ar_collections.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 The **Tender Manager** app is where Tritel records every tender, RFQ and prequalification it considers, from the first sighting to the result. Each tender has a team (an Account Manager, a Bid Liaison and a Technical Presales engineer) and a **Status** that moves from **Draft** through **Bidding** and **Evaluation** to a result. Around that core sit the bid desk (who takes each bid, and a checklist of the documents it needs), bid quality, prequalifications, business cases, project summaries for won work, and the record of every customer touch.
@@ -96,6 +98,7 @@ flowchart TD
 - **Project summaries:** a written case study of each won tender, reviewed and kept in a library. See [Project summaries and the library](/tenders/concepts/project-summaries/).
 - **Customers:** every meeting, call and visit, where each customer sits on the coverage ladder, and who owns each account. See [Customer activities and touchpoints](/tenders/concepts/customer-activities/) and [Market coverage, account ownership and target accounts](/tenders/concepts/market-coverage/).
 - **Account plans:** every **Key account** and **Major growth** customer gets a yearly plan (goals, strategy, key people, actions), approved by the account manager's supervisor and reviewed every quarter. The approved reviews and the awarded value feed the account manager's KPI. See [Account plans](/tenders/concepts/account-plans/), [Write an account plan](/tenders/how-to/account-plans/write-an-account-plan/), [Submit a quarterly review](/tenders/how-to/account-plans/submit-a-quarterly-review/), [Approve account plans and reviews](/tenders/how-to/account-plans/approve-plans-and-reviews/), [Map the customer organogram](/tenders/how-to/account-plans/map-the-customer-organogram/), [Use the Plan Review Board](/tenders/how-to/account-plans/plan-review-board/) and [Use My Portfolio](/tenders/how-to/account-plans/my-portfolio/).
+- **Collections:** **AR Collections** shows what customers still owe, aged by due date and grouped by account manager, and for each won tender what has been collected, what is outstanding and what is left to invoice. Account managers see their own customers; the Head of Commercial sees everyone. See [AR Collections](/tenders/collections/ar-collections/).
 - **After the win:** the delivery team opens a delivery project from a won tender (see [Project Delivery](/projects/)), and the heads attribute the win to the people who worked on it (see [Commercial Targets](/tenders/commercial-targets/)).
 
 ## Where things are
@@ -106,6 +109,7 @@ flowchart TD
 | **Tender Manager › My Actions** | Everything in the tender tracker waiting on you, and what you are waiting on |
 | **Tender Manager › Tender Customers** | **Customer Activities**, **Account Managers**, **Bid Liaisons**, **Technical Presales**, **Market Coverage**, **Account Ownership**, **Classify Accounts**, **Customers**, and for account plans **My Portfolio**, **Account Plans**, **Plan Reviews** and **Plan Review Board** |
 | **Tender Manager › Commercial Targets** | Targets and achievements (being replaced by Accountability revenue targets) |
+| **Tender Manager › AR Collections** | Money owed by your customers and the collections pipeline of won tenders. See [AR Collections](/tenders/collections/ar-collections/). |
 | **Tender Manager › Reporting** | **Tender Follow Up Report** |
 | **Tender Manager › Configuration** | Reasons, tags, guidelines, standard bid documents, the bid desk team, pillars, summary headings, customer tags, activity types and last seen stages. See [Tender Manager configuration](/tenders/configuration/). |
 
@@ -115,7 +119,7 @@ The same people also use the portal: **/my/dashboard** is the landing page for a
 
 | Who | What they do |
 |---|---|
-| **Account Managers** | Own customers and their tenders and opportunities, create tenders, log customer touches, write and review account plans for their Key and Major growth customers, prepare business cases, and record results. |
+| **Account Managers** | Own customers and their tenders and opportunities, create tenders, log customer touches, write and review account plans for their Key and Major growth customers, prepare business cases, record results, and chase what their customers owe. |
 | **Bid Liaisons** | Run the bid: work the readiness checklist, confirm the bid ready, mark it submitted and record the receipt. |
 | **Technical Presales** | Prepare the technical documents on the checklist, support opportunities, and write project summaries for won tenders. |
 | **Head of Commercial** | Nominates Bid Liaisons, flags must-win tenders, scores bid quality (as a fallback), approves business cases, looks after account ownership and target accounts, and sees and can approve every account plan. |

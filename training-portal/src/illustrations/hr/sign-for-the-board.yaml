@@ -1,0 +1,28 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:field:res.company.jd_board_signer_id, tritel_hr:report:action_report_contract_signature_page, tritel_hr:report:action_report_person_jd
+type: screen
+title: Signing for the Board
+desc: The signature email a board member gets for the contract of the person at the top of the organisation, with Sign document, then the SIGNATURES page with the employee's row already signed and the For the Board row waiting for the board member, the Adopt Your Signature window, Validate and Send Completed Document and Refuse Document, numbered 1 to 5.
+source: tritel_hr/models/contract_sign.py (_contract_for_board, _contract_slot_roles), tritel_hr/models/jd_sign.py (_signer_rows, _slot_roles), tritel_hr/report/contract_sign_report.xml, sign/views/sign_request_templates.xml
+frame:
+  app: Email
+  breadcrumb: ["Please sign your contract: Permanent"]
+blocks:
+  - text: "Hello Board member A, Employee C (c@example.com) has requested your signature on the document Contract - Employee D."
+  - buttons: [{label: Sign document, primary: true, n: 1}]
+  - divider: true
+  - buttons: [{label: Validate & Send Completed Document, primary: true, n: 4}, {label: Refuse Document, n: 5}]
+  - heading: SIGNATURES
+  - text: "This Permanent between Company A and Employee D, starting 01/01/2027, is signed electronically through Odoo Sign."
+  - table:
+      columns: [Signer, Signature, Date]
+      widths: [1.6, 2, 1]
+      rows:
+        - ["Employee · Employee D", {text: Signed, badge: true, tone: good}, "12/12/2026"]
+        - {cells: ["For the Board · Board member A", {text: "Click to start", badge: true, tone: accent}, "13/12/2026"], highlight: true, n: 2}
+  - dialog:
+      title: Adopt Your Signature
+      n: 3
+      blocks:
+        - text: "Auto, Draw or Load your signature (and your initials)."
+        - buttons: [{label: Cancel}, {label: Sign}, {label: Sign all, primary: true}]

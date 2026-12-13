@@ -1,0 +1,39 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_tender_tracker:client_action:action_tritel_ar_dashboard
+type: screen
+title: A customer's statement and linked tender
+desc: The AR Collections statement for Customer A listing its outstanding invoices with Invoice Date, Due Date, Amount, Outstanding and Age, and the Linked Tender window for TND-2026-001 with its contract value, invoice 2 of 4, Collected, Outstanding and To Invoice, its payment milestones and the View Tender button, numbered 7 and 8.
+source: tritel_tender_tracker/static/src/ar_collections/dashboard/tritel_ar_dashboard.xml (statement panel, tender modal); models/ar_collections.py (get_customer_statement); tritel_project_delivery/static/src/payment_ar/payment_ar.xml; tritel_project_delivery/models/payment_ar.py
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, {label: Customers, active: true}, Vendors, Accounting, Reporting, Configuration]
+  breadcrumb: [AR Collections]
+blocks:
+  - buttons: [{label: "← Back", n: 8}]
+  - title: {text: Customer A, sub: Outstanding invoices}
+  - table:
+      columns: [Invoice, Invoice Date, Due Date, Amount, Outstanding, Age, ""]
+      widths: [2, 1.6, 1.6, 1.4, 1.4, 1, 0.5]
+      rows:
+        - [INV/2026/0101, 2026-10-31, 2026-11-30, KES 0.20M, KES 0.15M, {text: 90+ d, badge: true, tone: bad}, ⓘ]
+        - {cells: [INV/2027/0012, 2027-02-08, 2027-03-10, KES 0.30M, KES 0.30M, {text: 1–30 d, badge: true, tone: warn}, ⓘ], highlight: true, n: 7}
+        - [INV/2027/0031, 2027-03-16, 2027-04-15, KES 0.40M, KES 0.40M, {text: Current, badge: true, tone: good}, ⓘ]
+  - dialog:
+      title: Linked Tender
+      blocks:
+        - title: {text: Data Centre Upgrade, sub: "TND-2026-001 · Customer A · Won"}
+        - fields:
+            - [{label: Contract Value, value: KES 2.00M}, {label: Account Manager, value: Account manager A}]
+            - [{label: Invoicing Scope, value: Invoice 2 of 4}]
+        - tiles:
+            - {label: Collected, value: KES 0.65M, tone: good}
+            - {label: Outstanding, value: KES 0.85M, tone: warn}
+            - {label: To Invoice, value: KES 0.50M, tone: accent}
+        - heading: Payment milestones
+        - table:
+            columns: [Milestone, Due, Amount, Status, Invoice]
+            widths: [2.6, 1.5, 1.3, 1.6, 1.6]
+            rows:
+              - ["Commissioning · P26-049", 2027-04-30, KES 0.50M, Planned, —]
+        - buttons: [{label: "View Tender →", primary: true}]

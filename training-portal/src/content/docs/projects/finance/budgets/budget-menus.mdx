@@ -1,0 +1,77 @@
+---
+title: Budget menus by role
+description: Where every budget screen sits in the Budgets app, Accounting › Budgets, Accounting › Configuration › Budgets, Project › Delivery and Purchase › Reporting, and which roles see each menu.
+module: projects
+pageType: concept
+roles: [delivery-finance, finance, head-delivery, delivery-pm, md, head-department]
+tags: [budgets, finance]
+keywords: [menu, where is, Project Budgets, Accounting Budgets, Budgets app, budget setup, Budget vs Actual, Tracking menu, can't find menu, access]
+related: [projects/finance/budgets/budgets-in-tritel, projects/menus, projects/who-can-do-what]
+sidebar: { order: 2 }
+sources:
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/views/accounting_menus.xml
+  - tritel_project_delivery/views/department_budget_views.xml
+  - tritel_project_delivery/views/spend_coverage_views.xml
+  - tritel_project_delivery/views/spend_tagger_views.xml
+  - tritel_project_delivery/views/budget_overview_views.xml
+  - tritel_project_delivery/views/bill_budget_views.xml
+  - tritel_project_delivery/views/cost_account_gaps_views.xml
+  - tritel_project_delivery/views/purchase_budget_views.xml
+  - tritel_project_delivery/views/tender_link_views.xml
+  - tritel_project_delivery/views/cash_outlook_views.xml
+  - tritel_project_delivery/views/gap_views.xml
+  - tritel_project_delivery/security/department_budget_security.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Budget screens live in two apps. Finance works in **Accounting › Budgets**, which was called **Accounting › Project Budgets** until the department budgets arrived; its **Tracking** section is now **Projects**, and **Accounting › Configuration › Project Budgets** is now **Accounting › Configuration › Budgets**. Everyone else who needs budgets, and doesn't work in Accounting, has the **Budgets** app. Project managers keep their screens under **Project › Delivery**.
+
+<Illustration name="projects/fin-budget-menus" caption="Which budget menus each role sees. Partly: their own departments or projects." />
+
+## The Budgets app
+
+Shown to heads of department (each department account's **Budget owner**), the MD, the Head of Delivery, spend taggers and gap owners. Delivery Finance doesn't get it from the finance role.
+
+| Menu | Who sees it | What it opens |
+|---|---|---|
+| **Budgets › Company Spend** | The MD (as **Company Spend viewer**) and the Head of Delivery | [Company Spend](/projects/finance/budgets/company-spend/) |
+| **Budgets › Cash Outlook** | Users with Cash Outlook access | Cash Outlook |
+| **Budgets › Gap Closure** | Users with Cash Outlook access and gap owners | Gap Closure |
+| **Budgets › Department Budgets** | Heads of department (their own departments), the MD (the budgets they approve), the Head of Delivery (all) | [Department budgets](/projects/finance/budgets/department-budgets/) |
+| **Budgets › Untagged Spend** | Spend taggers, heads of department and the Head of Delivery | [Tag untagged spend](/projects/finance/cost-accounts/tag-untagged-spend/) |
+
+## Accounting › Budgets
+
+Shown to Delivery Finance and accounting managers (and, for **Cash Outlook** and **Gap Closure** only, to the users of those screens).
+
+| Menu | Who sees it |
+|---|---|
+| **To approve › Delivery Budgets to Approve** (once **Budgets to Approve**) | Delivery Finance |
+| **To approve › Department Budgets to Approve** | Delivery Finance |
+| **To approve › Costs After Close** | Delivery Finance |
+| **Overview › Company Spend** | Delivery Finance, accounting managers |
+| **Overview › Budget Overview** (replaces **Budget vs Actual**) | Delivery Finance |
+| **Projects › Delivery Budgets** | Delivery Finance |
+| **Projects › Budget Commitments** | Delivery Finance |
+| **Projects › Link Projects to Tenders** | Delivery Finance |
+| **Departments › Department Budgets** | Delivery Finance, accounting managers |
+| **Spend › Untagged Spend** (once **Untagged Bank Spend**) | Delivery Finance, accounting managers |
+| **Cost accounts › Orders vs Bills** and the other cost-account lists | Delivery Finance (accounting managers see the cost-account lists, not **Orders vs Bills**) |
+
+**Department Budgets to Approve** opens on the filter **Waiting for me**. When nothing is waiting it says *No department budget is waiting for your approval.*
+
+## Accounting › Configuration › Budgets
+
+Delivery Finance only: **Delivery Settings**, **Budget Categories**, **Starter Items**, **Department Accounts** and **Operating Categories**.
+
+## Project › Delivery and Purchase
+
+- **Project › Delivery › Projects › Budget Overview**: delivery project managers (their own projects), the Head of Delivery and Delivery Finance (every project).
+- **Purchase › Reporting › Orders vs Bills**: purchase managers.
+
+:::note[Good to know]
+- Two messages still name the old place for set-up. The note in **Delivery Settings** says *Owners and categories: Budgets › Setup.*, and the salary-split message says *Link these HR departments to a department account first (Budgets › Setup › Department Accounts)*. The **Setup** menu in the Budgets app is switched off: both screens are under **Accounting › Configuration › Budgets**.
+- A head of department who also has the Head of Delivery or Delivery Finance role sees every department budget, not only their own.
+:::

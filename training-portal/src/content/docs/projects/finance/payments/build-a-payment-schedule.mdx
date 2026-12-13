@@ -1,0 +1,78 @@
+---
+title: Build the payment schedule
+description: As project manager, set out when the client pays and how much on the project's Payment Schedule tab, from the sales order, by splitting a lump-sum order line, as recurring payments or by hand, so finance can confirm it.
+module: projects
+pageType: how-to
+roles: [delivery-pm, head-delivery]
+tags: [payment milestones, invoicing]
+keywords: [payment schedule, payment plan, billing schedule, payment terms, advance payment, retention, maintenance fee, recurring, lump sum, split order line, start from sales order, contract sum]
+where: [Project, Delivery, Projects, My Delivery Projects]
+before:
+  - The project is linked to its won tender, and the tender's sales orders are confirmed.
+  - The payment schedule is in <strong>Draft</strong>. You are the project's <strong>Project Manager</strong>, a Head of Delivery or in finance.
+  - "You know the payment terms in the contract: the advance, the stage payments, the retention and any recurring fees."
+related: [projects/finance/payments/payment-milestones, projects/finance/payments/confirm-a-payment-schedule, projects/finance/payments/payment-milestone, projects/finance/payments/payment-milestone-figures]
+sidebar: { order: 3 }
+sources:
+  - tritel_project_delivery/models/payment_milestone.py
+  - tritel_project_delivery/models/milestone_links_review.py
+  - tritel_project_delivery/models/recurring_reach.py
+  - tritel_project_delivery/models/contract_split.py
+  - tritel_project_delivery/models/delivery_settings.py
+  - tritel_project_delivery/views/payment_milestone_views.xml
+  - tritel_project_delivery/views/milestone_links_review_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+The payment schedule sets out each payment the client makes: an advance, payments as work is delivered, a retention, or regular fees. Build it soon after the project starts. Finance invoices from it, and the Payment Milestones board and Cash Outlook use it to show the cash coming in.
+
+<Illustration name="projects/fin-pay-build-schedule" caption="A draft payment schedule of four milestones. The numbers match the steps below." />
+
+## Steps
+
+1. Open the project from **Project › Delivery › Projects › My Delivery Projects** and click the **Payment Schedule** tab.
+2. Check the **Contract sum**: what the client pays for this project, VAT included. If it is empty or wrong, ask finance: it comes from the tender's confirmed orders, or the project's planned share of the tender (see [Split a tender across projects](/projects/finance/cost-accounts/split-a-tender-across-projects/)). You can still use fixed amounts without it.
+3. **If each payment matches one or more order lines**, click **Start from Sales Order**. In the window that opens:
+   1. Choose the **Type**: **Advance**, **Work payment**, **Retention** or **Recurring**.
+   2. The list shows the project's confirmed order lines not yet in any schedule, with **Order**, **Order line**, **Amount (VAT incl.)** and **Invoiced (%)**. Untick **Add** on the lines you don't want.
+   3. Lines given the same name under **Payment milestone** become one milestone at their combined amount. Rename them as you want the milestones called.
+   4. Click **Add to Schedule**. Each milestone gets a fixed amount and keeps its order lines.
+4. **If the order has one lump-sum line for the whole contract**, click **Split an Order Line**. In the window that opens:
+   1. Pick the **Order line**. Its **Line amount (VAT incl.)** shows.
+   2. Change the rows to match the contract. They start as **Advance payment** 20%, **Delivery** 40%, **Acceptance** 30% and **Retention** 10%. For each row give the **Milestone** name, **Type**, **Share (%)** and **Due** date. For a retention you can also give **Due days after handover**.
+   3. The shares must add up to 100%. Click **Add to Schedule**. Each milestone gets its share of the line as a fixed amount and keeps the line.
+5. **For regular payments** such as maintenance or support, click **Add Recurring** and fill in **Name** (for example *Maintenance*), **Amount each**, **First due**, **Every (months)** and **How many**. Leave **Mark reached on its date** ticked if the payment falls due on its date regardless of anything else; untick it if it depends on something, such as a monthly service report. Click **Add**.
+6. **To add or change a milestone by hand**, add a line in the list and fill in **Name**, **Payment**, **Amount as** (**% of contract** or **Fixed amount**), the **% of contract** or the **Amount**, and the **Date**. A **Retention** needs no date: it is due **Due days after handover** after the handover. Use **Work (no payment)** only for milestones that release no payment.
+7. Check **Scheduled (%)** and the **Payment schedule** badge. **Scheduled (%)** should be 100%. When the schedule is ready, tell Delivery Finance: they [confirm it](/projects/finance/payments/confirm-a-payment-schedule/).
+
+<Illustration name="projects/fin-pay-split-line" caption="Splitting one lump-sum order line into four payment milestones (step 4)." />
+
+## What happens next
+
+- The project's chatter records what you added, for example *4 payment milestone(s) added from the sales order.* or *Order line "Data centre upgrade, lump sum" split into 4 payment milestones: Advance payment 20%, Delivery 40%, Acceptance 30%, Retention 10%.*
+- The milestones appear on the **Payment Milestones** board straight away as **Planned**, with their expected cash date.
+- Invoices already posted for a milestone's own order lines are linked to it automatically.
+- Delivery Finance checks the schedule and clicks **Confirm Schedule**. After that you can no longer change amounts or types; finance can reopen it with a reason.
+- As each payment falls due, you mark it reached: see [Mark a payment milestone reached](/projects/finance/payments/mark-a-payment-milestone-reached/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *The payment schedule of P26-049 · Data Centre Upgrade is confirmed. Finance can reopen it with a reason.* | Finance has already confirmed the schedule. | Ask finance to reopen it, and say what has to change. |
+| *Only the project manager or finance can change the payment schedule of P26-049 · Data Centre Upgrade.* | You are not this project's manager, a Head of Delivery or in finance. | Ask the project manager. |
+| *Link the project to its tender first: the sales orders come from the tender.* | The project has no tender. | Ask the Head of Delivery to link it to its won tender. |
+| *Tick the order lines to schedule.* | Every line in **Start from Sales Order** is unticked. | Tick **Add** on at least one line. |
+| *Choose the order line to split.* | **Order line** is empty in **Split an Order Line**. | Pick the line. |
+| *Add the milestones and their percentages.* | No row has a **Share (%)**. | Give each row its share. |
+| *The percentages add up to 90.00%; they must add up to 100%.* | The shares don't total 100%. | Correct the shares. A yellow note in the window shows the current total. |
+| *Give each milestone a name.* | A row has no **Milestone** name. | Name it. |
+| *Choose between 1 and 120 payments, at least a month apart.* | **How many** or **Every (months)** is out of range. | Use 1 to 120 payments, every 1 month or more. |
+| *Give the amount of each payment.* | **Amount each** is zero. | Type the amount, VAT included. |
+
+:::note[Good to know]
+- A yellow warning shows when something needs attention: *No contract sum: assign the tender's orders or set a planned share (Split across Projects on the tender), or use fixed amounts.*, or *The schedule covers 87.5% of the contract value, not 100%.* when the total is more than half a point away from 100%.
+- **Start from Sales Order** leaves out lines already in any payment schedule. **Split an Order Line** lets several milestones share the same line: invoices on that line are then suggested to the right milestone rather than linked to all of them.
+- When you change **Payment** to **Retention**, **Due days after handover** fills in from Delivery Settings (365 days unless finance changed it).
+:::

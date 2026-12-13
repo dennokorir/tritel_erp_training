@@ -1,0 +1,74 @@
+---
+title: Send a job description for signature
+description: Check an approved job description, its signers and its signature boxes in the send window, then send one or several through Sign, and remind whoever has not signed.
+module: hr
+pageType: how-to
+roles: [hr]
+tags: [job descriptions, signing]
+keywords: [sign JD, e-signature, signature request, send for signature, Odoo Sign, signers, reminder, signature boxes, signing order, bulk send, job description PDF]
+where: [Employees, Job Descriptions, Personal Job Descriptions]
+before:
+  - You are an HR officer (<strong>Employees › Officer</strong>).
+  - The copy is <strong>Approved</strong> and not out of date.
+  - The person and their manager have a work email. For someone with no manager, a <strong>Board signer</strong> is set in the Employees settings.
+related: [hr/how-to/hr/approve-a-job-description, hr/how-to/everyone/sign-my-job-description, hr/how-to/hr/preview-a-position, hr/calculations/signature-boxes, hr/how-to/hr/signers, hr/workflows/job-description, hr/how-to/hr/job-description-coverage]
+sidebar: { order: 13 }
+sources:
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/models/jd_sign_preview.py
+  - tritel_hr/models/jd_sign_boxes.py
+  - tritel_hr/views/jd_sign_preview_views.xml
+  - tritel_hr/views/jd_person_views.xml
+  - tritel_hr/data/jd_sign_data.xml
+  - tritel_hr/report/jd_report.xml
+  - tritel_sign/models/sign_request.py
+  - tritel_sign/models/my_actions.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+An approved job description is signed through Odoo Sign, in order: the person, then their manager (or, for someone with no manager, a board member for the Board), then HR. **Send for signature** opens a window where you check the exact PDF, the signers and where the signature boxes go before anything is sent.
+
+<Illustration name="hr/jd-send-dialog" caption="The send window for one job description. The numbers match the steps below." />
+
+## Steps
+
+1. Open the approved copy and click **Send for signature**. To send several at once, see [below](#several-at-once).
+2. Check the document on the left (exactly what will be signed; the last page is the **Signatures** page) and **Signers, in order** on the right, for example *1. Employee B &lt;b@example.com&gt; (the person)*, *2. … (manager)* or *(for the Board)*, *3. … (HR)*. **Signature boxes** says how the boxes were placed, for example *Boxes placed from the lines measured on this page.* If a yellow banner names a problem (a missing email, no board signer), close the window, fix it and start again.
+3. **Remind every (days)**: how often Sign reminds whoever has not signed yet (3 to start with; 0 sends no reminders). The **Subject** is set for you: *Please sign your job description: Account Manager*.
+4. Optional: **Message (optional)** adds a short note to the signature email, for example what changed since the last version.
+5. Optional: under **Signature page: drag the boxes to adjust them**, drag a box (or its corner) if it does not sit on its line. A box dropped near a line snaps onto it. **Send** uses the boxes as shown. **Save positions** keeps them on this job description until it is sent (handy if you close and come back); **Reset** goes back to the position's saved positions or the measured ones.
+6. Tick **I have checked the document, the boxes and the signers**.
+7. Click **Send**. It stays greyed until you tick the box.
+
+## Several at once
+
+In **Personal Job Descriptions**, filter **Approved**, tick the copies and click **Send for signature** above the list. The window, *Send 3 job descriptions for signature*, shows one row per copy: **Person**, **Position**, **Signers**, **Problem** and **View PDF** (the PDF with dashed outlines where the boxes go). A banner says *Some of these cannot be sent yet (see Problem). Remove them from the list, or fix them and send them later.* Remove a row with its bin icon. The subject reads *Please sign your job description: &lt;position&gt;*, filled in with each person's position. Set **Remind every (days)** and the message, tick the check box and click **Send**. Boxes can only be adjusted when sending one copy.
+
+## What happens next
+
+- The copy moves to **Awaiting signature** with **Signature request**, **Sent On** and **Waiting For** filled in. Its messages say *Sent for signature: Employee B, then Employee A, then Employee C.* and *Checked before sending by …*.
+- Sign emails the person. When they sign, it emails the manager (or the board signer), then the HR signer.
+- **Reminders:** every day Sign reminds whoever's turn it is, every **Remind every (days)**. To remind them now, click **Send a reminder** on the copy (or tick several in the list and click **Send a reminder**); the copy's messages say *Reminder sent to …*.
+- **Expiry:** a request not fully signed within the **Valid for** days set in Sign's settings (30 unless changed) is cancelled. The copy goes back to **Approved** and you are told; send it again.
+- **My Actions:** you see the request under **Signatures waiting on others**; each signer sees it under **Documents to sign**. See [My Actions](/getting-started/my-actions/).
+- **Refused:** the copy goes back to **Approved** with a banner, *The signature was refused: Employee B: …*. Sort it out with the person; use **Back to draft** if the text must change, then send it again.
+- **Signed by everyone:** the copy moves to **Signed** (*Signed by everyone.*), shows **Signed On** and **Signed document**, and the signed PDF is filed in the employee's **Job Descriptions** folder in Documents, on the employee, and on the copy with Sign's certificate (*Signed job description filed.*).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Only an approved job description can be sent for signature.* | The copy (or one of those ticked in the list) is not **Approved**. | Use the **Approved** filter and tick only those. |
+| *This job description is out of date (They now report to Employee D.) Re-issue it first.* | The copy no longer matches the person or the position. | [Re-issue it](/hr/how-to/hr/reissue-a-job-description/). |
+| *This job description cannot be sent for signature yet: Employee B has no work email.* | A signer has no email. Other endings: *their manager Employee A has no work email*; *Employee D has no manager, so a board member signs for the Board, and no board signer is set (Employees settings › Job Descriptions › Board signer)*; *the board signer … has no email*; *the HR signer … has no email*. | Add the email on the employee or user, or set the board signer: see [Set the HR signer, board signer and company signatory](/hr/how-to/hr/signers/). |
+| *These job descriptions cannot be sent yet. Fix them or remove them from the list: …* | You sent several and some rows have a **Problem**. | Remove those rows and send the rest. |
+| *Tick "I have checked the document, the boxes and the signers" first.* | The check box was not ticked. | Tick it. |
+| *Positions can be saved when sending one job description.* | You clicked **Save positions** while sending several. | Send that one on its own to adjust its boxes. |
+| *These signature boxes cannot be saved: … Use Reset and try again.* | A box was dragged off the page. | Click **Reset**, adjust and save again. |
+
+:::note[Good to know]
+The PDF that is sent is the one rendered when the window opened. If someone changes the copy while the window is open, close it and click **Send for signature** again.
+
+To check a person's signers before their copy exists, use the position's **Preview PDF**: see [Preview a position's job description for a person](/hr/how-to/hr/preview-a-position/).
+:::

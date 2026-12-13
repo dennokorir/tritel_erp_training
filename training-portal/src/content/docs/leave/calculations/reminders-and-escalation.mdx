@@ -5,7 +5,7 @@ module: leave
 pageType: calculation
 roles: [line-manager, hr, everyone]
 tags: [time off, approvals]
-keywords: [leave reminder, escalation, auto refuse, automatic refusal, expired leave request, working days, waiting days, overdue approval, leave not approved, refused automatically]
+keywords: [leave reminder, escalation, leave not covered reminder, auto refuse, automatic refusal, expired leave request, working days, waiting days, overdue approval, leave not approved, refused automatically]
 related: [leave/workflows/time-off-request, leave/concepts/approval-steps, leave/how-to/hr/settings, leave/how-to/line-managers/approve-time-off, leave/how-to/line-managers/delegate-approvals]
 sidebar: { order: 1 }
 sources:
@@ -14,7 +14,9 @@ sources:
   - tritel_hr_leave/data/leave_approval_cron.xml
   - tritel_hr_leave/data/ir_cron_data.xml
   - tritel_hr_leave/views/leave_approval_views.xml
-verified_commit: 5c65842fdc84ad076ab9c765615755de221683e8
+  - tritel_hr_leave/models/leave_uncovered.py
+  - tritel_hr_leave/data/leave_uncovered_cron.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -50,6 +52,7 @@ The expiry job then catches anything left: every request still **To Submit**, **
 - **Reminder and escalation happen once per step.** A two-step request can be reminded and escalated once while it waits for the manager, and again while it waits for HR.
 - **Older requests** made before the module tracked **Waiting since** count from when they were created, or for HR, from when they last changed.
 - **Hidden accounts:** the reminders job skips people hidden from the Time Off views. The expiry job doesn't.
+- **Leave not covered by an allocation:** a separate job, **Time Off: Leave Not Covered reminder**, runs once a week. While approved leave lacks an allocation it gives each Time Off officer one To-do, *Leave not covered: N*, listing the people, leave types and dates, and keeps it up to date; once everything is covered it closes it with *Every approved leave is covered by an allocation now.* See [Cover leave that no allocation covers](/leave/how-to/hr/cover-leave-not-covered/).
 - **Settings:** the numbers, the escalation fallback and **Refuse requests still waiting for the manager when the leave starts** are company settings. Untick that box and the reminders job stops refusing, but the expiry job still refuses requests whose last day has passed. See [Set reminders, escalation and flags](/leave/how-to/hr/settings/).
 
 :::note[Good to know]

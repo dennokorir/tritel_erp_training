@@ -5,7 +5,7 @@ module: accountability
 pageType: how-to
 roles: [line-manager]
 tags: [milestones, targets]
-keywords: [milestone, stage, project target, confirm stage, sign off milestone, send back, due date, timeline, gantt, Milestone Timeline, Milestones menu]
+keywords: [milestone, stage, project target, confirm stage, stage score, score out of 100, sign off milestone, send back, timeline, gantt, Milestone Timeline, Milestones menu]
 where: [Accountability, My Team, Set targets, Team Targets]
 before:
   - The target's type is <strong>Milestone</strong>.
@@ -30,13 +30,14 @@ sources:
   - tritel_accountability_framework/security/ir_groups.xml
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/wizard/metric_test_wizard.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_accountability_framework/models/accountability_review_stages.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
-A milestone target is a piece of work delivered in **stages**, each with a due date. With weighted scoring, each confirmed stage adds its **Weight (%)** to the score. Your team member marks a stage done; it only counts once **you confirm it**.
+A milestone target is a piece of work delivered in **stages**, each with a due date. Your team member marks a stage done; it only counts once **you confirm it**. With weighted scoring you also score the work when you confirm it: the stage earns **Weight (%)** × your score ÷ 100 points (see [How a milestone target is scored](/accountability/calculations/milestone-scores/)).
 
-<Illustration name="accountability/mgr-milestones" caption="A milestone target with one stage awaiting confirmation, and the Send Stage Back window. The numbers match the steps below." />
+<Illustration name="accountability/mgr-milestones" caption="A weighted milestone target with one stage awaiting confirmation, and the Confirm and Score Stage window. The numbers match the steps below." />
 
 ## Steps
 
@@ -51,13 +52,18 @@ Do this while the target is still a **Draft**: open it from **Team Targets** (cl
 
 3. When your team member marks a stage done, you get a **Confirm Milestone Stage** to-do. Open the target (from **My Actions** or **Team Targets**). The stage shows **Awaiting Confirmation**. On Team Targets, open **Stages** under the target to see the same list.
 4. Check the work, then:
-   - click **Confirm** if it is done. The stage becomes **Confirmed** and counts towards the score; or
-   - click **Send Back**, write the **Reason** (what still needs doing) and click **Save**. The stage goes back to **Open** and the owner sees *Sent back:* with your reason.
+   - if it is done, click **Confirm**. On a **Binary** target the stage is confirmed at once. On a **Weighted milestones (partial credit)** target the **Confirm and Score Stage** window opens. It shows the stage's **Weight (%)**, **Due**, **Completed On** and **Timing**:
+     - enter the **Score (out of 100)**, from 1 to 100. **Points Earned** shows what the stage will add (weight × score ÷ 100);
+     - below 100, write why under **Reason (needed when the score is below 100)**;
+     - click **Save**. The stage becomes **Confirmed** and counts towards the score.
+   - If it isn't done or isn't acceptable, click **Send Back**, write the **Reason** (what still needs doing) and click **Save**. The stage goes back to **Open** and the owner sees *Sent back:* with your reason.
+
+   You can also confirm or send back stages while you score a review: click **Stages** on the target's review line (see [Conduct a review](/accountability/how-to/line-managers/conduct-a-review/#confirm-stages-from-a-review)).
 5. Click **Timeline** on the target to see its stages on a chart. **My Team › Set targets › Milestones** shows the stages of everyone in your reporting line.
 
 ## What happens next
 
-- **Confirmed:** the stage's weight is added to the target's score at once, and the owner is told.
+- **Confirmed:** the stage's points are added to the target's score at once, and the owner is told. The target's chatter logs, for example, *Stage 'Build and test' confirmed by Employee B, scored 80/100 (32 of 40 points): Testing took two extra rounds.* The stage list shows the **Score** and **Points** (and **Score Reason**, which you can show from the optional columns).
 - **Sent back:** the owner is told, finishes the work and marks it done again.
 - **Reminders:** the owner is reminded 7, 3 and 1 days before a stage is due. Once a stage is overdue, the owner and you are reminded every week.
 - **On a live target** you can still change the target's dates and the stages' names and dates. The **Timing** column shows *Due in 14 day(s)*, *Overdue by 2 day(s)* and so on. A **Sequence check** warning such as *Starts before Build and test (#2)* is only a warning.
@@ -70,11 +76,16 @@ Do this while the target is still a **Draft**: open it from **Team Targets** (cl
 | *Stage weights on a live target are locked: they decide its score.* | You changed a stage weight after activation. | Ask your accountability administrator to correct it. |
 | *'Launch the partner portal' is live: its stages and their weights are part of what it is measured against. Ask an administrator to correct them.* | You added a stage to a live weighted target. | Ask your accountability administrator. |
 | *Please say why the stage is being sent back.* | The **Reason** box was empty. | Write what still needs doing. |
+| *Give the stage a score out of 100.* | You saved the **Confirm and Score Stage** window without a score. | Enter a score from 1 to 100. |
+| *The score must be between 1 and 100. If the work isn't acceptable, send the stage back.* | You entered 0 or more than 100. | Enter a score from 1 to 100, or close the window and click **Send Back**. |
+| *Say why the stage scores below 100.* | The score is below 100 and the reason is empty. | Write the reason; the owner sees it. |
 | *This stage isn't waiting for confirmation.* | The owner withdrew the mark, or it was already confirmed. | Refresh the page. |
 | *Only the owner's manager can confirm or send back this stage.* | You are not the owner's manager. | Their manager confirms it. |
 | *This stage can't be updated: its target isn't live, or the period is closed.* | The target is a draft or closed, or the period has ended. | Nothing to confirm on this target. |
 | *Only an Accountability Administrator can reopen a confirmed stage.* | You want to undo a confirmation. | Ask your accountability administrator. |
 
 :::note[Good to know]
-You never confirm your own stages, even if you are an administrator: the owner's manager does. If you confirmed a stage by mistake, only an accountability administrator can **Reopen** it.
+You never confirm your own stages, even if you are an administrator: the owner's manager does. If you confirmed a stage by mistake, only an accountability administrator can **Reopen** it; reopening clears its score. To change only the score, open the stage from a review you are still scoring (**Stages** on the review line).
+
+Lateness is shown in the confirm window but is not deducted for you: allow for it in the score if it matters. A weighted target counts in the owner's score from the day after its first stage was due, with unconfirmed stages at 0, so confirm stages promptly.
 :::

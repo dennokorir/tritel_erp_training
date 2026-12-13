@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_accountability_framework:client_action:accountability_team_targets_client_action, tritel_accountability_framework:menu:menu_accountability_my_performance, tritel_accountability_framework:menu:menu_accountability_my_team
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_root, tritel_accountability_framework:menu:menu_accountability_team_targets, tritel_accountability_framework:model:accountability.milestone
 # docs-sync: shows tritel_accountability_framework:selection:accountability.milestone.timing, tritel_accountability_framework:selection:accountability.objective.state, tritel_accountability_framework:selection:accountability.period.state
@@ -7,7 +7,7 @@
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_dashboard, tritel_accountability_framework:menu:menu_accountability_my_actions, tritel_accountability_framework:menu:menu_accountability_organisation
 type: screen
 title: Setting milestone dates and confirming a stage
-desc: A milestone target's form with the Start and End dates, the stage list with Stage, Start, Due, Weight, Status and Timing, and the Confirm and Send Back buttons on a stage awaiting confirmation, numbered 1 to 5.
+desc: A milestone target's form with the Start and End dates, the stage list with Stage, Due, Weight, Status, Score, Points and Timing, the Confirm and Send Back buttons on a stage awaiting confirmation, and the Confirm and Score Stage window, numbered 1 to 5.
 source: tritel_accountability_framework/views/accountability_target_views.xml (accountability_target_view_form, Milestone / Task Target section and milestone_ids list)
 frame:
   grid: true
@@ -23,18 +23,22 @@ blocks:
       - [{label: Scoring Mode, value: Weighted milestones (partial credit)}, {label: Start, value: 01/02/2026, n: 1}]
       - [{label: "", value: ""}, {label: End, value: 30/11/2026}]
   - table:
-      columns: [No., Stage, Start, Due, "Weight (%)", Status, Timing, ""]
-      widths: [0.6, 2.4, 1.3, 1.3, 1, 1.6, 1.6, 1.8]
+      columns: [No., Stage, Due, "Weight (%)", Status, Score, Points, Timing, ""]
+      widths: [0.5, 2.2, 1.2, 0.9, 1.7, 0.8, 0.8, 1.5, 1.7]
       n: 2
       rows:
-        - [1, Agree the scope, 01/02/2026, 31/03/2026, "30", {text: Confirmed, badge: true, tone: good}, On Time, ""]
-        - {cells: [2, Build and test, 01/04/2026, 31/07/2026, "40", {text: Awaiting Confirmation, badge: true, tone: warn}, On Time, {text: "Confirm · Send Back", bold: true, tone: accent}], highlight: true, n: 3}
-        - [3, Go live, 01/08/2026, 30/11/2026, "30", {text: Open, badge: true, tone: muted}, Due in 14 day(s), ""]
+        - [1, Agree the scope, 31/03/2026, "30", {text: Confirmed, badge: true, tone: good}, "100", "30", Completed on time, ""]
+        - {cells: [2, Build and test, 31/07/2026, "40", {text: Awaiting Confirmation, badge: true, tone: warn}, "", "", Completed on time, {text: "Confirm · Send Back", bold: true, tone: accent}], highlight: true, n: 3}
+        - [3, Go live, 30/11/2026, "30", {text: Open, badge: true, tone: muted}, "", "", Due in 14 day(s), ""]
   - dialog:
-      title: Send Stage Back
+      title: Confirm and Score Stage
       n: 4
       blocks:
         - fields:
             - [{label: Stage, value: Build and test}]
-            - [{label: Reason, value: "Testing sign-off is still missing."}]
+            - [{label: "Weight (%)", value: "40.00"}, {label: "Score (out of 100)", value: "80"}]
+            - [{label: Due, value: 31/07/2026}, {label: Points Earned, value: "32.0"}]
+            - [{label: Completed On, value: 28/07/2026}, {label: Timing, value: Completed on time}]
+            - [{label: "Reason (needed when the score is below 100)", value: "Testing took two extra rounds."}]
+        - text: "Score the work from 1 to 100. The stage earns that share of its weight (weight × score ÷ 100). Lateness is shown but not deducted, so allow for it in the score if it matters. If the work isn't acceptable, send the stage back instead."
         - buttons: [{label: Save, primary: true}, {label: Cancel}]

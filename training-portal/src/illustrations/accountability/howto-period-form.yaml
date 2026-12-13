@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_accountability_framework:client_action:accountability_period_browser_action, tritel_accountability_framework:menu:menu_accountability_my_performance, tritel_accountability_framework:menu:menu_accountability_my_team
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_objectives, tritel_accountability_framework:menu:menu_accountability_organisation, tritel_accountability_framework:menu:menu_accountability_periods
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_root, tritel_accountability_framework:selection:accountability.objective.state, tritel_accountability_framework:selection:accountability.period.state
@@ -6,7 +6,7 @@
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_dashboard, tritel_accountability_framework:menu:menu_accountability_my_actions, tritel_accountability_framework:menu:menu_accountability_configuration
 type: screen
 title: A period, ready to activate
-desc: The Period form in Accountability with the Activate, Copy Last Year's Objectives, Close and Reset to Draft buttons, the status bar, the period name and the Start Date, End Date and Target-Setting Deadline fields, numbered 1 to 5.
+desc: The Period form in Accountability with the Activate, Copy Last Year's Objectives, Close and Reset to Draft buttons, the status bar, the period name and the Start Date, End Date and Target-Setting Deadline fields, and the Target setting group, numbered 1 to 7.
 source: tritel_accountability_framework/views/accountability_period_views.xml (accountability_period_view_form)
 frame:
   grid: true
@@ -20,5 +20,11 @@ blocks:
   - fields:
       - [{label: Start Date, value: 01/01/2027}, {label: Company, value: Tritel}]
       - [{label: End Date, value: 31/12/2027}]
-      - [{label: Target-Setting Deadline, value: 31/01/2027, n: 3}]
+      - [{label: Target-Setting Deadline, value: 15/01/2027, n: 3}]
+  - heading: Target setting
+  - fields:
+      - [{label: Minimum Agreed Targets, value: "3", n: 6}, {label: Chase Target Setting, value: "☑", n: 7}]
+      - [{label: Joiners Due After (days), value: "30"}, {label: Escalate to the Next Manager Up, value: "☑"}]
+      - [{label: Remind Managers (days before), value: "14, 7, 1"}]
+  - text: "Covered = at least the minimum number of targets agreed (Active or later) for the period. Drafts don't count. Exempt staff are left out; joiners are due from their start date. Reminders need a target-setting deadline."
   - note: {text: "Only one period can be active at a time. Close FY 2026 before you activate FY 2027.", tone: warn}

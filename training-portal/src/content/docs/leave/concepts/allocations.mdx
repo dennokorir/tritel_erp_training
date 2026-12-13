@@ -16,7 +16,8 @@ sources:
   - tritel_hr_leave/views/leave_allocation_views.xml
   - tritel_hr_leave/static/src/coverage/leave_coverage.xml
   - tritel_hr_leave/migrations/16.0.1.6.0/post-migrate.py
-verified_commit: 83d4cd69791094ea2f3440c9ee07e2d7ff0e7a02
+  - tritel_hr_leave/models/leave_uncovered.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -81,7 +82,8 @@ Allocations that have ended are greyed out.
 | **Allocated** | Days given so far: what has been earned, carried over or granted. |
 | **Taken** | Approved leave of this type, including approved days still to come. |
 | **Requested** | Leave waiting for approval. Shown in Leave Coverage. |
-| **Left** | In Leave Coverage: **Allocated − Taken − Requested**, what can still be requested. In the allocation lists: **Allocated − Taken** for that one allocation. |
+| **Not covered** | Approved leave on dates no allocation covers: not counted as taken, but still off what is left. Shown in Leave Coverage only when there is some. See [Cover leave that no allocation covers](/leave/how-to/hr/cover-leave-not-covered/). |
+| **Left** | In Leave Coverage: **Allocated − Taken − Requested − Not covered**, what can still be requested (never more than the working days left before the allocation ends: the panel then says *Left is limited to the working days before the allocation ends (N fewer).*). In the allocation lists: **Allocated − Taken** for that one allocation. |
 
 Leave Coverage shows **Figures as at** a date: today when you look at this year, 31 December for a past year, and 1 January for a future year.
 

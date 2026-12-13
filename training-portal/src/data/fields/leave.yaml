@@ -1,15 +1,18 @@
 # Field reference for Time Off (tritel_hr_leave), grouped by screen. Labels are exactly as on screen.
 # Source: tritel_hr_leave views (leave_approval_views.xml, presence_views.xml, employee_visibility_views.xml,
-# leave_home_portal.xml), the Time Off home and Team Presence screens (static/src/home/leave_home.xml,
-# static/src/presence/team_presence.xml) and models (presence.py, leave_home.py, hr_leave_approval.py).
+# leave_home_portal.xml, leave_uncovered_views.xml), the Time Off home, Team Presence and Not covered screens
+# (static/src/home/leave_home.xml, static/src/presence/team_presence.xml, static/src/uncovered/uncovered_dialog.xml)
+# and models (presence.py, leave_home.py, hr_leave_approval.py, leave_uncovered.py).
 screens:
   - name: My Leave
     where: Time Off › Home › My Leave; portal /my/leave
     fields:
-      - {label: "<type> balance", meaning: "What you can still request of your main leave type: Allocated − Taken − Requested.", where: Top}
+      - {label: "<type> balance", meaning: "What you can still request of your main leave type: Allocated − Taken − Requested − Not covered.", where: Top}
       - {label: allocated so far, meaning: "Days allocated this year, including any accrued, carried over or granted.", where: Under the balance}
       - {label: taken, meaning: "Approved time off this year, including approved days still to come.", where: Under the balance}
-      - {label: requested, meaning: "Time off waiting for approval.", where: Under the balance}
+      - {label: requested, meaning: "Time off waiting for approval (Waiting for approval or Waiting for HR) only.", where: Under the balance}
+      - {label: "N not covered by an allocation", meaning: "Approved days no allocation covers: not counted as taken, but still off the balance. Opens the requests behind it (on the portal, lists the dates).", where: Under the balance}
+      - {label: "Limited to the working days left (N fewer)", meaning: "Odoo never offers more than the working days left before the allocation ends, so the balance is lower by N.", where: Under the balance}
       - {label: by 31 Dec, meaning: "For leave that builds up each month: what you will have been allocated by the end of the year.", where: Under the balance}
       - {label: Next, meaning: "The date and size of the next accrual.", where: Top}
       - {label: "<sick type> left", meaning: "Sick days left of the allocation, with the days taken this year.", where: Top}
@@ -28,7 +31,9 @@ screens:
       - {label: Allocated, meaning: "Main leave type allocated this year, accrued plus carried over or granted.", where: Team balances}
       - {label: Taken, meaning: "Approved this year, including approved days still to come.", where: Team balances}
       - {label: Requested, meaning: "Waiting for approval.", where: Team balances}
-      - {label: Balance, meaning: "Allocated − Taken − Requested: what can still be requested.", where: Team balances}
+      - {label: Not covered, meaning: "Approved days no allocation covers. Shown only when someone in the list has some; opens the requests behind it.", where: Team balances}
+      - {label: Balance, meaning: "Allocated − Taken − Requested − Not covered: what can still be requested. * means it is limited to the working days left before the allocation ends.", where: Team balances}
+      - {label: "Leave Not Covered (N)", meaning: "Time Off officers only: approved requests no allocation covers; opens the Leave Not Covered list.", where: Top line}
       - {label: Used this year, meaning: "A bar of taken and requested days against the allocation.", where: Team balances}
       - {label: Sick left, meaning: "Sick days left, when the person has a sick leave allocation.", where: Team balances}
       - {label: "Low, Not taking leave, No allocation, OK", meaning: "The flag on each person, from the thresholds HR sets.", where: Team balances}
@@ -98,9 +103,12 @@ screens:
       - {label: "N / N <leave type>", meaning: "For each leave type everyone should have: how many staff have an approved allocation.", where: Summary}
       - {label: "Allocate to everyone missing (N)", meaning: "Allocate the leave type to everyone in the company missing it, after Yes to Allocate to N?.", where: Summary}
       - {label: "adjustments in <year>", meaning: "Balance adjustments made that year.", where: Summary}
+      - {label: "Leave Not Covered (N)", meaning: "Approved requests no allocation covers; opens Time Off › Reporting › Leave Not Covered.", where: Top}
       - {label: "x left of y · earning", meaning: "An approved allocation: y allocated, x still to request. earning: it builds up monthly.", where: Grid}
+      - {label: N not covered, meaning: "Approved days of this leave type no allocation covers; opens the requests behind it.", where: Grid}
       - {label: "Awaiting approval, Missing, No join date, On request", meaning: "No approved allocation: one is waiting, one is needed, the person can't be allocated, or none is expected.", where: Grid}
-      - {label: "Allocated, Taken, Requested, Left", meaning: "The person's figures for the leave type; Left is Allocated − Taken − Requested.", where: Panel}
+      - {label: "Allocated, Taken, Requested, Not covered, Left", meaning: "The person's figures for the leave type; Left is Allocated − Taken − Requested − Not covered, never more than the working days left before the allocation ends.", where: Panel}
+      - {label: "See the requests and cover them ›", meaning: "Opens the requests no allocation covers, with Cover <year> to fix them.", where: Panel}
       - {label: "Allocate <leave type> (<how>)", meaning: "Create and approve this year's allocation for the person.", where: Panel}
       - {label: Adjust balance, meaning: "Open the form to add or take off days.", where: Panel}
       - {label: Days (negative to take off), meaning: "Days to add, or a negative number to take off.", where: Panel}
@@ -124,3 +132,29 @@ screens:
       - {label: Current, meaning: "Allocations still in force: no end date, or ending today or later. On to start with in All Allocations.", where: Filters}
       - {label: Expired, meaning: "Allocations that have ended. They are greyed out in the list.", where: Filters}
       - {label: Per person, meaning: "Hide the group grant records; each person's own copy stays. On to start with in All Allocations.", where: Filters}
+
+  - name: Leave Not Covered
+    where: Time Off › Reporting › Leave Not Covered (Time Off officers)
+    fields:
+      - {label: Person, meaning: "Whose approved leave it is.", where: List}
+      - {label: Department, meaning: "Their department.", where: List}
+      - {label: Leave type, meaning: "The leave type of the request.", where: List}
+      - {label: "From, To", meaning: "The request's first and last day.", where: List}
+      - {label: Days on request, meaning: "All the days on the request, with a total.", where: List}
+      - {label: Days not covered, meaning: "The days no allocation covers, with a total.", where: List}
+      - {label: Why, meaning: "No allocation covers these dates (red), or No allocation of this type (amber, for information only).", where: List}
+      - {label: Company, meaning: "The person's company, when you work in several companies. Hidden to start with.", where: List}
+      - {label: Cover it, meaning: "Add and approve one allocation for this person, leave type and year, sized to what no allocation covers.", where: List}
+      - {label: Request, meaning: "Open the leave request: refuse or cancel it if it should not count.", where: List}
+      - {label: Allocations, meaning: "The person's allocations of this leave type, to add or change one by hand.", where: List}
+      - {label: "No allocation covers the dates, No allocation of this type", meaning: "Filters by Why. The first is on to start with.", where: Filters}
+
+  - name: Not covered by an allocation (window)
+    where: "Click any Not covered figure: My Leave, My Team, Leave Coverage"
+    fields:
+      - {label: Dates, meaning: "The approved request's dates.", where: Table}
+      - {label: On request, meaning: "All the days on the request.", where: Table}
+      - {label: Not covered, meaning: "The days no allocation covers.", where: Table}
+      - {label: Open request, meaning: "Open the leave request (if you may).", where: Table}
+      - {label: "Cover <year> (N days)", meaning: "Time Off officers: add and approve a <type> <year> allocation of N days, so these days come out of that year's entitlement.", where: Fix it}
+      - {label: Leave Not Covered list, meaning: "Time Off officers: open the full list.", where: Footer}

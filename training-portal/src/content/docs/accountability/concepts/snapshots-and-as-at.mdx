@@ -27,13 +27,13 @@ sources:
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/models/accountability_progress_brief.py
   - tritel_accountability_framework/static/src/cascade/accountability_cascade_dashboard.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
 Scores move every day. To answer "where did Employee A stand at the end of September?", the system offers two things:
 
-- **"As at" figures** are worked out on demand. Pick a past month end on the **Company Overview**, **Team Scores**, **Team Targets** or the portal, and the system rebuilds each person's position on that date from the dated history: the reviews signed off by then, the stages confirmed by then, the weights in force then, and the reporting lines of the time.
+- **"As at" figures** are worked out on demand. Pick a past month end on the **Company Overview**, **Team Scores**, **Team Targets** or the portal, and the system rebuilds each person's position on that date from the dated history: the reviews signed off by then, the stages completed and confirmed by then (with their stage scores), the weights in force then, and the reporting lines of the time. A weighted milestone target is included from the day after its first stage was due, even if no stage was confirmed by then.
 - **Frozen snapshots** are saved copies of that position. Once frozen, a snapshot never changes, even if a review is later corrected.
 
 ## When snapshots are frozen

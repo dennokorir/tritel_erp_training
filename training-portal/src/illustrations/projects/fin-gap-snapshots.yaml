@@ -1,0 +1,20 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:model:delivery.gap.snapshot, tritel_project_delivery:model:delivery.gap.record, tritel_project_delivery:selection:delivery.gap.record.state
+# docs-sync: shows tritel_project_delivery:selection:delivery.gap.trend
+type: calc
+title: Gap snapshot figures
+desc: Worked example of a weekly gap that started at 40 records, has had 18 closed and 6 new since, so it now stands at 28, dropping against both the start and the last snapshot.
+source: tritel_project_delivery/models/gap_snapshot.py (_take_snapshot, _compute_movement); models/gap_board.py (_board_trend)
+heading: "Orders without a cost account, to bill · weekly on Monday"
+inputs:
+  - {label: "At the start (snapshot of 4 Jan 2027)", value: "40"}
+  - {label: "Closed since the start (no longer found)", value: "18"}
+  - {label: "New since the start (open, not in the starting point)", value: "6"}
+  - {label: "Snapshot before the last one (1 Feb 2027)", value: "31"}
+steps:
+  - {label: "Now = 40 − 18 + 6", value: "28"}
+  - {label: "Compared with the start: 28 − 40", value: "Dropping −12"}
+  - {label: "Compared with the last snapshot: 28 − 31", value: "Dropping −3"}
+  - {label: "Form trend (now against the start)", value: "Falling"}
+result: {label: Now, value: "28", tone: good}
+note: A record that leaves the gap and comes back later counts as open again from the day it came back; if it was not in the starting point, it is new.

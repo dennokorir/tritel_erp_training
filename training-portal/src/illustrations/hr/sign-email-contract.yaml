@@ -1,0 +1,30 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:report:action_report_contract_signature_page, tritel_hr:wizard:tritel.contract.sign.wizard
+type: screen
+title: The email asking you to sign your contract
+desc: The signature email for Employee A's contract with the Sign document button, then the signing page with an initials box at the foot of a contract page, the SIGNATURES page with the signature and date boxes for the employee and the company, the Adopt Your Signature window, the Validate and Send Completed Document button and the Refuse Document button, numbered 1 to 5.
+source: tritel_hr/models/contract_sign.py (_send_for_signature), tritel_hr/report/contract_sign_report.xml (report_contract_signature_page), sign/data/mail_templates.xml, sign/views/sign_request_templates.xml, sign/static/src/js/common/document_signable.js
+frame:
+  app: Email
+  breadcrumb: ["Please sign your contract: Fixed-Term"]
+blocks:
+  - text: "Hello Employee A, Employee C (c@example.com) has requested your signature on the document Contract - Employee A."
+  - buttons: [{label: Sign document, primary: true, n: 1}]
+  - divider: true
+  - buttons: [{label: Validate & Send Completed Document, primary: true, n: 4}, {label: Refuse Document, n: 5}]
+  - text: "… foot of each contract page:"
+  - fields: [[{label: Company initials, value: "(after you)"}, {label: Employee initials, value: "Click to start", n: 2}]]
+  - heading: SIGNATURES
+  - text: "This Fixed-Term between Company A and Employee A, starting 01/01/2027, is signed electronically through Odoo Sign."
+  - table:
+      columns: [Signer, Signature, Date]
+      widths: [1.6, 2, 1]
+      rows:
+        - {cells: ["Employee · Employee A", {text: "Sign here", badge: true, tone: accent}, "13/12/2026"], highlight: true}
+        - ["For the company · Employee B", {text: "(their turn next)", tone: muted}, ""]
+  - dialog:
+      title: Adopt Your Signature
+      n: 3
+      blocks:
+        - text: "Auto, Draw or Load your signature (and your initials)."
+        - buttons: [{label: Cancel}, {label: Sign}, {label: Sign all, primary: true}]

@@ -1,11 +1,11 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:client_action:action_project_my_actions, tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_root
 # docs-sync: shows tritel_project_delivery:menu:menu_project_my_actions, tritel_project_delivery:model:project.delivery.baseline, tritel_project_delivery:model:project.delivery.baseline.line
 # docs-sync: shows tritel_project_delivery:selection:project.delivery.baseline.kind, tritel_project_delivery:selection:project.delivery.baseline.state, tritel_project_delivery:selection:project.delivery.client.delay.state
 # docs-sync: shows tritel_project_delivery:selection:project.project.delivery_baseline_state, tritel_project_delivery:selection:project.project.handover_state, tritel_project_delivery:view_ext:project.edit_project:button:delivery-budget
 type: screen
 title: A revision waiting for the MD
-desc: The Delivery Budget form of a revision, with the Approve as MD and Return for Changes buttons, the Change box comparing the revision with the previous version and the original, the reason for the revision and the Changes tab listing added and changed cost items, numbered 4 to 8.
+desc: The Delivery Budget form of a revision, with the Approve as MD and Return for Changes buttons, the Change box comparing the revision's money with the previous version and the original, the reason for the revision and the Changes tab listing added and changed cost items, numbered 4 to 8.
 source: tritel_project_delivery/views/baseline_views.xml (baseline_form), views/tracking_views.xml (baseline_form_changes)
 frame:
   grid: true
@@ -17,13 +17,12 @@ blocks:
     status: {steps: [Draft, Waiting for approval, Approved], current: Waiting for approval}
   - title: {text: P26-049 · Data Centre Upgrade, sub: "Budget v3 · Revision"}
   - fields:
-      - [{label: Completion date, value: 09/08/2026}, {label: Budget vs previous, value: "150,000.00", n: 4}]
-      - [{label: Budget total, value: "1,200,000.00"}, {label: Days vs previous, value: "25"}]
-      - [{label: Contingency, value: "50,000.00"}, {label: Budget vs original (%), value: "14.3", bold: true, tone: warn}]
-      - [{label: Project manager, value: Employee A}, {label: Days vs original, value: "40", bold: true, tone: warn}]
+      - [{label: Runs to, value: 09/08/2026}, {label: Budget vs previous, value: "150,000.00", n: 4}]
+      - [{label: Budget total, value: "1,200,000.00"}, {label: Budget vs original (%), value: "14.3", bold: true, tone: warn}]
+      - [{label: Contingency, value: "50,000.00"}, {label: Project manager, value: Employee A}]
   - fields:
-      - [{label: Reason for revision, value: "Client added two branch sites; equipment lead time moved delivery by five weeks.", n: 5}]
-  - tabs: {items: [Costs, Changes, Summary by category, Milestones, Approvals], active: Changes, n: 6}
+      - [{label: Reason for revision, value: "Client added two branch sites: switches and cabling for both.", n: 5}]
+  - tabs: {items: [Costs, Changes, Summary by category, Approvals], active: Changes, n: 6}
   - table:
       columns: ["", Item, v2, v3, Change]
       widths: [1.4, 4, 1.6, 1.6, 1.6]

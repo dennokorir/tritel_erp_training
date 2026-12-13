@@ -1,0 +1,126 @@
+---
+title: Payment milestones and the payment schedule
+description: What a payment milestone is, how a project's payment schedule is built from its contract sum and confirmed by finance, and how each milestone moves from reached to invoiced to paid.
+module: projects
+pageType: concept
+roles: [delivery-pm, head-delivery, delivery-finance, finance]
+tags: [payment milestones, invoicing, cash]
+keywords: [payment schedule, payment plan, billing schedule, billing milestone, advance payment, retention, recurring payment, maintenance, contract sum, contract value, invoice the client, cash in]
+related: [projects/finance/payments/payment-milestone, projects/finance/payments/build-a-payment-schedule, projects/finance/payments/confirm-a-payment-schedule, projects/finance/payments/mark-a-payment-milestone-reached, projects/finance/payments/invoice-a-payment-milestone, projects/finance/payments/payment-milestones-board, projects/finance/payments/payment-milestone-figures, projects/concepts/handover-and-close-out]
+sidebar: { order: 1 }
+sources:
+  - tritel_project_delivery/models/payment_milestone.py
+  - tritel_project_delivery/models/payment_invoice.py
+  - tritel_project_delivery/models/payment_actions.py
+  - tritel_project_delivery/models/payment_to_invoice.py
+  - tritel_project_delivery/models/recurring_reach.py
+  - tritel_project_delivery/models/milestone_context.py
+  - tritel_project_delivery/models/milestone_nomination.py
+  - tritel_project_delivery/models/milestone_short_close.py
+  - tritel_project_delivery/models/contract_split.py
+  - tritel_project_delivery/models/delivery_settings.py
+  - tritel_project_delivery/views/payment_milestone_views.xml
+  - tritel_project_delivery/views/milestone_context_views.xml
+  - tritel_project_delivery/views/milestone_nomination_views.xml
+  - tritel_project_delivery/views/milestone_short_close_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+A **payment milestone** is a point in a project when the client owes Tritel money: an advance on signing, a payment when equipment is delivered, a payment on acceptance, a retention released after the defects period, or a regular maintenance fee. A project's payment milestones together make its **payment schedule**: what the client pays, when, and for which part of the order.
+
+The schedule is how the project manager tells finance when to invoice, and how finance and management see the cash that is coming in. Each milestone shows whether it is still planned, reached and waiting to be invoiced, invoiced and waiting for the client, or paid.
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_project_delivery:view_ext:project.edit_project:page:payment-schedule, tritel_project_delivery:selection:project.project.payment_schedule_state, tritel_project_delivery:selection:project.milestone.payment_status, tritel_project_delivery:field:project.project.payment_contract_value, tritel_project_delivery:menu:menu_acc_milestones_to_invoice, tritel_project_delivery:field:account.move.payment_milestone_ids
+  A["Contract sum from the tender's confirmed orders"] --> B["Project manager builds the payment schedule"]
+  B --> C["Finance confirms it: amounts locked"]
+  C --> D["Work done: project manager marks the milestone reached"]
+  D --> E["Finance creates the invoice (Milestones to Invoice)"]
+  E --> F["Invoice linked to the milestone"]
+  F --> G["Client pays: milestone Paid"]
+```
+
+## Where you find it
+
+Every project linked to a tender has a **Payment Schedule** tab on its form. Open the project from **Project › Delivery › Projects › My Delivery Projects** (project managers) or **Delivery Projects** (finance and the Head of Delivery). The tab shows:
+
+- **Contract sum**: what the client pays for this project, VAT included, in company currency. It comes from the tender's confirmed sales order lines assigned to the project. Before any order is assigned, it is the project's planned share of the tender. When a tender has several projects, finance or the Head of Delivery sets the split with **Split across Projects** on the tender; see [Split a tender across projects](/projects/finance/cost-accounts/split-a-tender-across-projects/). Finance can recalculate it with the refresh icon beside it.
+- **Closed short**: shown only when part of a milestone has been closed short (see below).
+- **Scheduled** and **Scheduled (%)**: the milestones' amounts added up, and that total as a share of the contract sum.
+- **Payment schedule**: **Draft** while it is being built, **Confirmed** once finance has confirmed it, with **Confirmed by** and **Confirmed on**.
+- The list of payment milestones.
+
+<Illustration name="projects/fin-pay-build-schedule" caption="The Payment Schedule tab of a project with four payment milestones adding up to 100% of the contract sum." />
+
+## The parts of a payment milestone
+
+| Field | What it means |
+|---|---|
+| **Payment** | The kind of milestone. **Advance**, **Work payment**, **Retention** and **Recurring** release a payment. **Work (no payment)** is an ordinary project milestone and stays out of the payment schedule. |
+| **Amount as** | **% of contract** or **Fixed amount**. |
+| **% of contract** | For **% of contract** milestones: the amount is **Contract sum** × % ÷ 100. While the schedule is in draft, it follows the contract sum when that changes. |
+| **Amount** | VAT included, so it compares with invoice totals, in company currency. |
+| **Date** (**Deadline** on the milestone form) | When the payment falls due. Required for every type except **Retention**. |
+| **Due days after handover** | Retention only. Retention is due this many days after the confirmed handover (the planned completion date until then). It starts from **Retention due after handover (days)** in Delivery Settings, 365 by default. |
+| **Payment due** | The date the payment is due: the milestone's **Date**, or for retention the handover date plus the retention days. |
+| **Order** and **Order lines** | The sales order and the order lines the milestone bills. Invoices that bill these lines are linked to the milestone automatically. **Order** fills itself from the order lines, or from the tender's only confirmed order. |
+| **Series** | Recurring milestones only, for example *Maintenance · every 3 month(s)*. |
+| **Mark reached on its date** | Recurring milestones only, shown as **On its date** in the list. The milestone is marked reached overnight on its date, for finance to invoice. |
+| **Acceptance** | The acceptance certificate, delivery note or client sign-off the project manager attaches when the milestone is reached. |
+
+## Building and confirming the schedule
+
+The project manager builds the schedule while it is **Draft**. The Head of Delivery, project administrators and finance can also edit it. There are four ways to add milestones, and they can be mixed:
+
+- **Start from Sales Order**: one milestone per order line, or per group of lines given the same name.
+- **Split an Order Line**: for an order with one lump-sum line, shared out into milestones by percentage.
+- **Add Recurring**: a series of equal payments, for example quarterly maintenance.
+- By hand, as rows in the list.
+
+When the schedule is ready, finance checks it and clicks **Confirm Schedule**. From then on the type, amount, percentage, order lines and retention days of every payment milestone are locked. Finance can **Reopen Schedule** with a reason, which is logged on the project. See [Build the payment schedule](/projects/finance/payments/build-a-payment-schedule/) and [Confirm or reopen a payment schedule](/projects/finance/payments/confirm-a-payment-schedule/).
+
+If the contract sum changes after the schedule is confirmed, for example because an order was assigned to another project, the amounts stay as they were. The project is listed for finance in **My Actions** under **Contract sums changed on confirmed schedules** until finance reopens the schedule to apply the new sum, or leaves it.
+
+## From reached to paid
+
+1. **Reached.** When the work is done, the project manager ticks **Reached** on the milestone, or clicks **Mark reached** in **My Actions**. Recurring milestones with **Mark reached on its date** are marked reached automatically on their date. Every Delivery Finance user gets an *Invoice:* to-do with the amount, the order lines and the acceptance document. See [Mark a payment milestone reached](/projects/finance/payments/mark-a-payment-milestone-reached/).
+2. **Invoiced.** Finance invoices it from **Accounting › Customers › Milestones to Invoice**. The draft invoice is linked to the milestone. Invoices made another way are linked automatically when they bill the milestone's order line, or suggested for finance to confirm. See [Invoice a reached payment milestone](/projects/finance/payments/invoice-a-payment-milestone/) and [Link invoices to payment milestones](/projects/finance/payments/link-invoices-to-milestones/).
+3. **Paid.** When the client pays the linked invoices in full, the milestone becomes **Paid**: it is marked reached, gets a **Paid on** date, and a note goes on the project for the project manager. If an invoice is later reversed or reset, the milestone reopens with a note.
+
+The statuses are explained in [Payment milestone status](/projects/finance/payments/payment-milestone/). Overdue invoices of payment milestones are followed up in [AR Collections](/tenders/collections/ar-collections/).
+
+## Closing a milestone short
+
+Sometimes part of a milestone will never be delivered, for example when the client withdraws a site. The project manager clicks **Close the Rest** and gives a reason, and finance confirms it. The part not yet invoiced is then **closed short**: it is no longer expected or invoiced, and it leaves the flags, the to-do lists and the cash forecast. The milestone keeps its amount, so the schedule still adds up to the contract sum, and the total closed short shows beside the contract sum. See [Close the rest of a payment milestone](/projects/finance/payments/close-the-rest-of-a-milestone/).
+
+## Who does what
+
+<Illustration name="projects/fin-pay-matrix" caption="Who can build, confirm and invoice payment schedules, close milestones short, and open the reports." />
+
+## A milestone in context
+
+Payment milestones are named with their project code everywhere, for example *P26-049 · Delivery*, and typing a project code in a search finds its milestones. The milestone form shows:
+
+- a status bar **Planned**, **Due**, **Reached**, **Invoiced**, **Paid** (a milestone closed short shows as **Paid** here);
+- a band with the project, the customer, the **Tender** and the **PM**;
+- smart buttons **Project**, **Tender**, **Sales Orders**, **Invoices**, **Payment Schedule** (with its place, such as *2 / 4*) and **Acceptance**;
+- a money bar of **Paid**, **Invoiced**, **Reached, to invoice** and **Not reached**, and a strip of the project's milestones in date order with this one highlighted.
+
+:::note[Good to know]
+- The **Payment Schedule** tab appears on any project linked to a tender, not only delivery projects. Invoice suggestions, the "no payment schedule yet" line on the Payment Milestones board and the Cash Outlook rows cover delivery projects only.
+- The money bar and the schedule strip on the milestone form use the full milestone amount, so a part closed short shows as **Not reached** there.
+:::
+
+## Tasks and reports
+
+- [Build the payment schedule](/projects/finance/payments/build-a-payment-schedule/)
+- [Confirm or reopen a payment schedule](/projects/finance/payments/confirm-a-payment-schedule/)
+- [Mark a payment milestone reached](/projects/finance/payments/mark-a-payment-milestone-reached/)
+- [Invoice a reached payment milestone](/projects/finance/payments/invoice-a-payment-milestone/)
+- [Link invoices to payment milestones](/projects/finance/payments/link-invoices-to-milestones/)
+- [Share one invoice across several milestones](/projects/finance/payments/share-an-invoice-across-milestones/)
+- [Close the rest of a payment milestone](/projects/finance/payments/close-the-rest-of-a-milestone/) and [Confirm, return or reopen a close-short](/projects/finance/payments/confirm-a-close-short/)
+- [Payment Milestones](/projects/finance/payments/payment-milestones-board/) and [Cash Outlook](/projects/finance/payments/cash-outlook/)
+- [Expected cash, flags and status](/projects/finance/payments/payment-milestone-figures/)

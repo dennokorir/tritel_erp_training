@@ -9,6 +9,7 @@ keywords: [final cost, close out, on time, on budget, late, overrun, grace perio
 related: [projects/concepts/handover-and-close-out, projects/concepts/delivery-kpi, projects/workflows/close-out, projects/how-to/approvers/close-a-project, projects/how-to/approvers/review-costs-after-close, accountability/concepts/metrics, accountability/calculations/metric-families]
 sidebar: { order: 7 }
 sources:
+  - tritel_project_delivery/models/schedule_change.py
   - tritel_project_delivery/models/closeout.py
   - tritel_project_delivery/models/action_followups.py
   - tritel_project_delivery/views/closeout_views.xml
@@ -18,7 +19,7 @@ sources:
   - tritel_project_delivery/models/project.py
   - tritel_project_delivery/models/tracking.py
   - tritel_project_delivery/views/menus.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -39,7 +40,7 @@ The **Close Project** window shows, in KES before VAT:
 
 The project is **scored** only if it has an approved budget and a **Confirmed** handover. Then:
 
-- deadline = **Approved completion date** + **Approved client delay (days)**;
+- deadline = the project's **Approved completion date** (from its approved schedule) + **Approved client delay (days)**;
 - **Days late** = days from the deadline to the handover date, or 0 if handed over by the deadline;
 - **On time** if Days late is not more than **Completion date grace (days)** (7 by default);
 - **On budget** if the Final cost is not more than the Approved budget, to the cent. There is no tolerance.
@@ -50,7 +51,7 @@ The project is **scored** only if it has an approved budget and a **Confirmed** 
 | **Late** | Over the grace, within budget |
 | **Over budget** | On time, above the budget |
 | **Late and over budget** | Neither |
-| **Not scored** | No approved budget, or no confirmed handover |
+| **Not scored** | No approved budget, no confirmed handover, or no approved completion date |
 
 <Illustration name="projects/calc-close-result" caption="Handed over 5 days after the deadline, within the 7-day grace, and 30,000 under budget." />
 

@@ -1,0 +1,91 @@
+---
+title: The project schedule
+description: The approved completion date belongs to the project, set by its first schedule and moved only by approved schedule changes; milestone dates are kept on the project's Schedule tab; Delivery Budgets carry money only.
+module: projects
+pageType: concept
+roles: [delivery-pm, head-delivery, delivery-finance, md]
+tags: [schedule changes, milestones, approvals]
+keywords: [schedule, completion date, end date, programme, timeline, extension of time, EOT, first schedule, schedule change, slip, milestones, go-live, deadline]
+related: [projects/workflows/schedule-change, projects/how-to/delivery-pm/set-the-first-schedule, projects/how-to/delivery-pm/request-a-schedule-change, projects/how-to/approvers/approve-a-schedule-change, projects/concepts/baselines, projects/concepts/delivery-kpi]
+sidebar: { order: 2 }
+sources:
+  - tritel_project_delivery/models/schedule_change.py
+  - tritel_project_delivery/views/schedule_change_views.xml
+  - tritel_project_delivery/models/baseline.py
+  - tritel_project_delivery/views/baseline_views.xml
+  - tritel_project_delivery/models/project.py
+  - tritel_project_delivery/models/closeout.py
+  - tritel_project_delivery/models/delivery_settings.py
+  - tritel_project_delivery/models/my_actions.py
+  - tritel_project_delivery/migrations/16.0.1.44.0/post-migrate.py
+  - tritel_project_delivery/migrations/16.0.1.45.0/post-migrate.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+A delivery project's **Approved completion date** belongs to the project, not to its Delivery Budget. The project manager sets it once with the project's **first schedule**, and the Head of Delivery approves it. After that it moves only through a **schedule change**: the project manager proposes a new date with a reason, and the Head of Delivery approves it (the MD as well when the project slips too far). Every date the project has ever had is kept on its **Schedule** tab.
+
+Delivery Budgets carry money only. A budget shows the date it **Runs to**, which is always the project's approved completion date, and a project's first budget can only be submitted once its first schedule is approved.
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_project_delivery:model:project.schedule.change, tritel_project_delivery:selection:project.schedule.change.kind, tritel_project_delivery:field:project.project.first_completion_date, tritel_project_delivery:field:project.project.schedule_slip_days
+  N["New delivery project: no completion date"] -->|"Set First Schedule (PM)"| F["Schedule change 1: First schedule"]
+  F -->|"Head of Delivery approves"| A["Approved completion date set"]
+  A --> B["First budget can be submitted"]
+  A -->|"Request Schedule Change (PM)"| C["Schedule change 2, 3...: Change, with a reason"]
+  C -->|"Head of Delivery (and the MD past the limit)"| M["Approved completion date moves"]
+  M --> U["Project end date, open budgets' Runs to, accounting budget end date follow"]
+```
+
+<Illustration name="projects/pm-schedule-tab" caption="The Schedule tab of a project whose completion date has moved once. The numbers match the list below." />
+
+1. **Request Schedule Change** starts a change. A project with no approved date shows **Set First Schedule** instead, and a project with a change already in draft or waiting shows **Open Change in Progress**.
+2. **Completion**: the **Approved completion date** now, the **First approved completion** and **Days after the first approved date** (how far the project has slipped since its first schedule).
+3. **Milestones**: the project's milestones, edited right here (**Name**, **Date**, **Payment**, **Amount**, **Reached**). Amounts and payment types are set on the **Payment Schedule** tab.
+4. **History**: every schedule change, with its number, **Kind** (**First schedule** or **Change**), **Approved completion now**, **New completion date**, **Shift (days)**, **Reason**, approval date and status.
+
+## The two kinds of schedule change
+
+| | First schedule | Change |
+|---|---|---|
+| **Button** | **Set First Schedule** (on the Schedule tab, or on a draft first budget) | **Request Schedule Change** (on the Schedule tab, or **Request Schedule Change** next to **Runs to** on a draft budget) |
+| **Needs** | A **New completion date**. A reason is optional. | A **New completion date** different from the approved one, and a **Reason**. |
+| **Approved by** | The Head of Delivery | The Head of Delivery; the MD as well when **Days after the first approved date** is more than **MD approval above date extension (days)** in Delivery Settings (30 by default) |
+
+The MD limit is measured from the **first** approved completion date, not from the current one, so a long delay can't be split into small changes. Exactly on the limit does not need the MD; only later dates count.
+
+## What an approved schedule change moves
+
+When the last approval is in, the system:
+
+- sets the project's end date to the new completion date;
+- moves **Runs to** on any budget of the project that is in draft or waiting for approval;
+- moves the end of the project's accounting budget to the new date plus **Budget runs past completion (days)** (180 by default);
+- posts on the project, for example *Schedule change approved / Completion: 15/04/2027 → 10/05/2027 (+25 days) / +40 days after the first approved date / Reason: …*, and tells the project manager.
+
+The project's on-time result is measured against this date: see [The Delivery KPI](/projects/concepts/delivery-kpi/).
+
+## Milestone dates
+
+Milestone dates are not approved. The project manager changes them on the **Schedule** tab, and every change is posted on the project as *Milestone date changed* with the old and new date. One rule applies: no open milestone may be dated after the approved completion date. **Retention** and **Recurring** payment milestones are the exception, and milestones already reached don't count. When a schedule change is submitted, payment milestones closed short are left out of the check too. To date a milestone later, move the completion date first with a schedule change.
+
+## Where schedule changes are listed
+
+- **Project › Delivery › Projects › Schedule Changes**: every schedule change, for everyone in Project Delivery. It opens on the **Changes** filter, so first schedules are hidden until you remove it. Other filters: **Waiting for Me**, **My Projects**, **Open**, **Waiting for Approval** and **Approved**.
+- **Project › Delivery › To approve › Schedule Changes**: for the Head of Delivery, on **Waiting for Me**. When nothing is waiting it says *Nothing waiting for you*.
+- **Project › My Actions**: **Schedule changes sent back to you**, **Schedule changes in progress**, **Schedule changes to approve** and **Schedule changes to approve (MD)**.
+
+:::note[Good to know]
+- Projects that had an approved budget before schedule changes existed got their history from their budgets: version 1's completion date became the first schedule, and each later approved version that moved the date became an approved change.
+- Once a project has an approved budget, its end date can't be typed in. Changing it stops with *The completion date of Data Centre Upgrade comes from its approved schedule. Request a schedule change on its Schedule tab to move it.*
+- Gap Closure counts open delivery projects with no approved completion date under **Projects without an approved first schedule**.
+:::
+
+## Tasks that use this
+
+- [Set the project's first schedule](/projects/how-to/delivery-pm/set-the-first-schedule/)
+- [Request a schedule change](/projects/how-to/delivery-pm/request-a-schedule-change/)
+- [Approve a schedule change](/projects/how-to/approvers/approve-a-schedule-change/)
+- [Schedule change workflow](/projects/workflows/schedule-change/)
+- [Delivery Budgets and revisions](/projects/concepts/baselines/)

@@ -1,0 +1,25 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:menu:menu_acc_milestone_link_review, tritel_project_delivery:selection:account.move.milestone_top_level, tritel_project_delivery:field:account.move.milestone_suggestion_text
+# docs-sync: shows tritel_project_delivery:field:account.move.milestone_suggestion_reasons, tritel_project_delivery:field:account.move.payment_milestone_ids, tritel_project_delivery:field:account.move.milestone_unallocated
+# docs-sync: shows tritel_project_delivery:model:delivery.milestone.nomination, tritel_project_delivery:selection:delivery.milestone.nomination.level, tritel_project_delivery:wizard:delivery.milestone.pick
+type: screen
+title: Link Invoices to Milestones
+desc: The Link Invoices to Milestones list in Accounting with the Link suggestions button, three posted customer invoices with their suggested milestone, confidence badge Certain, Likely or Possible, the reasons, and the Link, Other and Skip buttons on each row, numbered 1 to 6.
+source: tritel_project_delivery/views/milestone_links_review_views.xml (account_move_tree_milestone_review, action_milestone_link_review)
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, {label: Customers, active: true, n: 1}, Vendors, Accounting, Budgets, Reporting, Configuration]
+  breadcrumb: [Link Invoices to Milestones]
+blocks:
+  - buttons: [{label: Link suggestions, primary: true, n: 6}]
+  - table:
+      columns: [Number, Customer, Amount, Suggested milestone, Confidence, Why, ""]
+      widths: [1.5, 1.2, 1.3, 3.0, 1.1, 3.0, 1.8]
+      rows:
+        - {cells: [INV/2027/0012, Customer A, "4,640,000.00", "P26-049 · Delivery (4,640,000)", {text: Likely, badge: true, tone: accent}, "order SO-2026-001 is P26-049's, amount matches 40%", {text: Link · Other · Skip, bold: true}], n: 2}
+        - {cells: [INV/2027/0015, Customer B, "1,200,000.00", "P26-051 · Site batch 1 + Site batch 2 (1,200,000)", {text: Likely, badge: true, tone: accent}, "amount matches 2 milestones together (15%)", {text: Link · Other · Skip, bold: true}], n: 3}
+        - {cells: [INV/2027/0019, Customer B, "250,000.00", "P26-051 · Maintenance (2/4) (580,000)", {text: Possible, badge: true, tone: warn}, same customer, {text: Link · Other · Skip, bold: true}], n: 4}
+  - text: "Other opens Link to payment milestones: pick one or several; the invoice's amount is shared between them by due date, earliest first. Skip marks the invoice as not a milestone payment."
+  - heading: "Other → Link to payment milestones"
+    n: 5

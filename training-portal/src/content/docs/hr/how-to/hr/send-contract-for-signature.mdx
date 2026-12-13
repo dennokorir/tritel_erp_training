@@ -1,0 +1,90 @@
+---
+title: Send a contract for signature
+description: Send an employee's contract through Sign from the contract, choosing the document, the signers and their order, initials, reminders and expiry, then preview the exact PDF and its signature boxes before sending.
+module: hr
+pageType: how-to
+roles: [hr-admin]
+tags: [contracts, signing]
+keywords: [send contract, e-sign contract, signature request, odoo sign, contract signing, witness, initials, signature boxes, preview contract, reminder, expiry, company signatory]
+where: [Employees, Employees, Contracts]
+before:
+  - You are a contract manager (<strong>Contracts › Administrator</strong> in your access rights).
+  - The contract has an employee and its <strong>Signature</strong> is <strong>Not sent</strong>.
+  - The employee has a work or private email. Each signer needs an email too.
+related: [hr/concepts/contracts-through-sign, hr/workflows/contract-signature, hr/how-to/hr/follow-a-contract-signature, hr/calculations/signature-boxes, hr/how-to/hr/signers, hr/how-to/hr/generate-a-contract]
+sidebar: { order: 32 }
+sources:
+  - tritel_hr/models/contract_sign.py
+  - tritel_hr/models/contract_sign_preview.py
+  - tritel_hr/models/contract_sign_boxes.py
+  - tritel_hr/models/contract_text.py
+  - tritel_hr/views/contract_sign_views.xml
+  - tritel_hr/views/contract_sign_preview_views.xml
+  - tritel_hr/views/contract_text_views.xml
+  - tritel_hr/report/contract_sign_report.xml
+  - tritel_hr/static/src/jd_box_editor/jd_box_editor.js
+  - tritel_sign/models/sign_request.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**Send for Signature** sends the contract through Sign as one request: the employee signs first, then whoever signs for the company (or for the Board), then a witness if you choose one. You check the exact PDF, with the signature boxes outlined, before it goes.
+
+<Illustration name="hr/contract-send-dialog" caption="The Send for Signature window. The numbers match the steps below." />
+
+## Steps
+
+1. Open the contract (**Employees › Employees › Contracts**, the employee, then the contract) and click **Send for Signature**. A wide window opens.
+2. Under **Document**, choose:
+   - **Generate from the contract type text** (chosen for you when the contract type has an approved text). **Text used** shows the version. If something is missing, a red banner says *Can't generate yet. Missing: … Fill them in on the contract or employee, or attach a PDF instead.*
+   - **Attach a PDF**, then upload your file in **Contract (PDF)**.
+3. Under **Who signs, in this order**, check:
+   1. **1. Employee** and **Employee signs at**: the email Sign will use, marked *(work)* or *(private)*.
+   2. **2. For the company**: filled in from the contract type's **Signs for the company**, else the contract's **HR Responsible**. Pick another internal user if needed. When the employee has no manager it reads **2. For the Board** instead, filled in with the board signer, and you can only pick another board member (see [Sign for the Board](/hr/how-to/board/sign-for-the-board/)).
+   3. **3. Witness (optional)**: pick a contact to sign last, or leave it empty.
+4. Leave **Initials on every page** ticked for the employee and the company (or the Board) to initial the foot of every contract page. Untick it for a contract that has no room at the foot of its pages.
+5. Set **Remind every (days)** (3: Sign emails whoever's turn it is again every 3 days; 0 sends no reminders) and **Expires after (days)** (14: the request is cancelled if not fully signed by then). **Copy to the line manager** (ticked) sends the manager a copy of the signed contract.
+6. If you like, type a note in the message box below (it shows *A note for the signers (optional)* until you type). It goes in Sign's email.
+7. Click **Preview**. Odoo builds the exact PDF that will be sent (the contract, then the signature page with the signers you chose) and shows it with dashed outlines where every signature, date and initials box goes. A line says how the boxes were placed, for example *Signature boxes placed from the lines measured on the signature page.* Read the whole document. If initials would sit on text, a yellow warning names the pages: check them, or untick **Initials on every page** and preview again.
+8. Under **Signature page: drag the boxes onto their lines**, check each box sits on its line. Drag a box to move it, drag its corner to resize it, or use the arrow keys; a box dropped near a line snaps onto it, and the badge **Moved by hand** appears. Then:
+   - **Save as default for this contract type** keeps these positions for later contracts of the same type;
+   - **Reset** goes back to the positions found on the page;
+   - **Clear the contract type's positions** forgets positions saved for the type.
+
+   See [Where the signature boxes go](/hr/calculations/signature-boxes/).
+9. Tick **I have checked the document, the boxes and the signers**.
+10. Click **Send**. It stays greyed until you have previewed, ticked, and nothing is listed as a problem.
+
+## What happens next
+
+- The **Signature** becomes **Awaiting signature**, with a yellow banner on the contract: *Awaiting signature · 0 / 2 signed · waiting for Employee A (Employee) · sent 05/12/2026*.
+- The employee gets Sign's email *Please sign your contract: Fixed-Term*. The next signer is emailed when the one before has signed.
+- A generated document is kept on the contract (**Generated from**, **Generated on**, **Generated document** on the **Signature** tab).
+- The chatter says who signs in what order and how the boxes were placed, for example *Sent for signature (3 pages and a signature page): Employee A, then Employee B, in that order.*
+- The request shows under **Signatures waiting on others** in your **My Actions**.
+- Follow it from the contract: see [Follow, remind or cancel a contract signature](/hr/how-to/hr/follow-a-contract-signature/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Cannot be sent yet: Employee A has no work or private email.* (in the window) or *This contract cannot be sent for signature yet: …* | A signer can't be reached, or the signers break a rule. The text lists each problem. | Fix what is listed (below), then preview again. |
+| *… no company signatory is set* | Neither the contract type's **Signs for the company** nor the contract's **HR Responsible** gave a signer. | Pick someone in **2. For the company**, or set the contract type's signatory (see [Set the HR signer, board signer and company signatory](/hr/how-to/hr/signers/)). |
+| *… Employee B can't sign for the company on their own contract* | The company signatory is the employee on this contract. | Pick someone else in **2. For the company**. |
+| *… no board signer is set (Employees settings › Board signer)* | The employee has no manager, so the Board signs, and nobody is set. | Ask an administrator to set the **Board signer**, or pick a board member in **2. For the Board**. |
+| *… Employee C is not a board member: Employee A has no manager, so their contract is signed for the Board* | Someone other than a board member was picked for **2. For the Board**. | Pick a board member. |
+| *… the witness Contact A has no email* | The witness contact has no email address. | Add an email to the contact, or pick another witness. |
+| *The contract file could not be read as a PDF (it may be password-protected). Save it again as a plain PDF and attach it.* | The attached file is protected or damaged. | Save it again as a plain PDF and attach that. |
+| *Attach the contract as a PDF.* / *Attach the contract PDF, or generate it from the contract type text.* | The file is not a PDF, or no file was attached. | Attach a PDF, or choose **Generate from the contract type text**. |
+| *The contract for Employee A cannot be generated yet. Missing: Employee ID number.* | **Preview** with a generated document and missing details. | Fill in the details on the contract or employee, or attach a PDF. |
+| *Preview the document first (again if you changed the document, the signers or the initials since).* | The document, a signer or the initials changed after the last preview. | Click **Preview** again, tick, and send. |
+| *Tick "I have checked the document, the boxes and the signers" first.* | The tick is missing. | Tick it after reading the preview. |
+| *The signature boxes could not be read. Preview again.* | The box editor's positions were lost. | Click **Preview** again. |
+
+:::note[Good to know]
+- Changing the document, a signer, the witness or **Initials on every page** makes the preview out of date: the line *Preview the exact PDF before sending: again whenever you change the document, the signers or the initials.* comes back. Reminders, expiry, the message and the copy to the manager don't need a new preview.
+- Previewing changes nothing on the contract. A generated document is kept only when you send.
+- Moved boxes are used for this contract only, unless you click **Save as default for this contract type**. Saving or clearing the type's positions is noted in the contract's chatter.
+- **Expires after (days)** set to 0 doesn't mean "never": the request then takes Sign's own validity setting (30 days unless your administrator changed it).
+- **Copy to the line manager** is hidden when the Board signs, and does nothing for an employee whose manager has no work email.
+:::

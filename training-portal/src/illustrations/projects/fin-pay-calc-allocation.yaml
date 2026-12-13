@@ -1,0 +1,16 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:model:delivery.milestone.allocation, tritel_project_delivery:field:account.move.milestone_allocated, tritel_project_delivery:field:account.move.milestone_unallocated
+type: calc
+title: Sharing one invoice across two milestones
+desc: Worked example of a 1,000,000 invoice linked by hand to two milestones of 580,000 each, due in January and February, so the earlier one takes 580,000 and the later one the remaining 420,000.
+source: tritel_project_delivery/models/milestone_allocation.py (_milestone_fill)
+heading: "Invoice of 1,000,000 linked to milestones A and B"
+inputs:
+  - {label: "Milestone A · due Jan 2027 · still needs", value: "580,000"}
+  - {label: "Milestone B · due Feb 2027 · still needs", value: "580,000"}
+  - {label: Invoice total, value: "1,000,000"}
+steps:
+  - {label: "A is due first: it takes what it still needs", value: "580,000"}
+  - {label: "B takes the rest: 1,000,000 − 580,000", value: "420,000"}
+result: {label: Still to place, value: "0", tone: good}
+note: "B is then partly invoiced: it still needs 160,000 from a later invoice."

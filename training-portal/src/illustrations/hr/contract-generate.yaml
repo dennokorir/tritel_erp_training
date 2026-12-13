@@ -1,0 +1,24 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:report:action_report_contract_document, tritel_hr:field:hr.contract.contract_text_version_id, tritel_hr:field:hr.contract.contract_generated_on, tritel_hr:field:hr.contract.contract_document_id
+type: screen
+title: Generate a contract
+desc: An employee's contract in Employees with the Generate Contract button, the contract details the text uses, and the Signature tab showing Generated from, Generated on and Generated document, numbered 1 to 4.
+source: tritel_hr/views/contract_text_views.xml (hr_contract_form_contract_text), tritel_hr/views/contract_sign_views.xml (hr_contract_form_contract_sign), hr_contract/views/hr_contract_views.xml
+frame:
+  grid: true
+  app: Employees
+  menu: [{label: Employees, active: true, n: 1}, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Contracts, Employee A, CTR-2026-001]
+blocks:
+  - buttons: [{label: Generate Contract, n: 3}, {label: Send for Signature, primary: true}, {label: Upload Signed Copy}]
+    status: {steps: [New, Running, Expired, Cancelled], current: Running}
+  - title: {text: CTR-2026-001, sub: Employee A}
+  - fields:
+      - [{label: Employee, value: Employee A}, {label: Contract Start Date, value: 01/01/2027}]
+      - [{label: Department, value: Department A}, {label: Contract End Date, value: 31/12/2027}]
+      - [{label: Job Position, value: Account Manager, n: 2}, {label: Contract Type, value: Fixed-Term}]
+  - tabs: {items: [Contract Details, Salary Information, Signature], active: Signature, n: 4}
+  - fields:
+      - [{label: Signature, value: Not sent}, {label: Generated from, value: "Fixed-Term, version 2"}]
+      - [{label: Generated on, value: "05/12/2026 10:00"}, {label: Generated document, value: "Contract CTR-2026-001 - Employee A.pdf"}]
+  - text: "Send for Signature: attach the contract PDF; Odoo adds a signature page, initials on every page, and sends it to the employee and then the company signatory. Signed on paper: Upload Signed Copy."

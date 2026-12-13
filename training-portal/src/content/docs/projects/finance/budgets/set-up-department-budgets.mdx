@@ -1,0 +1,52 @@
+---
+title: Set up department accounts and categories
+description: As Delivery Finance, give each department account its budget owner and HR departments, check the operating categories and their expense accounts, and set when the MD approves department budgets and orders over them.
+module: projects
+pageType: how-to
+roles: [delivery-finance]
+tags: [budgets, finance]
+keywords: [department accounts, budget owner, head of department, operating categories, expense accounts, budget setup, MD threshold, MD approval, configuration, Budgets Setup]
+where: [Accounting, Configuration, Budgets, Department Accounts]
+before:
+  - You have the <strong>Delivery Finance</strong> role.
+  - The departments' cost accounts are marked <strong>Department Account</strong> in Cost Accounts to Sort Out.
+related: [projects/finance/budgets/department-budgets, projects/how-to/approvers/sort-out-cost-accounts, projects/how-to/approvers/delivery-settings, projects/finance/budgets/plan-a-department-budget]
+sidebar: { order: 10 }
+sources:
+  - tritel_project_delivery/views/department_budget_views.xml
+  - tritel_project_delivery/models/department_budget.py
+  - tritel_project_delivery/views/spend_coverage_views.xml
+  - tritel_project_delivery/models/spend_coverage.py
+  - tritel_project_delivery/views/department_tracking_views.xml
+  - tritel_project_delivery/models/department_tracking.py
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/models/project_code.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Before a head of department can plan a budget, their department account needs an owner, and the operating categories need the right expense accounts. Do this once, and again when a head of department changes or a new expense account is opened.
+
+<Illustration name="projects/fin-dept-setup" caption="Department Accounts, Operating Categories and the Department Budgets settings. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Accounting › Configuration › Budgets › Department Accounts**. It lists every cost account marked as a department. If one is missing, mark it with **Department Account** in [Cost Accounts to Sort Out](/projects/how-to/approvers/sort-out-cost-accounts/); you can't add one here.
+2. In **Budget owner**, pick the head of department for each account. They get the **Budgets** app and can tag their department's untagged spend straight away.
+3. In **HR departments**, pick the HR departments whose staff this account covers. They are used to suggest where staff spend goes and to split salaries.
+4. Open **Accounting › Configuration › Budgets › Operating Categories**. Check that each category's **Expense accounts** are right; **What goes in** describes it for owners. Drag the handle to change the order the categories appear in on a budget. An expense account belongs in one category only.
+5. Open **Accounting › Configuration › Budgets › Delivery Settings**. Check the **MD** under **MD approval of revisions**: they also approve department budgets. Under **Department Budgets**, set:
+   - **Department budgets: MD approves from (amount)**: department budgets of this total or more also need the MD. **0** means every department budget needs the MD.
+   - **Department budgets: MD approves orders over by (%)**: an order that takes a department category more than this share over its budget needs the MD on the order before it is confirmed. It is 10 to start with.
+
+## What happens next
+
+- Each budget owner, and the MD, get the **Department budget owner** access, which opens the **Budgets** app. Budget owners also get **Department spend (heads of department)**, so they can tag spend suggested for their departments. When you change an owner to someone else, the previous owner loses the tagging access; their budget access stays until a system administrator removes it.
+- Heads of department can now [plan their department's budget](/projects/finance/budgets/plan-a-department-budget/).
+- The MD gets the **Company Spend viewer** access automatically.
+
+:::note[Good to know]
+- The Delivery Settings note still says *Owners and categories: Budgets › Setup.* That menu is switched off; the screens are the ones above, under **Accounting › Configuration › Budgets**.
+- A category's expense accounts decide where spend lands, on every department budget at once. If you move an account to another category, last year's actuals and this year's tracking follow the new category.
+- If an expense account is in two categories, **Start from last year** counts it in the first one only.
+:::

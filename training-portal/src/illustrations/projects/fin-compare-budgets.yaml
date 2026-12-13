@@ -1,0 +1,32 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:route:/tritel_project_delivery/budget_compare/<int:project_id>/<int:a_id>/<int:b_id>/xlsx
+type: screen
+title: Comparing two budget versions
+desc: The Compare Budgets screen for Data Centre Upgrade with the Compare and With version pickers, the quick picks and Swap, the Total budget, Against the original and What changed summary with the MD flag, the Categories, Cost items and Reason and approvals tabs, and Export, numbered 1 to 5.
+source: tritel_project_delivery/static/src/budget_compare/budget_compare.xml, models/budget_compare.py, views/budget_compare_views.xml, controllers/budget_compare.py
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, My Actions, {label: Delivery, active: true}, Reporting]
+  breadcrumb: [Data Centre Upgrade, "Compare Budgets · Data Centre Upgrade"]
+blocks:
+  - buttons: [{label: Export, n: 5}]
+  - fields:
+      - [{label: Compare, value: "v1 · Original · Approved on 2026-09-15", n: 1}, {label: With, value: "v2 · Revision · Waiting for approval"}]
+  - buttons: [{label: Latest vs the one before}, {label: Original vs latest}, {label: Approved vs draft revision}, {label: "⇄ Swap", n: 2}]
+  - tiles:
+      - {label: "Total budget  1,000,000 →", value: "1,120,000", n: 3}
+      - {label: "Against the original (v1)", value: "+12.0%"}
+      - {label: What changed, value: "3 items"}
+  - note: {text: "Budget is 12.0% above the original (v1): the MD approves this revision.", tone: warn}
+  - tabs: {items: [Categories, Cost items, Reason and approvals], active: Categories, n: 4}
+  - table:
+      columns: [Category, v1, v2, Change]
+      widths: [3, 1.2, 1.2, 1.2]
+      rows:
+        - [Equipment and hardware, "700,000", "790,000", {text: "+90,000", tone: bad}]
+        - [Travel and site expenses, "50,000", "80,000", {text: "+30,000", tone: bad}]
+        - [Project contingency, "50,000", "50,000", ""]
+        - [Installation services, "200,000", "200,000", ""]
+        - [{text: Whole budget, bold: true}, {text: "1,000,000", bold: true}, {text: "1,120,000", bold: true}, {text: "+120,000", bold: true}]
+  - text: "Amounts in KES before VAT."

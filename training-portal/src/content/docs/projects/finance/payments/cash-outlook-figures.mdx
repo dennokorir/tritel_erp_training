@@ -1,0 +1,65 @@
+---
+title: How the Cash Outlook is worked out
+description: How the Cash Outlook works out cash today, cash expected in from invoices and payment milestones, cash expected out for bills, orders and planned spend, month-end cash, coverage and each project's position, with worked examples.
+module: projects
+pageType: calculation
+roles: [delivery-finance, finance, head-delivery, md]
+tags: [cash, budgets]
+keywords: [cash forecast, cash flow, month-end cash, opening balance, withholding VAT, coverage, spend plan, planned spend, self-funding, funding ahead, position, stale orders, bank reconciliation]
+related: [projects/finance/payments/cash-outlook, projects/finance/payments/payment-milestone-figures, projects/how-to/delivery-pm/phase-the-spend, projects/finance/payments/payment-milestones]
+sidebar: { order: 15 }
+sources:
+  - tritel_project_delivery/models/cash_outlook.py
+  - tritel_project_delivery/controllers/cash_outlook.py
+  - tritel_project_delivery/static/src/cash_outlook/cash_outlook.xml
+  - tritel_project_delivery/models/payment_board.py
+  - tritel_project_delivery/models/delivery_settings.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+All Cash Outlook amounts are cash, VAT included, in company currency at today's rate. Months run from the first of this month; anything dated before this month, or with no date, counts in this month, and anything after the last month is left out.
+
+## Cash today
+
+- **Cash today** = the posted balance of the bank and cash journals' own accounts.
+- Payments and receipts registered but not yet matched to a bank statement line sit in separate accounts. They are shown beside cash today, not added to it.
+
+## Cash in
+
+- **Invoiced, due:** each open customer invoice's amount still due, by its due date. Credit notes reduce it. An invoice linked to a payment milestone belongs to that milestone's project; others are shared out by the cost accounts on their lines.
+- **Reached, to invoice** and **Planned milestones:** each payment milestone not yet fully invoiced, for what is left (amount − closed short − invoiced), by its expected cash date. Reached and partly invoiced milestones count as reached; planned ones as planned; work-late ones are marked *late*. Milestones of archived projects, and amounts of 0.50 or less, are left out.
+- **Withholding VAT:** for a customer who withholds VAT, the amount counts × (1 − withholding rate ÷ (1 + VAT rate)), because the withheld part never arrives as cash. The VAT rate is the one in Delivery Settings; the withholding rate is the company's, 2% unless set otherwise.
+
+<Illustration name="projects/fin-pay-calc-whvat" caption="An invoice of 1,160,000 to a customer who withholds VAT counts as 1,140,000." />
+
+## Cash out
+
+- **Bills due:** each open vendor bill's amount still due, by its due date. Refunds reduce it.
+- **Open orders:** each confirmed purchase order line not yet fully billed, for the part not billed, VAT included, by its expected date. Orders marked fully billed are left out. Lines expected more than a year ago are left out and listed apart; lines past their expected date count in this month and are marked *expected date passed*.
+- **Planned project spend:** for each open delivery project with an approved Delivery Budget, the spend plan for the months shown, with VAT added. If the plan for those months is more than what is left of the budget (budget less contingency, less spent and open orders), it is scaled down to fit.
+- **Planned department spend:** for each approved department budget of the years shown, the months' planned amounts, scaled to what is left of the year's budget after actual and committed spend. No VAT is added to department budgets.
+
+## Each month
+
+- **Net** = in − out.
+- **Cash at month end** = cash today + the nets of every month up to and including this one.
+- **Coverage** = in ÷ out × 100, when there is anything out.
+- **Lowest month-end cash** = the lowest **Cash at month end** in the period. The tile also lists the months where out exceeds in.
+
+<Illustration name="projects/fin-pay-calc-month-end" caption="Three months from 18,000,000 cash today: the lowest month-end cash is 9,500,000, in March." />
+
+## Each project
+
+- **Spent** = the project's spend so far, from budget tracking (before VAT, as there).
+- **Collected** = what is paid on its payment milestones.
+- **Position** = **Collected** − **Spent**. **Self-funding** when it is zero or more; **Funding ahead** when it is below zero, meaning Tritel is paying for the project before the client does.
+- A project with no payment milestones gets no status, only the **No payment schedule** flag. **Schedule not confirmed**, *N late* and **Dates moved (30 days)** (a milestone date changed in the last 30 days) are flagged too.
+- Every open delivery project has a row, even with nothing due in the period.
+
+## Edge cases
+
+- **Foreign currency.** Purchase order amounts are converted at today's rate.
+- **Shared cost accounts.** A document whose lines carry several cost accounts is shared out in proportion to its line amounts; the part without a project or department cost account goes to *Not linked*.
+- **Closed projects** have no planned spend; their open bills and orders still count.
+- **Export.** The Excel file has the same figures, with every document of the period on the **Documents** sheet rather than the largest 80 per month.

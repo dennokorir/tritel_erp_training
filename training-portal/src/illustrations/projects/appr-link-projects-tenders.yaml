@@ -1,4 +1,4 @@
-# docs-sync: verified_commit bba3de2bf860
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_link_projects_tenders, tritel_project_delivery:menu:menu_acc_pb_link_projects_tenders, tritel_project_delivery:field:project.project.tender_suggestion_id
 # docs-sync: shows tritel_project_delivery:field:project.project.tender_suggestion_note, tritel_project_delivery:field:project.project.tender_candidate_ids, tritel_project_delivery:selection:project.project.tender_suggestion_kind
 type: screen
@@ -19,6 +19,7 @@ blocks:
       rows:
         - {cells: [P26-021, LAN Upgrade, {text: Certain, badge: true, tone: good}, LAN Upgrade, "Tender number TND-2026-003 is in the project or its cost account", ""], highlight: true}
         - [P26-033, CCTV Support, {text: Possible, badge: true, tone: warn}, CCTV Works, Won tender for the same customer, Wi-Fi Rollout]
+        - [P26-036, Office Fit-out, {text: Possible, badge: true, tone: warn}, Office Fit-out Works, "Similar title; other customer: Customer B", ""]
         - [{text: P26-040, tone: muted}, {text: Staff Training, tone: muted}, "", "", "", ""]
   - text: "At the end of every row:"
   - buttons: [{label: Link…, n: 3}, {label: No Tender, n: 7}]
@@ -30,5 +31,6 @@ blocks:
         - note: {text: "Link only records the tender on the project for reference. It stays out of delivery tracking: no stages, budget or reminders, and it doesn't count in the delivery KPIs. You can make it a delivery project later with Link to Won Tender.", tone: accent}
         - fields:
             - [{label: Won tender, value: LAN Upgrade, n: 4}, {label: Existing project, value: "P26-021 · LAN Upgrade"}]
-            - [{label: Client, value: Customer A}, {label: Award Date, value: 02/03/2026}]
+            - [{label: Client, value: Customer A}, {label: All customers, value: "☐"}]
+            - [{label: Award Date, value: 02/03/2026}]
         - buttons: [{label: Link Tender, primary: true, n: 6}, {label: Cancel}]

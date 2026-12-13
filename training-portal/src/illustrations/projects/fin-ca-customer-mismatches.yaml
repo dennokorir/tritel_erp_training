@@ -1,0 +1,21 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:model:delivery.customer.mismatch, tritel_project_delivery:selection:delivery.customer.mismatch.kind
+# docs-sync: shows tritel_project_delivery:menu:menu_acc_pb_customer_mismatches, tritel_project_delivery:menu:menu_delivery_customer_mismatches
+type: screen
+title: Customer Mismatches
+desc: The Customer Mismatches list in Accounting › Budgets › Cost accounts with its filters, a project whose cost account has no customer, the Use project's customer button, and the Project and Account buttons, numbered 1 to 4.
+source: tritel_project_delivery/views/customer_mismatch_views.xml (view_customer_mismatch_tree, view_customer_mismatch_search), models/customer_links.py
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, Accounting, {label: Budgets, active: true, n: 1}, Reporting, Configuration]
+  breadcrumb: [Customer Mismatches]
+blocks:
+  - search: {facets: [Account has no customer], placeholder: "Search…", filters: [Different customer, Shared accounts], n: 2}
+  - table:
+      columns: [Code, Project, "Project's customer", Cost account, "Cost account's customer", Mismatch, Projects on this account, ""]
+      widths: [0.9, 1.8, 1.3, 1.8, 1.4, 1.6, 0.9, 3]
+      rows:
+        - {cells: [P26-049, Data Centre Upgrade, Customer A, "[P26-049] Data Centre Upgrade", "", {text: Account has no customer, badge: true, tone: warn}, "1", "Use project's customer · Project · Account"], highlight: true, n: 3}
+        - [P26-051, Branch Wi-Fi Rollout, Customer B, "[P26-051] Branch Wi-Fi Rollout", Customer A, {text: Different customer, badge: true, tone: bad}, "2", "Project · Account"]
+  - note: {text: "1 cost account(s) now carry the project's customer.", tone: good, n: 4}

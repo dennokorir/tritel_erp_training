@@ -1,0 +1,86 @@
+---
+title: Schedule the AR snapshot email
+description: Set how often the AR Collections snapshot email goes out and who gets it (each account manager their own customers, finance the whole book, or both), and send a test.
+module: tenders
+pageType: how-to
+roles: [finance, head-commercial, tender-admin]
+tags: [collections, finance, emails]
+keywords: [AR snapshot, receivables email, ageing report email, weekly AR report, debtors report, scheduled email, send test, finance email, recipients, snapshot settings]
+where: [Accounting, Customers, AR Snapshot Settings]
+before:
+  - You are the <strong>Head of Commercial</strong>, a Tender administrator or an accounting administrator. Nobody else sees the menu.
+  - Each account manager's employee record has a <strong>Work Email</strong>; account managers without one get no email.
+related: [tenders/collections/ar-collections, tenders/collections/chase-overdue-invoices, tenders/collections/ageing-and-collection-figures]
+sidebar: { order: 4 }
+sources:
+  - tritel_tender_tracker/models/ar_snapshot_config.py
+  - tritel_tender_tracker/models/ar_collections.py
+  - tritel_tender_tracker/views/ar_snapshot_config_views.xml
+  - tritel_tender_tracker/views/ar_collections_menus.xml
+  - tritel_tender_tracker/data/ar_collections_cron.xml
+  - tritel_tender_tracker/data/ar_snapshot_mail_template.xml
+  - tritel_tender_tracker/security/ir.model.access.csv
+  - tritel_tender_tracker/static/src/ar_collections/dashboard/tritel_ar_dashboard.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+The **AR Collections Snapshot** email sends the ageing table from [AR Collections](/tenders/collections/ar-collections/) by email on a schedule: each account manager gets their own customers, and finance gets one table for every account manager. There is one set of settings for the company.
+
+<Illustration name="tenders/ar-snapshot-settings" caption="AR Snapshot Settings, with the Send Test Now confirmation. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Accounting › Customers › AR Snapshot Settings**. (On the AR Collections screen you can also open **Snapshot Reports** at the bottom and click **AR Snapshot Settings**.) The settings open straight away; there is only one.
+2. Make sure **Active** is on. Turn it off to stop the email.
+3. Under **Schedule**, choose the **Frequency** (**Daily**, **Weekly**, **Fortnightly** or **Monthly**) and, except for **Daily**, the **Day** (**Monday** to **Friday**). See the table below for when each one sends.
+4. Under **Recipients**, choose who gets it:
+   - **Each AM (own portfolio only)**: every account manager with money owed gets their own customers.
+   - **All AMs + Finance CC**: the same, plus one email for every account manager to finance.
+   - **Finance only (all AMs)**: only the finance email.
+5. For the two choices that include finance, type the **Finance Email(s)**, separated by commas. It is required for those choices and hidden for **Each AM (own portfolio only)**.
+6. Click **Send Test Now** and confirm *This will send a test snapshot email to all configured recipients (subject prefixed with [TEST]). Proceed?* A notice reads *Test snapshot sent to:* followed by the addresses.
+7. **Last Sent**, under **Status**, shows when the scheduled email last went out.
+
+### When it is sent
+
+The email goes out with a daily morning run. On each run it checks whether today is due:
+
+| Frequency | Sent |
+|---|---|
+| **Daily** | Every day, weekends included. |
+| **Weekly** | Every week on the chosen **Day**. |
+| **Fortnightly** | On the chosen **Day**, once at least 14 days have passed since **Last Sent**. The first time, on the next chosen **Day**. |
+| **Monthly** | On the first chosen **Day** at least 28 days after **Last Sent**. The first time, on the 1st of the month, whatever the day. |
+
+For example, monthly on **Monday** last sent on Monday 1 March 2027 next goes out on Monday 29 March 2027.
+
+## What happens next
+
+Each account manager with open invoices and a work email gets **AR Collections Snapshot — Account manager A**:
+
+> Hi **Account manager A**,
+> Here is your current AR portfolio snapshot. Amounts in KES.
+
+with one row per customer under **Customer**, **Current**, **1–30d**, **31–60d**, **61–90d** and **90+d** (a dash for nothing owed) and a **Total** row.
+
+Finance gets **AR Collections Snapshot — All Account Managers**: *Consolidated AR portfolio snapshot across all account managers. Amounts in KES.*, with one row per account manager (**Unassigned** last) under **Account Manager**, **Customers**, **Current**, **1–30d**, **31–60d**, **61–90d**, **90+d** and **Total**.
+
+Both end with *This is an automated snapshot from Tritel ERP AR Collections. Log in to view the live dashboard.* Test emails have the same content, with **[TEST]** in front of the subject.
+
+<Illustration name="tenders/ar-snapshot-email" caption="The snapshot email to Account manager A." />
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *No recipients configured — add AMs or a finance email.* | No account manager with money owed has a work email, and no finance email applies to the **Recipients** you chose. | Add the account managers' work emails on their employee records, or choose a finance option and type the **Finance Email(s)**. |
+| *Snapshot email template not found. Check that the module was fully upgraded.* | The email template is missing. | Ask your system administrator. |
+| An account manager gets no email | They have no money owed, no work email on their employee record, or the customers have no **Account Manager**. | Check the employee record and the customers' **Account Manager**. |
+
+:::note[Good to know]
+- The email goes with the daily morning run whatever **Send Hour (EAT, 0–23)** says; the hour doesn't change when it is sent.
+- **Send Test Now** sends even when **Active** is off, and doesn't change **Last Sent**.
+- **Last Sent** moves on whenever a due day is reached, even if nobody could be sent the email that day.
+- Account managers always get only their own customers, whoever they are. The finance email holds every account manager, so send it only to people who should see the whole book.
+:::

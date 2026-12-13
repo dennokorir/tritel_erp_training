@@ -1,0 +1,53 @@
+---
+title: A delivery budget counts per category as a whole
+description: Why orders and bills are compared with a Delivery Budget's whole cost category, all months together, whatever their date, while department budgets are compared by year; with worked examples and what it means for Budget planned at 0 and Over budget.
+module: projects
+pageType: calculation
+roles: [delivery-finance, finance, delivery-pm, head-delivery]
+tags: [budget tracking, purchase orders, budgets]
+keywords: [budget per category, whole budget, all months, monthly budget lines, budget planned at 0, over budget, phasing, order date, accounting budget, budget check, month by month]
+related: [projects/how-to/approvers/check-an-order-against-the-budget, projects/finance/budgets/check-a-bill-against-the-budget, projects/calculations/purchase-commitments, projects/calculations/budget-lines-and-phasing, projects/finance/budgets/department-tracking-figures]
+sidebar: { order: 31 }
+sources:
+  - tritel_project_delivery/models/purchase_budget.py
+  - tritel_project_delivery/models/bill_budget.py
+  - tritel_project_delivery/models/phasing.py
+  - tritel_project_delivery/models/tracking_refresh.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+An approved Delivery Budget creates an accounting budget with one line per budgetary position **for each month** of the spend plan, so finance can see when the money was planned to go out. But orders and bills are not checked month by month: they are compared with the **whole cost category**, every month of the same cost account and budgetary position added together, whatever the document's date.
+
+## The rule
+
+For a line of an order or bill on a delivery project's cost account:
+
+- **Planned** = the category's planned amount over all its months;
+- **Actual** = everything posted on the category, in any month;
+- **Committed** = confirmed orders on the category not yet billed, whatever their date;
+- **Left after** = Planned − Actual − Committed (other orders) − this document.
+
+**Budget planned at 0** shows only when the whole category plans nothing. **Over budget** shows only when the whole category would be over.
+
+Accounting budgets that were **not** made from a Delivery Budget, such as [department budgets](/projects/finance/budgets/department-budgets/), still match by date: a document counts against the line whose dates hold its date (for a department budget, the year).
+
+<Illustration name="projects/fin-calc-delivery-whole" caption="An order dated in a month with no planned spend is still Within budget, because the category as a whole has 40,000 left." />
+
+## A second example: over as a whole
+
+Same category, planned 500,000 over October and November. Bills already posted: 380,000. Other confirmed orders not billed: 150,000. A new order of 20,000:
+
+Left after = 500,000 − 380,000 − 150,000 − 20,000 = **−50,000**, so the order shows **Over budget**, in whatever month it is dated. A revision that adds to the category is the way to make room. See [Request a revision](/projects/how-to/delivery-pm/request-a-revision/).
+
+## Where you see it
+
+- On the order's and the bill's **Budget impact** tab, a delivery budget's row says *whole budget, all months* under the budget's name.
+- On the accounting budget's **Budget Lines** tab, **Committed**, **Draft**, **Available** and **Used (%)** are the category's totals, so every month of a category shows the same figures. **Planned Amount** and **Practical Amount** stay by month. See [How orders count against an accounting budget](/projects/calculations/purchase-commitments/).
+- Budget tracking on the project (and the over-plan warning on orders) has always worked by budget line over the whole project, so it and the order's **Budget status** now measure the same thing. They can still differ a little: tracking converts foreign-currency orders at today's rate, the **Budget status** at the order date.
+
+## Edge cases
+
+- **Dates outside the budget.** An order or bill dated before the project started or after the budget's end still counts against the category.
+- **Two versions.** Only running accounting budgets count. When a revision is approved, the earlier version's accounting budget is cancelled and the new one takes over.
+- **Recounting.** Project tracking is recounted as soon as a bill is posted, reset or cancelled, or an order is confirmed, cancelled or changed; the stored **Budget status** of open orders and draft bills is also refreshed every night.

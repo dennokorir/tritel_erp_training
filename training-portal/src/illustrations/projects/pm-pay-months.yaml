@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_projects, tritel_project_delivery:menu:menu_delivery_root
 # docs-sync: shows tritel_project_delivery:model:project.delivery.baseline.line, tritel_project_delivery:selection:project.project.delivery_baseline_state, tritel_project_delivery:view_ext:project.edit_project:button:draft-budget
 type: screen
@@ -13,8 +13,8 @@ frame:
 blocks:
   - title: {text: P26-049 · Data Centre Upgrade, sub: "Budget v1 · Original"}
   - fields:
-      - [{label: Completion date, value: 30/06/2026}, {label: Budget total, value: "KES 840,000"}]
-  - tabs: {items: [Costs, Summary by category, Milestones, Approvals], active: Costs}
+      - [{label: Runs to, value: 30/06/2026}, {label: Budget total, value: "KES 840,000"}]
+  - tabs: {items: [Costs, Summary by category, Approvals], active: Costs}
   - table:
       columns: [What, Type, Unit cost, Pay from, Pay until, Total (before VAT)]
       widths: [3, 2.6, 1.6, 1.4, 1.4, 1.8]

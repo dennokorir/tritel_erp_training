@@ -3,13 +3,13 @@ title: Work through Projects My Actions
 description: Use the Projects My Actions screen to see everything on projects that is waiting on you or that you are waiting on, act on it with one click, and remind others.
 module: projects
 pageType: how-to
-roles: [delivery-pm, head-delivery, delivery-finance, md]
+roles: [delivery-pm, head-delivery, delivery-finance, md, finance, head-department, purchasing]
 tags: [my actions, approvals]
-keywords: [my actions, baseline, to do, to-do list, inbox, pending approvals, tasks, reminders, chase, overdue, workload, dashboard]
+keywords: [my actions, baseline, to do, to-do list, inbox, pending approvals, tasks, reminders, chase, overdue, workload, dashboard, Approve dates, schedule changes, payment milestones, department budgets]
 where: [Project, My Actions]
 before:
   - You can use the Project app. Every project user has <strong>My Actions</strong>; what is on it depends on your role.
-related: [projects/index, projects/how-to/delivery-pm/send-for-approval, projects/how-to/delivery-pm/fix-a-returned-baseline, projects/how-to/delivery-pm/record-a-handover, projects/how-to/approvers/approve-dates, projects/how-to/approvers/approve-budget, projects/how-to/approvers/approve-a-large-revision, projects/how-to/approvers/remind-overdue-baselines]
+related: [projects/index, projects/how-to/delivery-pm/send-for-approval, projects/how-to/delivery-pm/fix-a-returned-baseline, projects/how-to/delivery-pm/record-a-handover, projects/how-to/approvers/approve-a-schedule-change, projects/how-to/delivery-pm/request-a-schedule-change, projects/finance/payments/mark-a-payment-milestone-reached, projects/finance/payments/invoice-a-payment-milestone, projects/finance/budgets/approve-a-department-budget, projects/how-to/approvers/approve-budget, projects/how-to/approvers/approve-a-large-revision, projects/how-to/approvers/remind-overdue-baselines]
 sidebar: { order: 13 }
 sources:
   - tritel_project_delivery/static/src/my_actions/project_my_actions.xml
@@ -29,7 +29,13 @@ sources:
   - tritel_project_delivery/views/menus.xml
   - tritel_project_delivery/views/project_views.xml
   - tritel_project_delivery/wizards/tag_orders_wizard.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/schedule_change.py
+  - tritel_project_delivery/models/department_budget.py
+  - tritel_project_delivery/models/cost_account_gaps.py
+  - tritel_project_delivery/models/payment_actions.py
+  - tritel_project_delivery/models/payment_to_invoice.py
+  - tritel_project_delivery/models/milestone_links_review.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -40,12 +46,12 @@ import Illustration from '../../../../../components/Illustration.astro';
 ## Steps
 
 1. Open **Project › My Actions**. The tiles at the top count your items: **To do**, **Overdue** and **Waiting on others**.
-2. Links at the top give a count and a button for a whole list, for example **Projects not linked to a won tender** with **Projects to link**, or **Tender order lines not tagged to their project** with **Tag orders**.
+2. Links at the top give a count and a button for a whole list, for example **Projects not linked to a won tender** with **Projects to link**, **Tender order lines not tagged to their project** with **Tag orders**, **Invoices to link to payment milestones** with **Link Invoices**, or **Bills without a cost account** with **Open the list**.
 3. Work down the groups. Each item shows the project, the details and how long it has waited (red when it is past its deadline). Click the item, or **Open**, to open the record.
 4. Use the buttons on the item to act straight away.
    - Buttons that need a note, such as **Return** and **Reject**, open a box under the item. Type what needs to change, or why, then click the button in the box. **Cancel** closes it.
    - Buttons such as **Record handover**, **Close project** or **Open tracking** open the form. When you close it, the list reloads.
-   - After a one-click action, a green message confirms it, for example *Approve dates: P26-049 · Data Centre Upgrade*, and the list reloads.
+   - After a one-click action, a green message confirms it, for example *Approve: P26-049 · Data Centre Upgrade*, and the list reloads.
 5. Under **Waiting on others**, click **Remind** to send a message to whoever the item is waiting on. You can remind once a day per item.
 
 You can also see your project items on the portal at **/my/actions**, in a **Projects** section under the tenders. The **Projects · N to do** link jumps to it. Approving, confirming and closing open in the backend.
@@ -60,24 +66,38 @@ You can also see your project items on the portal at **/my/actions**, in a **Pro
 | **Handovers to record** | Project managers, once the approved completion date has passed | **Record handover**, **Log client delay** |
 | **Handovers sent back to you** | Project managers | (open it) |
 | **Client delays to submit** | Project managers, for drafts | (open it) |
-| **Budgets to approve: dates** | Head of Delivery | **Approve dates**, **Return** |
+| **Schedule changes sent back to you** | Project managers (projects they manage, or changes they started) | (open it) |
+| **Schedule changes in progress** | Project managers | **Withdraw** |
+| **Payment milestones due soon** | Project managers, for payment milestones on their projects due within the **"Due soon" within (days)** (14) | **Mark reached** |
+| **Budgets to approve: Head of Delivery** | Head of Delivery | **Approve**, **Return** |
 | **Budgets to approve: budget** | Delivery Finance | **Approve budget**, **Return** |
-| **Revisions to approve (MD)** | The MD named in Delivery Settings | **Approve**, **Return** |
+| **Revisions to approve (MD)** | The MD named in Delivery Settings (*This revision moves the budget past the limit in Delivery Settings.*) | **Approve**, **Return** |
+| **Schedule changes to approve** | Head of Delivery | **Approve**, **Return** |
+| **Schedule changes to approve (MD)** | The MD named in Delivery Settings | **Approve**, **Return** |
+| **Department budgets to approve** | Delivery Finance (waiting for finance) and the MD (after finance); each item shows the amount and *Finance* or *MD* | (open it) |
+| **Department budgets sent back to you** | Heads of department, for returned drafts, with the approver's note | (open it) |
+| **Payment milestones to invoice** | Delivery Finance and accounting managers (reached and partly invoiced); other invoicing users (partly invoiced only) | **Create invoice**, or **Open draft invoice** when a draft exists |
+| **Contract sums changed on confirmed schedules** | Delivery Finance and accounting managers | (open it) |
+| **Close short to confirm** | Delivery Finance and accounting managers | (open it: confirm or return on the milestone) |
+| **Payment milestone invoices overdue** | The **Collections team** in Delivery Settings; Delivery Finance when it is empty | (open it) |
 | **Handovers to confirm** | Head of Delivery | **Confirm**, **Return** |
 | **Client delays to approve** | Head of Delivery | **Approve**, **Reject** |
 | **Budgets overdue on your team** | Head of Delivery | **Remind** |
 | **Projects over their approved budget** | Project managers (own projects), Head of Delivery (all) | **Open tracking**, **Request revision** |
 | **Projects to close** | Delivery Finance | **Close project** |
 | **Costs after close** | Delivery Finance | **Mark reviewed**, **Open**, **Reopen** |
-| **Overdue milestones** | Whoever manages the project | **Mark reached** |
+| **Overdue milestones** | Whoever manages the project; milestones closed short are left out | **Mark reached** |
 | **My overdue tasks**, **Tasks due this week** | Everyone with tasks | (open it) |
 | **Waiting on others** | Whoever submitted or manages the item | **Remind** |
 
 ## What happens next
 
-- Each button does the same as the button on the record, with the same checks. For example **Approve dates** gives the Head of Delivery's approval, and **Return** sends the Delivery Budget back to the project manager with your note as the **Note for the project manager**.
+- Each button does the same as the button on the record, with the same checks. For example **Approve** under **Budgets to approve: Head of Delivery** gives the Head of Delivery's approval, and **Return** sends the Delivery Budget back to the project manager with your note as the **Note for the project manager**.
 - A reminder posts *Reminder from My Actions: Data Centre Upgrade, approval of P26-049 · Data Centre Upgrade · budget v1.* on the record and notifies the people it is waiting on.
-- **Mark reached** marks the milestone reached and notes it on the project.
+- **Mark reached** marks the milestone reached and notes it on the project. On a payment milestone, finance then gets an *Invoice:* to-do. See [Mark a payment milestone reached](/projects/finance/payments/mark-a-payment-milestone-reached/).
+- Schedule changes you submitted, or on projects you manage, also show under **Waiting on others** until they are decided. See [Request a schedule change](/projects/how-to/delivery-pm/request-a-schedule-change/) and [Approve a schedule change](/projects/how-to/approvers/approve-a-schedule-change/).
+- Payment milestones to invoice open [Invoice a reached payment milestone](/projects/finance/payments/invoice-a-payment-milestone/); close-shorts to confirm, [Confirm, return or reopen a close-short](/projects/finance/payments/confirm-a-close-short/); changed contract sums, [Confirm or reopen a payment schedule](/projects/finance/payments/confirm-a-payment-schedule/); the invoices link, [Link invoices to payment milestones](/projects/finance/payments/link-invoices-to-milestones/).
+- Department budgets open on the budget: approve it or return it to the owner with a note (*Open the budget to approve it, or return it to the owner with a note.*), or change it and submit it again (*Change the budget and submit it again.*). See [Approve a department budget](/projects/finance/budgets/approve-a-department-budget/).
 
 ## Common mistakes
 
@@ -98,5 +118,7 @@ You can also see your project items on the portal at **/my/actions**, in a **Pro
 - **Overdue milestones** and the task groups cover every project you manage or work on, not only delivery projects.
 - The MD needs access to the Project app to open **My Actions**. Without it, the MD works from the to-do *Approve delivery budget revision (MD)*.
 - Items show projects by their code and name, for example **P26-049 · Data Centre Upgrade**.
+- Purchase managers see a link **Open orders without a cost account** (*Their spend counts against no budget until each line has a cost account.*), and Delivery Finance and accounting managers **Bills without a cost account** (*Posted vendor bills with expense lines on no project or department.*). These are counts with **Open the list**, not to-dos. See [Find and tag orders and bills without a cost account](/projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account/).
+- Gap Closure has no group here; gap owners get a summary message every Monday instead. See [Own a gap](/projects/finance/gap-closure/own-a-gap/).
 - For lists rather than one item at a time: project managers can open **Project › Delivery › Projects › My Submissions** (what you submitted that is still waiting), and Delivery Finance and the Head of Delivery **Project › Delivery › To approve › Waiting for Me**.
 :::

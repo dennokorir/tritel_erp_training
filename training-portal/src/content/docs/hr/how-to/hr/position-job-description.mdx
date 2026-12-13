@@ -1,0 +1,68 @@
+---
+title: Write and approve a position job description
+description: Write a position's job description under the standard headings, approve it, make a personal copy for everyone in the position, and start a new version when it changes.
+module: hr
+pageType: how-to
+roles: [hr]
+tags: [job descriptions]
+keywords: [JD, job description, write job description, role profile, position description, new version, approve JD, headings, job position, duties]
+where: [Employees, Job Descriptions, Position Job Descriptions]
+before:
+  - You are an HR officer (<strong>Employees › Officer</strong>).
+  - The position exists in <strong>Employees › Configuration › Recruitment › Job Positions</strong>.
+related: [hr/concepts/job-descriptions, hr/how-to/hr/preview-a-position, hr/how-to/hr/approve-a-job-description, hr/how-to/hr/reissue-a-job-description, hr/workflows/job-description]
+sidebar: { order: 10 }
+sources:
+  - tritel_hr/models/jd.py
+  - tritel_hr/models/jd_hr.py
+  - tritel_hr/models/jd_heading.py
+  - tritel_hr/data/jd_headings.xml
+  - tritel_hr/views/jd_position_views.xml
+  - tritel_hr/views/jd_position_preview_views.xml
+  - tritel_hr/views/jd_hr_views.xml
+  - tritel_hr/views/jd_heading_views.xml
+  - tritel_hr/views/jd_menus.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Each position has one job description, kept in versions. You write it once under the standard headings, approve it, and then give everyone in the position their own copy. When the role changes, you write a new version.
+
+<Illustration name="hr/position-jd-form" caption="A position job description in draft. The numbers match the steps below." />
+
+## Steps
+
+1. Open the position's job description. Either:
+   - open the position (**Employees › Configuration › Recruitment › Job Positions**) and click its **Job description** button. The button shows where it stands, for example *v1 approved · v2 draft* or *None yet*. It opens the draft if there is one, otherwise the approved version; if there is neither, it creates a draft version 1; or
+   - go to **Employees › Job Descriptions › Position Job Descriptions** and click **New**, then choose the **Position**.
+2. Write each section. Click a heading's card: the window shows the heading, its guidance in grey, and the text. Write the text (use bullets for lists) and save. **Working relationships** is marked **from the structure**: the system fills it from the Structure Editor (who the position reports to, its department and the positions reporting to it). You can add who the role works with.
+3. Optional: click **Preview PDF** to see what each person's copy will look like. See [Preview a position's job description for a person](/hr/how-to/hr/preview-a-position/).
+4. Click **Approve**. The status moves to **Approved** and the sections can no longer be edited. If the position had an earlier approved version, that one becomes **Superseded**.
+5. Click **Create for everyone in this position**. Everyone who holds the position and has no copy of this version gets a personal job description, in **Draft**, and the list of new copies opens. Send each one to the manager: see [Approve or return a personal job description](/hr/how-to/hr/approve-a-job-description/).
+6. When the role changes later, open the approved version and click **New version**. A draft of the next version opens, with the same text to edit. Repeat steps 2 to 4. A position has one draft at a time: if a draft already exists, **New version** opens it.
+
+## What happens next
+
+- **Approve** writes *Version 2 approved.* in the messages, with who approved it and when (**Approved By**, **Approved On**).
+- The **Personal copies** button counts the copies made from this version (cancelled copies are not counted).
+- After a new version is approved, everyone's earlier copies are flagged out of date. Re-issue them: see [Re-issue an out-of-date job description](/hr/how-to/hr/reissue-a-job-description/).
+- The list (**Position Job Descriptions**) opens on **Current** (superseded versions hidden) and shows each version's **Version**, **State**, **Approved On**, **People in it** and **Copies**. Filters: **Draft**, **Approved**; group by **Department**.
+
+## Headings
+
+The headings come from **Employees › Configuration › Headings** (the **Job Description Headings** list): **Name**, **Guidance**, **From the structure** and **Active**, in the order you drag them to. A heading you add appears on position job descriptions created afterwards, and on the next **New version** of existing ones. Switching a heading off (**Active**) stops it being added to new ones; job descriptions that already have it keep it.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Only a draft can be approved.* | The version is already **Approved** or **Superseded**. | Click **New version** to make changes. |
+| *Approve the position job description first.* | You clicked **Create for everyone in this position** on a draft. | Click **Approve** first. |
+| *Everyone in Head of Sales already has a copy of version 2.* | Every holder already has a copy of this version. | Nothing to do. To make a fresh copy for one person, re-issue theirs. |
+| *Only HR can do this.* | You are not an HR officer. | Ask HR. |
+
+:::note[Good to know]
+When the system was first set up, positions in use that already had Odoo's own job description text got a draft version 1 with that text under **Key responsibilities** (*Draft created from the position's existing Job Description text.*). Sort the text into the right headings before approving it.
+
+After a new version, use **Re-issue** for people who already have a copy, rather than **Create for everyone in this position**: re-issuing carries over their manager's amendments and replaces the old copy. **Create for everyone** makes a fresh copy for every holder and leaves their old copies in the list, marked out of date.
+:::

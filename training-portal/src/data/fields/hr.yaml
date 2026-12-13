@@ -1,0 +1,167 @@
+# Field reference for HR (tritel_hr), grouped by screen. Labels are exactly as on screen (a view's string wins over
+# the field's; fields without their own label show Odoo's automatic one, e.g. "Approved By", "Sent On").
+# Source: tritel_hr views (hr_job_views.xml, hr_employee_views.xml, jd_hr_views.xml, jd_position_views.xml,
+# jd_person_views.xml, jd_sign_preview_views.xml, contract_sign_views.xml, contract_sign_preview_views.xml,
+# contract_text_views.xml, employee_document_register_views.xml, employee_documents_views.xml, jd_settings_views.xml,
+# employee_documents_portal.xml) and models (hr_job.py, hr_employee.py, jd.py, jd_hr.py, jd_sign.py,
+# jd_sign_preview.py, contract_sign.py, contract_sign_preview.py, contract_text.py, employee_document_register.py,
+# employee_document_events.py, employee_folders.py, employee_documents.py).
+screens:
+  - name: Position form
+    where: Employees › Configuration › Recruitment › Job Positions › a position
+    fields:
+      - {label: Reports to, meaning: "The position this position reports to. Its holder is the manager of the people in this position. It can't be a position in its own team or in another company.", where: After Department}
+      - {label: Heads its department, meaning: "This position heads its department; its holder becomes the department's manager. One per department.", where: After Department}
+      - {label: Held by, meaning: "Who holds the position now.", where: After Department}
+      - {label: Structure Editor, meaning: "Smart button (HR administrators): opens the Structure Editor on this position.", where: Smart buttons}
+      - {label: Job description, meaning: "Smart button (HR officers): the position's job description versions, for example v2 approved · v3 draft, or None yet. Opens the draft, else the approved version.", where: Smart buttons}
+
+  - name: Employee form (HR additions)
+    where: Employees › Employees › Employees › a person
+    fields:
+      - {label: Reporting line kept as an exception, meaning: "HR administrators: HR kept this person's manager although the structure proposes another. Set from the Organisation Clean-up.", where: After Coach}
+      - {label: Why the exception, meaning: "The reason the reporting line was kept as an exception. Shown when the box is ticked.", where: After Coach}
+      - {label: Structure Editor, meaning: "Smart button (HR administrators): opens the Structure Editor on this person.", where: Smart buttons}
+      - {label: Job description, meaning: "Smart button (HR officers): the status and version of the person's current job description, for example Signed 1.1. Opens their copy, or the position's job description if they have none.", where: Smart buttons}
+      - {label: Documents, meaning: "Smart button: how many documents are linked to the employee. Opens Documents on their own folder only.", where: Smart buttons}
+      - {label: No employee folder, meaning: "HR officers: a service account, not a person. No folder in Documents, and left out of the Employee Documents register.", where: "HR Settings tab, Status, after Employee Type"}
+
+  - name: Position job description
+    where: Employees › Job Descriptions › Position Job Descriptions
+    fields:
+      - {label: Position, meaning: "The position this job description is for. Fixed once approved.", where: Top left}
+      - {label: Department, meaning: "The position's department.", where: Top left}
+      - {label: Version, meaning: "The version number. New version starts the next one as a draft.", where: Top right}
+      - {label: Approved By, meaning: "Who approved this version.", where: Top right}
+      - {label: Approved On, meaning: "When this version was approved.", where: Top right}
+      - {label: People in the position, meaning: "How many people hold the position.", where: Top right}
+      - {label: Personal copies, meaning: "Smart button: the personal copies made from this version.", where: Smart buttons}
+      - {label: "Draft, Approved, Superseded", meaning: "The status: only a draft can be edited; approving a new version supersedes the older one.", where: Status bar}
+
+  - name: Personal job description
+    where: Employees › Job Descriptions › Personal Job Descriptions
+    fields:
+      - {label: Department, meaning: "The person's department when the copy was made.", where: Top left}
+      - {label: Reports to, meaning: "Their manager when the copy was made. Fixed on the copy.", where: Top left}
+      - {label: Dotted line to, meaning: "Their dotted line (Coach) when the copy was made.", where: Top left}
+      - {label: Position job description, meaning: "The position text and version the copy started from.", where: Top right}
+      - {label: Effective Date, meaning: "The date the job description takes effect. HR can change it.", where: Top right}
+      - {label: HR responsible, meaning: "The HR officer who gets the approval To-Do, and who signs for HR when no HR signer is set.", where: Top right}
+      - {label: Approved By, meaning: "Who approved the copy.", where: Top right}
+      - {label: Approved On, meaning: "When it was approved.", where: Top right}
+      - {label: Returned by HR because, meaning: "Why HR returned the copy to the manager. HR must fill it in before Return to manager.", where: Above the tabs}
+      - {label: Why it was amended, meaning: "Why the copy differs from the position. Needed before Send to HR for approval when any section differs.", where: Above the tabs}
+      - {label: Signature request, meaning: "The Sign request the copy was sent in.", where: Signature group}
+      - {label: Signed, meaning: "How many signers have signed so far.", where: Signature group}
+      - {label: Waiting For, meaning: "Who must sign next, with their role.", where: Signature group}
+      - {label: Sent On, meaning: "When it was sent for signature.", where: Signature group}
+      - {label: Signed On, meaning: "When the last signer signed.", where: Signature group}
+      - {label: Signed document, meaning: "The signed PDF, once everyone has signed.", where: Signature group}
+      - {label: Re-issued from, meaning: "The out-of-date copy this one replaced.", where: Signature group}
+      - {label: Job description, meaning: "Tab: the sections under each heading.", where: Tabs}
+      - {label: Changes against the position, meaning: "Tab: each section marked amended or as the position, with the differences.", where: Tabs}
+      - {label: Out of date because, meaning: "List column: why the copy no longer matches the person.", where: List}
+
+  - name: Send for signature (job descriptions)
+    where: Personal job description › Send for signature
+    fields:
+      - {label: "Signers, in order", meaning: "The person, their manager (or the board signer for someone with no manager) and the HR signer.", where: Beside the PDF}
+      - {label: Signature boxes, meaning: "Where the boxes were placed from: adjusted, saved, the position's default, measured or standard.", where: Beside the PDF}
+      - {label: Subject, meaning: "The subject of the Sign email.", where: Beside the PDF}
+      - {label: "Remind every (days)", meaning: "Days between reminder emails to whoever must sign next. 3 to start with; 0 sends none.", where: Beside the PDF}
+      - {label: Message (optional), meaning: "A short note added to the signature email.", where: Beside the PDF}
+      - {label: "No changes, Unsaved changes, Saved", meaning: "Whether you have moved the signature boxes, and whether the positions are saved on this job description.", where: "Signature page: drag the boxes to adjust them"}
+      - {label: "I have checked the document, the boxes and the signers", meaning: "Tick before Send becomes available.", where: Foot}
+      - {label: "Person, Position, Signers, Problem, View PDF", meaning: "Columns when several job descriptions are sent at once: one row each, with what stops it being sent.", where: Several at once}
+
+  - name: Contract Signature tab
+    where: Employees › a contract › Signature tab (contract managers)
+    fields:
+      - {label: Signature, meaning: "Not sent, Awaiting signature, Signed or Signed on paper. Separate from the contract's own status.", where: Left}
+      - {label: Signs for the company, meaning: "Who signed (or is to sign) for the company, or for the Board.", where: Left}
+      - {label: Witness, meaning: "The optional witness on the request.", where: Left}
+      - {label: Sent for signature on, meaning: "When it was sent.", where: Right}
+      - {label: Signed on, meaning: "When it was signed, or the date given for a paper copy.", where: Right}
+      - {label: Signature request, meaning: "The Sign request.", where: Right}
+      - {label: Generated from, meaning: "The approved contract text version the contract was generated from.", where: Right}
+      - {label: Generated on, meaning: "When the contract was generated.", where: Right}
+      - {label: Generated document, meaning: "The generated contract PDF.", where: Right}
+      - {label: "Signed copy (File, Filed on, Download)", meaning: "The signed or uploaded copy, with a button to download it.", where: Below}
+      - {label: Last signature note, meaning: "Why the last request ended: refused (with the reason), cancelled or expired. Shown in a banner while the contract is Not sent.", where: Banner}
+      - {label: Waiting for, meaning: "Who must sign next. Shown in the Awaiting signature banner.", where: Banner}
+      - {label: Signed so far, meaning: "How many have signed. Shown in the Awaiting signature banner.", where: Banner}
+
+  - name: Send for Signature (contracts)
+    where: Employees › a contract › Send for Signature
+    fields:
+      - {label: Document, meaning: "Generate from the contract type text, or Attach a PDF.", where: Document}
+      - {label: Text used, meaning: "The approved contract text version that will be used.", where: Document}
+      - {label: Contract (PDF), meaning: "The contract file, when you attach one.", where: Document}
+      - {label: Initials on every page, meaning: "The employee and the company signatory also initial the foot of every page. On to start with.", where: Document}
+      - {label: 1. Employee, meaning: "Signs first.", where: "Who signs, in this order"}
+      - {label: Employee signs at, meaning: "The email Sign sends to: work email, else private email.", where: "Who signs, in this order"}
+      - {label: "2. For the company / 2. For the Board", meaning: "Signs second: the contract type's company signatory, or the board signer when the employee has no manager.", where: "Who signs, in this order"}
+      - {label: 3. Witness (optional), meaning: "Any contact with an email. Signs last.", where: "Who signs, in this order"}
+      - {label: "Remind every (days)", meaning: "Days between reminder emails. 3 to start with.", where: Middle}
+      - {label: "Expires after (days)", meaning: "The request expires after this many days. 14 to start with.", where: Middle}
+      - {label: Copy to the line manager, meaning: "Makes the employee's manager a follower of the request. Not for the Board case.", where: Middle}
+      - {label: Signature boxes, meaning: "Where the boxes were placed from, after Preview.", where: Preview}
+      - {label: Saved for this contract type, meaning: "Who saved this contract type's box positions, and when.", where: Preview}
+      - {label: "I have checked the document, the boxes and the signers", meaning: "Tick after Preview; Send stays greyed until then.", where: Foot}
+
+  - name: Contract type
+    where: Employees › Configuration › Recruitment › Employment Types (a list), the contract type opened from a contract, and Employees › Configuration › Contract Texts
+    fields:
+      - {label: Signs for the company, meaning: "The internal user who signs contracts of this type for the company.", where: After the name}
+      - {label: Signature box positions, meaning: "Saved by … on …, with Clear: the box positions saved from the Send for Signature window for this type.", where: After the name}
+      - {label: Text status, meaning: "No text, Draft (not approved) or Approved.", where: "Contract Texts list, status bar"}
+      - {label: Generating from, meaning: "The approved version new contracts are generated from.", where: Contract Texts}
+      - {label: Note for HR, meaning: "A short note shown with the text.", where: Contract Texts}
+      - {label: Fields you can insert, meaning: "The fill-in fields the text may use.", where: Contract Text tab}
+      - {label: "Version, Approved by, Approved On, Contracts", meaning: "Each approved version, who approved it, when, and how many contracts were generated from it.", where: Approved Versions tab}
+
+  - name: Employees settings
+    where: Employees › Configuration › Settings › Job Descriptions
+    fields:
+      - {label: HR signer, meaning: "Signs every job description for HR, after the person and their manager. Empty: each copy's HR responsible.", where: Job Descriptions}
+      - {label: Board signer, meaning: "A Board portal user who signs for the Board the job description and contract of anyone with no manager.", where: Job Descriptions}
+
+  - name: Employee Documents
+    where: Employees › Employees › Employee Documents
+    fields:
+      - {label: Employee, meaning: "The employee.", where: List}
+      - {label: Department, meaning: "Their department. The list is grouped by it to start with.", where: List}
+      - {label: Manager, meaning: "Their manager.", where: List}
+      - {label: Contract, meaning: "Signature status of their running contract: Signed, Signed on paper, Awaiting signature, Not sent, or No running contract.", where: List}
+      - {label: Job description, meaning: "Signed, Awaiting signature, Being prepared, Out of date, Missing or No position.", where: List}
+      - {label: "Payslips (12 months)", meaning: "Months of the last 12 with a payslip filed in Documents.", where: List}
+      - {label: Shared, meaning: "How many times their documents were included in a share link.", where: List}
+      - {label: Last activity, meaning: "Date of the last event on their documents.", where: List}
+      - {label: Last, meaning: "The last event and document, for example Filed · Payslip November.", where: List}
+      - {label: Documents, meaning: "How many documents are linked to them. The Documents button on the row opens their folder.", where: List}
+      - {label: "Missing only, Contract not signed, Job description not signed, Leavers", meaning: "Filters.", where: Search}
+
+  - name: Document Timeline
+    where: Employees › Employees › Document Timeline
+    fields:
+      - {label: When, meaning: "When it happened.", where: List}
+      - {label: Employee, meaning: "Whose document it is.", where: List}
+      - {label: Event, meaning: "Filed, Sent for signature, Signed, Shared, Downloaded by the employee or Viewed by the employee.", where: List}
+      - {label: Document, meaning: "The file's name, kept if the file is deleted.", where: List}
+      - {label: By, meaning: "Who did it.", where: List}
+      - {label: With, meaning: "Who a share link was made for.", where: List}
+      - {label: Note, meaning: "Extra detail, such as the share link's name or Linked to the employee.", where: List}
+      - {label: "Signature request, Share link", meaning: "The request or share link behind the event.", where: Form}
+
+  - name: Documents (HR additions)
+    where: Documents
+    fields:
+      - {label: Employee, meaning: "The employee the file belongs to: set from the record it is attached to, from its contact in the HR workspace, or by hand.", where: "Form, list, search and Group By"}
+      - {label: "Expand, Shrink", meaning: "Fill the whole window with the preview, or make it smaller again (Esc).", where: Preview header}
+
+  - name: My Documents
+    where: Portal › My Documents (/my/documents)
+    fields:
+      - {label: "Contracts, Job Descriptions, Payslips, Personal", meaning: "Tabs, each with the number of files. Leave & Medical files are not shown.", where: Top}
+      - {label: "‹ Newer, Older ›", meaning: "Move to the next newer or older file on the same tab.", where: Viewer}
+      - {label: Download, meaning: "Download the file. Logged for HR.", where: Viewer}

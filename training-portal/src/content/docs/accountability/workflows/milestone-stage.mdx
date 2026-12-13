@@ -20,12 +20,14 @@ sources:
   - tritel_accountability_framework/models/accountability_target.py
   - tritel_accountability_framework/security/ir_groups.xml
   - tritel_accountability_framework/views/menu.xml
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_accountability_framework/models/accountability_review_stages.py
+  - tritel_accountability_framework/views/accountability_milestone_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 A **milestone target** is split into **stages**, such as "Survey", "Install" and "Handover". The owner marks a stage done, and their manager confirms it. Only **confirmed** stages count towards the score, so a tick on its own never moves the score.
 
-This workflow applies to milestone targets scored as **Weighted milestones (partial credit)** or **Binary — done / not done**, while the target is live and the period is **Active**. Targets scored as **Supervisor assessment (0–100)** are scored by the manager instead.
+This workflow applies to milestone targets scored as **Weighted milestones (partial credit)** or **Binary — done / not done**, while the target is live and the period is **Active**. On weighted targets the manager also scores each stage out of 100 when confirming it. Targets scored as **Supervisor assessment (0–100)** are scored by the manager in a review instead.
 
 ```mermaid
 stateDiagram-v2
@@ -36,7 +38,7 @@ stateDiagram-v2
   [*] --> open: Stage added
   open --> awaiting: Mark Done then Save (employee)
   awaiting --> open: Withdraw (employee)
-  awaiting --> confirmed: Confirm (Line manager)
+  awaiting --> confirmed: Confirm, with a score if weighted (Line manager)
   awaiting --> open: Send Back then Save (Line manager)
   confirmed --> open: Reopen (Accountability administrator)
 ```
@@ -45,16 +47,17 @@ stateDiagram-v2
 |---|---|---|---|
 | **Open** | Not finished yet. If it was sent back, **Sent Back Because** shows the manager's reason. | **Awaiting Confirmation** with **Mark Done** | The target's owner |
 | **Awaiting Confirmation** | The owner says it is finished, on the **Completed On** date they gave. It doesn't count yet. | **Confirmed** with **Confirm**; **Open** with **Send Back** (manager) or **Withdraw** (owner) | Line manager (the owner's manager); the owner |
-| **Confirmed** | Accepted. The stage counts towards the score from now on, and it can no longer be edited. | **Open** with **Reopen** | Accountability administrator |
+| **Confirmed** | Accepted. The stage counts towards the score from now on, and it can no longer be edited. On weighted targets it earns **Weight (%)** × its **Score (out of 100)** ÷ 100 points. | **Open** with **Reopen** | Accountability administrator |
 
-Who confirms: the owner's manager. If the manager has no active user account, any accountability administrator can confirm. The owner can never confirm their own stage.
+Who confirms: the owner's manager. If the manager has no active user account, any accountability administrator can confirm. The owner can never confirm their own stage. The manager can confirm from the target, from **Team Targets**, or from the target's line in a review they are scoring (**Stages**).
 
 ## What the system does automatically
 
 - **Mark Done:** the date you enter can't be in the future (*The completed date can't be in the future.*). The confirmer gets one **Confirm Milestone Stage** to-do for the target while any stage is waiting. It closes when nothing is waiting any more.
-- **Confirm:** the score is recalculated straight away, and the owner gets a notice: *Your stage Install on Customer A rollout has been confirmed.*
+- **Confirm:** on a binary target the stage is confirmed in one click. On a weighted target the **Confirm and Score Stage** window asks for a **Score (out of 100)** from 1 to 100, and a reason below 100. The score is recalculated straight away, and the owner gets a notice: *Your stage Install on Customer A rollout has been confirmed and scored 80/100 (24 of 30 points): Two follow-up visits were needed.* (on a binary target the notice ends after "confirmed").
 - **Send Back:** a reason is required. The owner gets a notice with it, and the stage is **Open** again.
-- **Reopen:** asks *Undo this confirmation? The stage stops counting towards the score.* The score is recalculated.
+- **Reopen:** asks *Undo this confirmation? The stage stops counting towards the score.* The stage's score is cleared and the target's score is recalculated.
+- **Score changed in a review:** while a review is being scored, the manager can change a confirmed stage's score from the review line. The target logs *Stage 'Install' score changed from 100 to 80 by Employee B in Q3 2026 — Quarterly Review: Two follow-up visits were needed.* and the owner is told.
 - **Reminders** (daily, fixed, not a setting): the owner is reminded 7, 3 and 1 days before an open stage is due. Once a stage is overdue, the owner and their manager are told 1 day after the due date and then every 7 days (day 1, 8, 15 and so on).
 - **Timing** on each stage reads, for example, **Due in 3 day(s)**, **Overdue by 2 day(s)** or **Completed 4 day(s) late**. A stage counts as **Due Soon** within 7 days of its due date.
 

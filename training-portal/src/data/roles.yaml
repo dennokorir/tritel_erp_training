@@ -2,6 +2,7 @@
 # department groups the /roles/<department>/ learning paths. Approved 2026-11-16.
 - { id: everyone,           label: Everyone,              department: everyone }
 - { id: line-manager,       label: Line manager,          department: line-managers }
+- { id: head-department,    label: Head of department,    department: line-managers }
 - { id: account-manager,    label: Account Manager,       department: commercial }
 - { id: bid-liaison,        label: Bid Liaison,           department: commercial }
 - { id: head-commercial,    label: Head of Commercial,    department: commercial }
@@ -13,7 +14,11 @@
 - { id: head-delivery,      label: Head of Delivery,      department: delivery }
 - { id: delivery-finance,   label: Delivery Finance,      department: finance-and-accounts }
 - { id: finance,            label: Finance & Accounts,    department: finance-and-accounts }
+- { id: purchasing,         label: Purchasing,            department: finance-and-accounts }
+- { id: spend-tagger,       label: Spend tagger,          department: finance-and-accounts }
+- { id: gap-owner,          label: Gap owner,             department: finance-and-accounts }
 - { id: hr,                 label: HR,                    department: hr }
+- { id: hr-admin,           label: HR administrator,      department: hr }
 - { id: accountability-admin, label: Accountability administrator, department: hr }
 - { id: md,                 label: Managing Director,     department: md-and-board }
 - { id: board,              label: Board member,          department: md-and-board }

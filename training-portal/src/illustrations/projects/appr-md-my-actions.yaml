@@ -1,9 +1,9 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:client_action:action_project_my_actions, tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_root
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_settings, tritel_project_delivery:menu:menu_project_my_actions, tritel_project_delivery:model:delivery.settings
 type: screen
 title: A large revision on the MD's My Actions
-desc: The Projects My Actions screen with the To do, Overdue and Waiting on others tiles, and the Revisions to approve (MD) group showing a revision with its budget and date change against v1 and the Approve, Return and Open buttons, numbered 1 to 3.
+desc: The Projects My Actions screen with the To do, Overdue and Waiting on others tiles, and the Revisions to approve (MD) group showing a revision with its budget change against v1 and the Approve, Return and Open buttons, numbered 1 to 3.
 source: tritel_project_delivery/static/src/my_actions/project_my_actions.xml; models/my_actions.py (get_project_my_actions)
 frame:
   grid: true
@@ -14,10 +14,10 @@ blocks:
   - tiles: [{label: To do, value: "1", tone: warn}, {label: Overdue, value: "0"}, {label: Waiting on others, value: "0"}]
   - heading: "Revisions to approve (MD)  1"
     n: 2
-  - text: This revision moves the budget or the completion date past the limits in Delivery Settings.
+  - text: This revision moves the budget past the limit in Delivery Settings.
   - table:
       columns: [Item, Waiting, ""]
       widths: [6, 1.2, 3.4]
       rows:
-        - cells: ["P26-049 · Data Centre Upgrade — Employee A · Customer A · Revision v3 · completion 09/08/2026 · +14% budget, +40 days vs v1", "2 days", {text: "Approve · Return · Open", bold: true}]
+        - cells: ["P26-049 · Data Centre Upgrade — Employee A · Customer A · Revision v3 · completion 09/08/2026 · +14% budget vs v1", "2 days", {text: "Approve · Return · Open", bold: true}]
           n: 3

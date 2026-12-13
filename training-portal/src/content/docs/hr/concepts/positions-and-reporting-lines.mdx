@@ -1,0 +1,76 @@
+---
+title: Positions, reporting lines and dotted lines
+description: How Tritel's structure works in Employees - positions report to positions, one position heads each department, and each person's manager follows from the position they hold, with acting managers, personal lines, kept exceptions and dotted lines.
+module: hr
+pageType: concept
+roles: [hr, hr-admin, line-manager]
+tags: [org structure, reporting lines]
+keywords: [org chart, organogram, hierarchy, who reports to whom, line manager, manager, reporting line, job position, head of department, acting manager, coach, dotted line, matrix reporting, functional hierarchy]
+related: [hr/calculations/proposed-manager, hr/how-to/hr/structure-editor, hr/how-to/hr/organisation-clean-up, hr/workflows/structure-change, hr/how-to/hr/dotted-lines, hr/index]
+sidebar: { order: 1 }
+sources:
+  - tritel_hr/models/hr_job.py
+  - tritel_hr/models/hr_employee.py
+  - tritel_hr/models/structure.py
+  - tritel_hr/views/hr_job_views.xml
+  - tritel_hr/views/hr_employee_views.xml
+  - tritel_hr/static/src/structure_editor/structure_editor.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+At Tritel the organisation is drawn with **positions**, not with people. Each position (Odoo's **Job Position**) reports to another position, and one position heads each department. People hold positions, and a person's **Manager** follows from the position they hold: it is whoever holds the position theirs reports to.
+
+That way, when someone joins, leaves or moves, the structure stays the same and only the holder changes. HR administrators change the structure in the [Structure Editor](/hr/how-to/hr/structure-editor/); nothing changes for anyone until it is applied in the [Organisation Clean-up](/hr/how-to/hr/organisation-clean-up/).
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_hr:field:hr.job.reports_to_id, tritel_hr:field:hr.job.is_department_head, tritel_hr:field:hr.job.holder_names, tritel_hr:field:hr.employee.structure_exception, tritel_hr:selection:hr.structure.draft.person.manager_kind
+  DIR["Director · held by Employee A, heads Head Office"]
+  HOS["Head of Sales · held by Employee B, heads Department A"]
+  AM["Account Manager · held by Employee C"]
+  SL["Sales Lead · vacant"]
+  SC["Sales Coordinator · held by Employee D"]
+  HOS -->|reports to| DIR
+  AM -->|reports to| HOS
+  SL -->|reports to| HOS
+  SC -->|reports to| SL
+  SC -.->|"acting: manager is Employee B"| HOS
+```
+
+In this example, Employee C's manager is Employee B, because Account Manager reports to Head of Sales. Sales Lead is vacant, so Employee D's manager is also Employee B, flagged **Acting** until someone holds Sales Lead. Employee A heads the top department, so they have no manager.
+
+## The key terms
+
+| On screen | What it means |
+|---|---|
+| **Reports to** (on a position) | The position this one reports to. Its holder is the line manager of the people in this position. A position can't report to one in its own team, nor to a position in another company. |
+| **Heads its department** | The holder of this position is the manager of its department. Only one position per department can head it. When the structure is applied, the holder becomes the department's **Manager**. |
+| **Held by** | Who holds the position today. A position nobody holds is **Vacant**. Several people can hold the same position. |
+| **Acting** | The position above yours is vacant, so your proposed manager is the holder of the next filled position further up. |
+| **Personal line** | Set in the Structure Editor: one person reports to someone the position rule would not give them, while keeping their position. It is applied as a kept exception. |
+| **Reporting line kept as an exception** (with **Why the exception**) | On the employee form, after **Coach**. HR chose to keep this person's current manager although the structure proposes another. The Clean-up lists them under **Exceptions** and never changes their manager. |
+| **Dotted line** | Odoo's **Coach** field: one other person someone also works for. It never changes who their manager is. A Coach who is the same person as the Manager counts as no dotted line. See [Set or remove a dotted line](/hr/how-to/hr/dotted-lines/). |
+
+The full rule, with every special case, is on [How the proposed manager is worked out](/hr/calculations/proposed-manager/).
+
+## Where you see it
+
+- **On a position** (**Employees › Configuration › Recruitment › Job Positions**): **Reports to**, **Heads its department** and **Held by** sit after **Department**. The positions list shows **Reports to** and **Heads its department** as columns.
+- **On an employee**: Odoo's own **Manager** and **Coach**. HR administrators also see **Reporting line kept as an exception** and, when it is ticked, **Why the exception**.
+- **On a position, employee or department form**: HR administrators get a **Structure Editor** button that opens the editor on that position, person or department.
+
+## Why it matters to everyone
+
+The **Manager** written by the Clean-up is the one the rest of the system follows:
+
+- **Time Off:** who approves your leave. Requests and allocations already waiting move to the new manager. See [Approval steps](/leave/concepts/approval-steps/).
+- **Accountability:** who reviews you. Open performance reviews move with the change. See [Accountability](/accountability/).
+- **Account plans:** the management chain that can see an account manager's plans. See [Account plans](/tenders/concepts/account-plans/).
+- **Job descriptions:** who signs yours as your manager, and whether your signed copy becomes out of date. See [Job descriptions](/hr/concepts/job-descriptions/).
+- **Contracts:** someone with no manager (the top of the organisation) has their contract and job description signed by a board member, for the Board. See [Employee contracts through Sign](/hr/concepts/contracts-through-sign/).
+
+For each change, the Clean-up shows what will move before HR applies it.
+
+:::note[Good to know]
+**Reports to** and **Heads its department** can also be changed directly on a position form. That changes the live structure at once but nobody's manager: the next time HR opens the Organisation Clean-up, the people affected are listed under **Changes** for a decision. The Structure Editor is the safer route, because nothing goes live until it is applied.
+:::

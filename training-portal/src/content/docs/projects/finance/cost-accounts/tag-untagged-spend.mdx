@@ -1,0 +1,101 @@
+---
+title: Tag untagged spend
+description: Work through Untagged Spend, the posted bank, petty-cash, bill and journal lines with no cost account, tag each to a project or department from its suggestions, split salaries, and use the same suggestions when you reconcile the bank.
+module: projects
+pageType: how-to
+roles: [delivery-finance, finance, head-delivery, delivery-pm, spend-tagger, head-department]
+tags: [cost accounts, budgets, finance]
+keywords: [Untagged Bank Spend, untagged spend, petty cash, M-Pesa, bank lines, statement lines, analytic account, cost account missing, tag spend, spend tagger, short names, suggestions, accept all certain, split salaries, bank reconciliation project]
+where: [Accounting, Budgets, Spend, Untagged Spend]
+before:
+  - You have the <strong>Delivery Finance</strong> or <strong>Head of Delivery</strong> role, are an <strong>accounting manager</strong>, or are a <strong>spend tagger</strong>; these see and tag every line.
+  - Project managers open <strong>Project › Delivery › Projects › Untagged Spend</strong> and see only lines suggested for their own projects. Heads of department and spend taggers open <strong>Budgets › Untagged Spend</strong>; heads of department see only lines suggested for their departments.
+related: [projects/finance/cost-accounts/cost-accounts, projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account, projects/finance/cost-accounts/split-salaries-by-department, projects/finance/cost-accounts/cost-accounts-at-posting, projects/concepts/budget-tracking]
+sidebar: { order: 11 }
+sources:
+  - tritel_project_delivery/models/bank_spend.py
+  - tritel_project_delivery/static/src/bank_spend/bank_spend.xml
+  - tritel_project_delivery/static/src/bank_spend/bank_spend.js
+  - tritel_project_delivery/views/bank_spend_views.xml
+  - tritel_project_delivery/views/spend_tagger_views.xml
+  - tritel_project_delivery/views/spend_coverage_views.xml
+  - tritel_project_delivery/models/spend_coverage.py
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/data/bank_spend_data.xml
+  - tritel_project_delivery/models/bank_rec_spend.py
+  - tritel_project_delivery/views/bank_rec_spend_views.xml
+  - tritel_project_delivery/security/delivery_security.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Spend booked straight from bank and petty-cash statements, and some bills and journal entries, often reaches the books with no cost account, so no project or department budget sees it. **Untagged Spend** lists those posted expense lines, suggests where each belongs, and puts the cost account on the line when you tag it. The suggestions learn from every line already tagged, each night.
+
+<Illustration name="projects/fin-ca-untagged-spend" caption="Tagging a bank line whose label carries the project code. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Accounting › Budgets › Spend › Untagged Spend**. Project managers open **Project › Delivery › Projects › Untagged Spend**; spend taggers and heads of department **Budgets › Untagged Spend**. The top shows **Untagged lines**, their **Amount**, how many come **With a suggestion**, and how many are **Certain**.
+2. Filter the lines:
+   - **Source**: **All**, **Bank**, **Bills** or **Entries**, each with its count. With **Bank**, choose the **Bank or wallet**.
+   - **Suggestion**: **Any**, **Certain**, **Likely**, **Possible** or **None**.
+   - **Expenses**: **Possible project costs** (the default; leaves out accounts finance excludes, such as bank charges), **All expenses** or **Left-out accounts only**.
+   - **From** and **To** dates, and **Label** to search the statement label.
+3. Click a line. The side panel shows the date, bank, expense account and amount, and under **Why** each suggestion with its score and reasons, for example *The project code P26-049 is in the label*, *Customer A is the short name of Customer A Ltd*, *"cabling" was tagged here on 6 earlier lines* or *Employee A works in Department A*. **Show entry** (or **Open entry** for accounting users) shows the whole journal entry.
+4. Tag the line: click a suggestion on its row, or click **Tag selected to their top suggestion** for the lines you ticked.
+5. If no suggestion fits, choose a project or department under **Tag this line to** (it lists projects, then departments) and click **Tag**. Tick several lines first to tag them all to the same account.
+6. For a line shared between cost accounts, click **Split by %**, add a row per account with its share, and click **Apply split** when the **Total** is 100%.
+7. To tag every line whose top suggestion is **Certain**, each to its own project, click **Accept all Certain (12)** at the top. It works within the filters you set.
+
+## What happens next
+
+- The cost account is put on the posted line. Budget Tracking and Budget Overview count it straight away. The entry's history says *Cost account set to [P26-049] Data Centre Upgrade on 1 line(s) from Untagged Spend by Employee A.*
+- A message confirms, for example *1 line tagged to P26-049 · Data Centre Upgrade.*
+- The line leaves Untagged Spend, and its words and vendor teach the next night's suggestions.
+
+## How the suggestions work
+
+| Strength | When |
+|---|---|
+| **Certain** | The project code or the tender number is in the label, or the purchase order line behind a bill line already has the cost account. |
+| **Likely** | A customer's short name is in the label, words in the label were tagged to the same project before, the vendor usually goes there, or the person paid works in a department with an account. |
+| **Possible** | Weaker clues, such as words of the project or tender title, or the usual place for that expense account. |
+
+**Dept** marks a department account. A project is suggested only for lines dated from 30 days before it started to 90 days after it closed, unless the suggestion is **Certain**. Certain suggestions are never applied without someone clicking.
+
+Customers' short names come from the customer form: **Short names** (for companies), comma separated, the way staff write them in statement labels. Delivery Finance, the Head of Delivery and accounting managers can click **Learn from tagged lines** to relearn at once instead of waiting for the night.
+
+## Split salaries
+
+Delivery Finance, the Head of Delivery and accounting managers see **Split salaries (n)** when the list holds posted lines from salary journals. Click it: for each month it shows the salary lines and amount, and each department account's share by that month's payslips (or, without payslips, the running contracts' wages). HR departments not linked to a department account are listed as *Not linked to a department account: …*; link them in the **HR departments** column of **Accounting › Configuration › Budgets › Department Accounts** first. Click **Apply** to tag every salary line with its month's shares: *24 salary lines split across departments.* For a salary entry that is still in draft, use **Split by Department** on the entry instead: see [Split salaries by department](/projects/finance/cost-accounts/split-salaries-by-department/).
+
+## When you reconcile the bank
+
+The same suggestions appear in the bank reconciliation window, where a statement line is booked in the first place, so most lines never become untagged.
+
+<Illustration name="projects/fin-ca-bank-rec" caption="A Certain suggestion on a manual expense line in reconciliation. The numbers match the list below." />
+
+1. In **Accounting**, open the bank journal's reconciliation and open the statement line. Add or open the expense line.
+2. Beside the cost split, **Project** lists the suggestions first, marked **Certain ·**, **Likely ·** or **Department ·**, then every other project and department. Picking one puts its cost account on the line at 100%. For a split between accounts, use Odoo's cost split below it.
+3. **Suggested** shows the top suggestion and its reason, for example *Certain · P26-051 · Branch Wi-Fi Rollout — The project code P26-051 is in the label*. Click **Use** to charge the line to it at 100%. A **Certain** suggestion is filled in by itself on a new expense line that has no cost split yet, including lines added by a reconciliation button.
+4. Check the line and click **Validate**. Nothing is booked until you do.
+
+Project managers who reconcile see only their own projects in **Project**.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Untagged Spend is for finance, spend taggers, the Head of Delivery, project managers and heads of department.* | You have none of those roles. | Ask Delivery Finance to tag the line, or to make you a spend tagger. |
+| *Choose a project or a department account.* | You clicked **Tag** with nothing chosen. | Choose the project or department first. |
+| *A split must add up to 100% (it adds up to 90%).* | The split shares don't total 100. | Change the shares. |
+| *Only finance and spend taggers split a line between cost accounts.* | Project managers and heads of department tag a line to one account only. | Tag it to your project, or ask finance to split it. |
+| *You cannot tag spend to that cost account.* | The account isn't one of yours (project managers, heads of department) or isn't a project or department account. | Choose one of your projects or departments. |
+| *Those lines are already tagged or out of reach.* | Someone tagged them first, or the lines aren't suggested for your projects or departments. | Refresh the screen. |
+| *Only finance and spend taggers accept all Certain suggestions at once.* | **Accept all Certain** is for them only. | Tag the lines one by one. |
+
+:::note[Good to know]
+- Only posted lines on expense accounts are listed; lines with any cost account, even a partial one, are not. Bills and journal entries are listed when **Delivery Settings** includes them (**Untagged Spend: vendor bills**, **Untagged Spend: journal entries**); exchange differences never are.
+- **Delivery Settings** still calls the section **Untagged Bank Spend**. There finance chooses the **Bank journals** (empty means every bank and cash journal), **List lines from**, **Leave out expense accounts**, **Department accounts** and the **Salary journals**.
+- The salary warning tells you to link departments in *Budgets › Setup › Department Accounts*. That menu has moved to **Accounting › Configuration › Budgets › Department Accounts**.
+:::

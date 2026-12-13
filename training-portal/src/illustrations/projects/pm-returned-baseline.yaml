@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_root, tritel_project_delivery:model:project.delivery.baseline
 # docs-sync: shows tritel_project_delivery:model:project.delivery.baseline.line, tritel_project_delivery:selection:project.delivery.baseline.state, tritel_project_delivery:selection:project.delivery.client.delay.state
 # docs-sync: shows tritel_project_delivery:selection:project.delivery.cost.item.basis, tritel_project_delivery:selection:project.delivery.handover.state, tritel_project_delivery:selection:project.project.delivery_baseline_state
@@ -16,10 +16,10 @@ blocks:
   - buttons: [{label: Submit for Approval, primary: true, n: 4}, {label: Withdraw}]
     status: {steps: [Draft, Waiting for approval, Approved], current: Draft}
   - title: {text: P26-049 · Data Centre Upgrade, sub: "Budget v1 · Original"}
-  - note: {text: "Returned: Freight is an estimate; attach Supplier B's quote and mark it Quoted. Move testing before the completion date.", tone: warn, n: 2}
+  - note: {text: "Returned: Freight is an estimate; attach Supplier B's quote and mark it Quoted.", tone: warn, n: 2}
   - fields:
-      - [{label: Completion date, value: 30/06/2026}, {label: Budget total, value: "KES 1,050,000"}]
-  - tabs: {items: [Costs, Summary by category, Milestones, Approvals], active: Costs, n: 3}
+      - [{label: Runs to, value: 30/06/2026}, {label: Budget total, value: "KES 1,050,000"}]
+  - tabs: {items: [Costs, Summary by category, Approvals], active: Costs, n: 3}
   - table:
       columns: [What, Type, Unit cost, Pay from, Basis, Reference, Total (before VAT)]
       widths: [3, 2.4, 1.3, 1.2, 1.2, 1.5, 1.6]

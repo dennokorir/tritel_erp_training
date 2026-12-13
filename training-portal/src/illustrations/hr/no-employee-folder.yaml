@@ -1,0 +1,20 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:field:hr.employee.documents_no_folder
+type: screen
+title: No employee folder for a service account
+desc: "An employee record for a shared mailbox in the Employees app, with the HR Settings tab open, the No employee folder box ticked under Status, and the note posted on the record when its folder still holds files, numbered 1 to 4."
+source: tritel_hr/views/employee_document_register_views.xml (view_employee_form_documents_no_folder), tritel_hr/models/employee_folders.py (documents_no_folder, _documents_remove_folder)
+frame:
+  grid: true
+  app: Employees
+  menu: [{label: Employees, active: true, n: 1}, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Employees, Shared Mailbox A]
+blocks:
+  - title: {text: Shared Mailbox A, sub: Shared mailbox}
+  - tabs: {items: [Work Information, Private Information, HR Settings], active: HR Settings, n: 2}
+  - heading: Status
+  - fields:
+      - [{label: Employee Type, value: Employee}, {label: No employee folder, value: "☑", n: 3}]
+      - [{label: Related User, value: Shared Mailbox A}]
+  - divider: true
+  - note: {text: "Set as a service account: the Documents folder Shared Mailbox A still holds files, so it was kept.", tone: muted, n: 4}

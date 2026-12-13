@@ -1,0 +1,39 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_tender_tracker:model:tritel.ar.snapshot.config, tritel_tender_tracker:menu:menu_ar_snapshot_config_accounting
+# docs-sync: shows tritel_tender_tracker:selection:tritel.ar.snapshot.config.frequency, tritel_tender_tracker:selection:tritel.ar.snapshot.config.day_of_week
+# docs-sync: shows tritel_tender_tracker:selection:tritel.ar.snapshot.config.recipients_mode, tritel_tender_tracker:cron:ir_cron_ar_snapshot
+type: screen
+title: AR Snapshot Settings
+desc: The AR Snapshot Settings form under Accounting, Customers, with the Send Test Now button and its confirmation, the Schedule group (Active, Frequency, Day, Send Hour), the Recipients group (Recipients and Finance Email(s)) and Last Sent, numbered 1 to 7.
+source: tritel_tender_tracker/views/ar_snapshot_config_views.xml (view_tritel_ar_snapshot_config_form); models/ar_snapshot_config.py; views/ar_collections_menus.xml
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, {label: Customers, active: true, n: 1}, Vendors, Accounting, Reporting, Configuration]
+  breadcrumb: [AR Snapshot Settings]
+blocks:
+  - buttons: [{label: Send Test Now, n: 6}]
+  - title: {text: AR Snapshot Settings}
+  - columns:
+      - panel: true
+        blocks:
+          - heading: Schedule
+          - fields:
+              - [{label: Active, value: "● On", n: 2}]
+              - [{label: Frequency, value: Weekly, n: 3}]
+              - [{label: Day, value: Monday}]
+              - [{label: "Send Hour (EAT, 0–23)", value: "7"}]
+      - panel: true
+        blocks:
+          - heading: Recipients
+          - fields:
+              - [{label: Recipients, value: All AMs + Finance CC, n: 4}]
+              - [{label: Finance Email(s), value: "finance@example.com, cfo@example.com", n: 5}]
+  - heading: Status
+  - fields:
+      - [{label: Last Sent, value: "29/03/2027 07:02", n: 7}]
+  - dialog:
+      title: Confirmation
+      blocks:
+        - text: "This will send a test snapshot email to all configured recipients (subject prefixed with [TEST]). Proceed?"
+        - buttons: [{label: Ok, primary: true}, {label: Cancel}]

@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_accountability_framework:client_action:accountability_compliance_action, tritel_accountability_framework:menu:menu_accountability_compliance, tritel_accountability_framework:menu:menu_accountability_my_performance
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_my_team, tritel_accountability_framework:menu:menu_accountability_organisation, tritel_accountability_framework:menu:menu_accountability_review_sessions
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_root, tritel_accountability_framework:selection:accountability.config.progress_brief_frequency, tritel_accountability_framework:selection:accountability.library.entry.cadence
@@ -8,10 +8,13 @@
 # docs-sync: shows tritel_accountability_framework:selection:accountability.snapshot.line.rating, tritel_accountability_framework:selection:accountability.snapshot.rating, tritel_accountability_framework:selection:accountability.target.cadence
 # docs-sync: shows tritel_accountability_framework:selection:accountability.target.rating, tritel_accountability_framework:selection:accountability.target.state, tritel_accountability_framework:selection:accountability.target.weight.change.priority_state
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_dashboard, tritel_accountability_framework:menu:menu_accountability_my_actions
+# docs-sync: shows tritel_accountability_framework:selection:res.users.review_lines_layout, tritel_accountability_framework:selection:accountability.review.session.employee.lines_layout, tritel_accountability_framework:selection:accountability.review.session.line.metric_source
+# docs-sync: shows tritel_accountability_framework:wizard:accountability.review.stages.wizard, tritel_accountability_framework:wizard:accountability.review.stages.wizard.row, tritel_accountability_framework:wizard:accountability.metric.override.wizard, tritel_accountability_framework:wizard:accountability.review.reopen.wizard
+# docs-sync: shows tritel_accountability_framework:selection:accountability.review.metric_source
 type: screen
 title: Scoring an employee's review
-desc: The Employee Review form in Draft, with the Submit Review button, the progress figures, the Comment for the employee box and the Targets tab where each line has an Actual, Fetch, Done and Skip buttons and a status, numbered 1 to 7.
-source: tritel_accountability_framework/views/accountability_review_session_views.xml (accountability_review_session_employee_view_form)
+desc: The Employee Review form in Draft with the Targets tab in the split layout - the layout switch, the list of targets with status, tags and scores, the chosen metric target with Actual, Fetch and Override, Done · next, the Comment for the employee, the average and rating and the Submit Review button, numbered 1 to 7.
+source: tritel_accountability_framework/views/accountability_review_session_views.xml (accountability_review_session_employee_view_form), static/src/review_lines/review_lines.xml
 frame:
   grid: true
   app: Accountability
@@ -22,17 +25,35 @@ blocks:
     status: {steps: [Draft, Awaiting Acknowledgment, Acknowledged], current: Draft}
   - title: {text: Employee A, sub: Employee}
   - fields:
-      - [{label: Session, value: "Q3 2026 — Quarterly Review"}, {label: Avg Score (%), value: "64.3", bold: true, n: 6}]
-      - [{label: Pending, value: "1", tone: warn}, {label: Rating, value: Meets Expectations, tone: good}]
+      - [{label: Session, value: "Q3 2026 — Quarterly Review"}, {label: Avg Score (%), value: "30.3", bold: true, n: 6}]
+      - [{label: Pending, value: "3", tone: warn}, {label: Rating, value: Unsatisfactory, tone: bad}]
   - heading: Comment for the employee
     n: 5
   - text: "Strong quarter on pipeline; customer visits slipped in August."
-  - tabs: {items: [Targets], active: Targets, n: 1}
-  - table:
-      columns: [Target, Cadence, Target (yours), Actual, "", Score (%), Status]
-      widths: [3, 1.3, 1.6, 1.5, 1.6, 1.1, 1.4]
-      rows:
-        - [Grow qualified pipeline, Quarterly, "7,500,000", "6,375,000", "ƒx", "85.0", {text: Done, badge: true, tone: good}]
-        - {cells: [Customer visits per month, Monthly, "12", "8", "ƒx", "66.7", {text: Done, badge: true, tone: good}], n: 2}
-        - {cells: [Pipeline coverage, Quarterly, "3", "", {text: "Fetch · ✓ · Skip", tone: accent}, "0.0", {text: Pending, badge: true, tone: warn}], n: 3}
-        - {cells: [Bid compliance, Monthly, "100", "", "", "—", {text: Skipped, badge: true, tone: muted}], n: 4}
+  - tabs: {items: [Targets], active: Targets}
+  - buttons: [{label: "3 of 6 done · 3 to go"}, {label: "Fetch all (1)"}, {label: Focus mode, primary: true}, {label: "Split · Cards · Table", n: 1}]
+  - columns:
+      - panel: true
+        blocks:
+          - table:
+              columns: [Target, Score]
+              widths: [3, 1]
+              n: 2
+              rows:
+                - ["● Grow qualified pipeline", "85.0%"]
+                - ["● Customer visits per month", "66.7%"]
+                - {cells: ["○ Pipeline coverage · Metric", "—"], highlight: true}
+                - ["○ Launch the partner portal · 1 stage awaiting", "—"]
+                - ["○ Tender win rate · Metric", "—"]
+                - ["● Bid compliance", "Skipped"]
+      - panel: true
+        blocks:
+          - title: {text: Pipeline coverage, sub: "Quarterly · Pending · Metric"}
+          - fields:
+              - [{label: Measured against, value: "3 or more scores 100%"}]
+              - [{label: Window, value: "1 Jul 2026 – 30 Sep 2026"}]
+              - [{label: Actual, value: "2.5", n: 3}]
+          - text: "Pipeline value: Fetched 3 Oct 2026 · 1 Jul 2026 – 30 Sep 2026"
+          - buttons: [{label: Fetch again}, {label: Override…}]
+          - divider: true
+          - buttons: [{label: ƒx How it's calculated}, {label: Skip}, {label: Previous}, {label: Done · next, primary: true, n: 4}]

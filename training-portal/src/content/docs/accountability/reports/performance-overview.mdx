@@ -25,9 +25,10 @@ sources:
   - tritel_accountability_framework/views/accountability_snapshot_views.xml
   - tritel_accountability_framework/views/hr_employee_views.xml
   - tritel_accountability_framework/views/menu.xml
+  - tritel_accountability_framework/models/accountability_target_setting.py
   - tritel_accountability_framework/views/menu_people.xml
   - tritel_accountability_framework/tests/test_menus_by_role.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -50,6 +51,7 @@ What you see depends on who you are. Accountability administrators and HR see th
 5. **A person.** Click a card to open the side panel.
 6. **The side panel** shows the person's role and scoring type (**Top Level**, **Manager**, **Individual Contributor** or **Standalone**), their **Own**, **Team** (managers only) and **Composite** scores, and then **Team Summary**, **Objectives**, **Targets** (with how many are reviewed) and **Direct Reports** (click one to move to them). **Open snapshot** (or **❄ Compare with frozen** when one exists) opens the person's snapshot for the chosen date.
 7. **❄ Freeze organisation snapshot** (managers, HR and administrators) saves a frozen snapshot, as at the chosen date, for everyone shown that you are allowed to freeze. Add an optional note and click **Freeze**. People you can't freeze are skipped and counted in the message.
+8. **Target setting** (administrators and HR only, while a period's target setting is being chased): a line such as *FY 2027 target setting 82% · 41 of 50 covered · 12 days to deadline*, one chip per department with its share covered (for example *Department A 90%*), and **Open Target Setting →**. See [Track target setting](/accountability/how-to/line-managers/track-target-setting/).
 
 Tick **Trend** to add a line with the organisation average at each month end. Tick **Show exempt staff** to show people who are exempt; they are never counted in the figures.
 

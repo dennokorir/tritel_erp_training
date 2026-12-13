@@ -1,8 +1,8 @@
-# docs-sync: verified_commit eec18b485b6c
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows e_board:model:accountability.board.review
 type: screen
 title: The Board portal's Performance tab
-desc: The E-Board Performance page on the portal, with the tab bar, the year and quarter buttons, the five headline tiles, the As at selector and the four accountability tiles.
+desc: The E-Board Performance page on the portal, with the tab bar, the year and quarter buttons, the five headline tiles, the As at selector, the four accountability tiles, the target-setting card with its department chips and the Spend against budget card.
 source: e_board/views/portal_e_board_templates.xml (portal_e_board)
 frame:
   app: E-Board
@@ -22,3 +22,13 @@ blocks:
       - {label: Objectives Meeting Expectations, value: "1 of 3"}
       - {label: Targets Reviewed, value: "65%"}
       - {label: Staff with Targets, value: "80%"}
+  - heading: "FY 2027 target setting"
+  - text: "82% · 41 of 50 staff have agreed targets · 12 days to deadline"
+  - buttons: [{label: "Department A 90%"}, {label: "Department B 75%"}, {label: "No department 50%"}]
+  - heading: "Spend against budget  ·  This period: KES 40.0M"
+  - bars:
+      - {label: Projects, value: 50, display: "KES 20.0M"}
+      - {label: Departments, value: 30, display: "KES 12.0M"}
+      - {label: Other cost accounts, value: 15, display: "KES 6.0M"}
+      - {label: Untagged, value: 5, display: "KES 2.0M", tone: muted}
+  - text: "Department budgets 2026: KES 12.0M spent of 30.0M (expected by today 22.5M)."

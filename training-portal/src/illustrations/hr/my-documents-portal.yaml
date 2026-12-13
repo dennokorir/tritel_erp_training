@@ -1,0 +1,39 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:route:/my/documents, tritel_hr:route:/my/documents/<int:document_id>/view, tritel_hr:route:/my/documents/<int:document_id>/download
+type: screen
+title: My Documents on the portal
+desc: "The My Documents tile on the portal home, then the My Documents page: the Contracts, Job Descriptions, Payslips and Personal tabs with their counts, the list of files, the viewer pane with Newer, Older and Download, and the message for a file the browser can't show, numbered 1 to 6."
+source: tritel_hr/views/employee_documents_portal.xml (portal_my_documents), tritel_hr/controllers/employee_documents_portal.py, tritel_hr/models/employee_document_register.py (ResUsersMyDocumentsTile)
+frame:
+  app: Tritel portal
+  breadcrumb: [Home, My Documents]
+blocks:
+  - heading: "Portal home (/my) · Me"
+  - columns:
+      - panel: true
+        blocks:
+          - title: {text: My Leave, sub: "Balance, requests and time off"}
+      - panel: true
+        blocks:
+          - title: {text: My Documents, sub: "Contracts, payslips and job description", n: 1}
+  - divider: true
+  - title: {text: My Documents}
+  - tabs: {items: [Contracts 1, Job Descriptions 1, Payslips 12, Personal 2], active: Payslips 12, n: 2}
+  - columns:
+      - panel: true
+        blocks:
+          - table:
+              columns: [File, Date]
+              widths: [3, 2]
+              n: 3
+              rows:
+                - [Payslip December.pdf, 01/12/2026]
+                - {cells: [Payslip November.pdf, 01/11/2026], highlight: true}
+                - [Payslip October.pdf, 01/10/2026]
+          - text: "These are your files kept by HR. Something missing or wrong? Contact HR."
+      - panel: true
+        blocks:
+          - buttons: [{label: "‹ Newer", n: 4}, {label: "Older ›"}, {label: Download, primary: true, n: 5}]
+          - text: "Payslip November.pdf · 01/11/2026"
+          - text: "[ the payslip is shown here ]"
+  - note: {text: "This file can't be shown in the browser. Word, Excel and zip files open on your computer. Download it, or ask HR for a PDF copy.", tone: muted, n: 6}

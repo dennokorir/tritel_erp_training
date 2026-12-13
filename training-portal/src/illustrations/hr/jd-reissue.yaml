@@ -1,0 +1,32 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:menu:menu_jd_people, tritel_hr:selection:tritel.jd.person.state, tritel_hr:model:tritel.jd.person
+type: screen
+title: Re-issuing out-of-date job descriptions
+desc: The Personal Job Descriptions list filtered on Out of date, with two copies ticked and the Re-issue button above the list, the Out of date because column, and below it the Re-issued job descriptions list with the new drafts and the message carried on each, numbered 1 to 5.
+source: tritel_hr/views/jd_person_views.xml (view_jd_person_list, view_jd_person_search, view_jd_person_form), tritel_hr/models/jd_sign.py (action_reissue)
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, Departments, {label: Job Descriptions, active: true}, Reporting, Configuration]
+  breadcrumb: [Personal Job Descriptions]
+blocks:
+  - search: {facets: [Current, Out of date], placeholder: "Search…", n: 1}
+  - buttons: [{label: Send for signature}, {label: Send a reminder}, {label: Re-issue, primary: true, n: 2}]
+  - table:
+      columns: ["", Employee, Position, Version, Reports to, State, Out of date because]
+      widths: [0.3, 1.1, 1.3, 0.7, 1.1, 1.1, 2.6]
+      rows:
+        - {cells: ["☑", {text: Employee B, tone: bad}, {text: Account Manager, tone: bad}, {text: "1.0", tone: bad}, {text: Employee A, tone: bad}, {text: Signed, badge: true, tone: good}, {text: The position is now on version 2., tone: bad}], highlight: true}
+        - {cells: ["☑", {text: Employee C, tone: bad}, {text: HR Officer, tone: bad}, {text: "1.0", tone: bad}, {text: Employee A, tone: bad}, {text: Awaiting signature, badge: true, tone: warn}, {text: They now report to Employee D., tone: bad}], highlight: true}
+  - divider: true
+  - heading: Re-issued job descriptions
+    n: 3
+  - table:
+      columns: [Employee, Position, Version, Reports to, Amended, State]
+      widths: [1.2, 1.4, 0.8, 1.2, 0.8, 1.2]
+      rows:
+        - [Employee B, Account Manager, "2.0", Employee A, "☑", {text: Draft, badge: true, tone: accent}]
+        - [Employee C, HR Officer, "1.1", Employee D, "☐", {text: Draft, badge: true, tone: accent}]
+  - note: {text: "Re-issued from 1.0 (The position is now on version 2.). 1 amended section(s) carried over for the manager to check.", tone: muted, n: 4}
+  - buttons: [{label: Send to manager, primary: true, n: 5}, {label: Send to HR for approval}, {label: Approve}]
+    status: {steps: [Draft, With manager, To approve, Approved], current: Draft}

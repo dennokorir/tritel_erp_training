@@ -1,0 +1,29 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:model:delivery.milestone.allocation, tritel_project_delivery:field:account.move.milestone_allocation_ids, tritel_project_delivery:field:account.move.milestone_allocated
+# docs-sync: shows tritel_project_delivery:field:account.move.milestone_unallocated, tritel_project_delivery:field:account.move.milestone_allocation_text, tritel_project_delivery:field:account.move.payment_milestone_ids
+# docs-sync: shows tritel_project_delivery:field:account.move.payment_milestone_note
+type: screen
+title: One invoice shared across payment milestones
+desc: A posted customer invoice of 1,000,000 linked to one payment milestone of 600,000, with the yellow banner saying 400,000 is still to place and its Link another milestone and Rest is not a milestone payment buttons, and the Payment milestones tab showing due date, milestone amount, still to invoice, from this invoice and set by hand, numbered 1 to 5.
+source: tritel_project_delivery/views/milestone_allocation_views.xml (account_move_form_milestone_allocation); views/payment_milestone_views.xml (account_move_form_payment_milestones)
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, {label: Customers, active: true}, Vendors, Accounting, Budgets, Reporting, Configuration]
+  breadcrumb: [Invoices, INV/2027/0021]
+blocks:
+  - note: {text: "Allocated 600,000.00 of 1,000,000.00 to payment milestones: 400,000.00 still to place.", tone: warn}
+  - buttons: [{label: Link another milestone, primary: true, n: 2}, {label: Rest is not a milestone payment, n: 2}]
+  - title: {text: INV/2027/0021, sub: Customer Invoice}
+  - fields:
+      - [{label: Customer, value: Customer B}, {label: Payment milestones, value: "P26-051 · Site batch 1", n: 1}]
+  - tabs: {items: [Invoice Lines, Journal Items, Other Info, Payment milestones], active: Payment milestones, n: 3}
+  - table:
+      columns: [Payment milestone, Due, Milestone amount, Still to invoice, From this invoice, Set by hand]
+      widths: [2.6, 1.1, 1.5, 1.5, 1.6, 1.1]
+      rows:
+        - {cells: [P26-051 · Site batch 1, 31/05/2027, "600,000.00", "600,000.00", {text: "600,000.00", bold: true}, "○"], n: 4}
+  - fields:
+      - [{label: Allocated to milestones, value: "600,000.00"}, {label: Still to place, value: "400,000.00", tone: warn}]
+  - heading: "Work all amounts out again"
+    n: 5

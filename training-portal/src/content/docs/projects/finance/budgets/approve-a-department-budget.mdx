@@ -1,0 +1,57 @@
+---
+title: Approve a department budget
+description: As Delivery Finance and then the MD, check a department budget waiting for approval, approve it, or return it to the head of department with a note.
+module: projects
+pageType: how-to
+roles: [delivery-finance, md]
+tags: [budgets, approvals, my actions]
+keywords: [approve department budget, department budgets to approve, waiting for me, MD approval, finance approval, return budget, budget sign off, annual budget approval]
+where: [Accounting, Budgets, To approve, Department Budgets to Approve]
+before:
+  - You are in <strong>Delivery Finance</strong>, or you are the <strong>MD</strong> set in Delivery Settings.
+  - "The head of department has clicked <strong>Submit for approval</strong>. Finance gets a to-do, <em>Approve department budget</em>; after finance, the MD gets <em>Approve department budget (MD)</em>."
+related: [projects/finance/budgets/department-budget-approval, projects/finance/budgets/department-budgets, projects/finance/budgets/plan-a-department-budget, projects/finance/budgets/set-up-department-budgets]
+sidebar: { order: 12 }
+sources:
+  - tritel_project_delivery/models/department_budget.py
+  - tritel_project_delivery/views/department_budget_views.xml
+  - tritel_project_delivery/views/budget_menus.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Every department budget is approved by Delivery Finance first, then by the MD when its total reaches the MD threshold in Delivery Settings (which is 0, so every budget goes to the MD unless the threshold is raised).
+
+<Illustration name="projects/fin-dept-approve" caption="A department budget waiting for finance. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Accounting › Budgets › To approve › Department Budgets to Approve**. It opens on **Waiting for me**; when nothing is waiting it says *No department budget is waiting for your approval.* Click the budget.
+   - The MD opens **Budgets › Department Budgets** and picks **Waiting for me** under **Filters**.
+   - Or use **Project › My Actions**, under **Department budgets to approve**, or open your to-do.
+2. Check the totals, **Last year actual**, **Budget** and **Change (%)**, and the rows on **Budget by category**: each category's change against last year, its spread and the owner's notes.
+3. Open the **Approval** tab. It shows who submitted the budget and when, who approved it for finance, and the **MD**.
+4. Click **Approve** (Delivery Finance) or **Approve (MD)** (the MD, once finance has approved).
+5. To send it back instead, type what needs to change in **Note for the owner** on the **Approval** tab, then click **Return**.
+
+## What happens next
+
+- **After finance approves:** *Approved by finance (Employee B).* in the chatter. If the MD must approve, the MD gets *Approve department budget (MD)*; otherwise the budget is approved straight away.
+- **When the last approval is in:** the budget is **Approved**. An accounting budget with the same name is created for the year, one line per category, and Delivery Finance can open it with the **Odoo budget** button. Any earlier version becomes **Superseded**. The owner gets *Approved: KES 1,800,000 for FY 2027. The Odoo budget is Department A · FY 2027 · v1.*
+- **After Return:** the budget is a **Draft** again, every approval is cleared, and the owner gets a to-do, *Department budget returned*, with your note.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *This budget is not waiting for finance, or you are not in Delivery Finance.* | Another finance user approved it first, or you don't have the Delivery Finance role. | Refresh and check the **Approval** tab. |
+| *Set the MD in Delivery Settings: this budget needs the MD's approval.* | The budget needs the MD and no **MD** is set. | Set the **MD** in **Accounting › Configuration › Budgets › Delivery Settings**, then approve again. |
+| *Only the MD approves this budget, after finance.* | You aren't the MD in Delivery Settings, or finance hasn't approved yet. | Wait for finance; check the **MD** in Delivery Settings. |
+| *Write a note for the owner before returning the budget.* | **Note for the owner** is empty. | Type the note first. |
+| *Only a budget waiting for approval can be returned.* | It was approved, returned or withdrawn while you had it open. | Refresh and check the status. |
+| *Only an approver can return this budget.* | You aren't one of the approvers it is waiting for, nor the Head of Delivery. | Leave it to the approvers. |
+
+:::note[Good to know]
+- The Head of Delivery can also **Return** a waiting budget, but doesn't approve it.
+- Whether the MD must approve is decided from the total when finance approves. A budget below **Department budgets: MD approves from (amount)** is approved by finance alone.
+:::

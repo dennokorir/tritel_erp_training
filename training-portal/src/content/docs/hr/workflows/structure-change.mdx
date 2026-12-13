@@ -1,0 +1,87 @@
+---
+title: Structure change workflow
+description: How a change to the organisation structure goes from a draft in the Structure Editor to live in the Organisation Clean-up, who does each step, and what the system writes when it is applied.
+module: hr
+pageType: workflow
+roles: [hr-admin]
+tags: [org structure, workflows]
+keywords: [restructure, reorganisation, draft structure, apply structure, discard draft, go live, org chart change, change managers, structure workflow, reporting line change]
+related: [hr/how-to/hr/structure-editor, hr/how-to/hr/organisation-clean-up, hr/how-to/hr/structure-departments, hr/how-to/hr/dotted-lines, hr/concepts/positions-and-reporting-lines, hr/calculations/proposed-manager]
+sidebar: { order: 1 }
+sources:
+  - tritel_hr/models/structure.py
+  - tritel_hr/models/structure_departments.py
+  - tritel_hr/static/src/structure_editor/structure_editor.xml
+  - tritel_hr/static/src/structure_editor/structure_editor.js
+  - tritel_hr/static/src/structure_cleanup/structure_cleanup.xml
+  - tritel_hr/static/src/structure_cleanup/structure_cleanup.js
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+Changes to the structure never go live as you make them. The Structure Editor keeps them in a **draft**, one per company, shared by every HR administrator. The draft goes live only when an HR administrator applies it in the Organisation Clean-up, together with a decision on each reporting line it changes.
+
+```mermaid
+stateDiagram-v2
+%% docs-sync: shows tritel_hr:model:hr.structure.draft, tritel_hr:selection:hr.structure.draft.state, tritel_hr:client_action:action_structure_editor, tritel_hr:client_action:action_structure_cleanup
+  state "Open" as open
+  state "Applied" as applied
+  state "Discarded" as discarded
+  [*] --> open: Structure Editor opened (HR administrator)
+  open --> open: Edit, Undo (HR administrator)
+  open --> applied: Apply decisions, then Confirm (HR administrator)
+  open --> discarded: Discard Draft, then Confirm (HR administrator)
+  applied --> [*]
+  discarded --> [*]
+  note right of open
+    Nothing is live yet.
+    Every HR administrator
+    sees the same draft.
+  end note
+```
+
+| Status | What it means | Moves to | Who moves it |
+|---|---|---|---|
+| **Open** | The draft is being edited. The editor shows it; the Clean-up compares people with it. Managers, positions and departments are still as they were. | **Applied** with **Apply decisions** › **Confirm: apply …** in the Clean-up; **Discarded** with **Discard Draft** › **Confirm: discard the draft** in the editor | An HR administrator |
+| **Applied** | The draft is live. The next time someone opens the Structure Editor, a new draft starts from the live structure. | — | — |
+| **Discarded** | The draft was thrown away; nothing in it was applied. *Draft discarded. The editor shows the live structure again.* | — | — |
+
+These statuses are not shown on screen: you see them as the draft strip in the editor (*Draft: N change(s)…* or *No changes yet. The chart shows the structure as it is.*) and the *Open draft from the Structure Editor* chip in the Clean-up.
+
+## Who does what
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_hr:client_action:action_structure_editor, tritel_hr:client_action:action_structure_cleanup, tritel_hr:field:hr.employee.structure_exception
+  subgraph HRA["HR administrator"]
+    A1["Opens the Structure Editor: a draft starts"]
+    A2["Moves positions, people and departments; sets dotted lines"]
+    A3["Review Changes"]
+    A4["Decides each change: Apply or Keep as exception"]
+    A5["Apply decisions, then Confirm"]
+  end
+  subgraph SYS["System"]
+    S1["Writes positions, departments, heads and holders"]
+    S2["Writes the applied managers, departments and dotted lines"]
+    S3["Marks kept exceptions; notes on each employee"]
+  end
+  subgraph OTH["Other modules"]
+    O1["Leave approvals, reviews and account plans follow the new manager"]
+  end
+  A1 --> A2 --> A3 --> A4 --> A5 --> S1 --> S2 --> S3 --> O1
+```
+
+## What is applied, in order
+
+1. **Departments**: new ones become active, renamed and moved ones are written.
+2. **Positions**: new ones are created; renamed, moved and re-parented ones are written; removed ones are archived when nobody holds them; archived ones somebody holds come back.
+3. **Heads and holders**: each person's position is written; the holder of a head position becomes the department's **Manager** when exactly one person holds it. People's departments change only for the **Department changes** you applied.
+4. **Archived departments** are archived, unless someone is still in them.
+5. **Managers**: written for the changes you applied and the managers you chose under **Needs a decision**, each with a note on the employee. Everyone else keeps their manager, even where Odoo would otherwise move people to a department's new manager.
+6. **Dotted lines** (Coach) for the changes you applied, and **exceptions** for the changes you kept.
+
+If the draft would give two positions the same title in one department, nothing is applied and the Clean-up names the positions to rename. See [Review and apply changes in the Organisation Clean-up](/hr/how-to/hr/organisation-clean-up/#common-mistakes).
+
+:::note[Good to know]
+- The draft belongs to the company, not to the person who started it. If two HR administrators work at the same time, the second to save after the draft was applied or discarded sees *This draft is no longer open. Reload the Structure Editor.*
+- You can apply decisions in the Clean-up with no draft open. Only managers (and exceptions) are then written.
+:::

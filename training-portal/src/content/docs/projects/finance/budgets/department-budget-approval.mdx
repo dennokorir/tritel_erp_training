@@ -1,0 +1,84 @@
+---
+title: Department budget approval
+description: The statuses of a department budget (Draft, Waiting for approval, Approved, Superseded, Withdrawn), who moves it at each step, and what the system does at approval.
+module: projects
+pageType: workflow
+roles: [head-department, delivery-finance, md, head-delivery]
+tags: [budgets, approvals]
+keywords: [department budget status, approval workflow, submit budget, approve budget, MD approval, return budget, withdraw, revise, superseded, version]
+related: [projects/finance/budgets/department-budgets, projects/finance/budgets/plan-a-department-budget, projects/finance/budgets/approve-a-department-budget]
+sidebar: { order: 4 }
+sources:
+  - tritel_project_delivery/models/department_budget.py
+  - tritel_project_delivery/views/department_budget_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+A department budget moves through the statuses below. The status bar on the budget shows **Draft**, **Waiting for approval** and **Approved**; **Superseded** and **Withdrawn** appear only when a budget reaches them.
+
+```mermaid
+stateDiagram-v2
+%% docs-sync: shows tritel_project_delivery:selection:delivery.department.budget.state, tritel_project_delivery:model:delivery.department.budget
+  state "Draft" as draft
+  state "Waiting for approval" as waiting
+  state "Approved" as approved
+  state "Superseded" as superseded
+  state "Withdrawn" as withdrawn
+  [*] --> draft: New, or Revise (owner, finance, Head)
+  draft --> waiting: Submit for approval (owner, finance, Head)
+  waiting --> draft: Return (approver, Head)
+  waiting --> approved: Approve, then Approve (MD)
+  draft --> withdrawn: Withdraw
+  waiting --> withdrawn: Withdraw
+  approved --> superseded: Next version approved (system)
+  note right of waiting
+    Delivery Finance approves first.
+    The MD approves after finance when the
+    total is at least the MD threshold
+    (0 = always).
+  end note
+```
+
+| Status | What it means | Moves to | Who moves it |
+|---|---|---|---|
+| **Draft** | Being planned. Only a draft can be changed: categories, amounts, spread, notes, the department, the year and the reason. | **Waiting for approval** (**Submit for approval**); **Withdrawn** (**Withdraw**) | The owner, Delivery Finance or the Head of Delivery |
+| **Waiting for approval** | Locked and with the approvers: first Delivery Finance, then the MD if needed. **Finance Approved By** shows when finance has approved. | **Approved** (last approval); **Draft** (**Return**, with a **Note for the owner**); **Withdrawn** | Delivery Finance, the MD; the Head of Delivery or an approver can return it; whoever submitted it, Delivery Finance or the Head of Delivery can withdraw it |
+| **Approved** | In force for the year. Its accounting budget is running, and orders, bills and spend on the department account are measured against it. | **Superseded** when a revision is approved | The system |
+| **Superseded** | Replaced by a later approved version. Kept for history; its accounting budget is cancelled. Its **Tracking** tab still shows. | — | — |
+| **Withdrawn** | Abandoned before approval. The next budget for the same department and year takes the next version number. | — | — |
+
+## Who does what
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_project_delivery:menu:menu_acc_pb_dept_to_approve, tritel_project_delivery:menu:menu_budgets_department
+  subgraph Owner["Head of department"]
+    O1["Start from last year, adjust"]
+    O2["Submit for approval"]
+  end
+  subgraph Fin["Delivery Finance"]
+    F1["Approve, or Return with a note"]
+  end
+  subgraph MDl["MD"]
+    M1["Approve (MD), or Return"]
+  end
+  subgraph Sys["System"]
+    S1["Accounting budget created; previous version superseded"]
+  end
+  O1 --> O2 --> F1 --> M1 --> S1
+  F1 -->|"Below the MD threshold"| S1
+```
+
+## What the system does
+
+- **On submit:** the budget is locked; every Delivery Finance user gets a to-do, *Approve department budget*; the chatter logs *Submitted for approval by Employee A.*
+- **On finance's approval:** *Approved by finance (Employee B).* If the MD must approve, the MD gets *Approve department budget (MD)*; otherwise the budget is approved at once.
+- **On the MD's approval:** *Approved by the MD (Employee C).*
+- **On approval:** the accounting budget is created and validated, one line per category for the year. An earlier approved version becomes **Superseded** and its accounting budget is cancelled. The owner gets a message: *Approved: KES 1,800,000 for FY 2027. The Odoo budget is Department A · FY 2027 · v1.*
+- **On return:** finance's and the MD's approvals are cleared, the to-dos are removed, and the owner gets a to-do, *Department budget returned*, with the note.
+- **My Actions:** approvers see **Department budgets to approve** (with the amount and *Finance* or *MD*); owners see **Department budgets sent back to you**.
+
+:::note[Good to know]
+- The MD who approves is the **MD** set in Delivery Settings, under **MD approval of revisions**: the same person who approves large Delivery Budget revisions. If no MD is set and the budget needs one, finance's **Approve** stops with *Set the MD in Delivery Settings: this budget needs the MD's approval.*
+- Whether the MD is needed is worked out from the total at the time finance approves.
+:::

@@ -5,14 +5,15 @@ module: projects
 pageType: how-to
 roles: [delivery-finance]
 tags: [close-out, budget tracking, my actions]
-keywords: [costs after close, costs after close to review, late bills, late invoices, post-closure costs, accruals, reopen project, overrun, variance, final cost, mark reviewed]
-where: [Accounting, Project Budgets, To approve, Costs After Close]
+keywords: [Project Budgets, costs after close, costs after close to review, late bills, late invoices, post-closure costs, accruals, reopen project, overrun, variance, final cost, mark reviewed]
+where: [Accounting, Budgets, To approve, Costs After Close]
 before:
   - You have the <strong>Delivery Finance</strong> role.
   - A closed project has costs posted, or orders confirmed, on its cost account since it closed. A daily check gives every finance user a <em>Costs after close</em> to-do.
 related: [projects/workflows/close-out, projects/how-to/approvers/close-a-project, projects/concepts/handover-and-close-out, projects/calculations/close-and-kpi, projects/how-to/delivery-pm/my-actions]
 sidebar: { order: 8 }
 sources:
+  - tritel_project_delivery/views/budget_menus.xml
   - tritel_project_delivery/models/action_followups.py
   - tritel_project_delivery/models/closeout.py
   - tritel_project_delivery/views/closeout_views.xml
@@ -25,7 +26,7 @@ sources:
   - tritel_project_delivery/views/menus.xml
   - tritel_project_delivery/views/accounting_menus.xml
   - tritel_project_delivery/views/my_actions_views.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -35,7 +36,7 @@ After a project closes, its final cost and result stay frozen. If a late bill is
 
 ## Steps
 
-1. Open **Accounting › Project Budgets › To approve › Costs After Close**. It lists closed delivery projects and opens on the filter **Costs after close to review**; when nothing is waiting it says *No closed project has costs after close waiting for review.* Click the project.
+1. Open **Accounting › Budgets › To approve › Costs After Close**. It lists closed delivery projects and opens on the filter **Costs after close to review**; when nothing is waiting it says *No closed project has costs after close waiting for review.* Click the project.
    - Or open **Project › My Actions** and find **Costs after close**. Each item shows the amount since close, for example *KES 15,000 since close*. Click **Open**, or open the to-do.
 2. On the project, open the **Handover & close** tab.
 3. Read the **Costs after close** alert, and compare it with the frozen **Result** figures: **Final cost (before VAT)**, **Spent at close** and **Open orders at close**. Use the **Spent so far** and **Committed** buttons at the top to see the new lines.

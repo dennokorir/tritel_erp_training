@@ -1,0 +1,87 @@
+---
+title: Find and tag orders and bills without a cost account
+description: Use Cost Account Gaps, the Orders without a cost account and Bills without a cost account lists, and the RFQ dashboard tiles to find purchase orders and vendor bills whose lines have no cost account, and tag them.
+module: projects
+pageType: how-to
+roles: [delivery-finance, finance, purchasing]
+tags: [cost accounts, purchase orders, finance]
+keywords: [cost account gaps, untagged orders, untagged bills, LPO without cost account, PO, RFQ, vendor bill, analytic account missing, copy cost account from order, Open Orders Without a Cost Account, no cost account, tag orders, accept all certain]
+where: [Accounting, Budgets, Cost accounts, Cost Account Gaps]
+before:
+  - You have the <strong>Delivery Finance</strong> role or are an <strong>accounting manager</strong>. Purchase managers work on orders, and billing users on bills, from <strong>Purchase › Reporting</strong>.
+related: [projects/finance/cost-accounts/cost-accounts, projects/how-to/approvers/assign-cost-accounts, projects/finance/cost-accounts/cost-accounts-at-posting, projects/finance/cost-accounts/tag-untagged-spend, projects/how-to/approvers/check-an-order-against-the-budget]
+sidebar: { order: 10 }
+sources:
+  - tritel_project_delivery/models/cost_gaps_screen.py
+  - tritel_project_delivery/static/src/cost_gaps/cost_gaps.xml
+  - tritel_project_delivery/static/src/cost_gaps/cost_gaps.js
+  - tritel_project_delivery/views/cost_gaps_screen_views.xml
+  - tritel_project_delivery/models/cost_account_gaps.py
+  - tritel_project_delivery/views/cost_account_gaps_views.xml
+  - tritel_project_delivery/static/src/rfq_dashboard/rfq_dashboard.xml
+  - tritel_project_delivery/static/src/rfq_dashboard/rfq_dashboard.js
+  - tritel_project_delivery/views/rfq_dashboard_views.xml
+  - tritel_project_delivery/wizards/assign_cost_accounts.py
+  - tritel_project_delivery/wizards/bill_assign_cost_accounts.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+A purchase order or vendor bill line with no cost account counts against no project or department budget. **Cost Account Gaps** gathers every such order and bill on one screen, suggests the cost account each most likely belongs to, and tags them with a click. Use it weekly, or whenever the **No cost account** tiles in Purchase show a number.
+
+<Illustration name="projects/fin-ca-cost-gaps" caption="Tagging an order to the only delivery project of its tender. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Accounting › Budgets › Cost accounts › Cost Account Gaps**. Purchase managers open **Purchase › Reporting › Cost Account Gaps**.
+2. Choose a tile. Each shows how many documents it holds and the amount without a cost account, in company currency at today's rate:
+   - **Orders · to bill**: confirmed orders with an untagged line still to bill;
+   - **Orders · fully billed**: confirmed orders whose untagged lines are all billed (tagging them fills the bills too);
+   - **RFQs**: requests for quotation and orders waiting for approval;
+   - **Bills · from an order**, **Bills · no order** and **Bills · fixed assets**: posted bills with untagged expense lines, split by whether they came from a purchase order, and those with untagged fixed asset lines.
+
+   Purchase managers see only the order tiles, billing users only the bill tiles.
+3. Narrow the list if you need to: choose **Certain**, **Likely**, **Possible** or **No suggestion** (**Any** shows all), tick **Mine** for your own orders or bills, or search by **Document, vendor or reference**.
+4. Click a row. The side panel shows each suggestion with why it was made, for example *Tender TND-2026-001 has one delivery project*, *Its order P00052 has this cost account*, *2 of the other line(s) on this order go here* or *Employee A works in Department A*, then the document's lines and its **Budget impact**.
+5. Tag the document:
+   - click a suggestion on the row to tag every untagged line to it; or
+   - choose a project or department under **Tag this document to** and click **Tag**.
+
+   To tag only some lines, tick them in the side panel first. To tag several documents to the same account, tick them in the list.
+6. For a line shared between projects or departments, click **Split by %**, choose each cost account and its share, and click **Apply split** when the **Total** is 100%.
+7. To tag every document in the current tile whose top suggestion is **Certain**, click **Accept all Certain (4)** at the top.
+
+## What happens next
+
+- The lines get the cost account, and the document's history records it, for example *Cost account set on 2 line(s): [P26-049] Data Centre Upgrade (100%).* A message confirms *Cost account set on 2 lines.*
+- Tagging an order also fills the bill lines already posted from it that have no cost account. Tagging a bill also fills its order lines that have no cost account; order lines that have one are left alone.
+- The spend now counts against the project or department budget, and the document leaves the tile.
+
+## The two lists
+
+The same documents are also in ordinary lists, handy for exporting or for working by vendor:
+
+- **Accounting › Budgets › Cost accounts › Orders without a cost account** (purchase managers: **Purchase › Reporting › Orders without a cost account**). It opens on **To bill**; the other filters are **Fully billed**, **RFQs** and **With a tender**, and you can group by **Vendor**, **Purchaser**, **Tender** or **Month**. The **Lines** and **Without a cost account** columns say how much is missing. Tick orders and choose **Action › Assign Cost Accounts**. See [Set the cost account on order lines and bills](/projects/how-to/approvers/assign-cost-accounts/).
+- **Accounting › Budgets › Cost accounts › Bills without a cost account** (billing users: **Purchase › Reporting › Bills without a cost account**). It opens on **Expense lines** and **Posted**; other filters are **Fixed assets**, **From an order**, **Order has a cost account**, **No order** and **Draft**. For bills whose order already has a cost account (the **Order has one** column), tick them and choose **Action › Copy cost account from order**: *Cost account copied from the order on 3 line(s) in 2 bill(s).* For the others use **Action › Assign Cost Accounts**.
+
+## On the RFQ dashboard
+
+Purchase managers and finance see a **No cost account** row on the dashboard above **Purchase › Orders › Requests for Quotation**, with three tiles: **To bill**, **Fully billed** and **RFQs** (amber when there are any). Hover over a tile to see the amount. Click a tile to filter the list to those orders (**No cost account: to bill**, **No cost account: fully billed**, **No cost account: RFQs**). The **My orders** row below does the same for your own orders. Click the **No cost account** label to open Cost Account Gaps.
+
+On the order itself, a yellow banner says *2 line(s) without a cost account. The spend will not count against any project or department budget. Use Action › Assign Cost Accounts or set the analytic distribution on the lines.* The **No cost account** filter in the order and bill lists finds every document with any line without one.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Cost Account Gaps is for finance, purchasing managers and billing users.* | You have none of those roles. | Ask Delivery Finance to tag the documents. |
+| *That cost account is not a project or department account.* | The account you chose belongs to no project and isn't a department account. | Choose a project or department. Ask finance to [sort the account out](/projects/how-to/approvers/sort-out-cost-accounts/) if it should be one. |
+| *A split must add up to 100%.* | The split shares don't total 100. | Change the shares so the **Total** is 100%. |
+| *Those documents have no line without a cost account left.* | Someone tagged them while you were working. | Refresh the screen. |
+| *No line without a cost account comes from an order line that has one.* | You used **Copy cost account from order** on bills whose orders have no cost account either. | Use **Action › Assign Cost Accounts** instead. |
+
+:::note[Good to know]
+- The tiles count posted bills only. Draft bills are in **Bills without a cost account** under the **Draft** filter.
+- **Bills without a cost account** under **Purchase › Reporting** is given to billing users, but Purchase's **Reporting** menu itself is for purchase managers, so a billing user who isn't one doesn't see it. Such users tag a bill from the bill itself with **Assign Cost Accounts**, or ask finance.
+- Confirming an order with untagged lines goes through, with *Confirmed with 2 line(s) without a cost account. Use Assign Cost Accounts so the spend counts against a project or department budget.* From the **Block from** date it is stopped instead. See [Cost accounts at posting](/projects/finance/cost-accounts/cost-accounts-at-posting/).
+:::

@@ -1,0 +1,31 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:selection:delivery.department.budget.line.track_status
+type: screen
+title: Tracking a department budget
+desc: The Tracking tab of an approved department budget for Department A, FY 2027, with the totals, one row per category showing Budget, Expected to date, Committed, Actual, Left and Status, and the Committed and Actual buttons, numbered 1 to 4.
+source: tritel_project_delivery/views/department_tracking_views.xml (view_department_budget_form_tracking), models/department_tracking.py
+frame:
+  grid: true
+  app: Budgets
+  menu: [Company Spend, {label: Department Budgets, active: true}, Untagged Spend]
+  breadcrumb: [Department Budgets, "Department A · FY 2027 · v1"]
+blocks:
+  - buttons: [{label: Revise}]
+    status: {steps: [Draft, Waiting for approval, Approved], current: Approved}
+  - title: {text: "Department A · FY 2027 · v1"}
+  - tabs: {items: [Tracking, Budget by category, Approval], active: Tracking, n: 1}
+  - fields:
+      - [{label: Budget, value: "KES 1,800,000", n: 2}, {label: Committed, value: "KES 55,000"}]
+      - [{label: Expected to date, value: "KES 465,000"}, {label: Actual, value: "KES 420,000"}]
+      - [{label: Expected by today (%), value: "26"}, {label: Left, value: "KES 1,325,000"}]
+  - table:
+      columns: [Category, Budget, Expected to date, Committed, Actual, Left, Status, ""]
+      widths: [2.2, 1.2, 1.4, 1.1, 1.1, 1.2, 1.3, 2]
+      n: 3
+      rows:
+        - [Staff costs, "1,320,000", "330,000", "0", "330,000", "990,000", {text: On track, badge: true, tone: good}, "Actual"]
+        - {cells: [Travel and transport, "240,000", "60,000", "45,000", "40,000", "155,000", {text: Ahead of plan, badge: true, tone: warn}, "Committed · Actual"], n: 4}
+        - [IT and communication, "180,000", "60,000", "10,000", "50,000", "120,000", {text: On track, badge: true, tone: good}, "Committed · Actual"]
+        - [Training, "60,000", "15,000", "0", "0", "60,000", {text: On track, badge: true, tone: good}, ""]
+        - [{text: Total, bold: true}, {text: "1,800,000", bold: true}, {text: "465,000", bold: true}, {text: "55,000", bold: true}, {text: "420,000", bold: true}, {text: "1,325,000", bold: true}, "", ""]
+  - text: "Expected to date is the monthly spread up to this month. Ahead of plan: more than 15% above that. Committed: confirmed orders not billed yet. Actual: bills, bank spend and journal entries on the department account. Left = Budget − Committed − Actual."

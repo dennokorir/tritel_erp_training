@@ -1,0 +1,67 @@
+---
+title: Invoice a reached payment milestone
+description: As finance, find the payment milestones project managers have marked reached in Milestones to Invoice, and make each one's draft customer invoice with Create Invoice, already linked to the milestone.
+module: projects
+pageType: how-to
+roles: [finance, delivery-finance]
+tags: [payment milestones, invoicing, my actions]
+keywords: [milestones to invoice, raise invoice, customer invoice, bill the client, create invoice, draft invoice, reached milestone, unbilled, invoice the advance, invoice retention, eTIMS]
+where: [Accounting, Customers, Milestones to Invoice]
+before:
+  - You can create customer invoices in Accounting (an invoicing user).
+  - The project manager has marked the milestone <strong>Reached</strong>. Delivery Finance users get an <em>Invoice:</em> to-do for it.
+related: [projects/finance/payments/payment-milestones, projects/finance/payments/mark-a-payment-milestone-reached, projects/finance/payments/link-invoices-to-milestones, projects/finance/payments/invoice-suggestions-and-amounts, projects/finance/payments/payment-milestone]
+sidebar: { order: 6 }
+sources:
+  - tritel_project_delivery/models/payment_to_invoice.py
+  - tritel_project_delivery/models/payment_actions.py
+  - tritel_project_delivery/models/payment_invoice.py
+  - tritel_project_delivery/views/payment_to_invoice_views.xml
+  - tritel_project_delivery/views/payment_milestone_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**Milestones to Invoice** lists every payment milestone that has been reached but not fully invoiced, oldest first. **Create Invoice** makes the draft customer invoice for you, linked to the milestone, for you to check and post as usual.
+
+<Illustration name="projects/fin-pay-to-invoice" caption="Reached payment milestones waiting to be invoiced. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Accounting › Customers › Milestones to Invoice**. Each row shows when it was **Reached**, the **Days** since, the project and **Customer**, the **Amount (VAT incl.)**, what is already **Invoiced**, what is **Left to invoice**, the **Order lines** it bills and the **Acceptance** document. Rows waiting too long are in red.
+2. To see only those, use the **Waiting too long** filter. **Partly invoiced** shows milestones invoiced in part.
+3. Check the acceptance document, then click **Create Invoice** on the row. The draft invoice opens.
+4. If the row shows **Open Draft** instead, a draft invoice already exists for the milestone. Click it to open that draft rather than making another.
+5. Check the draft: customer, lines, taxes and amount. Then post it with **Confirm** as you would any customer invoice.
+
+You can also click **Create invoice** (or **Open draft invoice**) under **Payment milestones to invoice** in **Project › My Actions**, or **Create Invoice** on the milestone form.
+
+## What Create Invoice makes
+
+- **When the milestone names order lines:** one draft invoice per sales order, made through the order, for the quantity of those lines not yet invoiced. The order's invoiced quantities follow.
+- **When it names none:** one draft invoice for the project's customer with a single line, *P26-049 · Data Centre Upgrade · Delivery*, for what is left to invoice. VAT is taken out of the amount using the tax most used on the tender's sales orders, or the company's default sales tax if there is none. For example, 1,160,000 left at 16% VAT gives a unit price of 1,000,000. See [How invoices are suggested and shared across milestones](/projects/finance/payments/invoice-suggestions-and-amounts/).
+- Either way the invoice is linked to the milestone, and the project's chatter says *Draft invoice (draft) created for payment milestone Delivery by Employee C.*
+
+## What happens next
+
+- When you post the invoice, the milestone becomes **Invoiced** (or **Partly invoiced** if the invoice covers only part), leaves this list once fully invoiced, and the *Invoice:* to-dos are removed.
+- The invoice shows a green banner: *Paying this invoice closes: Delivery (P26-049).*
+- On the Payment Milestones board the milestone moves to **Waiting on the client**, with the invoice's due date as its expected cash date.
+- When the client pays and you register the payment, the milestone becomes **Payment received**, then **Paid** once the bank is matched.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Only invoicing users can create customer invoices.* | You don't have invoicing rights in Accounting. | Ask an Accounting manager. |
+| *Delivery is Planned; only reached milestones not fully invoiced can be invoiced here.* | The milestone isn't reached yet, or is already invoiced. | Ask the project manager to mark it reached, or check its invoices. |
+| *Delivery is a work milestone; it releases no payment.* | The milestone's **Payment** is **Work (no payment)**. | Nothing to invoice. |
+| *Delivery has nothing left to invoice.* | It is already invoiced in full. | Check the milestone's invoices. |
+| *Data Centre Upgrade has no customer. Set the customer on the project first.* | Neither the project nor its tender has a customer. | Set the customer on the project. |
+| *There is no sales journal for Tritel.* | The company has no sales journal. | Ask an Accounting manager. |
+| *This record no longer exists. Refresh My Actions.* | Someone else already dealt with the item. | Refresh **My Actions**. |
+
+:::note[Good to know]
+- An invoice you make another way (from the sales order, or by hand) is linked to the milestone automatically when it bills the milestone's own order line. Otherwise it is suggested: see [Link invoices to payment milestones](/projects/finance/payments/link-invoices-to-milestones/).
+- In **My Actions**, Delivery Finance users and Accounting managers see both reached and partly invoiced milestones under **Payment milestones to invoice**. Other invoicing users see only the partly invoiced ones there; **Milestones to Invoice** shows them all.
+:::

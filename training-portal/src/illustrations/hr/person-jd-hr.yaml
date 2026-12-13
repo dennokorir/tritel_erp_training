@@ -1,0 +1,27 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:menu:menu_jd_people, tritel_hr:model:tritel.jd.person, tritel_hr:selection:tritel.jd.person.state, tritel_hr:view_ext:hr.view_employee_form:button:action-open-jd
+type: screen
+title: A personal job description waiting for HR approval
+desc: Employee B's personal job description in To approve, as HR sees it, with the Approve, Return to manager, Preview PDF and Cancel buttons, the box for HR's reason to return it, the manager's reason for amending it, and the Changes against the position tab with one heading amended, numbered 1 to 5.
+source: tritel_hr/views/jd_person_views.xml (view_jd_person_form, view_jd_person_search, view_jd_changes_kanban), tritel_hr/views/jd_hr_views.xml (view_employee_form_jd)
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, Departments, {label: Job Descriptions, active: true, n: 1}, Reporting, Configuration]
+  breadcrumb: [Personal Job Descriptions, "Employee B · Account Manager 2.0"]
+blocks:
+  - buttons: [{label: Approve, primary: true, n: 3}, {label: Return to manager, n: 4}, {label: Preview PDF}, {label: Cancel, n: 5}]
+    status: {steps: [Draft, With manager, To approve, Approved, Awaiting signature, Signed], current: To approve}
+  - title: {text: Employee B, sub: "Account Manager · version 2.0"}
+  - fields:
+      - [{label: Reports to, value: Employee A, readonly: true}, {label: HR responsible, value: Employee C}]
+  - note: {text: "Why HR returns it (HR only)", tone: muted, n: 4}
+  - note: {text: "Employee B also looks after the partner accounts in Region B.", tone: accent, n: 2}
+  - tabs: {items: [Job description, Changes against the position], active: Changes against the position, n: 2}
+  - table:
+      columns: [Heading, Changes]
+      widths: [1.4, 3]
+      rows:
+        - [{text: "Purpose of the role · as the position", tone: muted}, "Grows revenue from a portfolio of key accounts."]
+        - {cells: [{text: "Key responsibilities · amended", tone: warn}, "• Manage key accounts + Manage partner accounts in Region B"], highlight: true}
+        - [{text: "How success is measured · as the position", tone: muted}, "• Revenue against target • Account plans up to date"]

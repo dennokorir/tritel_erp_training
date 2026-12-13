@@ -1,0 +1,98 @@
+---
+title: Change who reports to whom in the Structure Editor
+description: Use the Structure Editor to move positions, add or remove them, place people in positions and make someone report to someone else, all in a draft that only goes live when you apply it in the Organisation Clean-up.
+module: hr
+pageType: how-to
+roles: [hr-admin]
+tags: [org structure, reporting lines]
+keywords: [org chart, organogram, restructure, reorganise, change manager, reporting line, move position, new position, vacant position, place employee, drag and drop, hierarchy, reports to, draft structure]
+where: [Employees, Employees, Structure Editor]
+before:
+  - You have <strong>Employees › Administrator</strong> rights (HR administrators). Nobody else can open the Structure Editor.
+  - Each position reports to a position, and a person's manager follows from the position they hold (see the concept page linked below).
+related: [hr/concepts/positions-and-reporting-lines, hr/how-to/hr/organisation-clean-up, hr/how-to/hr/structure-departments, hr/how-to/hr/dotted-lines, hr/workflows/structure-change, hr/calculations/proposed-manager]
+sidebar: { order: 1 }
+sources:
+  - tritel_hr/static/src/structure_editor/structure_editor.xml
+  - tritel_hr/static/src/structure_editor/structure_editor.js
+  - tritel_hr/models/structure.py
+  - tritel_hr/models/structure_departments.py
+  - tritel_hr/models/hr_department.py
+  - tritel_hr/models/hr_employee.py
+  - tritel_hr/models/hr_job.py
+  - tritel_hr/views/structure_menus.xml
+  - tritel_hr/views/hr_job_views.xml
+  - tritel_hr/views/hr_employee_views.xml
+  - tritel_hr/views/hr_department_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+The **Structure Editor** shows the organisation as a chart of position cards. You change it by dragging cards and people, or in the side panel. Every change goes into a **draft**: nobody's manager, position or department changes until you apply the draft in the [Organisation Clean-up](/hr/how-to/hr/organisation-clean-up/).
+
+<Illustration name="hr/structure-editor" caption="The Structure Editor with a draft open and one position selected. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Employees › Employees › Structure Editor**. The same screen is also under **Employees › Configuration › Structure Editor**, and the **Structure Editor** button on a position, employee or department form opens it on that position, person or department. If no draft is open, one starts: the strip under the toolbar says *No changes yet. The chart shows the structure as it is.*
+2. Find what you want to change:
+   - type in *Find a person, position or department* and pick a result: the chart scrolls to it and opens any folded team on the way;
+   - **Positions** shows each card with its title first; **People** shows the holders' names first; **Departments** shows departments instead (see [Reorganise departments](/hr/how-to/hr/structure-departments/));
+   - the **Whole organisation** list narrows the chart to one department;
+   - **−** and **+** under a card fold and unfold the team below it (remembered in this browser); **Hide panel** / **Show panel** gives the chart more room.
+3. To change what a position reports to, drag its card onto the card of the new position above it. Its whole team comes with it. If the new position is in another department, a window asks whether to **Also move** the position to that department (ticked; its people's department follows when applied): click **Confirm**.
+   - To make it report to nobody, drop it on **Drop here: reports to nobody**.
+   - To get it out of the way while you work, drop it on empty space: it is **parked** there (*Parked · still reports to …*). Parking only moves the card; click **Back to layout** to put it back.
+   - Or click the card and pick a position in the panel's **Reports to** list (**Nobody (top)** for none).
+4. Click a card to open the panel and edit the position: **Title**, **Department**, **Heads its department (the holder becomes the department's manager)** and **Reports to**. **Held by** lists who holds it. When you change the **Department**, its reporting line follows the new department (its head position, else the position of the department's manager) and a message tells you, for example *Account Manager now reports to Head of Sales (the department head).* Click the card again to close the panel.
+5. To add a position, click **+ Add position under this** in the panel, or **+ Add Position** in the toolbar (under the selected card, or at the top when none is selected). It appears as *New position*: give it its **Title**. To remove a vacant position, click **Remove position**; its team moves up to the position above. The button stays greyed while somebody holds it.
+6. To put someone in a position, open the position's panel and choose them under **Place someone here**. People with no position are listed in **No position yet** under the chart (the toolbar button **N without a position** takes you there): drag one onto a position and choose **Hold** that position in the window that opens. To take someone out of their position, drag their name onto **No position yet** and confirm.
+7. To make someone report to someone else, drag their name from their card onto the card of the person they should report to. A window opens: see [The window that opens](#the-window-that-opens-when-you-drop-a-person) below. You can also click their name and choose a person in the panel's **Reports to** list: the same window opens.
+8. If a strip says *N people have left since this draft started*, click **Remove from draft** to take them out.
+9. **Undo** steps back one change at a time (up to 30). **Discard Draft** throws the whole draft away: click it, then **Confirm: discard the draft**.
+10. When the draft is ready, click **Review Changes**. The Organisation Clean-up opens with your draft: [review and apply it there](/hr/how-to/hr/organisation-clean-up/).
+
+## The window that opens when you drop a person
+
+<Illustration name="hr/structure-attach-dialog" caption="Employee C dropped on the Head of Operations card. The numbers match the list below." />
+
+The title shows who moves and where to, for example **Employee C → Head of Operations**.
+
+1. **Take an existing position** comes first, with the best match already picked. Positions are grouped as **Reports to** the person's new manager's position, **In** that department, then **Elsewhere**, vacant ones first. Use **Filter positions** to find one. If you pick a vacant position that reports somewhere else, tick **Make it report to …** to bring it under the new manager (nobody else moves).
+2. Or choose one of the other options. Which ones you see depends on the person:
+   - **Move their position (…) under …**: when they hold their position alone. The position moves, with its team.
+   - **A new position for …, reporting to …**: a new position just for them. Type its title.
+   - **Keep …; a personal line (an exception to the position rule)**: when they share their position with others. They keep their position and report to that person personally. The Clean-up applies it as a kept exception.
+   - **Hold …**: when they have no position yet. They take that position.
+
+   If several people hold the position you dropped them on, choose who they report to under **Reports to**. If it is in another department, tick **Also move … to …** or **Create the new position in …** to move them there too (their department follows when applied).
+3. Read the line at the bottom: it says who they will report to, for example *They will report to Employee B (Head of Operations).*, or that you will choose in the Clean-up.
+4. Click **Confirm**, or **Cancel** to leave everything as it was.
+
+## What happens next
+
+- The draft strip counts your changes by kind, for example *Draft: 1 position moved, 1 new position. Nothing is live until you apply it in the Organisation Clean-up.* Changed cards show **Changed** and new ones **New**. The panel's **This draft** list shows the last changes.
+- Nothing changes for anyone yet: managers, positions, departments and the Time Off, Accountability and job description pages all still follow the live structure.
+- Other HR administrators who open the Structure Editor see and edit the same draft.
+- When you apply it in the Clean-up, positions are created, renamed, moved and archived, department heads and holders are written, and you decide each person's new manager. See the [structure change workflow](/hr/workflows/structure-change/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *The Structure Editor and the Organisation Clean-up are for HR administrators.* | You don't have **Employees › Administrator** rights. | Ask a system administrator, or ask an HR administrator to make the change. |
+| *A position can't report to one in its own team.* | You dropped a position onto a position below it. | Move the lower position out first, or drop it somewhere else. |
+| *There is already a position called Account Manager in Department A. Give the new one its own title.* | A new position needs a title nobody else uses in that department. | Type a different title. |
+| *Department A already has a position called "Account Manager": … Odoo allows one position per title in each department; give this one a different title.* | A rename or a move to another department would give two positions the same title there. | Rename one of them first. |
+| *Head of Sales is held by more than one person: choose who Employee C reports to.* or *Choose who Employee C reports to.* | The position you dropped them on has several holders. | Pick a person under **Reports to** in the window. |
+| *Nobody holds Sales Lead yet, so there is nobody for a personal line to go to.* | A personal line needs a person to report to. | Drop them on a position somebody holds, or give them a new position. |
+| *Give the new position a title.* / *Choose the position they take.* | The window was confirmed without a title or a position. | Type the title, or click a position in the list. |
+| *Drop a person on a position to place them.* | A person was dropped on empty space. | Drop them on a card, or on **No position yet**. |
+| *This draft is no longer open. Reload the Structure Editor.* | Another HR administrator applied or discarded the draft while you were working. | Reload the page. If the draft was discarded, your changes need doing again. |
+| *That person isn't in the structure (they may have left).* | You opened the editor from an employee who is archived. | Nothing to do: people who have left aren't part of the structure. |
+
+:::note[Good to know]
+- Dropping a person who already has a position onto a card makes them **report to** that position's holder; it doesn't put them in that position. To put someone in a particular position, use **Place someone here** in that position's panel.
+- People and positions added in Employees after the draft started are added to it when you open the editor. Anyone archived since is listed in the leavers strip and is not part of the structure the Clean-up proposes.
+- Cards are coloured by department. **Head of dept** marks a head position, **Personal line** a holder with a personal line, and **N people** a position held by several people.
+:::

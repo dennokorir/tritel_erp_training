@@ -1,0 +1,71 @@
+---
+title: HR FAQ
+description: Short answers about sending job descriptions and contracts for signature, out-of-date job descriptions, who signs for the Managing Director, where signed copies go, employee folders, My Documents, cancelling a signed job description and manager changes.
+module: hr
+pageType: faq
+roles: [everyone, line-manager, hr, hr-admin]
+tags: [faq, job descriptions]
+keywords: [HR FAQ, can't send job description, send greyed out, out of date job description, who signs for the MD, signed contract where, colleague's folder, not linked to an employee, cancel signed job description, manager change leave approvals]
+related: [hr/index, hr/who-can-do-what, hr/menus, hr/workflows/job-description, hr/workflows/contract-signature, hr/concepts/employee-documents]
+sidebar: { order: 4 }
+sources:
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/models/jd_sign_preview.py
+  - tritel_hr/models/jd.py
+  - tritel_hr/views/jd_person_views.xml
+  - tritel_hr/views/jd_sign_preview_views.xml
+  - tritel_hr/models/contract_sign.py
+  - tritel_hr/models/contract_sign_preview.py
+  - tritel_hr/views/contract_sign_preview_views.xml
+  - tritel_hr/views/contract_sign_views.xml
+  - tritel_hr/models/employee_folders.py
+  - tritel_hr/models/employee_document_sources.py
+  - tritel_hr/controllers/employee_documents_portal.py
+  - tritel_hr/views/employee_documents_portal.xml
+  - tritel_hr/models/structure.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+## Why can't I send this job description for signature?
+
+**Send for signature** appears only on a copy that is **Approved** and not out of date, and only for HR officers. If the button opens but the dialog shows a problem, one of the signers can't receive the email, for example *This job description cannot be sent for signature yet: Employee B has no work email.* Fix the email on the employee record, or set the missing signer, and try again. See [Send a job description for signature](/hr/how-to/hr/send-job-description-for-signature/).
+
+## Why is the job description out of date?
+
+A copy that is approved, awaiting signature or signed goes out of date when it no longer matches the person: their position has a newer approved version, or they now hold another position, report to someone else, are in another department or have another dotted line. A red banner on the copy says why, for example *Out of date: They now report to Employee C. HR re-issues it.* See [Re-issue an out-of-date job description](/hr/how-to/hr/reissue-a-job-description/).
+
+## Who signs for the Managing Director?
+
+Someone with no manager, usually the Managing Director, has no manager to sign their job description or company signatory above them for their contract. A board member signs **for the Board** instead: the **Board signer** set in the Employees settings. On a job description they sign after the person and before HR; on a contract they sign in the company's place. See [Sign for the Board](/hr/how-to/board/sign-for-the-board/).
+
+## Why is Send greyed out?
+
+In both send dialogs, **Send** stays greyed until you tick **I have checked the document, the boxes and the signers**. For a contract you must also click **Preview** first (again if you change the document, the signers or the initials since), and nothing may be flagged as a problem. See [Send a contract for signature](/hr/how-to/hr/send-contract-for-signature/).
+
+## Where is the signed contract?
+
+On the contract's **Signature** tab under **Signed copy**, on the employee's record, and in the employee's **Contracts** folder in Documents (**HR › Employees › Employee A › Contracts**). The employee sees it on **My Documents › Contracts**. A contract signed on paper and uploaded with **Upload Signed Copy** goes to the same places. See [Employee contracts through Sign](/hr/concepts/contracts-through-sign/).
+
+## Why can't I see my colleague's folder?
+
+The **HR › Employees** folders are for HR officers only, because the folder names are colleagues' names and the files are personal. Each employee sees their own files on **My Documents**. See [Employee documents and folders](/hr/concepts/employee-documents/).
+
+## Why does My Documents say I'm not linked?
+
+*Your user isn't linked to an employee. Ask HR to link it.* means your login isn't set as the user on your employee record. HR can link it on the employee form. Once linked, the **My Documents** tile appears on your portal home. See [View and download My Documents](/hr/how-to/everyone/my-documents/).
+
+## Why isn't my sick note on My Documents?
+
+Files on time off requests are filed in **Leave & Medical**, which only HR sees. **My Documents** shows **Contracts**, **Job Descriptions**, **Payslips** and **Personal** only.
+
+## Can I cancel a signed job description?
+
+Yes. HR officers see **Cancel** on a copy in every status except **Cancelled**, including **Signed**. Cancelling a copy awaiting signature also cancels its Sign request. The signed PDF stays where it was filed, but the cancelled copy no longer counts as the person's job description, so **Coverage** and the **Employee Documents** register may then show them without a signed one. To replace a signed copy that no longer fits, use **Re-issue** instead. See [Job description workflow](/hr/workflows/job-description/).
+
+## What happens to leave approvals when a manager changes?
+
+When the Organisation Clean-up changes someone's manager, it lists what moves with them, including leave requests and allocations waiting for approval. Odoo then moves the person's time-off approver to the new manager, if the old manager was their approver, and their waiting requests follow. Open performance reviews, account plans and direct reports are listed too. See [Review and apply changes in the Organisation Clean-up](/hr/how-to/hr/organisation-clean-up/).
+
+## Do I need to read my job description before signing?
+
+You can. Open **Employees › Job Descriptions › Personal Job Descriptions** to read your copy at any time, then sign from the Sign email. See [Read and sign my job description](/hr/how-to/everyone/sign-my-job-description/).

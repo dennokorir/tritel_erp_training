@@ -1,0 +1,60 @@
+---
+title: Share one invoice across several milestones
+description: As finance, check how much of a customer invoice goes to each payment milestone on the invoice's Payment milestones tab, place what is still unplaced, and set an amount by hand when Odoo's share is not right.
+module: projects
+pageType: how-to
+roles: [finance]
+tags: [payment milestones, invoicing]
+keywords: [allocate invoice, split invoice, invoice covers two milestones, still to place, partly allocated, over-invoiced, set by hand, from this invoice, rest is not a milestone payment, reallocate]
+where: [Accounting, Customers, Invoices]
+before:
+  - You can create customer invoices in Accounting (an invoicing user).
+  - The customer invoice is posted and linked to at least one payment milestone.
+related: [projects/finance/payments/link-invoices-to-milestones, projects/finance/payments/invoice-suggestions-and-amounts, projects/finance/payments/payment-milestone, projects/finance/payments/payment-milestones-board]
+sidebar: { order: 8 }
+sources:
+  - tritel_project_delivery/models/milestone_allocation.py
+  - tritel_project_delivery/models/milestone_nomination.py
+  - tritel_project_delivery/models/payment_invoice.py
+  - tritel_project_delivery/views/milestone_allocation_views.xml
+  - tritel_project_delivery/views/payment_milestone_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+One invoice can pay several payment milestones, for example when the client is billed for two site batches at once. Each link carries an amount, **From this invoice**, that Odoo fills in for you. Check it when an invoice covers more than one milestone, or when part of it is still not placed.
+
+<Illustration name="projects/fin-pay-invoice-allocation" caption="An invoice of 1,000,000 linked to one milestone of 600,000, with 400,000 still to place. The numbers match the steps below." />
+
+## Steps
+
+1. Open the posted customer invoice, for example from **Accounting › Customers › Invoices** or from **Link Invoices to Milestones**. **Payment milestones** in the top right shows the milestones it is linked to.
+2. If a yellow banner says *Allocated 600,000.00 of 1,000,000.00 to payment milestones: 400,000.00 still to place.*, either click **Link another milestone** and pick the milestone the rest pays, or click **Rest is not a milestone payment** if the rest pays none (for example, extra equipment billed on the same invoice).
+3. Click the **Payment milestones** tab. Each linked milestone shows its **Due** date, **Milestone amount**, **Still to invoice** (its amount less what other invoices already pay) and **From this invoice**. **Allocated to milestones** and **Still to place** are below.
+4. To change a share, type the amount in **From this invoice**. It is marked **Set by hand**, kept as you typed it, and the other milestones fill around it.
+5. To put one amount back to Odoo's figure, click the undo icon on its row. To put them all back, click **Work all amounts out again**.
+
+## How Odoo fills the amounts
+
+- Invoice lines that bill a milestone's own order lines go to that milestone.
+- An order line several linked milestones share, and the rest of an invoice linked by hand, fill the milestones in schedule order, earliest due first, each up to what it still needs after earlier invoices.
+- For example, an invoice of 1,000,000 linked to milestones of 580,000 due in January and 580,000 due in February gives 580,000 to the first and 420,000 to the second. More examples are in [How invoices are suggested and shared across milestones](/projects/finance/payments/invoice-suggestions-and-amounts/).
+
+## What happens next
+
+- Each milestone's **Invoiced** and **Paid** amounts, and its status, come from these shares. Payments count in proportion: an invoice half paid pays half of each share.
+- Every amount you set by hand is logged on the invoice, for example *Amount towards payment milestone P26-051 · Site batch 1 set by hand: 600,000.00 → 500,000.00.*
+- The invoice stays on **Link Invoices to Milestones** with **Still to place**, and Odoo keeps suggesting milestones for the rest, until its shares add up to the invoice (within 0.5% or 1) or you mark the rest as not a milestone payment. *Rest of the invoice (400,000.00) marked as not a milestone payment.* is logged, and **Undo** reverses it.
+- A milestone invoiced above its amount shows a warning on its form, for example *Invoiced 120% of this milestone (1,200,000.00 of 1,000,000.00). Check the amounts on its invoices.*, and the **Over-invoiced** chip on the Payment Milestones board.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Only invoicing users can change what an invoice pays towards a milestone.* | You don't have invoicing rights in Accounting. | Ask an invoicing user. |
+| *Only invoicing users can do this.* | You clicked **Rest is not a milestone payment** or **Undo** without invoicing rights. | Ask an invoicing user. |
+
+:::note[Good to know]
+- Automatic shares never go above what a milestone still needs, except on an order line whose milestones are all linked to the invoice: then the surplus goes to the last of them, which shows as over-invoiced.
+- When you unlink a milestone, reverse an invoice or reset it to draft, the shares on the milestones' other invoices are worked out again.
+:::

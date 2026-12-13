@@ -1,0 +1,24 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:wizard:delivery.cost.lock.override, tritel_project_delivery:group:group_cost_lock_override, tritel_project_delivery:field:account.move.cost_lock_reason
+# docs-sync: shows tritel_project_delivery:field:account.move.cost_lock_override_uid, tritel_project_delivery:field:account.move.cost_lock_override_on, tritel_project_delivery:menu:menu_acc_pb_cost_lock_overrides
+type: screen
+title: Post without a cost account
+desc: A draft journal entry stopped by the cost account check with its Post with a reason button, the Post without a cost account window with Documents, Reason and Post with reason, and the banner on the posted entry, numbered 1 to 5.
+source: tritel_project_delivery/views/cost_lock_views.xml (cost_lock_override_form, view_move_form_cost_lock), models/cost_lock.py
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, {label: Accounting, active: true}, Budgets, Reporting, Configuration]
+  breadcrumb: [Journal Entries, MISC/2026/12/0004]
+blocks:
+  - buttons: [{label: Post, primary: true, n: 1}, {label: Cancel Entry}]
+  - note: {text: "MISC/2026/12/0004 can't be posted yet. 1 line has no cost account: • Year-end accrual · KES 300,000.00 Every expense must sit on a project or a department.   [Post with a reason]", tone: bad, n: 2}
+  - dialog:
+      title: Post without a cost account
+      blocks:
+        - text: "The reason is recorded on each document and the documents are listed under Posted without a cost account until their lines get a project or department."
+        - fields:
+            - [{label: Documents, value: MISC/2026/12/0004}]
+            - [{label: Reason, value: "Year-end accrual, split agreed with the MD in January", n: 3}]
+        - buttons: [{label: Post with reason, primary: true, n: 4}, {label: Cancel}]
+  - note: {text: "Posted without a cost account by Employee A on 05/12/2026 10:15. Reason: Year-end accrual, split agreed with the MD in January", tone: warn, n: 5}

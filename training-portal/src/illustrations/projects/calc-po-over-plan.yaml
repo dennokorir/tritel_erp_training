@@ -1,9 +1,9 @@
-# docs-sync: verified_commit 5d691a8dca64
-# docs-sync: shows tritel_project_delivery:field:project.project.track_spent, tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_root
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:field:project.project.track_spent, tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_root, tritel_project_delivery:field:purchase.order.delivery_over_plan_title
 type: calc
 title: Over the delivery plan warning
-desc: Worked example of the warning on a purchase order, where the order's 100,000 is more than the 80,000 left on the Direct project costs line, so the order shows Over the delivery plan by 20,000.
-source: tritel_project_delivery/models/tracking.py (_compute_delivery_over_plan, button_confirm)
+desc: Worked example of the warning on a purchase order, where the order's 100,000 is more than the 80,000 left on the Direct project costs line, so the request for quotation shows the over-plan banner, 20,000 over.
+source: tritel_project_delivery/models/tracking.py (_compute_delivery_over_plan, _delivery_over_plan_line, _delivery_over_plan_title, button_confirm)
 heading: Purchase order P00045 on the Direct project costs line
 inputs:
   - {label: Planned, value: "700,000"}
@@ -14,5 +14,5 @@ steps:
   - {label: "Room left: 700,000 − 170,000 − 450,000", value: "80,000"}
   - {label: "This order's amount not yet billed, before VAT", value: "100,000"}
   - {label: "Over by: 100,000 − 80,000", value: "20,000", tone: warn}
-result: {label: On the order, value: "Over the delivery plan.", tone: warn}
-note: "Data Centre Upgrade · Direct project costs: this order is 100,000; 80,000 was left in the plan (over by 20,000). The buyer can still confirm; the project manager is told."
+result: {label: On the request for quotation, value: "Over the delivery plan", tone: warn}
+note: "Over the delivery plan. You can still confirm; the project manager will be told. Data Centre Upgrade · Direct project costs: this order adds 100,000; 80,000 was left in the plan (over by 20,000)."

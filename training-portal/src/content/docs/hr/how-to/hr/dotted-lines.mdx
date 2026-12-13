@@ -1,0 +1,54 @@
+---
+title: Set or remove a dotted line
+description: Give someone a dotted line (Odoo's Coach) to another person, change it or remove it in the Structure Editor, then apply it from the Organisation Clean-up.
+module: hr
+pageType: how-to
+roles: [hr-admin]
+tags: [org structure, reporting lines]
+keywords: [dotted line, coach, matrix reporting, secondary manager, functional manager, mentor, indirect report, dotted reporting line, second line manager]
+where: [Employees, Employees, Structure Editor]
+before:
+  - You have <strong>Employees › Administrator</strong> rights (HR administrators).
+  - A dotted line is the employee's <strong>Coach</strong>. It never changes who their manager is.
+related: [hr/concepts/positions-and-reporting-lines, hr/how-to/hr/structure-editor, hr/how-to/hr/organisation-clean-up, hr/workflows/structure-change]
+sidebar: { order: 3 }
+sources:
+  - tritel_hr/static/src/structure_editor/structure_editor.xml
+  - tritel_hr/static/src/structure_editor/structure_editor.js
+  - tritel_hr/static/src/structure_cleanup/structure_cleanup.xml
+  - tritel_hr/static/src/structure_cleanup/structure_cleanup.js
+  - tritel_hr/models/structure.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+A **dotted line** is one other person someone also works for, besides their manager. Tritel keeps it in Odoo's **Coach** field, one per person. You set it in the Structure Editor's draft and it is written when you apply it in the Organisation Clean-up.
+
+<Illustration name="hr/structure-dotted-line" caption="Employee C given a dotted line to Employee D in the draft. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Employees › Employees › Structure Editor** and tick **Dotted lines**. Cards now show each holder's dotted line (┄ and the person's name); a ✎ marks one changed in this draft.
+2. Click the person's name on their card. The panel shows the person.
+3. Under **Dotted line to**, choose the person. To remove a dotted line, choose **None**. The panel says *Changed in this draft (on record: …); applied from the Clean-up.*
+4. Or hold **Alt** and drag the person's name onto the card of the person they have a dotted line to. If several people hold that position, a window asks you to choose who under **Dotted line to**, then **Confirm**.
+5. Click **Review Changes**. In the Clean-up, open **Dotted line changes**: each change starts as **To apply**. Click **Keep** for any you don't want written, then click **Apply decisions** and confirm. See [Review and apply changes in the Organisation Clean-up](/hr/how-to/hr/organisation-clean-up/).
+
+## What happens next
+
+- Applied dotted lines are written to the employee's **Coach**, and a note is posted on the employee: *Dotted line set in the organisation clean-up: Employee D.* (or *removed*).
+- A removed dotted line sets **Coach** to the person's manager, which Odoo treats as no dotted line.
+- Changes you **Keep** are not written; the employee's **Coach** stays as it was.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Nobody holds Ops Manager, so there is nobody to draw a dotted line to.* | You Alt-dropped the person on a vacant position. | Drop them on a card somebody holds, or use **Dotted line to** in the panel. |
+| *Alt-drag a person (not a position) onto someone to draw a dotted line.* | You held Alt while dragging a whole position card. | Drag the person's name instead. |
+| *Choose who Employee C has a dotted line to.* | The window was confirmed without a choice. | Pick a person in the list. |
+
+:::note[Good to know]
+- When a manager changes in the Clean-up and the person's **Coach** was the old manager (no dotted line), **Coach follows the new manager** is ticked, so they still have no dotted line. If you untick it, the old manager stays as their **Coach**, which then reads as a dotted line to the old manager.
+- A dotted line change you apply wins over that tick box: the Clean-up writes the dotted line you set in the draft.
+:::

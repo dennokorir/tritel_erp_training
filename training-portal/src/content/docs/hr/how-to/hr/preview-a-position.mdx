@@ -1,0 +1,55 @@
+---
+title: Preview a position's job description for a person
+description: See a position's job description as a PDF, as the template or filled in for one person, check who would sign it and fix what would stop it, and set where the signature boxes go for that position.
+module: hr
+pageType: how-to
+roles: [hr]
+tags: [job descriptions, signing]
+keywords: [preview JD, job description PDF, template, signature boxes, signers, board signer, HR signer, fix email, print job description, test before sending]
+where: [Employees, Job Descriptions, Position Job Descriptions]
+before:
+  - You are an HR officer (<strong>Employees › Officer</strong>).
+  - The position has a job description, in any status.
+related: [hr/how-to/hr/position-job-description, hr/how-to/hr/send-job-description-for-signature, hr/calculations/signature-boxes, hr/how-to/hr/signers, hr/concepts/job-descriptions]
+sidebar: { order: 11 }
+sources:
+  - tritel_hr/models/jd_position_preview.py
+  - tritel_hr/models/jd_sign_boxes.py
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/views/jd_position_preview_views.xml
+  - tritel_hr/report/jd_report.xml
+  - tritel_hr/static/src/jd_box_editor/jd_box_editor.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**Preview PDF** on a position job description shows the PDF every person's copy is made from. You can show it filled in for one person, to see who would sign their copy and what would stop it being sent, before any copy exists. It is also where you set the signature boxes for the position. Nothing is created or sent.
+
+<Illustration name="hr/position-preview" caption="The preview for one person. The numbers match the steps below." />
+
+## Steps
+
+1. Open the position job description (**Employees › Job Descriptions › Position Job Descriptions**, or the position's **Job description** button) and click **Preview PDF**. It works in any status, draft included.
+2. Read the template. The window, *Preview · Head of Sales job description (template)*, shows the PDF on the left. The person's name, their line manager, the date issued and the HR signatory appear as grey placeholders (**[Employee name]**, **[Line manager]**, **[Date issued]**, **[HR signatory]**); the last page is the **Signatures** page. On the right: **Position**, **Version state**, **Signed, in order** (the person, their line manager or, with no manager, the board signer for the Board, then the HR signatory), **Signature boxes** (how the boxes were placed), **People in the position** and **Download**.
+3. To see it for one person, choose them in **Show for** and click **Show for this person**. The list offers the people in the position; switch on **Any employee** to choose someone else, for example someone moving into the role. The PDF is redrawn with their name, manager, department and today's date, and their own Working relationships.
+4. Check what it says about them:
+   - **Their job description**: *No copy yet*, or their current copy, for example *Has 1.0 · Signed*, with *(for Account Manager)* when the copy is for another position and *· out of date* when it no longer matches.
+   - **Would be signed, in order**: **#**, **Role** (**The person**, **Line manager** or **For the Board**, **HR signer**), **Signer**, **Email** and **Problem**. A row with a problem is red, and a banner says *Something here would stop this person's copy being sent. Fix it from the signer row.* Click **Fix**: it opens the employee form of the person or manager with no work email, or the Employees settings when the board signer or HR signer is missing or has no email.
+5. Optional: set where the signature boxes go for this position. Under **Signature page: drag the boxes to adjust them**, drag a box, or its corner to resize it. A box dropped near a signature or date line snaps onto it. The badge says **No changes**, **Unsaved changes** or **Saved**. Click **Save positions** to keep them: every copy made from this position starts from them. **Reset to measured** goes back to the positions measured from the page (click **Save positions** to make that stick).
+6. Close the window: **Close**, or with unsaved box changes **Save positions and close** or **Close without saving**. **Back to the template** returns to the placeholder version.
+
+## What happens next
+
+- Nothing changes on the job description or the person. **Download** saves the PDF shown.
+- Saved box positions are noted in the position's messages (*Signature box positions saved for this position by …; copies made from it use them.*), and the **Signature boxes** line then says *This position's saved positions (set by … on …).* When sending one copy, HR can still adjust its boxes for that copy only. The order in which saved, measured and standard positions are used is on [Where the signature boxes go](/hr/calculations/signature-boxes/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Choose the person to show it for.* | You clicked **Show for this person** with **Show for** empty. | Choose a person first. |
+| *These signature boxes cannot be saved: … Use Reset and try again.* | A box was dragged off the page or the positions could not be read. | Click **Reset to measured**, adjust again and save. |
+
+:::note[Good to know]
+When no **HR signer** is set in the Employees settings, the HR row shows your own name with *(no HR signer set: whoever creates the copy)*: each copy is then signed for HR by the copy's **HR responsible**, who is whoever made the copy unless changed. Setting the HR signer and the board signer is on [Set the HR signer, board signer and company signatory](/hr/how-to/hr/signers/).
+:::

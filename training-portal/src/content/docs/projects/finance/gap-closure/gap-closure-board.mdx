@@ -1,0 +1,69 @@
+---
+title: Read the Gap Closure board
+description: The Gap Closure board card by card, with its owner, state, area and trend filters, the Compared with switch, the totals line and Snapshot now, and who sees which gaps.
+module: projects
+pageType: report
+roles: [delivery-finance, finance, head-delivery, md, gap-owner]
+tags: [gap closure, reports, snapshots]
+keywords: [gap closure board, gap board, cards, trend, rising, dropping, constant, not measured yet, compared with, snapshot now, owner filter, my gaps, sparkline]
+where: [Accounting, Budgets, Gap Closure]
+related: [projects/finance/gap-closure/gap-closure, projects/finance/gap-closure/own-a-gap, projects/finance/gap-closure/gap-snapshots]
+sidebar: { order: 3 }
+sources:
+  - tritel_project_delivery/static/src/gap_board/gap_board.xml
+  - tritel_project_delivery/static/src/gap_board/gap_board.js
+  - tritel_project_delivery/models/gap_board.py
+  - tritel_project_delivery/models/gap_snapshot.py
+  - tritel_project_delivery/views/gap_views.xml
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/views/accounting_menus.xml
+  - tritel_project_delivery/security/gap_security.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+The **Gap Closure** board shows one card per gap you can see, with how big it is now, which way it is moving and how old its oldest record is. Open it from **Accounting › Budgets › Gap Closure** or **Budgets › Gap Closure**. Delivery Finance, the Head of Delivery, accounting managers and the MD named in Delivery Settings see every gap; a gap's **Owner** sees the gaps they own.
+
+<Illustration name="projects/fin-gap-board" caption="The Gap Closure board. The numbers match the list below." />
+
+1. **Budgets** in the Accounting app (or the **Budgets** app) holds **Gap Closure**.
+2. **Owner** (only for those who see every gap): **All owners**, **No owner**, **Me**, or one owner by name, each with its number of gaps.
+3. **Snapshot N gaps now** takes a snapshot of the active gaps shown that you can change. See [below](#snapshot-now).
+4. **List** opens the gaps as a list, grouped by area, with **My gaps**, **No owner**, **Active**, **Paused** and **Closed** filters. The list colours gaps green when they are falling and red when growing against the start.
+5. The state: **Active**, **Paused**, **Closed** or **All**, each with its count. The board opens on **Active**.
+6. The area: **All areas**, **Cost accounts on purchasing**, **Bills and spend**, **Cash and bank**, **Delivery projects** and **People**.
+7. The trend chips: **All**, **Rising**, **Dropping**, **Constant** and **Not measured yet**, each with its count. Picking a chip shows only those gaps, largest change first.
+8. **Compared with**: **Last snapshot** (now against the snapshot before it; the default) or **Since the start** (now against the starting point).
+9. The totals line, for the cards shown before the trend chip: how many are rising, dropping, constant and not measured yet, and the records closed and new since the start. Click a count to pick that chip.
+10. The badge: **Dropping −3** (green), **Rising +2** (red), **Constant**, **Not measured yet**, or **Paused** / **Closed** for a gap that isn't active.
+11. The figures: **Now** in large type, *from 40 at the start*, the amount now, a line of the last 12 snapshots with the reference point marked, then **closed** and **new** since the start, *oldest open N days* and the **target** date, in red once it has passed with records still open.
+12. The switch: **Snapshots on** or **Snapshots off**. Click it to pause or resume the gap. Under it, **Fixed in:** says where the records are fixed.
+
+Each card also shows the area, the rhythm (*Weekly · Monday*, *Monthly · day 1*, *Daily*) and the owner. Click a card to open the gap.
+
+## What the figures mean
+
+- **Now** is the count in the latest snapshot; **at the start** is the count in the starting point.
+- **Closed** and **new** are always measured since the start, whatever **Compared with** says.
+- The trend badge follows **Compared with**. With **Last snapshot**, a gap snapshotted only once shows **Constant**.
+- A gap with no snapshot yet shows *No snapshot yet. The first one becomes its starting point.*
+
+See [How gap snapshots count](/projects/finance/gap-closure/gap-snapshots/) for the rules.
+
+## Filters are remembered
+
+The trend chip, **Compared with** and the **Owner** choice are kept for you and come back the next time you open the board. The state and area start on **Active** and **All areas** each time.
+
+When a chip leaves nothing to show, the board says, for example, *No rising gaps here, compared with the last snapshot.* with **Show all**. When you can see no gaps at all, it says *No gaps here. Gaps you own, or all gaps for finance, the MD and the Head of Delivery, appear on this board.*
+
+## Snapshot now
+
+**Snapshot N gaps now** works on the **active** cards on the board as filtered, and only those you can change. It asks *Take a snapshot of these 18 gaps now? Each one counts as its scheduled snapshot when it was due today or earlier. The first snapshot of a gap can take a few seconds.* Click **Snapshot 18 gaps** to go ahead.
+
+A green notice then says *18 snapshots taken.* If some gaps were paused or closed in the meantime, or are not yours to change, it adds *2 skipped (no longer active or not yours to change)*. If a gap's count fails, a yellow notice lists it after *Failed:*; the other gaps are still taken.
+
+:::note[Good to know]
+- In the **Budgets** app, **Gap Closure** shows to people who can open that app and either see every gap or own one: the MD, the Head of Delivery and gap owners. Delivery Finance uses **Accounting › Budgets › Gap Closure**.
+- An owner sees only their own gaps, so the **Owner** filter is not shown to them.
+- The switch is greyed out on closed gaps. Open a closed gap and click **Resume** to bring it back.
+:::

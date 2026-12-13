@@ -31,7 +31,8 @@ sources:
   - tritel_accountability_framework/wizard/cascade_line_mixin.py
   - tritel_accountability_framework/views/menu_people.xml
   - tritel_accountability_framework/tests/test_menus_by_role.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_accountability_framework/models/accountability_target_setting.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -41,7 +42,7 @@ At the start of a new year you don't have to type every target again. **Next Yea
 
 ## Steps
 
-1. Open **Accountability › My Team › Set targets › Next Year's Targets** and choose the new period in the list at the top (for example **FY 2027**). The screen shows *from FY 2026* next to it. HR opens the same screen from **Accountability › People › Next Year's Targets**.
+1. Open **Accountability › My Team › Set targets › Next Year's Targets** and choose the new period in the list at the top (for example **FY 2027**). The screen shows *from FY 2026* next to it. HR opens the same screen from **Accountability › People › Next Year's Targets**. If you came from **Propose targets for 2** on [Target Setting](/accountability/how-to/line-managers/track-target-setting/), the screen says *Showing the 2 people sent from Target Setting.*; click **Show everyone** to see the rest.
 2. Click **Propose for everyone** to fill in lines for everyone you set targets for. You can also click **Propose from FY 2026** for one person. Running it again only adds what is missing.
 3. To raise many values at once, type a percentage next to a kind of target under **Uplift on last year** (for example 10, or -5) and click **Apply**. Every proposed line of that kind becomes last year's value plus that percentage.
 4. Check each line. Type a different value in the new-period column if needed. SLA targets show two boxes: the floor and the ideal.

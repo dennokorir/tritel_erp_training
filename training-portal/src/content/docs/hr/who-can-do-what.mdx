@@ -1,0 +1,79 @@
+---
+title: Who can do what
+description: Which HR rights let staff read and amend job descriptions, send contracts for signature, change the organisation structure, see employee folders and the documents register, and sign for the Board.
+module: hr
+pageType: reference
+roles: [everyone, line-manager, hr, hr-admin, board]
+tags: [permissions, access]
+keywords: [access rights, permissions, HR officer, HR administrator, contract manager, employees officer, contracts administrator, who can approve job description, who can send contract, can't see structure editor, board signer, access denied]
+related: [hr/index, hr/menus, hr/faq, hr/concepts/employee-documents, hr/how-to/hr/signers, hr/concepts/job-descriptions, hr/concepts/contracts-through-sign]
+sidebar: { order: 2 }
+sources:
+  - tritel_hr/security/ir.model.access.csv
+  - tritel_hr/security/jd_rules.xml
+  - tritel_hr/models/jd.py
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/models/structure.py
+  - tritel_hr/models/contract_sign.py
+  - tritel_hr/models/contract_text.py
+  - tritel_hr/models/employee_folders.py
+  - tritel_hr/models/employee_document_register.py
+  - tritel_hr/controllers/employee_documents_portal.py
+  - tritel_hr/views/jd_menus.xml
+  - tritel_hr/views/jd_person_views.xml
+  - tritel_hr/views/jd_position_views.xml
+  - tritel_hr/views/structure_menus.xml
+  - tritel_hr/views/contract_sign_views.xml
+  - tritel_hr/views/contract_text_views.xml
+  - tritel_hr/views/employee_document_register_views.xml
+  - tritel_hr/views/jd_settings_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../components/Illustration.astro';
+
+Three different Odoo rights gate HR's work, and a person often holds more than one. Everyone else's access comes from their place in the reporting line.
+
+## The roles
+
+| Who | How they get it |
+|---|---|
+| **Everyone** | Any member of staff with a back-office login linked to their employee record. |
+| **Line manager** | Has people below them in the reporting line (the **Manager** field on employee records). Anyone above a person counts, not only their direct manager. |
+| **HR officer** | **Employees › Officer : Manage all employees** in the user's access rights. |
+| **HR administrator** | **Employees › Administrator**. Includes everything an HR officer can do. |
+| **Contract manager** | **Contracts › Administrator**. A separate right: it does not include HR officer, and HR administrators don't get it automatically. |
+| **Board signer** | The board member named as **Board signer** in the Employees settings. A Board portal user, not an employee. See [Set the HR signer, board signer and company signatory](/hr/how-to/hr/signers/). |
+
+<Illustration name="hr/who-can-do-what" caption="Who can do what in HR." />
+
+## Job descriptions
+
+- **Everyone** sees **Employees › Job Descriptions › Personal Job Descriptions**: their own copy and the copies of everyone below them in the reporting line. Everyone can also read approved position job descriptions and comment on a copy.
+- **Line managers** can amend the sections and **Why it was amended** of a copy for someone below them while it is **Draft** or **With manager**, and click **Send to HR for approval**. They get a To-Do *Review the job description of Employee B*. See [Review and amend your team member's job description](/hr/how-to/line-managers/amend-a-job-description/).
+- **HR officers** do everything else: write and approve position job descriptions, create the personal copies, approve or return them, send them for signature, send reminders, re-issue out-of-date copies, cancel, preview a position for a person, and use **Coverage** and **Headings**. Anyone else trying gets *Only HR can do this.*
+- **The board signer** signs, for the Board, the job description of anyone with no manager, in the manager's place. See [Sign for the Board](/hr/how-to/board/sign-for-the-board/).
+- **The HR signer** (set in the Employees settings, otherwise the copy's **HR responsible**) signs every job description last.
+
+## Contracts
+
+Only **contract managers** see the contract's **Signature** tab and the buttons **Generate Contract**, **Send for Signature**, **Upload Signed Copy**, **Remind Now** and **Cancel Request**, and only they write and approve **Contract Texts** and save signature box positions for a contract type. Anyone else gets *Only contract managers can send contracts for signature or file signed copies.*
+
+The people who sign a contract are the employee, the contract type's **Signs for the company** user (or the board signer for someone with no manager) and an optional witness. They sign through Sign's email; they need no HR rights. See [Employee contracts through Sign](/hr/concepts/contracts-through-sign/).
+
+## Structure
+
+Only **HR administrators** see and use the **Structure Editor** and the **Organisation Clean-up**, the **Structure Editor** smart buttons on positions, employees and departments, and the **Reporting line kept as an exception** fields on the employee form. Anyone else gets *The Structure Editor and the Organisation Clean-up are for HR administrators.*
+
+## Employee documents
+
+- **HR officers** see **Employees › Employees › Employee Documents** and **Document Timeline**, the **No employee folder** box, and the whole **HR › Employees** folder tree in Documents. To open Documents at all they also need a Documents app right. **Payslips** folders are also open to the people who look after the payroll workspace; **Leave & Medical** folders to HR officers only.
+- **Everyone** linked to an employee record sees their own **Contracts**, **Job Descriptions**, **Payslips** and **Personal** files on **My Documents** on the portal, and nobody else's. See [View and download My Documents](/hr/how-to/everyone/my-documents/).
+
+## Settings
+
+The **HR signer** and **Board signer** are set under **Employees › Configuration › Settings**, in the **Job Descriptions** block. Only system administrators can open the settings page.
+
+:::note[Good to know]
+- Because contract manager is a separate right, an HR administrator may not see the **Signature** tab on a contract. Ask a system administrator to add **Contracts › Administrator** if you send contracts.
+- **Contract Texts** sits under **Employees › Configuration**, which only HR officers see. A contract manager needs the HR officer right too to reach that menu. See [HR menus](/hr/menus/).
+:::

@@ -1,0 +1,26 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:group:group_cash_outlook, tritel_project_delivery:group:account.group_account_manager, tritel_project_delivery:client_action:action_payment_board
+# docs-sync: shows tritel_project_delivery:menu:menu_delivery_payment_analysis, tritel_project_delivery:client_action:action_cash_outlook, tritel_project_delivery:view_ext:project.edit_project:button:confirm-schedule
+type: matrix
+title: Who can do what with payment milestones and cash
+desc: Permission grid for building and confirming payment schedules, closing milestones short, invoicing and linking invoices, the Payment Milestones board and analysis, and the Cash Outlook, for delivery project managers, the Head of Delivery, Delivery Finance, Accounting managers, invoicing users and the MD.
+source: tritel_project_delivery/models/payment_milestone.py, models/milestone_short_close.py, models/payment_to_invoice.py, models/milestone_nomination.py, models/milestone_allocation.py, models/payment_board.py, views/payment_board_views.xml, views/payment_to_invoice_views.xml, views/milestone_links_review_views.xml, security/cash_outlook_security.xml, views/cash_outlook_views.xml, models/cash_outlook.py
+columns: [Delivery PM, Head of Delivery, Delivery Finance, Accounting manager, Invoicing user, MD]
+labelWidth: 290
+rows:
+  - {group: Payment schedule}
+  - {action: Build or change a draft payment schedule, cells: [p, y, y, y, n, n]}
+  - {action: Confirm or reopen a payment schedule, cells: [n, n, y, y, n, n]}
+  - {action: Recalculate the contract sum, cells: [n, n, y, y, n, n]}
+  - {group: Milestones}
+  - {action: Mark reached from My Actions, cells: [p, p, n, n, n, n]}
+  - {action: Ask to close the rest of a milestone, cells: [p, y, y, y, n, n]}
+  - {action: "Confirm, return or reopen a close-short", cells: [n, n, y, y, n, n]}
+  - {group: Invoices}
+  - {action: Create Invoice from a milestone, cells: [n, n, p, y, y, n]}
+  - {action: "Link, reject or skip suggestions; set amounts", cells: [n, n, p, y, y, n]}
+  - {group: Reports}
+  - {action: Payment Milestones board, cells: [y, y, y, y, y, n]}
+  - {action: Payment Milestones (analysis), cells: [n, y, y, n, n, n]}
+  - {action: Cash Outlook, cells: [n, y, y, y, n, p]}
+legend: {p: "Projects they manage (Delivery PM; Head of Delivery in My Actions). Delivery Finance: only if also an invoicing user. MD: when named as MD in Delivery Settings."}

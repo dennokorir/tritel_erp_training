@@ -9,13 +9,14 @@ keywords: [KPI, delivery KPI, on time, on budget, success rate, project performa
 related: [projects/concepts/handover-and-close-out, projects/concepts/client-delays, projects/calculations/close-and-kpi, accountability/concepts/metrics, accountability/calculations/metric-families]
 sidebar: { order: 10 }
 sources:
+  - tritel_project_delivery/models/schedule_change.py
   - tritel_project_delivery/models/closeout.py
   - tritel_project_delivery/models/delivery_settings.py
   - tritel_project_delivery/views/closeout_views.xml
   - tritel_accountability_framework/models/metric_hook_delivery.py
   - tritel_project_delivery/models/project.py
   - tritel_project_delivery/views/menus.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -25,7 +26,7 @@ The **Delivery KPI** asks two questions of every delivery project once it has cl
 
 A project is on time when its confirmed handover is no more than the grace days after its deadline:
 
-- **Deadline** = **Approved completion date** (of the latest approved Delivery Budget) + **Approved client delay (days)**.
+- **Deadline** = the project's **Approved completion date** (set by its first schedule and moved only by approved [schedule changes](/projects/concepts/project-schedule/)) + **Approved client delay (days)**.
 - **Days late** = handover date minus deadline, or 0 if it was handed over early.
 - **On time** when days late is no more than **Completion date grace (days)** in **Delivery Settings**, 7 by default.
 

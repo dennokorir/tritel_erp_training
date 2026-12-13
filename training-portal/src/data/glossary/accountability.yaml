@@ -66,9 +66,24 @@
   module: accountability
   see: [accountability/workflows/milestone-stage, accountability/how-to/everyone/update-a-milestone]
 - term: Supervisor assessment
-  definition: A milestone scoring mode where the manager gives the target a score from 0 to 100 instead of counting stages.
+  definition: A milestone scoring mode where the manager gives the target a score from 0 to 100 in a review instead of counting stages. Sign-off copies it to the target's Supervisor Score.
   module: accountability
   see: [accountability/calculations/milestone-scores]
+- term: Weighted milestones
+  aliases: [partial credit, stage score]
+  definition: A milestone scoring mode where each confirmed stage is scored out of 100 and earns that share of its weight (weight × score ÷ 100). The target counts from the day after its first stage is due, with unconfirmed stages at 0.
+  module: accountability
+  see: [accountability/calculations/milestone-scores, accountability/how-to/line-managers/milestone-dates-and-confirmations]
+- term: Metric override
+  aliases: [overridden figure]
+  definition: A figure the reviewer enters on a metric target instead of the fetched one, with a reason the employee sees. Undo override fetches the metric's figure again.
+  module: accountability
+  see: [accountability/how-to/line-managers/conduct-a-review, accountability/concepts/metrics]
+- term: Target-setting coverage
+  aliases: [target-setting compliance]
+  definition: Whether a person has at least the period's minimum number of agreed targets (Active or later). Drafts don't count; exempt staff are left out, and joiners are due some days after they start.
+  module: accountability
+  see: [accountability/how-to/line-managers/track-target-setting, accountability/how-to/hr-admin/open-and-close-periods]
 - term: Review Cadence
   definition: How often a target is reviewed (daily to annual). It decides which month, quarter or other window each review covers.
   module: accountability

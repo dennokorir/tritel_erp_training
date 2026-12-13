@@ -5,7 +5,7 @@ module: accountability
 pageType: how-to
 roles: [line-manager]
 tags: [reviews, review sessions]
-keywords: [review session, monthly review, quarterly review, appraisal, performance review, one-to-one, cutoff, review cycle, batch review, start review]
+keywords: [review session, new session, monthly review, quarterly review, appraisal, performance review, one-to-one, cutoff, review cycle, batch review, start review]
 where: [Accountability, My Team, Review, Review Sessions]
 before:
   - The month or quarter you want to review has ended. Sessions only cover finished windows.
@@ -29,7 +29,7 @@ sources:
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/views/menu_people.xml
   - tritel_accountability_framework/tests/test_menus_by_role.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -39,7 +39,7 @@ A **review session** is one sitting in which you review all your direct reports 
 
 ## Steps
 
-1. Open **Accountability › My Team › Review › Review Sessions**. The board opens on **My Sessions**. Switch to the list view and click **New**. (Shortcut: on **Organisation › Review Coverage**, click a **✕ Not run** cell in your row to start a session already filled in.)
+1. Open **Accountability › My Team › Review › Review Sessions**. The board opens on **My Sessions**. Click **New** (it is on the board itself; the list view has it too). The board's columns have no quick-add **+**, and cards can't be dragged between columns. (Shortcut: on **Organisation › Review Coverage**, click a **✕ Not run** cell in your row to start a session already filled in.)
 2. Choose the **Review Cadence**. A quarterly session also picks up monthly and weekly targets; a monthly session picks up monthly and weekly ones.
 3. Check the **Review Cutoff**: the last day of the window you are reviewing. It defaults to the latest finished window, and **Covers** shows the start and end. Each target is reviewed for its own last window ending by the cutoff (for example September for a monthly target in a Q3 session).
 4. Leave **Scope** on **All my direct reports**, or choose **Selected direct reports** and pick the people under **Employees**.

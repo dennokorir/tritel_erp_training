@@ -19,7 +19,8 @@ sources:
   - tritel_hr_leave/views/leave_home_views.xml
   - tritel_hr_leave/models/leave_type_rules.py
   - tritel_hr_leave/models/leave_coverage.py
-verified_commit: 83d4cd69791094ea2f3440c9ee07e2d7ff0e7a02
+  - tritel_hr_leave/models/leave_uncovered.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 ## Why was my request refused when nobody refused it?
@@ -53,7 +54,11 @@ They are outside what you can see, their employee record is archived, or they ar
 
 ## Why does my balance differ from what I expected?
 
-**Balance** is what you can still request: **Allocated** minus **Taken** minus **Requested**. **Taken** includes approved days still to come, and **Requested** is time off waiting for approval. See [Balances: allocated, taken, requested](/leave/concepts/balances/).
+**Balance** is what you can still request: **Allocated** minus **Taken** minus **Requested** minus **Not covered**. **Taken** includes approved days still to come, **Requested** is only time off waiting for approval, and **Not covered** is approved days that no allocation covers. If the balance is limited to the working days left before your allocation ends, My Leave says *Limited to the working days left (N fewer)*. See [Balances: allocated, taken, requested](/leave/concepts/balances/).
+
+## What does "not covered by an allocation" mean?
+
+Some of your approved leave falls on dates that none of your allocations covers, for example leave next January when your allocation ends on 31 December. Odoo doesn't count those days as taken, but still takes them off your balance, every year, until an allocation covers them. Click *N not covered by an allocation ›* on My Leave to see which requests. HR fixes it by adding the missing allocation, or by refusing the request if it should not count. See [Cover leave that no allocation covers](/leave/how-to/hr/cover-leave-not-covered/).
 
 ## Why doesn't my team's "Sick left" show?
 

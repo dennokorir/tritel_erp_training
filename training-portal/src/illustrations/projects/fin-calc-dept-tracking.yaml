@@ -1,0 +1,21 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:selection:delivery.department.budget.line.track_status
+type: calc
+title: Department tracking figures for one category
+desc: Worked example for Department A's Travel and transport category at the end of March 2027, where Expected to date is 60,000, Committed and Actual add up to 85,000, Left is 155,000 and the status is Ahead of plan.
+source: tritel_project_delivery/models/department_tracking.py (_expected_to_date, _compute_tracking, _status)
+heading: "Department A · Travel and transport, FY 2027, on 31 March 2027"
+inputs:
+  - {label: Budget, value: "240,000"}
+  - {label: "Spread (Like last year): Jan, Feb, Mar", value: "12,000 · 30,000 · 18,000"}
+  - {label: "Committed (confirmed orders not billed yet)", value: "45,000"}
+  - {label: "Actual (posted cost lines)", value: "40,000"}
+steps:
+  - {label: "Expected to date = 12,000 + 30,000 + 18,000", value: "60,000"}
+  - {label: "Used = Committed + Actual = 45,000 + 40,000", value: "85,000"}
+  - {label: "Left = 240,000 − 45,000 − 40,000", value: "155,000"}
+  - {label: "Over: is 85,000 more than 240,000?", value: "No"}
+  - {label: "Nearly used: is 85,000 at least 90% of 240,000 (216,000)?", value: "No"}
+  - {label: "Ahead of plan: is 85,000 more than 60,000 × 1.15 (69,000)?", value: "Yes", tone: warn}
+result: {label: Status, value: Ahead of plan, tone: warn}
+note: "Over and Nearly used are checked first, then Ahead of plan. Ahead of plan is a warning only: nothing is blocked."

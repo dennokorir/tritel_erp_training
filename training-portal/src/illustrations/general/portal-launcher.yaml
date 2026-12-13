@@ -1,0 +1,46 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows (no tracked code element: tritel_portal_home is watched, not inventoried)
+type: screen
+title: The portal home
+desc: "The portal home (/my) for Employee A: Your portals, Hello, Employee A, the line 5 things waiting for you, the Start on list set to This page, the Me tiles My Actions (3 to do), My Leave (2 to approve), My Performance (1 waiting) and My Documents, and the Work tiles Commercial and Recruitment (1 today) with their quick links, numbered 1 to 6."
+source: tritel_portal_home/views/portal_launcher_templates.xml (portal_launcher), tritel_portal_home/models/res_users.py (_portal_launcher_values), tile lists in tritel_tender_tracker/models/portal_home.py, tritel_hr_leave/models/leave_home.py, tritel_accountability_framework/models/res_users.py, tritel_hr/models/employee_document_register.py, tritel_recruitment_cockpit/models/portal_home.py
+frame:
+  app: Tritel portal
+  breadcrumb: [Home]
+blocks:
+  - text: Your portals
+  - title: {text: "Hello, Employee A", sub: "You can use 6 portals.", n: 1}
+  - note: {text: "5 things waiting for you: My Actions 3, My Performance 1, Recruitment 1", tone: warn, n: 2}
+  - fields: [[{label: Start on, value: This page ▾, n: 3}]]
+  - heading: Me
+  - columns:
+      - panel: true
+        blocks:
+          - smart: [{label: to do, value: "3", tone: warn}]
+          - title: {text: My Actions, sub: Everything waiting for you}
+      - panel: true
+        blocks:
+          - smart: [{label: to approve, value: "2", tone: warn, n: 4}]
+          - title: {text: My Leave, sub: "Balance, requests and time off"}
+          - text: Team Leave · Team Presence
+  - columns:
+      - panel: true
+        blocks:
+          - smart: [{label: waiting, value: "1", tone: warn}]
+          - title: {text: My Performance, sub: "Scorecard, rating and reviews"}
+          - text: Team · Reviews
+      - panel: true
+        blocks:
+          - title: {text: My Documents, sub: "Contracts, payslips and job description"}
+  - heading: Work
+    n: 6
+  - columns:
+      - panel: true
+        blocks:
+          - title: {text: Commercial, sub: "Dashboard, targets and achievements"}
+          - buttons: [{label: Tenders, n: 5}, {label: Pipeline}, {label: Customers}]
+      - panel: true
+        blocks:
+          - smart: [{label: today, value: "1", tone: warn}]
+          - title: {text: Recruitment, sub: "Jobs, candidates and rankings"}
+          - text: My Interviews · Pipeline

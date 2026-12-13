@@ -1,0 +1,57 @@
+---
+title: Track a department budget
+description: Read an approved department budget's Tracking tab (Expected to date, Committed, Actual, Left and status per category) and open the orders and costs behind the figures.
+module: projects
+pageType: how-to
+roles: [head-department, delivery-finance, head-delivery, md]
+tags: [budgets, tracking]
+keywords: [department budget tracking, budget vs actual, spend to date, ahead of plan, nearly used, over budget, committed, actual, expected to date, year to date, burn rate]
+where: [Budgets, Department Budgets]
+before:
+  - The department budget is <strong>Approved</strong> (or <strong>Superseded</strong>).
+  - You are its owner, the MD, in Delivery Finance, the Head of Delivery or an accounting manager.
+related: [projects/finance/budgets/department-tracking-figures, projects/finance/budgets/department-budgets, projects/finance/budgets/budget-overview, projects/finance/budgets/company-spend, projects/finance/budgets/plan-a-department-budget]
+sidebar: { order: 13 }
+sources:
+  - tritel_project_delivery/models/department_tracking.py
+  - tritel_project_delivery/views/department_tracking_views.xml
+  - tritel_project_delivery/models/purchase_budget.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Once a department budget is approved, its **Tracking** tab shows how much of each category is already ordered or spent, against what the monthly spread says should be gone by now. Check it every month, and before a big purchase.
+
+<Illustration name="projects/fin-dept-tracking" caption="Department A at the end of March 2027: travel is ahead of plan. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Budgets › Department Budgets**, pick **Approved** under **Filters**, and open the budget. Click the **Tracking** tab.
+2. Read the totals: **Budget**, **Expected to date** (and **Expected by today (%)**, its share of the year's budget), **Committed**, **Actual** and **Left**.
+3. Read each category's row:
+   - **Expected to date**: the monthly spread up to and including this month;
+   - **Committed**: confirmed purchase orders not billed yet;
+   - **Actual**: bills, bank spend and journal entries posted on the department account;
+   - **Left** = **Budget** − **Committed** − **Actual**;
+   - **Status**: **On track**, **Ahead of plan** (amber: more than 15% above **Expected to date**), **Nearly used** (amber: 90% or more of the budget), **Over** (red) or **Not budgeted** (spending on a category planned at 0).
+4. Click **Committed** on a row to see the order lines behind it, or **Actual** to see the posted cost lines.
+
+How each figure and status is worked out, with an example, is on [Department budget tracking figures](/projects/finance/budgets/department-tracking-figures/).
+
+## What happens next
+
+- **Ahead of plan** or **Nearly used** is a warning: slow down, or plan to [revise the budget](/projects/finance/budgets/plan-a-department-budget/).
+- An order that would take a category far over its budget needs the MD before it is confirmed. See [Approve an order over a department budget](/projects/finance/budgets/approve-an-order-over-a-department-budget/).
+- Delivery Finance and the Head of Delivery see every department side by side in [Budget Overview](/projects/finance/budgets/budget-overview/), under **Departments**, and the whole company's spend in [Company Spend](/projects/finance/budgets/company-spend/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Committed amounts start once the budget is approved.* | You clicked **Committed** on a budget that has no accounting budget yet. | Wait until the budget is approved. |
+
+:::note[Good to know]
+- The figures are worked out each time you open the tab, so they are always current.
+- Spending with no cost account isn't in **Actual**. If the department's **Actual** looks low, check [Untagged Spend](/projects/finance/cost-accounts/tag-untagged-spend/).
+- An order counts in **Committed** for the year its order date falls in.
+:::

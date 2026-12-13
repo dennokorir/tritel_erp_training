@@ -1,0 +1,71 @@
+---
+title: Work the collections pipeline
+description: Use the Tender Pipeline tab of AR Collections to see, for each won tender, what has been collected, what is invoiced but still owed and what is left to invoice, filter it by account manager and period, and exclude a tender that should not count.
+module: tenders
+pageType: how-to
+roles: [account-manager, head-commercial, finance, tender-admin]
+tags: [collections, finance, tenders, invoices]
+keywords: [collections pipeline, tender pipeline, to invoice, uninvoiced, backlog, collected, outstanding, exclude tender, exclusion reason, payment milestones, next invoice, retention]
+where: [Tender Manager, AR Collections]
+before:
+  - You can open AR Collections (see <a href="/tenders/collections/ar-collections/#who-sees-what">who sees what</a>). Account managers see only the tenders where they are the <strong>Account Manager</strong>.
+  - Invoices name their tender in the <strong>Tender</strong> field (<strong>Other Info</strong> tab of the invoice). Only those count.
+related: [tenders/collections/ar-collections, tenders/collections/ageing-and-collection-figures, tenders/collections/chase-overdue-invoices, tenders/how-to/bids/link-orders-and-invoices, tenders/how-to/bids/record-the-result]
+sidebar: { order: 3 }
+sources:
+  - tritel_tender_tracker/static/src/ar_collections/dashboard/tritel_ar_dashboard.xml
+  - tritel_tender_tracker/static/src/ar_collections/dashboard/tritel_ar_dashboard.js
+  - tritel_tender_tracker/static/src/ar_collections/widgets/tender_pipeline_bar.js
+  - tritel_tender_tracker/models/ar_collections.py
+  - tritel_tender_tracker/models/ar_tender_collection.py
+  - tritel_tender_tracker/views/ar_tender_collection_views.xml
+  - tritel_tender_tracker/views/ar_collections_menus.xml
+  - tritel_project_delivery/models/payment_ar.py
+  - tritel_project_delivery/static/src/payment_ar/payment_ar.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+The **Tender Pipeline** tab shows the money side of every **Won** tender: its **Contract**, what has been **Collected**, what is invoiced but still **Outstanding**, and what is left **To Invoice**. Use it to plan the next invoices and to keep tenders that will never be invoiced in full out of the totals.
+
+<Illustration name="tenders/ar-pipeline" caption="The Tender Pipeline tab with All chosen, so the excluded tender shows too. The numbers match the steps below." />
+
+<Illustration name="tenders/ar-tender-collections" caption="Excluding a tender on its Collections tab (steps 11 to 13)." />
+
+## Steps
+
+1. Open **Tender Manager › AR Collections** (or **Accounting › Customers › AR Collections**).
+2. Click the **Tender Pipeline** tab. If you chose **My Portfolio** at the top, the tab shows only your tenders.
+3. Read the tiles: **Contract**, **Collected**, **Outstanding** and **To Invoice**, each with its share of the contract, and how many tenders are listed (*2 of 2 tenders*). They count only the tenders in the pipeline, never excluded ones, and follow the search and filters.
+4. Type in *Search tender, customer, reference…* to find a tender. If you see every account manager, click **All AMs ▾** and pick one: the list shows those **In this pipeline** first, then **All tagged AMs**; **All Account Managers** clears the choice.
+5. Choose which tenders to see: **Active** (the pipeline, the default), **Excluded** (only excluded tenders, with their own totals marked *Excluded ·*) or **All**.
+6. To look at one period, click **All time ▾** and pick **Q1 2027**, **Q2 2027**, **Q3 2027**, **Q4 2027** or **FY 2027** (the current calendar year), or **Custom**, then **From**, **To** and **Apply**. Only tenders with an invoice due in that period are listed, and **Outstanding** counts only those invoices.
+7. Click **Clear ×** to go back to all tenders, all account managers, **All time** and **Active**.
+8. On a tender, click **Invoices ▾** to list its posted invoices with **Invoice**, **Date**, **Due**, **Amount**, **Outstanding** and **Status** (**Paid**, **Unpaid**, **Partial** or **In Payment**). With a period chosen, the invoices due in it are marked *Due in period*. **Hide ▴** closes the list.
+9. Under **To Invoice**, read the next payment milestone, for example *Next: 2027-04-30 · KES 0.50M* (red when it is late). Click **Open Tender ↗** to open the tender.
+10. With **All** chosen, excluded tenders come after the others, marked **Excluded** with their reason, and a line such as *1 excluded · KES 0.10M outstanding — not in totals* reminds you they aren't counted.
+11. To take a tender out of the pipeline, open it and go to its **Collections** tab.
+12. Under **Pipeline Settings**, tick **Exclude from Collections Pipeline**.
+13. Type the **Exclusion Reason**, for example *Retention held to 2028*, and save the tender.
+
+## What happens next
+
+- The tender leaves the **Active** list and the pipeline totals at once, but it stays under **Excluded** and **All** so the exclusion can always be reviewed. Untick the box to bring it back.
+- Ticking or unticking the box is recorded in the tender's chatter.
+- A tender drops off the list by itself once it is fully invoiced and fully paid (unless it is excluded). With a period chosen, that rule doesn't apply: any tender with an invoice due in the period is listed.
+- When delivery records a payment milestone as invoiced or closed short, the *Next* line moves on to the next milestone still to invoice. See [Payment milestones](/projects/finance/payments/payment-milestones/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| A won tender is missing | It has no invoice due in the chosen period, it is excluded (choose **Excluded** or **All**), it is fully invoiced and paid, or it isn't yours. | Check the filters, or click **Clear ×**. |
+| **Collected** and **Outstanding** are zero although the customer has paid | The invoices don't name the tender in their **Tender** field. | Link the invoices to the tender. See [Link orders and invoices to a tender](/tenders/how-to/bids/link-orders-and-invoices/). |
+| *Pipeline load failed: …* | The list couldn't be loaded. | Open the tab again. |
+| The **Exclusion Reason** is required | You ticked **Exclude from Collections Pipeline**. | Type a reason, or untick the box. |
+
+:::note[Good to know]
+- **Contract** is the tender's **Expected Revenue** converted to KES. **To Invoice** is the contract minus everything invoiced so far, and never below zero. It doesn't know about amounts closed short on a payment milestone, so it can stay above zero for a tender that delivery has finished invoicing.
+- Anyone who can edit a tender can tick **Exclude from Collections Pipeline**. Agree in your team who decides exclusions.
+- The account manager filter goes by the **Account Manager** on the tender, while the **By Account Manager** tab goes by the customer's **Account Manager**. If the two differ, a tender and its invoices show under different people.
+:::

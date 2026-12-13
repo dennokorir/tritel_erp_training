@@ -1,0 +1,50 @@
+---
+title: Generate a contract from the approved text
+description: Fill the approved wording of the contract type with an employee's contract details, download the contract to read it, and see which version it came from.
+module: hr
+pageType: how-to
+roles: [hr-admin]
+tags: [contracts, contract texts]
+keywords: [generate contract, create contract document, contract pdf, employment contract, fill contract template, missing fields, contract from template, print contract]
+where: [Employees, Employees, Contracts]
+before:
+  - You are a contract manager (<strong>Contracts › Administrator</strong> in your access rights).
+  - The contract's <strong>Contract Type</strong> has an approved text (see <a href="/hr/how-to/hr/contract-texts/">Write and approve a contract text</a>).
+related: [hr/how-to/hr/contract-texts, hr/calculations/contract-fields, hr/how-to/hr/send-contract-for-signature, hr/concepts/contracts-through-sign]
+sidebar: { order: 31 }
+sources:
+  - tritel_hr/models/contract_text.py
+  - tritel_hr/views/contract_text_views.xml
+  - tritel_hr/views/contract_sign_views.xml
+  - tritel_hr/report/contract_document_report.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**Generate Contract** fills the approved wording of the contract's type with this employee's details and gives you the PDF to read. Use it to check a contract before sending it; you can also generate inside **Send for Signature** without this step.
+
+<Illustration name="hr/contract-generate" caption="A contract ready to generate, with what it was generated from on the Signature tab. The numbers match the steps below." />
+
+## Steps
+
+1. Open the contract: **Employees › Employees › Contracts**, click the employee, then click the open icon (**Open Contract**) on the contract in the **Contract History** tab. You can also use the contract button (**In Contract Since**) on the employee's form.
+2. Check the details the text uses. On the contract: the **Contract Reference**, **Contract Start Date**, **Contract End Date** (fixed-term contracts), **Job Position**, **Department**, **Contract Type** and, on **Salary Information**, the **Wage**. On the employee: **Identification No**, **Private Email**, **Private Phone** and **Manager**. [What each contract field is filled with](/hr/calculations/contract-fields/) says where every field comes from.
+3. Click **Generate Contract**. Odoo downloads the filled contract, for example *Contract CTR-2026-001 - Employee A.pdf*, with the company logo at the top of each page. Read it.
+4. Open the **Signature** tab: **Generated from** shows the contract type and version used (for example *Fixed-Term, version 2*), **Generated on** when, and **Generated document** the PDF itself.
+
+## What happens next
+
+- The chatter says *Contract document generated from Fixed-Term, version 2.*
+- Nothing is sent. Send it with **Send for Signature** (see [Send a contract for signature](/hr/how-to/hr/send-contract-for-signature/)).
+- Generating again replaces the generated document on the contract.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *The contract for Employee A cannot be generated yet. Missing: Employee ID number, End date.* | The text uses fields this contract or employee can't fill. The list names each one. | Fill them in (here: the employee's **Identification No** and the contract's **Contract End Date**), save, and click **Generate Contract** again. Or attach your own PDF when sending. |
+
+:::note[Good to know]
+- **Generate Contract** only shows when the contract has an employee, its **Contract Type** has an approved text, and the **Signature** is **Not sent** or **Signed on paper**.
+- `{{contract_date}}` is the day you generate. When you send with *Generate from the contract type text*, Odoo generates the contract again at that moment, so it carries that day's date and any details changed since.
+:::

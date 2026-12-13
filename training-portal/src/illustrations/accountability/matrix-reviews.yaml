@@ -1,8 +1,9 @@
-# docs-sync: verified_commit eec18b485b6c
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_accountability_framework:group:group_accountability_admin, tritel_accountability_framework:menu:menu_accountability_my_review_packs, tritel_accountability_framework:menu:menu_accountability_review_sessions
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_root, tritel_accountability_framework:menu:menu_accountability_team_reviews, tritel_accountability_framework:model:accountability.progress.brief
 # docs-sync: shows tritel_accountability_framework:model:accountability.review, tritel_accountability_framework:model:accountability.review.session, tritel_accountability_framework:model:accountability.snapshot.line
 # docs-sync: shows tritel_accountability_framework:wizard:accountability.review.concern.escalate.wizard, tritel_accountability_framework:wizard:accountability.review.concern.raise.wizard, tritel_accountability_framework:wizard:accountability.review.pack.ack.wizard
+# docs-sync: shows tritel_accountability_framework:wizard:accountability.review.reopen.wizard
 type: matrix
 title: Who can do what with reviews
 desc: Permission grid for reviews, showing what everyone, line managers, HR, accountability administrators and the board member can do, from requesting a review to deciding escalations and freezing snapshots.
@@ -21,6 +22,7 @@ rows:
   - {action: See review sessions and Team Reviews, cells: [n, p, y, y, n]}
   - {action: Send a reminder to acknowledge, cells: [n, p, n, y, n]}
   - {action: Answer a concern, cells: [n, p, n, y, n]}
+  - {action: Reopen targets of a submitted review, cells: [n, p, n, y, n]}
   - {action: Decide an escalation, cells: [n, p, y, y, n]}
   - {action: Acknowledge a review for someone else, cells: [n, n, n, y, n]}
   - {action: Review the Managing Director each quarter, cells: [n, n, n, n, y]}

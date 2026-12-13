@@ -5,7 +5,7 @@ module: projects
 pageType: how-to
 roles: [delivery-pm, head-delivery]
 tags: [delivery projects, tenders]
-keywords: [won tender, award, new project, create project, start delivery, kick-off, cost account, analytic account, project code, baseline, Delivery projects button, link only]
+keywords: [won tender, award, new project, create project, start delivery, kick-off, cost account, analytic account, project code, baseline, Delivery projects button, link only, All customers, no customer]
 where: [Tender Manager, Tenders, All Tenders]
 before:
   - You are a Delivery Project Manager or the Head of Delivery. Only they see the <strong>Open Delivery Project</strong> button.
@@ -36,7 +36,8 @@ sources:
   - tritel_project_delivery/views/menus.xml
   - tritel_project_delivery/views/project_views.xml
   - tritel_project_delivery/models/tender_links.py
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+  - tritel_project_delivery/models/customer_links.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -52,9 +53,10 @@ When a tender is won, the delivery team opens a **delivery project** from it. Th
    - Projects linked to the tender for reference only don't count: a won tender whose only project is linked for reference still shows **Open Delivery Project**.
 3. In the **Open Delivery Project** window, check **Won tender**, **Client** and **Award Date**. They come from the tender.
 4. Leave **Existing project** empty to create a new project. Check the **Project name**: it is filled in from the tender's title. Edit it if you need to.
-   - If the project already exists in Odoo, choose it in **Existing project** instead. **Link as** then appears above: leave it on **Delivery project** to carry on here, or choose **Link only** to record the tender on the project for reference without delivery tracking (the button then reads **Link Tender**). See [Link an existing project to its tender](/projects/how-to/delivery-pm/link-an-existing-project/).
+   - If the project already exists in Odoo, choose it in **Existing project** instead. The list shows the tender customer's projects (a branch or contact of the customer counts), then projects with no customer, marked *(no customer)*. Projects linked to another tender, and delivery projects, aren't offered. If the project was set up under another customer, for example a subsidiary, tick **All customers**: other customers' projects then show with their customer's name, for example *P26-051 · Branch Wi-Fi Rollout · Customer B*.
+   - Once an **Existing project** is chosen, **Link as** appears above: leave it on **Delivery project** to carry on here, or choose **Link only** to record the tender on the project for reference without delivery tracking (the button then reads **Link Tender**). See [Link an existing project to its tender](/projects/how-to/delivery-pm/link-an-existing-project/).
 5. Choose the **Project manager** and check the **Start date** (today, unless you change it).
-6. Check **Cost account**. This is the account that orders, bills and expenses must carry to count for the project.
+6. Check **Cost account**. This is the account that orders, bills and expenses must carry to count for the project. The list shows the tender customer's accounts first, then accounts with no customer, marked *(no customer)*; accounts already used by another project come last, marked for example *(used by P26-047)*. Other customers' accounts are listed only with **All customers** ticked.
    - If the system found an existing account with a matching name, it is filled in, and the line underneath says *Existing account in plan "Data Centre Upgrade" with 12 cost lines.* Keep it if it is finance's account for this job.
    - If it is empty, the line says *A new cost account will be created in a new plan named after the project.* That is fine when finance has no account yet.
 7. Click **Open Delivery Project**.
@@ -85,6 +87,8 @@ Next: [build the Delivery Budget](/projects/how-to/delivery-pm/build-a-baseline/
 |---|---|---|
 | *Only delivery project managers can open delivery projects.* | You don't have the Delivery Project Manager role. You get it automatically only once you manage a delivery project. | Ask the Head of Delivery to open it and name you as **Project manager**. |
 | *Only a won tender can open a delivery project.* | The tender's status is not **Won** (for example it is still under evaluation). | Wait until the tender is marked **Won**. |
+| *P26-051 · Branch Wi-Fi Rollout is for Customer B, not Customer A. Tick All customers to link it anyway.* | The existing project you chose belongs to another customer. | Check it is the right project. If it is, tick **All customers**. |
+| *Cost account Data Centre Upgrade is for Customer B, not Customer A. Tick All customers to use it anyway.* | The cost account you chose names another customer. | Choose the customer's own account, or tick **All customers** if this one is right. |
 | *Cost account Data Centre Upgrade is already used by project CCTV Installation.* | The account you chose already belongs to another project. | Choose a different account, or leave **Cost account** empty to create a new one. Check with finance which account this job uses. |
 | *Data Centre Upgrade carries the code of P26-047 · CCTV Installation. Choose another cost account for Data Centre Upgrade.* | The account you chose carries another project's code. | Choose another account, or leave **Cost account** empty. |
 | *Set the shared plan for project cost accounts in Delivery Settings first.* | Delivery Settings are set to put all cost accounts in one shared plan, but no plan is chosen. | Ask Delivery Finance or the Head of Delivery to complete **Delivery Settings**, then try again. |

@@ -5,7 +5,7 @@ module: tenders
 pageType: how-to
 roles: [account-manager, head-commercial]
 tags: [customers, account plans]
-keywords: [organogram, org chart, organisation chart, stakeholder map, decision makers, key people, customer contacts, reporting line, relationship map, who reports to whom, contacts met, last met, coverage gaps]
+keywords: [organogram, org chart, organisation chart, stakeholder map, decision makers, key people, customer contacts, reporting line, relationship map, who reports to whom, contacts met, last met, coverage gaps, collapse team, hide team, zoom]
 where: [Tender Manager, Tender Customers, Account Plans]
 before:
   - You are the customer's <strong>Account Manager</strong>, or the Head of Commercial. The account manager's managers can look at the organogram but not change it.
@@ -19,10 +19,11 @@ sources:
   - tritel_tender_tracker/models/account_plan_privacy.py
   - tritel_tender_tracker/static/src/organogram/organogram.xml
   - tritel_tender_tracker/static/src/organogram/organogram.js
+  - tritel_tender_tracker/static/src/organogram/organogram.scss
   - tritel_tender_tracker/views/account_plan_views.xml
   - tritel_tender_tracker/views/partner_activity_touchpoints_views.xml
   - tritel_tender_tracker/static/src/touchpoints/common/touch_dialog.js
-verified_commit: 1a4b0b473850cf3909b218fde28ee53c9e08d29b
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -45,11 +46,13 @@ A customer's **organogram** shows the roles at the customer (for example *Direct
 4. To change the organogram, click **Open Full Screen** (or click the chart). Both save the plan first. From the customer's form, click the **Organogram** button (it reads, for example, **3 of 4 roles**, or **Not started**).
 5. Choose what to see:
    - **Show**: **Everyone at the customer**, or **This plan's key people** (with the roles above them, so the structure still reads). The second choice is only there when you open the screen from a plan.
-   - **Colour by**: **Relationship** (warm, neutral, cooling), **Last met** (in the last 90 days, in the last year, longer or never) or **Covered by** (someone at Tritel covers them, or nobody yet). The legend under the chart explains the colours. **−** and **+** zoom.
+   - **Colour by**: **Relationship** (warm, neutral, cooling), **Last met** (in the last 90 days, in the last year, longer or never) or **Covered by** (someone at Tritel covers them, or nobody yet). The legend under the chart explains the colours.
+   - **−** and **+** in the bar at the top zoom out and in. The part of the chart in the middle of the screen stays in the middle.
+   - Under each card that has people below it, a small **−** hides that team (*Hide the people under this role*); the card then reads, for example, *4 hidden*. Click its **+** (*Show the people under this role*) to show them again. The chart remembers which teams you hid, for you, in this browser.
 6. To add someone new, click **Add Person**. Fill in **Name**, **Email**, **Role (job title)** and **Reports to** (**Nobody (top)** for the most senior), then click **Save**. This also adds the person as a contact of the customer. When you opened the screen from a plan, the box **Add to this plan's key people** is ticked, so the person also joins the plan's **Key people**; untick it to add them to the chart only.
 7. To add a role you haven't filled yet, click **Add Role**, give the **Role (job title)** and **Reports to**, and click **Save**. The card reads *No contact yet*.
-8. To change who reports to whom, drag a card onto the card of their new manager. Drop it on the empty space of the chart to put it at the top. You can also do it in the side panel (next step).
-9. Click a card to see the person in the panel on the right:
+8. To change who reports to whom, drag a card onto the card of their new manager. Their whole team moves with them: the team is dimmed while you drag, and the card you hold reads, for example, *Contact B + 3 people*. Drop it on the empty space of the chart to put it at the top. If the new manager is off screen, hold the card near the edge of the chart and it scrolls. You can also do it in the side panel (next step).
+9. Click a card to open the panel on the right with that person. Click the same card again to close the panel, or use **Hide panel** and **Show panel** in the bar at the top. The panel is closed when the screen opens. In the panel:
    - Opened from a plan, the panel shows **In this plan** or **Not in this plan**. Click **Add to Plan** to put the person on the plan's **Key people**, or **Remove from Plan** to take them off it. Removing keeps their role on the chart: the chart belongs to the customer and every year's plan shares it.
    - Change the person's place on the chart right in the panel: **Role** (the role's title) and **Reports to** (**Nobody (top)** for the most senior). **Reports to** lists only roles outside the person's own team, so a role can't end up reporting to someone below it.
    - For someone in this plan, also set **Influence**, **Relationship** and **Covered by** here.
@@ -92,4 +95,6 @@ A plan's **Key people** and the customer's organogram are kept in step:
 - The side panel lets you change **Influence**, **Relationship** and **Covered by** only for people in the plan you opened it from, and only if you can edit that plan. Otherwise it shows them as text, and **Relationship** then reads *warm*, *neutral* or *cool* (on the plan it reads **Warm**, **Neutral** or **Cooling**).
 - Removing a role removes the role only: the contact stays on the customer and on the plan's key people list, where they come last as *Not on the organogram*.
 - If an old browser tab shows text such as *5 of 7 roles* instead of the chart, reload the page.
+- On the plan and on the full screen, separate reporting lines sit side by side with the biggest in the middle, and people with no manager and nobody under them are placed on either side. A chart wider than the screen opens scrolled to its middle: scroll sideways to see the edges. The full screen is as wide as the chart plus a margin, and grows while you add people.
+- Hiding a team only changes your view. Everyone else, and the plan's compact chart, still shows the whole team.
 :::

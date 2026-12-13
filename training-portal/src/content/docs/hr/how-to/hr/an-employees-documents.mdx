@@ -1,0 +1,56 @@
+---
+title: Open and file an employee's documents
+description: Open Documents from an employee's Documents button to see only their folders, upload files into the right sub-folder, move files between their folders, set the Employee field by hand, and expand the preview to the whole window.
+module: hr
+pageType: how-to
+roles: [hr]
+tags: [documents, employees]
+keywords: [employee documents, upload document, personnel file, file a document, documents button, move file, workspace, preview full screen, expand preview, employee field]
+where: [Employees, Employees, Employees]
+before:
+  - You are an <strong>HR officer</strong> (Employees › Officer) and can use the <strong>Documents</strong> app.
+related: [hr/concepts/employee-documents, hr/how-to/hr/employee-documents-register, hr/how-to/hr/document-timeline, hr/how-to/hr/service-accounts]
+sidebar: { order: 42 }
+sources:
+  - tritel_hr/models/employee_document_sources.py
+  - tritel_hr/models/employee_document_scope.py
+  - tritel_hr/models/employee_documents.py
+  - tritel_hr/models/employee_folders.py
+  - tritel_hr/static/src/documents_scope/documents_scope.xml
+  - tritel_hr/static/src/documents_scope/documents_scope.js
+  - tritel_hr/views/employee_documents_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Each employee's papers live in their own folder in Documents. Opening Documents from the employee's form keeps you inside that folder, so a file can't land in a colleague's folder by mistake.
+
+<Illustration name="hr/employee-documents-scope" caption="Documents opened from Employee B's form. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Employees › Employees**, open the employee, and click the **Documents** smart button. It counts the files linked to them. (On the **Employee Documents** register, the **Documents** button on a row does the same.)
+2. Documents opens on their folder. The panel on the left shows only their folder and its sub-folders (**Contracts**, **Job Descriptions**, **Payslips**, **Leave & Medical**, **Personal**), under the strip *Showing Employee B's documents only. New files go into their folders.* To see every workspace, click **Open the full Documents app**.
+3. To add a file, select the sub-folder it belongs in, then click **Upload**. The file is linked to the employee. If their top folder is selected when you upload, the file goes into **Personal**.
+4. To move a file to another of their folders, drag it onto the folder in the panel, or change the file's **Workspace**. The **Workspace** list offers only their folders.
+5. To read a file, open its preview and click **Expand** (beside **Download**) to fill the whole window. Click **Shrink**, or press Esc, to make it smaller again; Esc a second time closes the preview.
+6. If a file in Documents belongs to someone but isn't linked to them, open it and set its **Employee**. The **Employee** field is also a list column, a search field and a **Group By** option in Documents.
+
+## What happens next
+
+- An uploaded file is logged on the employee's [Document Timeline](/hr/how-to/hr/document-timeline/) as **Filed**. Moving a file between their folders is not logged. Setting **Employee** by hand logs **Filed** with the note *Linked to the employee*.
+- Files in **Contracts**, **Job Descriptions**, **Payslips** and **Personal** appear on the employee's **My Documents** on the portal. **Leave & Medical** never does. See [View and download My Documents](/hr/how-to/everyone/my-documents/).
+- The **Expand** choice is remembered on this computer: the next preview you open in Documents opens expanded too.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *This view shows Employee B's documents only, so a file can only be moved between their folders. To move it elsewhere, open it from the Documents app.* | You tried to move a file to a workspace outside the employee's folders while Documents was opened from their form. | Click **Open the full Documents app** (or open **Documents** from its own menu), then move the file there. |
+
+:::note[Good to know]
+- The Documents app opened from its own menu works as before, with every workspace you may see. Only the view opened from an employee keeps to their folders.
+- A file attached to the employee in the wrong folder (a colleague's, or loose in their top folder) is put into their own sub-folder automatically: a contract file into **Contracts**, a sick note on time off into **Leave & Medical**, anything on the employee's record into **Personal**.
+- An employee ticked **No employee folder** has no folder, so their **Documents** button opens Documents without the folder limit. See [Keep service accounts out of employee folders](/hr/how-to/hr/service-accounts/).
+- **My Documents** in the Documents search filters is Odoo's own filter for files you own. It is not the employee portal page of the same name.
+:::

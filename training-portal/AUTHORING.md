@@ -34,7 +34,7 @@ Every page is `.mdx` (or `.md` if it has no components). Frontmatter fields:
 |---|---|---|
 | `title` | yes | Task pages start with a verb: "Respond to my review". Concepts are nouns: "Review packs". |
 | `description` | yes | One sentence; it is the search-result snippet. |
-| `module` | yes | `accountability`, `projects`, `tenders`, `board`, `general`, `end-to-end`, `reference` |
+| `module` | yes | `accountability`, `projects`, `tenders`, `board`, `leave`, `hr`, `general`, `end-to-end`, `reference` |
 | `pageType` | yes | `overview`, `concept`, `how-to`, `workflow`, `calculation`, `report`, `faq`, `journey`, `role-path` |
 | `roles` | yes | Role ids from `src/data/roles.yaml`: who does this (how-to) or who it's for (other pages). Drives the Role search filter. |
 | `tags` | yes | 1–4 lowercase topics, e.g. `[reviews, my actions]`. Reuse existing tags before inventing one. |

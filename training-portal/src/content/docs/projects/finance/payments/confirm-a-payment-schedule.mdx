@@ -1,0 +1,63 @@
+---
+title: Confirm or reopen a payment schedule
+description: As Delivery Finance, check a project's payment schedule against the contract and confirm it so its amounts and types are locked, or reopen a confirmed schedule with a reason when the terms change.
+module: projects
+pageType: how-to
+roles: [delivery-finance, finance]
+tags: [payment milestones, approvals]
+keywords: [confirm payment schedule, approve payment schedule, lock schedule, reopen schedule, unlock, contract variation, contract sum changed, payment plan, billing schedule]
+where: [Project, Delivery, Projects, Delivery Projects]
+before:
+  - You have the <strong>Delivery Finance</strong> role, or are an <strong>Accounting manager</strong>.
+  - The project manager has built the payment schedule and told you it is ready.
+related: [projects/finance/payments/payment-milestones, projects/finance/payments/build-a-payment-schedule, projects/finance/payments/payment-milestone, projects/finance/payments/payment-milestone-figures]
+sidebar: { order: 4 }
+sources:
+  - tritel_project_delivery/models/payment_milestone.py
+  - tritel_project_delivery/models/contract_split.py
+  - tritel_project_delivery/models/payment_actions.py
+  - tritel_project_delivery/views/payment_milestone_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Confirming a payment schedule locks it: the type, amount, percentage, order lines and retention days of every payment milestone can no longer change, and milestones can't be added or deleted. Check it against the contract's payment terms first. If the terms change later, you reopen it with a reason.
+
+<Illustration name="projects/fin-pay-confirm-schedule" caption="A draft schedule that covers 87.5% of the contract sum. The numbers match steps 1 to 4." />
+
+## Steps
+
+1. Open the project from **Project › Delivery › Projects › Delivery Projects** (or click its project code on the **Payment Milestones** board, then **Open project**) and click the **Payment Schedule** tab.
+2. Check the **Contract sum** against the contract, and read **Scheduled** and **Scheduled (%)**. A yellow warning shows if the schedule doesn't cover 100% of the contract sum, or if there is no contract sum. If the contract sum is out of date, click the refresh icon beside it to work it out again from the tender's confirmed orders.
+3. Check each milestone: its **Payment** type, **Amount**, **Date** and **Payment due**, and the **Order lines** it bills. Every payment milestone needs an amount and a payment due date.
+4. Click **Confirm Schedule**, then **OK** in the box that asks *Confirm this payment schedule? Amounts and types are then locked; finance can reopen it with a reason.*
+
+### Reopen a confirmed schedule
+
+<Illustration name="projects/fin-pay-reopen-schedule" caption="Reopening a confirmed schedule. The numbers match steps 5 and 6." />
+
+5. On the **Payment Schedule** tab of a confirmed schedule, click **Reopen Schedule**.
+6. Type the **Reason**, for example *the client agreed a new split in the contract variation of 12 Nov*, and click **Reopen**. The project manager can then change the schedule, and you confirm it again.
+
+## What happens next
+
+- **After Confirm Schedule:** the **Payment schedule** badge reads **Confirmed**, with **Confirmed by** and **Confirmed on**. The project's chatter records *Payment schedule confirmed by Employee B: 4 milestones, 11,600,000.00 KES (100.0% of the contract).*, with the warning if there was one.
+- Recurring milestones with **Mark reached on its date** are now marked reached automatically on their dates.
+- **After Reopen:** the schedule is **Draft** again and the chatter records *Payment schedule reopened by Employee B. Reason: …*. % of contract amounts follow the current contract sum again.
+- **If the contract sum changes while the schedule is confirmed**, for example because an order is assigned to another project, the amounts stay. The project appears in your **My Actions** under **Contract sums changed on confirmed schedules**, showing the sum before and now. Reopen the schedule to apply the new sum, or leave it.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Add the payment milestones first.* | The schedule is empty. | Ask the project manager to build it. |
+| *Give every payment milestone an amount: Acceptance.* | A milestone has no amount, often a % milestone on a project with no contract sum. | Ask the project manager to set the amount, or fix the contract sum first. |
+| *Give every payment milestone a date: Delivery.* | A milestone has no date, or a retention has no handover or completion date to count from. | Ask the project manager to set the date. |
+| *Give the reason for reopening the payment schedule.* | **Reason** is empty. | Type why it is reopened. |
+| *Only finance can confirm a payment schedule.* | You are not in Delivery Finance or an Accounting manager. | Ask Delivery Finance. |
+| *Only finance or the Head of Delivery recalculate the contract sum.* | You clicked the refresh icon without the right role. | Ask Delivery Finance. |
+
+:::note[Good to know]
+- You can confirm a schedule that doesn't cover 100% of the contract sum; the warning is recorded in the chatter.
+- Confirming doesn't stop the project manager marking milestones reached or asking to close the rest of one, and it doesn't stop invoicing.
+:::

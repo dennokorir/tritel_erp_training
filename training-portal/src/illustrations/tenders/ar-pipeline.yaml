@@ -1,0 +1,28 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_tender_tracker:client_action:action_tritel_ar_dashboard, tritel_tender_tracker:menu:menu_ar_collections_tenders
+type: screen
+title: The Tender Pipeline tab
+desc: The Tender Pipeline tab of AR Collections in Tender Manager, with the Contract, Collected, Outstanding and To Invoice tiles, the search box, the account manager, scope (Active, Excluded, All, with All chosen) and period filters, Clear, and two won tenders, one with its next payment milestone under To Invoice and one marked Excluded with its reason, plus the Invoices and Open Tender buttons, numbered 1 to 10.
+source: tritel_tender_tracker/static/src/ar_collections/dashboard/tritel_ar_dashboard.xml (Tender Pipeline panel); models/ar_collections.py (get_tender_pipeline); tritel_project_delivery/static/src/payment_ar/payment_ar.xml; tritel_project_delivery/models/payment_ar.py
+frame:
+  grid: true
+  app: Tender Manager
+  menu: [My Actions, Tenders, Tender Customers, {label: AR Collections, active: true, n: 1}, Reporting]
+  breadcrumb: [AR Collections]
+blocks:
+  - tabs: {items: [By Account Manager, Tender Pipeline], active: Tender Pipeline, n: 2}
+  - tiles:
+      - {label: "Contract · 2 of 2 tenders", value: KES 2.00M, n: 3}
+      - {label: "Collected · 32.5% of contract", value: KES 0.65M, tone: good}
+      - {label: "Outstanding · 42.5% of contract", value: KES 0.85M, tone: warn}
+      - {label: "To Invoice · 25.0% of contract", value: KES 0.50M, tone: accent}
+  - search: {placeholder: "Search tender, customer, reference…", filters: ["All AMs ▾"], n: 4}
+  - buttons: [{label: Active, n: 5}, {label: Excluded}, {label: All, primary: true}, {label: "All time ▾", n: 6}, {label: "Clear ×", n: 7}]
+  - table:
+      columns: [Tender, Collected, Outstanding, To Invoice, Contract]
+      widths: [3.4, 1.3, 1.3, 2.6, 1.3]
+      rows:
+        - {cells: ["TND-2026-001 · Customer A · Data Centre Upgrade", KES 0.65M, KES 0.85M, "KES 0.50M · Next: 2027-04-30 · KES 0.50M", KES 2.00M], highlight: true}
+        - [{text: "TND-2026-014 · Customer B · Excluded: Retention held to 2028", tone: muted}, KES 1.00M, KES 0.10M, KES 0.00M, KES 1.10M]
+  - buttons: [{label: "Invoices ▾", n: 8}, {label: "Open Tender ↗", n: 9}]
+  - note: {text: "1 excluded · KES 0.10M outstanding — not in totals", tone: muted, n: 10}

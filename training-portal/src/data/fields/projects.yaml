@@ -9,14 +9,15 @@ screens:
       - {label: Project code, meaning: "The project's code, such as P26-049, shown above its name. Given when the project is created; a settings administrator corrects it with Correct Code.", where: Form header}
       - {label: Tender, meaning: "The won tender the project was opened from.", where: Tender}
       - {label: Award date, meaning: "The tender's award date. The Budget due date counts from it.", where: Tender}
-      - {label: Contract value, meaning: "The tender's Expected Revenue, in the tender's currency.", where: Tender}
+      - {label: "Tender value", meaning: "The tender's Expected Revenue, in the tender's currency. Was called Contract value.", where: "Tender"}
+      - {label: "Contract sum", meaning: "VAT-included total of the confirmed sales orders assigned to this project, or its planned share of the tender. Read-only; set with Split across Projects on the tender.", where: "Tender"}
       - {label: Budget due, meaning: "Award date plus Budget due after award (days). Projects with no budget or only a draft after this date are flagged.", where: Tender}
       - {label: Budget status, meaning: "Where the Delivery Budget stands: No budget, Budget in draft, Waiting for approval, Approved or Revision pending.", where: Approved budget}
       - {label: Budget version, meaning: "Version number of the approved Delivery Budget.", where: Approved budget}
-      - {label: Approved completion date, meaning: "Completion date of the approved Delivery Budget. The project's end date follows it and can only change through a revision.", where: Approved budget}
+      - {label: Approved completion date, meaning: "Set by the project's first schedule and moved only by approved schedule changes. The project's end date follows it.", where: Approved budget}
       - {label: Approved delivery budget, meaning: "Budget total of the approved Delivery Budget, before VAT, contingency included.", where: Approved budget}
-      - {label: Budget status, meaning: "No approved budget, On track, Fully committed or Over plan, from the last refresh. Also a column in Budget vs Actual.", where: Budget tracking}
-      - {label: Figures as of, meaning: "When the tracking figures were last refreshed (nightly, or with Refresh).", where: Budget tracking}
+      - {label: Budget status, meaning: "No approved budget, On track, Fully committed or Over plan, from the last count. Also a column in the Delivery Projects list.", where: Budget tracking}
+      - {label: Figures as of, meaning: "When the tracking figures were last worked out: when a bill on the cost account is posted or an order confirmed, every night, or with Refresh.", where: Budget tracking}
       - {label: Planned, meaning: "The approved budget for the budget line.", where: Budget tracking table}
       - {label: Expected by now, meaning: "The spend plan for every month up to and including this month.", where: Budget tracking table}
       - {label: Committed, meaning: "Confirmed purchase order lines on the cost account not yet billed, before VAT, at today's rate.", where: Budget tracking table and Delivery Projects list}
@@ -41,7 +42,7 @@ screens:
       - {label: Open orders at close, meaning: "Unbilled confirmed order lines when the project closed.", where: Result}
       - {label: Adjustment, meaning: "Amount finance added or took off the final cost. Shown only when not 0.", where: Result}
       - {label: Adjustment note, meaning: "Why finance adjusted the final cost.", where: Result}
-      - {label: Approved completion date at close, meaning: "Completion date of the approved Delivery Budget when the project closed.", where: Result}
+      - {label: Approved completion date at close, meaning: "The project's approved completion date when the project closed.", where: Result}
       - {label: Approved client delay at close (days), meaning: "Approved client delay days when the project closed.", where: Result}
       - {label: Handover date at close, meaning: "Date of the confirmed handover used for the result.", where: Result}
       - {label: Days late, meaning: "Days from the approved completion date plus client delays to the handover. Counted before the grace.", where: Result}
@@ -51,7 +52,7 @@ screens:
   - name: Delivery Budget
     where: Project › Delivery › Projects › Delivery Budgets (open a budget), or the Budget button on a project
     fields:
-      - {label: Completion date, meaning: "Planned completion date. Becomes the project's end date when the budget is approved. Editable only on a draft.", where: Form}
+      - {label: Runs to, meaning: "The project's approved completion date. Read only: it moves through a schedule change on the project.", where: Form}
       - {label: Budget total, meaning: "Sum of the budget by category, contingency included, before VAT.", where: Form}
       - {label: Contingency, meaning: "Sum of the contingency items.", where: Form}
       - {label: Project manager, meaning: "The project's manager.", where: Form}
@@ -61,9 +62,7 @@ screens:
       - {label: Margin left, meaning: "Expected revenue minus this budget minus the other projects. Red below zero.", where: Expected revenue}
       - {label: Margin left (%), meaning: "Margin left as a share of the expected revenue.", where: Expected revenue}
       - {label: Budget vs previous, meaning: "This budget total minus the previous version's. Revisions only.", where: Change}
-      - {label: Days vs previous, meaning: "Days between the previous completion date and this one. Revisions only.", where: Change}
       - {label: Budget vs original (%), meaning: "How far this budget is above or below v1. Above the MD limit, the MD must approve.", where: Change}
-      - {label: Days vs original, meaning: "Days between v1's completion date and this one. Above the MD limit, the MD must approve.", where: Change}
       - {label: Reason for revision, meaning: "What changed and why. Required on a revision.", where: Form}
       - {label: Costs, meaning: "The cost items: what the project will pay for.", where: Tab}
       - {label: Changes, meaning: "Cost items Added, Changed or Removed since the previous version, with amounts. Revisions only.", where: Tab}
@@ -74,9 +73,7 @@ screens:
       - {label: Foreign currency (%), meaning: "Share of the non-contingency costs in a currency other than KES.", where: Costs}
       - {label: Quote files attached, meaning: "How many quoted lines have a quote file, for example 2 of 3 quoted lines.", where: Checks}
       - {label: Over expected revenue, meaning: "Ticked when the margin left is below zero.", where: Checks}
-      - {label: Milestone, meaning: "Name of a milestone.", where: Milestones tab}
-      - {label: Planned date, meaning: "When the milestone is due. Must be on or before the completion date.", where: Milestones tab}
-      - {label: Dates approved by, meaning: "The Head of Delivery who approved the dates.", where: Approvals tab}
+      - {label: Head of Delivery approval, meaning: "The Head of Delivery who approved the budget.", where: Approvals tab}
       - {label: Budget approved by, meaning: "The finance user who approved the budget. Shown when finance approval is needed.", where: Approvals tab}
       - {label: MD approval by, meaning: "The MD, when MD approval is needed.", where: Approvals tab}
       - {label: Note for the project manager, meaning: "Why the budget is being returned. Required before Return for Changes.", where: Approvals tab}
@@ -135,21 +132,43 @@ screens:
       - {label: Reason for reopening, meaning: "Required to reopen a closed project.", where: Reopen Project window}
 
   - name: Delivery Settings
-    where: Project › Delivery › Setup › Delivery Settings (or Accounting › Configuration › Project Budgets › Delivery Settings)
+    where: Project › Delivery › Setup › Delivery Settings (or Accounting › Configuration › Budgets › Delivery Settings)
     fields:
       - {label: Completion date grace (days), meaning: "A handover up to this many days after the deadline is still on time. 7 by default.", where: KPI rules}
       - {label: Budget due after award (days), meaning: "Days after the award date by which the Delivery Budget is due. 14 by default.", where: KPI rules}
       - {label: Contingency cap (%), meaning: "Contingency may be at most this share of the budget total. 5 by default.", where: KPI rules}
-      - {label: MD, meaning: "The one user who approves revisions above the limits.", where: MD approval of revisions}
+      - {label: MD, meaning: "The one user who approves revisions and schedule changes above the limits, department budgets and orders far over a department budget. Also gets the Cash Outlook.", where: MD approval of revisions}
       - {label: MD approval above budget increase (%), meaning: "A revision more than this far above v1's budget needs the MD. 10 by default.", where: MD approval of revisions}
-      - {label: MD approval above date extension (days), meaning: "A revision with a completion date more than this many days after v1's needs the MD. 30 by default.", where: MD approval of revisions}
+      - {label: MD approval above date extension (days), meaning: "A schedule change whose new completion date is more than this many days after the first approved one also needs the MD. 30 by default.", where: MD approval of revisions}
       - {label: New cost accounts, meaning: "A new plan per project, named after it, or One shared plan for all delivery projects.", where: Budgets and cost accounts}
       - {label: Shared plan for project cost accounts, meaning: "The plan used when cost accounts are shared. Shown only for the shared option.", where: Budgets and cost accounts}
       - {label: Budget runs past completion (days), meaning: "The accounting budget ends this many days after the completion date, so late bills still count. 180 by default.", where: Budgets and cost accounts}
+      - {label: "Retention due after handover (days)", meaning: "A new retention payment milestone is due this many days after the confirmed handover. 365 by default.", where: "Budgets and cost accounts"}
+      - {label: "Days to invoice after reaching", meaning: "Added to a milestone's due date to work out its expected cash date before it is invoiced. 7 by default.", where: "Budgets and cost accounts"}
+      - {label: "Flag \"not invoiced\" after (days)", meaning: "A reached payment milestone not invoiced after this many days is flagged Not invoiced. 5 by default.", where: "Budgets and cost accounts"}
+      - {label: "\"Due soon\" within (days)", meaning: "Planned payment milestones due within this many days are flagged Due soon and shown to the project manager in My Actions. 14 by default.", where: "Budgets and cost accounts"}
+      - {label: "Mark recurring payments reached from", meaning: "Each night, recurring payment milestones dated from this day on are marked reached on their date. Clearing it turns this off.", where: "Budgets and cost accounts"}
+      - {label: "Collections team", meaning: "People who see overdue payment milestone invoices in My Actions. When empty, Delivery Finance sees them.", where: "Budgets and cost accounts"}
       - {label: VAT rate (%), meaning: "Starting VAT % on new cost items. 16 by default.", where: Budgets and cost accounts}
+      - {label: "Check cost accounts at posting", meaning: "Expense lines need a project or department cost account before they are posted, reconciled, approved or confirmed.", where: "Cost accounts at posting"}
+      - {label: "Warn from", meaning: "From this day a posting without a cost account goes through with a warning.", where: "Cost accounts at posting"}
+      - {label: "Block from", meaning: "From this day it is stopped. Two weeks after Warn from unless finance sets another day.", where: "Cost accounts at posting"}
+      - {label: "Today", meaning: "Off, Warning only or Blocking.", where: "Cost accounts at posting"}
+      - {label: "Accounts without the check", meaning: "Expense accounts that never need a cost account.", where: "Cost accounts at posting"}
+      - {label: "Journals without the check", meaning: "Journals whose entries never need a cost account. Exchange differences and cash basis entries are always exempt.", where: "Cost accounts at posting"}
+      - {label: "Salary accounts", meaning: "Lines on these accounts in a journal entry can be shared across departments with Split by Department.", where: "Cost accounts at posting"}
       - {label: Accounts, meaning: "The ledger accounts of each budget line: Direct project costs, Project travel and site, Project bonds and insurance.", where: Accounting budget mapping}
       - {label: Reserve account, meaning: "The account contingency is budgeted on, which nobody posts to.", where: Project contingency}
       - {label: Position, meaning: "The budgetary position created by Apply mapping. Read-only.", where: Accounting budget mapping}
+      - {label: "Department budgets: MD approves from (amount)", meaning: "Department budgets of this total or more also need the MD. 0: every one does.", where: "Department Budgets"}
+      - {label: "Department budgets: MD approves orders over by (%)", meaning: "An order taking a department category more than this share over needs the MD's Approve over budget before it is confirmed. 10 by default.", where: "Department Budgets"}
+      - {label: "Bank journals", meaning: "Statements whose expense lines Untagged Spend lists. Empty: every bank and cash journal.", where: "Untagged Bank Spend"}
+      - {label: "List lines from", meaning: "Untagged Spend lists lines from this date. Empty: every year.", where: "Untagged Bank Spend"}
+      - {label: "Untagged Spend: vendor bills", meaning: "Also list vendor bill lines without a cost account.", where: "Untagged Bank Spend"}
+      - {label: "Untagged Spend: journal entries", meaning: "Also list other journal entries, such as salaries and accruals (not exchange differences).", where: "Untagged Bank Spend"}
+      - {label: "Salary journals", meaning: "Entries in these journals can be split by department with Split salaries. Empty: journals named Salary...", where: "Untagged Bank Spend"}
+      - {label: "Leave out expense accounts", meaning: "Never project costs, such as bank charges.", where: "Untagged Bank Spend"}
+      - {label: "Department accounts", meaning: "Cost accounts offered for spend that belongs to a department rather than a project.", where: "Untagged Bank Spend"}
 
   - name: Cost Types
     where: Project › Delivery › Setup › Cost Types
@@ -185,9 +204,9 @@ screens:
     fields:
       - {label: Budget status, meaning: "The most serious budget flag on the order's lines: Within budget, No cost account, No budget line, Budget planned at 0 or Over budget. Shown as a badge under the order number.", where: Form header and order lists}
       - {label: Budget, meaning: "The same flag for one order line.", where: Products tab}
-      - {label: Budget Available, meaning: "What is left of the delivery project's Delivery Budget, before VAT, from the last refresh. Red when this order takes a budget category over its plan. Was Left in delivery plan.", where: Smart button}
-      - {label: Budget line, meaning: "The accounting budget line the order counts against: cost account, budgetary position and budget name.", where: Budget impact tab}
-      - {label: Planned, meaning: "What the budget line plans, as a positive amount.", where: Budget impact tab}
+      - {label: "Project", meaning: "The project the order is for: its code with Left N (what is left of the approved Delivery Budget) or N over; Projects with a count for several. Red when a delivery project is over its approved budget or this order goes over its delivery plan. Replaced Budget Available.", where: "Smart button"}
+      - {label: Budget line, meaning: "The accounting budget line the order counts against: cost account, budgetary position and budget name. For a delivery budget, the whole category, all months together.", where: Budget impact tab}
+      - {label: Planned, meaning: "What the budget line plans, as a positive amount. For a delivery budget, the whole category, all months together.", where: Budget impact tab}
       - {label: Actual, meaning: "What is already posted on the budget line.", where: Budget impact tab}
       - {label: Committed (other orders), meaning: "Other confirmed orders on the line not yet billed, before tax.", where: Budget impact tab}
       - {label: This order, meaning: "This order's amount on the line, before tax (what is still to bill on a confirmed order; the whole line on a request for quotation).", where: Budget impact tab}
@@ -212,15 +231,16 @@ screens:
     fields:
       - {label: Link as, meaning: "Delivery project: stages, milestones, cost account, budget reminder and delivery KPIs. Link only: records the tender for reference, for older or finished projects. Shown once Existing project is filled.", where: Top of the window}
       - {label: Other candidates, meaning: "Other won tenders that could belong to the project, read-only. Shown when there are any.", where: Under Won tender}
+      - {label: "All customers", meaning: "Also list other customers' projects, tenders and cost accounts. Without it the lists show the customer's own (branches and contacts included) and those with no customer.", where: "Beside Existing project"}
 
   - name: Link Projects to Tenders
-    where: "Project › Delivery › Setup › Link Projects to Tenders, or Accounting › Project Budgets › Tracking › Link Projects to Tenders"
+    where: "Project › Delivery › Setup › Link Projects to Tenders, or Accounting › Budgets › Projects › Link Projects to Tenders"
     fields:
       - {label: Project code, meaning: "The project's code, such as P26-021.", where: Column}
       - {label: Opened, meaning: "The date the project was created in Odoo.", where: Column}
-      - {label: Match, meaning: "Certain (green): the tender number is in the project's or its cost account's name. Possible (amber): a won tender of the same customer.", where: Column}
+      - {label: Match, meaning: "Certain (green): the tender number is in the project's or its cost account's name. Possible (amber): a won tender of the same customer or, when the customer has none, another customer's won tender with a very similar title.", where: Column}
       - {label: Suggested tender, meaning: "The won tender that best matches the project.", where: Column}
-      - {label: Why, meaning: "Why the tender is suggested: the tender number was found, or it is a won tender for the same customer.", where: Column}
+      - {label: Why, meaning: "Why the tender is suggested: the tender number was found, a won tender for the same customer, or a similar title (other customer, or no customer).", where: Column}
       - {label: Other candidates, meaning: "Up to two more won tenders that could fit.", where: Column}
 
   - name: Project and tender search
@@ -234,3 +254,212 @@ screens:
       - {label: With project, meaning: "Tenders with at least one linked project, archived ones included.", where: Tender filters}
       - {label: Without project, meaning: "Tenders with no linked project.", where: Tender filters}
       - {label: "Won, no project", meaning: "Won tenders with no linked project.", where: Tender filters}
+
+  - name: "Vendor bill (budget)"
+    where: "Accounting › Vendors › Bills (open a bill)"
+    fields:
+      - {label: "Budget status", meaning: "The most serious budget flag on the bill's lines: Within budget, No cost account, No budget line, Budget planned at 0 or Over budget.", where: "Under the title; bill list"}
+      - {label: "Order vs bill", meaning: "The line's cost account against its order line's: Same as the order, On the bill only, No cost account (order has one), Differs from the order, No cost account, No order.", where: "Invoice Lines"}
+      - {label: "Budget", meaning: "The line's budget flag (hidden by default).", where: "Invoice Lines"}
+      - {label: "Billed (other bills)", meaning: "Posted spend on the budget line from other bills and entries.", where: "Budget impact tab"}
+      - {label: "Committed (open orders)", meaning: "Confirmed orders not yet billed on the budget line, before tax.", where: "Budget impact tab"}
+      - {label: "This bill", meaning: "This bill's amount on the budget line.", where: "Budget impact tab"}
+      - {label: "Left after", meaning: "Planned − Billed (other bills) − Committed (open orders) − This bill. A flag only: the bill can still be posted.", where: "Budget impact tab"}
+      - {label: "Project", meaning: "The project(s) the bill's cost accounts belong to; Project (via order) when it comes from the order's tender.", where: "Smart button"}
+
+  - name: "Department Budget"
+    where: "Budgets › Department Budgets (or Accounting › Budgets › Departments › Department Budgets)"
+    fields:
+      - {label: "Department", meaning: "The department account the budget is for.", where: "Header"}
+      - {label: "Year", meaning: "The financial year (January to December); a new budget starts on next year.", where: "Header"}
+      - {label: "Owner", meaning: "The department account's budget owner.", where: "Header"}
+      - {label: "Last year actual", meaning: "What the department spent last year, from Start from last year.", where: "Header and Budget by category"}
+      - {label: "Budget", meaning: "This year's amount.", where: "Header and Budget by category"}
+      - {label: "Change (%)", meaning: "Budget against Last year actual.", where: "Header; Change % on each row"}
+      - {label: "Spread", meaning: "Even, Like last year or By month.", where: "Budget by category"}
+      - {label: "Jan … Dec", meaning: "The monthly amounts; typed only with By month.", where: "Budget by category"}
+      - {label: "Reason for revision", meaning: "Why a version from v2 on changes the budget; needed to submit.", where: "Under the header"}
+      - {label: "Note for the owner", meaning: "Why an approver returns the budget; needed to Return.", where: "Approval tab"}
+      - {label: "MD", meaning: "The MD from Delivery Settings, who approves after finance.", where: "Approval tab"}
+      - {label: "Expected to date", meaning: "The monthly spread up to this month.", where: "Tracking tab"}
+      - {label: "Expected by today (%)", meaning: "Expected to date as a share of the year's budget.", where: "Tracking tab"}
+      - {label: "Committed", meaning: "Confirmed orders not billed yet on the department account and category.", where: "Tracking tab"}
+      - {label: "Actual", meaning: "Posted bills, bank spend and journal entries on the department account and category.", where: "Tracking tab"}
+      - {label: "Left", meaning: "Budget − Committed − Actual.", where: "Tracking tab"}
+      - {label: "Status", meaning: "On track, Ahead of plan, Nearly used, Over or Not budgeted.", where: "Tracking tab"}
+
+  - name: "Department Accounts and Operating Categories"
+    where: "Accounting › Configuration › Budgets"
+    fields:
+      - {label: "Budget owner", meaning: "The head of department who plans the department's budget.", where: "Department Accounts"}
+      - {label: "HR departments", meaning: "The HR departments whose staff and salaries the account covers.", where: "Department Accounts"}
+      - {label: "Expense accounts", meaning: "The accounts whose spend lands in the category.", where: "Operating Categories"}
+      - {label: "What goes in", meaning: "A description for owners.", where: "Operating Categories"}
+
+  - name: "Cost Accounts to Sort Out"
+    where: "Accounting › Budgets › Cost accounts › Cost Accounts to Sort Out (or Project › Delivery › Setup)"
+    fields:
+      - {label: "Spent this year", meaning: "Posted expenses on the account since 1 January, refreshed when the list opens. The list is sorted by it.", where: "Column"}
+      - {label: "Spent, all years", meaning: "Posted expenses on the account, all years.", where: "Column"}
+      - {label: "Last used", meaning: "Date of the latest cost on the account.", where: "Column"}
+      - {label: "Suggested tender", meaning: "The won tender the account most likely belongs to.", where: "Column"}
+      - {label: "Suggested project", meaning: "An existing project without a cost account that the account most likely belongs to.", where: "Column"}
+      - {label: "Why", meaning: "Why the tender or project is suggested.", where: "Column"}
+
+  - name: "Cost Account Gaps"
+    where: "Accounting › Budgets › Cost accounts › Cost Account Gaps (or Purchase › Reporting)"
+    fields:
+      - {label: "Orders · to bill, Orders · fully billed, RFQs", meaning: "Purchase orders with lines without a cost account: confirmed with something still to bill, confirmed and fully billed, or not yet confirmed. Count and amount in company currency.", where: "Tiles"}
+      - {label: "Bills · from an order, Bills · no order, Bills · fixed assets", meaning: "Posted vendor bills with untagged expense lines, by whether they came from an order, and bills with untagged fixed asset lines.", where: "Tiles"}
+      - {label: "Without a cost account", meaning: "Subtotal of the document's lines without a cost account.", where: "Column"}
+      - {label: "Suggestion", meaning: "Up to three cost accounts, Certain, Likely or Possible (Dept for a department), with the reasons in the side panel.", where: "Column"}
+
+  - name: "Untagged Spend"
+    where: "Accounting › Budgets › Spend › Untagged Spend; Project › Delivery › Projects › Untagged Spend; Budgets › Untagged Spend"
+    fields:
+      - {label: "Untagged lines", meaning: "Posted expense lines with no cost account in the current filters.", where: "Top"}
+      - {label: "With a suggestion", meaning: "How many of them have at least one suggestion.", where: "Top"}
+      - {label: "Certain", meaning: "How many have a Certain top suggestion: the project code or tender number in the label, or the order behind a bill line has the cost account.", where: "Top"}
+      - {label: "Source", meaning: "All, Bank, Bills or Entries.", where: "Filters"}
+      - {label: "Expenses", meaning: "Possible project costs (leaves out the accounts finance excludes), All expenses, or Left-out accounts only.", where: "Filters"}
+
+  - name: "Orders and bills without a cost account"
+    where: "Accounting › Budgets › Cost accounts (or Purchase › Reporting)"
+    fields:
+      - {label: "Lines", meaning: "Lines without a cost account on the order or bill.", where: "Column"}
+      - {label: "Without a cost account", meaning: "Their subtotal before VAT.", where: "Column"}
+      - {label: "To bill", meaning: "An untagged order line still has something to bill.", where: "Orders column"}
+      - {label: "Order has one", meaning: "An untagged bill line comes from an order line that has a cost account: Copy cost account from order fills it.", where: "Bills column"}
+
+  - name: "Customer Mismatches"
+    where: "Accounting › Budgets › Cost accounts › Customer Mismatches (or Project › Delivery › Setup)"
+    fields:
+      - {label: "Mismatch", meaning: "Account has no customer, or Different customer.", where: "Column"}
+      - {label: "Projects on this account", meaning: "How many projects use the cost account. Above 1, change the customer on the account itself.", where: "Column"}
+
+  - name: "Post without a cost account window"
+    where: "Post with a reason, on the cost account check's message"
+    fields:
+      - {label: "Documents", meaning: "The documents to post.", where: "Window"}
+      - {label: "Reason", meaning: "Why they are posted without a cost account. Shown in a banner on each and listed under Posted without a cost account.", where: "Window"}
+
+  - name: "Departments and cost accounts"
+    where: "Accounting › Budgets › Cost accounts › Departments and cost accounts (or the department form)"
+    fields:
+      - {label: "Cost account", meaning: "The department cost account the department's salaries and expense claims go to. Empty: the parent department's.", where: "Column"}
+      - {label: "Cost account used", meaning: "Its own cost account, or the nearest parent department's.", where: "Column"}
+
+  - name: "Split across Projects"
+    where: "Split across Projects on a tender (or on a project's Payment Schedule tab)"
+    fields:
+      - {label: "Project", meaning: "On the Orders tab: the project of the tender each confirmed sales order goes to.", where: "Orders tab"}
+      - {label: "Different project", meaning: "On Split out lines: only for a line that goes to another project than its order.", where: "Split out lines tab"}
+      - {label: "Planned share as", meaning: "% of tender or Amount: the project's share used until orders are assigned to it.", where: "Planned shares tab"}
+      - {label: "Contract sum now", meaning: "The project's contract sum today; After Apply shows it after the change.", where: "Planned shares tab and summary"}
+      - {label: "From", meaning: "Assigned orders, Planned share, Kept from before the split, or Not set.", where: "Planned shares tab and summary"}
+
+  - name: "Unlink Cost Account window"
+    where: "Unlink Cost Account on a project"
+    fields:
+      - {label: "Order lines with this account", meaning: "Purchase order lines (not cancelled) that still carry the account; they keep it.", where: "Window"}
+      - {label: "Bill lines with this account", meaning: "Vendor bill lines (not cancelled) that still carry the account; they keep it.", where: "Window"}
+      - {label: "Reason", meaning: "Why the account is unlinked; recorded on the project and the account.", where: "Window"}
+
+  - name: "Project, Payment Schedule tab"
+    where: "Project › Delivery › Projects › My Delivery Projects or Delivery Projects (open a project), Payment Schedule tab"
+    fields:
+      - {label: "Contract sum", meaning: "What the client pays for this project, VAT included, in company currency: the tender's confirmed order lines assigned to it, or its planned share of the tender. Finance recalculates it with the refresh icon.", where: "Tab header"}
+      - {label: "Closed short", meaning: "Payment milestone amounts closed short, shown only when there are any. The contract sum stays as ordered.", where: "Tab header"}
+      - {label: "Scheduled", meaning: "The payment milestones' amounts added up.", where: "Tab header"}
+      - {label: "Scheduled (%)", meaning: "Scheduled as a share of the contract sum. A warning shows when it is more than 0.5 points from 100%.", where: "Tab header"}
+      - {label: "Payment schedule", meaning: "Draft while being built; Confirmed once finance has confirmed it (amounts and types locked).", where: "Tab header"}
+      - {label: "Confirmed by", meaning: "Who confirmed the schedule.", where: "Tab header"}
+      - {label: "Confirmed on", meaning: "When it was confirmed.", where: "Tab header"}
+      - {label: "Payment", meaning: "Advance, Work payment, Retention or Recurring; Work (no payment) is an ordinary milestone.", where: "Milestone list"}
+      - {label: "Amount as", meaning: "% of contract or Fixed amount.", where: "Milestone list"}
+      - {label: "% of contract", meaning: "For % milestones: Amount = Contract sum × % ÷ 100.", where: "Milestone list"}
+      - {label: "Amount", meaning: "VAT included, in company currency.", where: "Milestone list"}
+      - {label: "Date", meaning: "When the payment falls due. Not needed for a retention.", where: "Milestone list"}
+      - {label: "Due days after handover", meaning: "Retention only: days after the confirmed handover (planned completion until then).", where: "Milestone list"}
+      - {label: "Payment due", meaning: "The Date, or for a retention the handover date plus the retention days.", where: "Milestone list"}
+      - {label: "Order lines", meaning: "The sales order lines the milestone bills.", where: "Milestone list"}
+      - {label: "Series", meaning: "Recurring milestones: for example Maintenance · every 3 month(s).", where: "Milestone list"}
+      - {label: "On its date", meaning: "Recurring milestones: marked reached overnight on their date (Mark reached on its date).", where: "Milestone list"}
+      - {label: "Reached", meaning: "Ticked by the project manager when the work is done.", where: "Milestone list"}
+      - {label: "Status", meaning: "Planned, Reached, Partly invoiced, Invoiced, Payment received, Paid or Closed short.", where: "Milestone list"}
+      - {label: "Invoiced", meaning: "What the linked invoices pay towards it.", where: "Milestone list"}
+      - {label: "Paid", meaning: "The paid part of those amounts.", where: "Milestone list"}
+
+  - name: "Payment milestone"
+    where: "Project › Delivery › Projects › Payment Milestones (click a row)"
+    fields:
+      - {label: "Order", meaning: "The sales order the milestone bills against: its order lines' order, else the tender's only confirmed order.", where: "Payment"}
+      - {label: "Acceptance", meaning: "Acceptance certificate, delivery note or client sign-off.", where: "Payment"}
+      - {label: "Mark reached on its date", meaning: "Recurring only: marked reached overnight on its date, for finance to invoice.", where: "Payment"}
+      - {label: "Paid on", meaning: "When the milestone was paid in full.", where: "Invoices and payment"}
+      - {label: "Invoices", meaning: "Linked customer invoices and their payment state.", where: "Invoices and payment"}
+      - {label: "Suggested invoices", meaning: "Invoices Odoo thinks pay this milestone, with Link and Reject (invoicing users).", where: "Form"}
+      - {label: "Closed short", meaning: "The amount closed short, with Why it is closed short, Requested by, Confirmed by and Confirmed on.", where: "Closed short"}
+
+  - name: "Milestones to Invoice"
+    where: "Accounting › Customers › Milestones to Invoice"
+    fields:
+      - {label: "Reached", meaning: "When the milestone was marked reached.", where: "List"}
+      - {label: "Days", meaning: "Days since it was reached.", where: "List"}
+      - {label: "Amount (VAT incl.)", meaning: "The milestone amount.", where: "List"}
+      - {label: "Left to invoice", meaning: "Amount less closed short less invoiced.", where: "List"}
+
+  - name: "Customer invoice, payment milestones"
+    where: "Accounting › Customers › Invoices (open a posted invoice)"
+    fields:
+      - {label: "Payment milestones", meaning: "The payment milestones the invoice pays.", where: "Header"}
+      - {label: "From this invoice", meaning: "The amount of the invoice that pays this milestone; type to set it by hand.", where: "Payment milestones tab"}
+      - {label: "Still to invoice", meaning: "The milestone amount less what other invoices already pay.", where: "Payment milestones tab"}
+      - {label: "Set by hand", meaning: "Changed by finance; kept as it is.", where: "Payment milestones tab"}
+      - {label: "Allocated to milestones", meaning: "The shares added up.", where: "Payment milestones tab"}
+      - {label: "Still to place", meaning: "The invoice total less what is allocated.", where: "Payment milestones tab"}
+
+  - name: "Link Invoices to Milestones"
+    where: "Accounting › Customers › Link Invoices to Milestones"
+    fields:
+      - {label: "Suggested milestone", meaning: "The milestone Odoo thinks the invoice pays, with its amount.", where: "List"}
+      - {label: "Confidence", meaning: "Certain, Likely or Possible.", where: "List"}
+      - {label: "Why", meaning: "The reasons for the suggestion.", where: "List"}
+      - {label: "Linked to", meaning: "Milestones already linked.", where: "List"}
+      - {label: "Still to place", meaning: "For a partly allocated invoice, what is not yet on a milestone.", where: "List"}
+
+  - name: "Project, Schedule tab"
+    where: "Project › Delivery › Projects › My Delivery Projects (open a project), Schedule tab"
+    fields:
+      - {label: "Approved completion date", meaning: "The completion date in force.", where: "Completion"}
+      - {label: "First approved completion", meaning: "The date set by the first schedule.", where: "Completion"}
+      - {label: "Days after the first approved date", meaning: "Days between the two.", where: "Completion"}
+      - {label: "Milestones: Name, Date, Payment, Amount, Reached", meaning: "Edited here; every date change is logged. No open milestone after the approved completion date, except Retention and Recurring.", where: "Milestones"}
+      - {label: "History: #, Kind, Approved completion now, New completion date, Shift (days), Reason, Approved On, Status", meaning: "Every first schedule and schedule change of the project.", where: "History"}
+
+  - name: "Schedule change"
+    where: "Project › Delivery › Projects › Schedule Changes"
+    fields:
+      - {label: "Kind", meaning: "First schedule or Change.", where: "Form"}
+      - {label: "Approved completion now", meaning: "The approved completion date when the change was submitted.", where: "Form"}
+      - {label: "New completion date", meaning: "The date asked for.", where: "Form"}
+      - {label: "Shift (days)", meaning: "New date minus the approved one.", where: "Form"}
+      - {label: "First approved completion", meaning: "The project's first approved completion date.", where: "Form"}
+      - {label: "Days after the first approved date", meaning: "New date minus the first approved one. Above the Delivery Settings limit, the MD approves too.", where: "Form"}
+      - {label: "Reason", meaning: "Why the date moves. Needed for a change.", where: "Form"}
+      - {label: "Note for the project manager", meaning: "Why the change is returned. Required before Return.", where: "Approvals"}
+      - {label: "Submitted by, Submitted on", meaning: "Who submitted it and when.", where: "Approvals"}
+      - {label: "Head of Delivery approval, MD approval, Approved On", meaning: "Who approved it and when.", where: "Approvals"}
+      - {label: "From budget", meaning: "The original budget that set the first schedule, for projects that existed before schedule changes.", where: "Form"}
+
+  - name: "Gap"
+    where: "Accounting › Budgets › Gap Closure (click a card)"
+    fields:
+      - {label: "At the start, Now, Closed since the start, New since the start", meaning: "The gap's records at its starting point and now, and what closed or appeared since.", where: "Now"}
+      - {label: "Amount now, Oldest open (days)", meaning: "The amount of the open records and the age of the oldest.", where: "Now"}
+      - {label: "Trend", meaning: "Falling, Flat or Growing.", where: "Now"}
+      - {label: "Area, Owner", meaning: "What the gap is about and who owns it.", where: "Settings"}
+      - {label: "Rhythm, On, Day of month", meaning: "Daily, Weekly (on a weekday) or Monthly (on a day of the month).", where: "Settings"}
+      - {label: "Target, Next snapshot, Starting point on, Last snapshot on, Snapshots at zero in a row", meaning: "The aim, the timing and the gap's history in brief.", where: "Settings"}
+      - {label: "Still open, Closed since the start, New since the start", meaning: "Record, First seen, Closed on, Days open, Came back, Amount.", where: "Tabs"}
+      - {label: "Snapshots", meaning: "Date, Open, Closed, New, Amount, Starting point, Counts only.", where: "Tabs"}

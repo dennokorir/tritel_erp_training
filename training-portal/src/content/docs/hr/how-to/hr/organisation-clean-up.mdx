@@ -1,0 +1,70 @@
+---
+title: Review and apply changes in the Organisation Clean-up
+description: Decide each reporting line the structure proposes (apply it or keep it as an exception), choose managers where the structure can't, check department and dotted line changes, then apply the Structure Editor's draft and your decisions together.
+module: hr
+pageType: how-to
+roles: [hr-admin]
+tags: [org structure, reporting lines]
+keywords: [clean-up, cleanup, apply structure, change manager, reporting line, exception, keep manager, acting manager, org chart, restructure, go live, publish structure, who reports to whom]
+where: [Employees, Employees, Organisation Clean-up]
+before:
+  - You have <strong>Employees › Administrator</strong> rights (HR administrators).
+  - Changes made in the Structure Editor are in its open draft. You can also use the Clean-up with no draft open, to check people against the live structure.
+related: [hr/how-to/hr/structure-editor, hr/how-to/hr/structure-checks, hr/workflows/structure-change, hr/calculations/proposed-manager, hr/concepts/positions-and-reporting-lines, hr/how-to/hr/dotted-lines]
+sidebar: { order: 4 }
+sources:
+  - tritel_hr/static/src/structure_cleanup/structure_cleanup.xml
+  - tritel_hr/static/src/structure_cleanup/structure_cleanup.js
+  - tritel_hr/models/structure.py
+  - tritel_hr/models/structure_departments.py
+  - tritel_hr/models/hr_employee.py
+  - tritel_hr/views/structure_menus.xml
+  - tritel_hr/views/hr_employee_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+The **Organisation Clean-up** is where structure changes go live. It lists everyone whose **Manager** doesn't match the structure, with the proposed manager and the reason, and you decide each one. Applying makes the Structure Editor's open draft live and writes the decisions you made.
+
+<Illustration name="hr/organisation-clean-up" caption="The Organisation Clean-up with an open draft and one change set to apply. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Employees › Employees › Organisation Clean-up** (also under **Employees › Configuration**), or click **Review Changes** in the Structure Editor. The chips at the top sum it up: *Open draft from the Structure Editor: …; applying makes it live* (when a draft is open), how many *reporting line(s) don't follow the structure*, how many are set to apply or keep, and how many *need a decision*.
+2. Use **Current** and **Proposed** above the chart to compare who reports to whom today and after applying. People whose manager would change are highlighted.
+3. In **Changes**, read each person's card: their current manager → the proposed one, the reason (for example *Account Manager reports to Head of Sales, held by Employee B.*), an **Acting** badge when a vacant position was skipped, and what moves with the change (leave requests and allocations waiting for approval, open performance reviews, account plans, direct reports). Then click:
+   - **Apply** to change their manager, or
+   - **Keep as exception** to keep their current manager. You can add a reason in *Why keep it (optional)*.
+
+   **Accept all** sets every undecided change to **Apply**. Click a chosen button again to clear the decision. Leave **Coach follows the new manager** ticked unless the old manager should become their dotted line.
+4. In **Needs a decision**, choose a manager under *Choose the manager…* for anyone whose position above is held by several people. People listed with *No position in the structure*, or *Sales Lead doesn't report to any position yet: set Reports to in the Structure Editor*, need fixing in the Structure Editor first: there is nothing to choose here.
+5. **Structure changes** (shown when the draft has any) lists the position and department changes from the Structure Editor in words. They all go live when you apply. **Open the Structure Editor** takes you back to change them.
+6. **Department changes** lists people whose department would follow their position. Each starts as **To apply**; click **Keep their department** for anyone who should stay where they are. **Apply all** sets any undecided ones to apply.
+7. **Dotted line changes** lists dotted lines changed in the editor. Each starts as **To apply**; click **Keep** to leave one unchanged. See [Set or remove a dotted line](/hr/how-to/hr/dotted-lines/).
+8. **Exceptions** lists people whose reporting line is kept as an exception: *Keeps Employee A; the structure says Employee B*, with the reason. Nothing to do here.
+9. **Structure checks** lists things in the structure to tidy up. See [Fix what the structure checks flag](/hr/how-to/hr/structure-checks/).
+10. Click **Apply decisions**. The button turns into **Confirm: apply …** and says what will be written, for example *Confirm: apply 1 reporting line, 1 position moved*. If anything is still undecided, a strip above the tabs says *N item(s) are undecided and won't be applied:* with a link to each tab. Decide them, or click **Confirm: apply …** to apply the rest.
+
+## What happens next
+
+- A message says what was written, for example *Applied: 1 manager changed, 1 position moved.*
+- **The draft goes live**: positions are created, renamed, moved, archived or brought back, department heads and holders are written, and the draft is closed (**Applied**). The next time anyone opens the Structure Editor, a new draft starts from the live structure.
+- **Applied changes**: the person's **Manager** changes and a note is posted on the employee, *Manager changed in the organisation clean-up: Employee A → Employee B.* Their **Coach** follows unless you unticked it. Leave approvals, performance reviews and account plan visibility follow the new manager.
+- **Kept as exception**: the manager stays; the employee is marked **Reporting line kept as an exception**, with your reason as **Why the exception**. A personal line set in the Structure Editor is applied the same way, with the reason *Personal reporting line set in the Structure Editor* unless you typed one.
+- **Undecided changes** are not written. They stay on the **Changes** tab next time.
+- Only the department changes and dotted line changes you applied are written.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Odoo allows one position per title in each department, so the structure can't be applied yet: • "Account Manager" in Department A: … Rename one of them in the Structure Editor (or rename or remove the existing position), then apply again.* | The draft would leave two positions with the same title in one department. Nothing was applied. | Rename one of the positions named in the message in the Structure Editor, then apply again. **Structure checks** lists the same clash as *Same title twice in a department (blocks Apply)*. |
+| *Nothing was changed: no decision was set to Apply and the draft had no changes.* | Every change was set to keep, or left undecided, and the draft was empty. | Set the changes you want to **Apply**, then apply again. |
+| *The Structure Editor and the Organisation Clean-up are for HR administrators.* | You don't have **Employees › Administrator** rights. | Ask an HR administrator. |
+
+:::note[Good to know]
+- **Refresh** reloads the screen and clears any decisions you haven't applied yet.
+- With no draft open, the Clean-up compares people with the live structure. This catches managers changed by hand on employee forms. In that case department changes are listed but not written when you apply: open the Structure Editor once (it starts an empty draft), then click **Refresh** here and apply again.
+- The **Exceptions** list can't be changed here. To end an exception, an HR administrator unticks **Reporting line kept as an exception** on the employee form; the person then appears under **Changes** again.
+- **Apply decisions** stays greyed while nothing is decided and no draft is open.
+:::

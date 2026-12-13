@@ -1,11 +1,11 @@
 ---
 title: Conduct a review
-description: Score each target line in a team member's review, add your comment and submit it, then answer any concern by revising or keeping the scores.
+description: Score each target in a team member's review (in split, cards or table layout, or focus mode), fetch metric figures, confirm stages, submit it, and reopen or revise it when needed.
 module: accountability
 pageType: how-to
 roles: [line-manager]
 tags: [reviews, review sessions]
-keywords: [conduct review, score targets, appraisal, performance review, submit review, review pack, actuals, concern, dispute, revise scores, resubmit, sign off]
+keywords: [conduct review, score targets, appraisal, focus mode, split view, fetch all, override metric, confirm stages, reopen review, concern, resubmit, sign off]
 where: [Accountability, My Team, Review, Review Sessions]
 before:
   - You have a review session <strong>In Progress</strong> with its targets loaded (see Plan a review session).
@@ -34,33 +34,93 @@ sources:
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/wizard/cascade_line_mixin.py
   - tritel_accountability_framework/wizard/review_pack_ack_wizard.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_accountability_framework/static/src/review_lines/review_lines.xml
+  - tritel_accountability_framework/static/src/review_lines/review_lines.js
+  - tritel_accountability_framework/models/accountability_review_lines_layout.py
+  - tritel_accountability_framework/models/accountability_review_metric_lines.py
+  - tritel_accountability_framework/models/accountability_metric_lock.py
+  - tritel_accountability_framework/models/accountability_review_stages.py
+  - tritel_accountability_framework/models/accountability_review_reopen.py
+  - tritel_accountability_framework/wizard/review_stages_wizard.py
+  - tritel_accountability_framework/wizard/metric_override_wizard.py
+  - tritel_accountability_framework/wizard/review_reopen_wizard.py
+  - tritel_accountability_framework/wizard/conduct_review_metric.py
+  - tritel_accountability_framework/views/review_stages_views.xml
+  - tritel_accountability_framework/views/metric_override_views.xml
+  - tritel_accountability_framework/views/review_reopen_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
-In a review session each team member has one **review**. You record the result for every target line, add an overall comment and submit it. The employee then acknowledges it or raises a concern, which you answer.
+In a review session each team member has one **review**. You record the result for every target, add an overall comment and submit it. The employee then acknowledges it or raises a concern, which you answer. Until they acknowledge it, you can also reopen targets to correct them.
 
-<Illustration name="accountability/mgr-review-pack" caption="One employee's review while you score it. The numbers match the steps below." />
+<Illustration name="accountability/mgr-review-pack" caption="One employee's review in the split layout, while you score it. The numbers match the steps below." />
 
 ## Steps
 
 ### Score and submit
 
-Open the session from **Accountability › My Team › Review › Review Sessions**. On the **Employees** tab, click **Review** on the person's row. Their review opens.
+Open the session from **Accountability › My Team › Review › Review Sessions**. On the **Employees** tab, click **Review** on the person's row. Their review opens on the **Targets** tab. The bar at the top shows your progress, for example *3 of 5 done · 2 to go*.
 
-1. Work down the **Targets** tab. Each line shows the target, its **Cadence**, **Target (yours)** (what this person is measured on) and the window it covers.
-2. Type the result in **Actual**. The **Score (%)** fills in and the line becomes **Done**. Click **ƒx** to see how the line's value and score are reached.
-3. For the lines still **Pending**:
-   - **Fetch** reads the value from the system for targets that have a metric. If there is nothing to measure in the window, the line becomes **Not Applicable** and is left out of the score.
-   - **✓** accepts the value as it is, for example a genuine 0.
-   - Milestone lines take their value from the confirmed stages and can't be typed.
-   - Until you deal with it, a pending line counts as 0% in the average.
-4. Click **Skip** for a target you won't review this time. Skipped lines are left out of the average. **Reopen** undoes Done, Skip or Not Applicable while the review is a draft.
-5. Write your overall feedback in **Comment for the employee**. It appears at the top of their review.
-6. Check **Avg Score (%)** and **Rating**. The line under them (and **How the average is reached**) explains which lines were counted.
+1. Choose a layout with the **Split** / **Cards** / **Table** switch at the top right. **Split** (the default) lists the targets on the left and shows the chosen one on the right; **Cards** shows every target as a card; **Table** is the editable list. The system remembers your choice for next time.
+2. In **Split**, click a target in the list. Each shows a status dot, its score and any tags: **Questioned**, *1 stage awaiting*, **Metric** or **Overridden**. On the right you see the objective, cadence, status and rating, **Measured against** in words (for example *120 or more scores 100%; below 80 scores 0%*, *Weighted stages* or *All stages done*), the **Window** it covers, and **How the score is reached**.
+3. Record the result:
+   - **Manual targets:** type the figure in **Actual**. The score updates when the review is saved.
+   - **Metric targets** (tagged **Metric**): the figure is fetched for you. **Actual** can't be typed: use **Fetch**, or **Override…** with a reason. See [Metric targets: Fetch, Fetch all, Override](#metric-targets-fetch-fetch-all-override).
+   - **Milestone targets:** the figure comes from the confirmed stages (*From the confirmed stages.*). Click **Stages** to confirm or send back stages that are waiting. See [Confirm stages from a review](#confirm-stages-from-a-review).
+   - **Supervisor-assessed milestone targets** (*Supervisor assessment, out of 100*): the line starts from the target's current supervisor score. Enter your score out of 100 in **Actual**.
+4. Click **Done · next** to accept the figure (even a genuine 0) and move to the next target, or **Done** in the other layouts. Click **Skip** for a target you won't review this time: skipped lines are left out of the average. **Reopen** undoes Done, Skip or Not applicable while the review is a draft. **ƒx How it's calculated** shows the working.
+5. Optionally write a **Note for the employee** and a **Next review** date on the target. Then write your overall feedback in **Comment for the employee**. It appears at the top of their review.
+6. Check **Avg Score (%)** and **Rating**. The line under them (and **How the average is reached**) explains which lines were counted. Until you deal with it, a pending line counts as 0% in the average.
 7. Click **Submit Review** and confirm. Back on the session you can instead click **Submit All Reviews** to submit every review that has no pending line.
 
-If a figure may include your team members' shares, an ⓘ or ⚠ icon appears on the line: the result must be this person's own result only.
+When there are no targets yet, the tab says *No targets in this review yet. Use Refresh Targets to add them.* If a figure may include your team members' shares, an ⓘ or ⚠ note appears on the target: the result must be this person's own result only.
+
+### Score in focus mode
+
+Click **Focus mode** in the bar to score one target at a time over the whole screen. It is there while the review is a draft or being revised.
+
+1. Numbered dots across the top stand for the targets (coloured by status), and a flag stands for the **Summary**. Click a dot to jump to that target.
+2. Each target shows the same details and buttons as the split layout. Use **Done · next** or **Next** and **Previous** to move along.
+3. On the **Summary** you see *Average of the targets done* (a simple average; the review's own average, with target weights, shows on the review once it is saved) and a table of the targets. Click a row to go back to it.
+4. Under **Before submitting:** the summary lists what still blocks the review: *still pending*, *metric not fetched yet*, *metric couldn't be fetched — fetch again or override*, or *1 stage(s) awaiting confirmation*. Click a name to go to it.
+5. When nothing is listed, click **Submit Review** (or **Resubmit Review**) and confirm. Until then the button is greyed out (*Finish the targets listed above first*).
+
+Press **Esc**, click **Close** or click **Back to the review** to leave focus mode.
+
+### Metric targets: Fetch, Fetch all, Override
+
+A target with a **Metric** gets its figure from Odoo, not from you.
+
+1. When you click **Populate & Start** or **Refresh Targets** on the session, the figures of metric targets are fetched automatically for each target's window.
+2. Click **Fetch all (3)** in the bar to fetch every metric target still waiting. A message sums up, for example *3 fetched; 1 with nothing to measure (Not applicable); 1 couldn't be fetched — see the target.* To fetch one target, click **Fetch** (or **Fetch again**) on it.
+3. Read the status under **Actual**, for example *Fetched 3 Oct 2026 · 1 Jul 2026 – 30 Sep 2026*. A failed fetch shows *Couldn't fetch:* and the reason. If the metric reports the figure on the day it is fetched rather than at the end of the window, a warning says so: check the figure or override it.
+4. If the figure is wrong, click **Override…**. In the **Override:** window, check **Now** and the **Fetched figure**, enter the **Figure to use** and say **Why** (for example *A customer order was recorded in the wrong month*), then click **Use this figure**. The target is tagged **Overridden** and reads, for example, *Overridden: 95 instead of the fetched 90*. The reason is shown to the employee.
+5. To go back to the metric's figure, click **Undo override**: the figure is fetched again.
+
+**Done**, **Done · next** and **Submit Review** wait until each metric target has been fetched, overridden or marked Not applicable.
+
+### Confirm stages from a review
+
+On a milestone target with stages, click **Stages** on its line. It is there while the review is a draft, or for targets reopened while the review is **Being Revised**. The line's **Stages** column (or the split view) shows a summary such as *2/3 confirmed · 1 awaiting*.
+
+1. The **Stages:** window lists each stage with its **Stage**, **Weight**, **Due**, **Completed**, **Timing** and **Status**.
+2. For each stage **Awaiting Confirmation**, choose an **Answer**:
+   - **Confirm**: on a weighted target, enter a **Score** from 1 to 100 (and a **Reason** below 100). **Points** shows what the stage earns;
+   - **Send back**: write the **Reason** (what still needs doing).
+3. On a weighted target you can also change the **Score** of a stage already **Confirmed**. A change needs a **Reason**, and the employee is told.
+4. Check **Target score with these answers (%)** below the table, then click **Save**.
+
+Once no stage is left awaiting confirmation, the line is marked done with the stages' figure. Lateness is shown, not deducted, and open stages score 0 until they are confirmed. The review can't be submitted while any stage is still awaiting confirmation.
+
+### Reopen a submitted review
+
+While the employee hasn't acknowledged the review yet (**Awaiting Acknowledgment** or **Scores Kept**), you can reopen targets to correct them.
+
+1. Click **Reopen Targets** at the top of the review, **Reopen targets…** in the bar, or **Reopen…** on a target (next to *Submitted*).
+2. In the **Reopen Targets** window, tick the **Targets to reopen** and write **Why**. The employee sees the reason.
+3. Click **Reopen**. The review goes back to **Being Revised** and the chosen targets are **Pending** again.
+4. Score them again, then click **Resubmit Review** and confirm. While the review is being revised you can also click **Reopen to revise** on another target to include it.
 
 ### Answer a concern
 
@@ -73,33 +133,58 @@ When the employee raises a concern you get an **Answer review concern** to-do, a
 3. Under **Your answer**, choose **Revise the scores** or **Keep the scores**.
 4. Write your **Reply to the employee**.
 5. Click **Send Answer**.
-6. If you chose to revise, the review opens again on **Being Revised**. Only the questioned lines (marked **Questioned**) are open. Enter the corrected **Actual** values, then click **Resubmit Review** and confirm.
+6. If you chose to revise, the review opens again on **Being Revised**. Only the questioned targets (tagged **Questioned**) are open. Enter the corrected figures (use **Reopen to revise** to include another target), then click **Resubmit Review** and confirm.
 
 ### Review a single target
 
-When a team member clicks **Request Review** on one target, it moves to **Pending Review** and is listed in **My Actions** under **Targets waiting for review**. Open the target and click **Conduct Review**. Check **Covers From** and **Covers To** (**Previous window** steps back), type the **Actual Value** or click **Fetch value**, add **Notes** and a **Next Review Date**, then click **Sign Off**. The employee is asked to acknowledge it.
+When a team member clicks **Request Review** on one target, it moves to **Pending Review** and is listed in **My Actions** under **Targets waiting for review**. Open the target and click **Conduct Review**. Check **Covers From** and **Covers To** (**Previous window** steps back), add **Notes** and a **Next Review Date**, then click **Sign Off**. The employee is asked to acknowledge it.
+
+- On a manual target, type the **Actual Value**.
+- On a metric target the window says *Calculated by its metric: use Fetch value below.* Click **Fetch value**. To use another figure, tick **Use a different figure** and say **Why**.
 
 ## What happens next
 
 - **After Submit Review:** the review is **Awaiting Acknowledgment**. The employee gets one message with a link and an **Acknowledge your review** to-do, due on the **Acknowledge By** date (5 days by default). Each line's weight is fixed as submitted.
 - **Reminders:** the employee is reminded 2 days before the deadline. You can also click **Send Reminder** on the review, or **Remind** on the session or the Team Reviews card.
-- **If they acknowledge, or the deadline passes,** the review closes. The results are written to the targets and the scores are recalculated.
+- **If they acknowledge, or the deadline passes,** the review closes. The results are written to the targets and the scores are recalculated. Each stage-based target keeps a copy of its stages as they stood (the review's **Stages** tab), and a supervisor-assessed target gets your score as its **Supervisor Score (0–100)**.
 - **After Keep the scores:** the employee gets a new deadline to acknowledge, or to **Escalate** the review to your own manager (or HR) to decide.
-- **After Resubmit Review:** the employee is told the review was revised and gets a new acknowledgment window.
+- **After Reopen:** the employee's to-do is closed and they get an email, *Your review is being revised: Q3 2026 — Quarterly Review*, naming the targets and your reason. Their review shows *Your manager reopened some targets to revise them:* with the reason, and yours shows *You reopened them:*.
+- **After Resubmit Review:** the employee is told the review was revised (*by your manager*, or *after your concern*) and gets a new acknowledgment window.
+- **Metric targets in a session** are not reviewed twice: the daily automatic metric review skips a window that an open review line already covers. When you load targets, a draft automatic review for the same window is replaced by the line; if the automatic review was already submitted, the line is dropped. The session's log notes this under *Metric targets —*.
 
 ## Common mistakes
 
 | Message | Why it happens | What to do |
 |---|---|---|
-| *Employee A: 1 target(s) are still pending. Enter a value (or press Done to accept 0), skip them or mark them not applicable before submitting: • Pipeline coverage* | A line is still **Pending**. | Type an actual, click **✓**, **Fetch** or **Skip** on the lines listed. |
+| *Employee A: 1 target(s) are still pending. Enter a value (or press Done to accept 0), skip them or mark them not applicable before submitting: • Pipeline coverage* | A line is still **Pending**. | Enter the figure, click **Done**, **Fetch** or **Skip** on the targets listed. |
 | *Some reviews were not submitted* — *Still pending targets for: Employee C. Finish their lines, then submit again.* | **Submit All Reviews** skipped reviews with pending lines. | Finish those reviews, then submit again. |
-| *'Customer visits per month' can't be changed: Employee A's review is awaiting acknowledgment.* | You tried to edit a submitted review. | Wait for the employee. If they raise a concern, revise it then. |
-| *This figure comes from the confirmed stages and can't be typed over.* | You typed an actual on a milestone line. | Confirm the stages on the target instead. |
+| *'Pipeline coverage' is calculated by its metric (Pipeline value). Use Fetch, or Override with a reason to enter a different figure.* | You typed a figure on a metric target. | Click **Fetch**, or **Override…** and give the reason. |
+| *These targets are calculated by a metric: Fetch them, or Override with a reason, before marking them Done: • Pipeline coverage* | You clicked **Done** before the figure was fetched. | Fetch or override it first. |
+| *Employee A: these targets are calculated by a metric and were not fetched. Fetch them, or Override with a reason, before submitting: • Pipeline coverage* | A metric target has no fetched or overridden figure. | Click **Fetch all**, or override the target. |
+| *Give the reason for overriding the calculated figure.* | **Why** was empty in the **Override:** window. | Say why the metric's figure is wrong. |
+| *No metric targets are waiting to be fetched.* | You clicked **Fetch all** when every metric target already had a figure. | Nothing to do. |
+| *'Bid compliance' has no metric: enter its actual directly.* | You tried to override a target that has no metric. | Type the figure in **Actual**. |
+| *Employee A: some stages are still awaiting confirmation. Open Stages on the line to confirm or send them back before submitting: • Launch the partner portal: Go live* | A milestone target has a stage waiting for you. | Click **Stages** on the target and answer it. |
+| *Stage 'Go live' changed while the dialog was open. Close it and open Stages again.* | The employee withdrew or changed the stage meanwhile. | Close the window and open **Stages** again. |
+| *Say why the score of stage 'Go live' is changing.* | You changed a confirmed stage's score without a **Reason**. | Write the reason; the employee sees it. |
+| *The stages can only be answered while this review is being scored.* | The review has been submitted, or the target wasn't reopened. | Reopen the target first, or confirm the stage on the target itself. |
+| *This figure comes from the confirmed stages and can't be typed over.* | You typed a figure on a milestone target. | Use **Stages** instead. |
+| *Give the reason for reopening, for the employee.* | **Why** was empty in **Reopen Targets**. | Write the reason. |
+| *Choose the targets to reopen.* | No target was ticked. | Tick at least one. |
+| *No target of this review can be reopened: every one is signed off or not applicable.* | Nothing is left to reopen. | Nothing to do. |
+| *This review isn't waiting for you to reopen it.* | The review is not awaiting acknowledgment (for example it is closed). | A closed review can't be reopened. |
+| *Only the reviewer (Employee B) can reopen this review.* | You are not the session's reviewer. | The reviewer (or an accountability administrator) reopens it. |
+| *'Customer visits per month' can't be changed: Employee A's review is awaiting acknowledgment.* | You tried to edit a submitted review. | Use **Reopen Targets**, or wait for the employee's concern. |
 | *'Pipeline coverage' has no finished window by the session cutoff.* | The target's own window hasn't ended by the cutoff. | **Skip** the line this time. |
 | *Only the reviewer (Employee B) can answer this review.* | Someone other than the reviewer clicked **Answer the Concern**. | The reviewer answers it. |
 | *Reviews cover finished periods: the review period can't end in the current quarterly window. Use Previous window.* | In **Conduct Review**, the dates fall in a window that hasn't ended. | Click **Previous window**. |
+| *Fetch the value first, or tick "Use a different figure" and give the reason.* | In **Conduct Review**, a metric target has no fetched figure. | Click **Fetch value**, or tick **Use a different figure**. |
+| *The figure differs from the fetched one: tick "Use a different figure" and give the reason, or fetch again.* | You changed the fetched figure in **Conduct Review**. | Tick **Use a different figure** and say why, or fetch again. |
 | *Only Employee B (their direct manager) or an accountability administrator can review 'Customer visits per month'.* | You are not the person's direct manager. | Their direct manager reviews it. |
 
 :::note[Good to know]
-Two buttons are labelled **Sign Off** and they behave differently. In the **Conduct Review** window, **Sign Off** sends the review to the employee to acknowledge. On a review's own form (for example a draft review the system created from a metric, listed under **Reviews to confirm** in My Actions), **Sign Off** closes it straight away, without asking the employee. Check the figures before you use the second one.
+- Two buttons are labelled **Sign Off** and they behave differently. In the **Conduct Review** window, **Sign Off** sends the review to the employee to acknowledge. On a review's own form (for example a draft review the system created from a metric, listed under **Reviews to confirm** in My Actions), **Sign Off** closes it straight away, without asking the employee. Check the figures before you use the second one. On that form a metric target also has **Fetch**, **Override…** and **Undo override**, and it can't be signed off until the figure is fetched or overridden (*These reviews are of targets calculated by a metric: Fetch the figure, or Override it with a reason, before submitting:*).
+- Any accountability administrator can also reopen a submitted review, not only the session's reviewer.
+- Reopening is also possible on **Scores Kept** (after you kept the scores following a concern). The employee's concern stays on the review as it was; the review goes back to **Being Revised** and they get a new acknowledgment window when you resubmit.
+- The **Table** layout no longer has an "Add a line" row: targets come in only through **Populate & Start** or **Refresh Targets**.
 :::

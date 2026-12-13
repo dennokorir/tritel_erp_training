@@ -1,0 +1,34 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:client_action:action_structure_editor, tritel_hr:model:hr.structure.draft.person
+type: screen
+title: A dotted line in the Structure Editor
+desc: The Structure Editor with Dotted lines ticked, a card showing a changed dotted line, and the person panel with Dotted line to set to Employee D, numbered 1 to 5.
+source: tritel_hr/static/src/structure_editor/structure_editor.xml (tritel_hr.StructureNode badges, person panel)
+frame:
+  grid: true
+  app: Employees
+  menu: [{label: Employees, active: true}, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Structure Editor]
+blocks:
+  - buttons: [{label: Positions, primary: true}, {label: People}, {label: Departments}, {label: "☑ Dotted lines", n: 1}, {label: Undo}, {label: Hide panel}]
+  - note: {text: "Draft: … Nothing is live until you apply it in the Organisation Clean-up.", tone: warn}
+  - buttons: [{label: Discard Draft}, {label: Review Changes, primary: true, n: 5}]
+  - columns:
+      - panel: true
+        blocks:
+          - kanban:
+              - title: Top
+                cards: [{title: Head of Sales, lines: [Department A, Employee B]}]
+              - title: Team
+                cards:
+                  - {title: Account Manager, lines: [Department A, Employee C], tag: "┄ Employee D ✎", tagTone: warn, n: 2}
+                  - {title: Ops Manager, lines: [Department B, Employee D], n: 4}
+      - panel: true
+        blocks:
+          - heading: Person
+          - title: {text: Employee C, sub: Account Manager}
+          - fields:
+              - {label: Reports to, value: Employee B}
+              - {label: Department, value: Department A}
+              - {label: Dotted line to, value: "Employee D · Ops Manager", n: 3}
+          - text: "Changed in this draft (on record: none); applied from the Clean-up."

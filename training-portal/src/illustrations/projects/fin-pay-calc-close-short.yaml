@@ -1,0 +1,17 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:field:project.milestone.short_amount, tritel_project_delivery:field:project.milestone.short_left, tritel_project_delivery:field:project.milestone.payment_outstanding
+# docs-sync: shows tritel_project_delivery:selection:project.milestone.payment_status, tritel_project_delivery:field:project.project.payment_short_total
+type: calc
+title: Closing a milestone short
+desc: Worked example of a 1,000,000 payment milestone with 400,000 invoiced being closed short, so 600,000 is closed short, nothing more is expected, and the milestone becomes Closed short once the 400,000 invoice is paid.
+source: tritel_project_delivery/models/milestone_short_close.py (_short_confirm); models/payment_invoice.py (_compute_payment_progress); models/payment_board.py
+heading: "P26-051 · Installation, closed short"
+inputs:
+  - {label: Amount, value: "1,000,000"}
+  - {label: Invoiced when finance confirms, value: "400,000"}
+steps:
+  - {label: "Closed short = Amount − Invoiced", value: "600,000"}
+  - {label: "Still expected = Amount − Closed short", value: "400,000"}
+  - {label: "Status while the 400,000 invoice is unpaid", value: "Invoiced"}
+result: {label: Status once that invoice is paid, value: Closed short, tone: muted}
+note: The milestone keeps its amount of 1,000,000, so the schedule still adds up to the contract sum. The 600,000 shows as Closed short beside the contract sum.

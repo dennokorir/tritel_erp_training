@@ -1,0 +1,26 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:menu:menu_employee_document_register, tritel_hr:selection:hr.employee.doc_contract_status, tritel_hr:selection:hr.employee.doc_jd_status
+# docs-sync: shows tritel_hr:field:hr.employee.doc_payslip_months, tritel_hr:field:hr.employee.doc_share_count, tritel_hr:field:hr.employee.doc_last_activity, tritel_hr:field:hr.employee.doc_last_activity_text
+type: screen
+title: The Employee Documents register
+desc: "The Employee Documents list in the Employees app, grouped by department, with the Missing only filter on, the Contract and Job description status badges, Payslips (12 months), Shared, Last and Documents columns, and the Documents and Timeline buttons on a row, numbered 1 to 5."
+source: tritel_hr/views/employee_document_register_views.xml (view_employee_document_register_tree, view_employee_document_register_search)
+frame:
+  grid: true
+  app: Employees
+  menu: [{label: Employees, active: true, n: 1}, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Employee Documents]
+blocks:
+  - search: {facets: [Missing only, "Department"], placeholder: "Search…", filters: [Filters, Group By], n: 2}
+  - table:
+      columns: [Employee, Contract, Job description, "Payslips (12 months)", Shared, Last, Documents, ""]
+      widths: [3, 3, 3, 2, 1.4, 4, 1.6, 3.4]
+      n: 3
+      rows:
+        - [{text: "▾ Department A (3)", bold: true}, "", "", "", "", "", "", ""]
+        - [Employee B, {text: Signed, badge: true, tone: good}, {text: Awaiting signature, badge: true, tone: warn}, "12", "0", "Sent for signature · Job description", "9", "Documents · Timeline"]
+        - [Employee C, {text: Not sent, badge: true, tone: bad}, {text: Being prepared, badge: true, tone: warn}, "11", "1", "Filed · Payslip November", "14", "Documents · Timeline"]
+        - {cells: [Employee D, {text: No running contract, badge: true, tone: bad}, {text: Missing, badge: true, tone: bad}, "3", "0", "Filed · ID copy", "4", "Documents · Timeline"], highlight: true, n: 4}
+        - [{text: "▾ Department B (1)", bold: true}, "", "", "", "", "", "", ""]
+        - {cells: [Employee E, {text: Signed on paper, badge: true, tone: good}, {text: Out of date, badge: true, tone: warn}, "12", "2", "Viewed by the employee · Contract", "16", "Documents · Timeline"], n: 5}
+  - text: "Rows in red: the contract or the job description is not signed yet."

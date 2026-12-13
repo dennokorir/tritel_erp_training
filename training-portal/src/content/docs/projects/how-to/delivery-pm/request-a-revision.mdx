@@ -1,17 +1,17 @@
 ---
 title: Request a revision
-description: Start a new version of an approved Delivery Budget to change the budget, completion date or milestones, explain why, and submit it for approval; large changes also need the MD.
+description: Start a new version of an approved Delivery Budget to change its costs, explain why, and submit it for approval; large increases also need the MD. Dates move through schedule changes instead.
 module: projects
 pageType: how-to
 roles: [delivery-pm, head-delivery]
 tags: [delivery budgets, revisions]
-keywords: [revision, re-baseline, baseline, budget v2, change request, variation, scope change, budget increase, extension of time, EOT, new version, MD approval]
+keywords: [revision, re-baseline, baseline, budget v2, change request, variation, scope change, budget increase, cost overrun, new version, MD approval, Days vs previous]
 where: [Project, Delivery, Projects, My Delivery Projects]
 before:
   - The project has an <strong>Approved</strong> Delivery Budget, and no other version is in draft or waiting.
   - The project is not closed.
   - You are a Delivery Project Manager or the Head of Delivery.
-related: [projects/concepts/baselines, projects/concepts/approvals, projects/calculations/revisions-and-approvals, projects/workflows/baseline, projects/how-to/delivery-pm/send-for-approval, projects/how-to/approvers/approve-a-large-revision]
+related: [projects/concepts/baselines, projects/how-to/delivery-pm/request-a-schedule-change, projects/concepts/approvals, projects/calculations/revisions-and-approvals, projects/workflows/baseline, projects/how-to/delivery-pm/send-for-approval, projects/how-to/approvers/approve-a-large-revision]
 sidebar: { order: 9 }
 sources:
   - tritel_project_delivery/views/project_views.xml
@@ -27,21 +27,25 @@ sources:
   - tritel_project_delivery/models/starter_item.py
   - tritel_project_delivery/security/delivery_security.xml
   - tritel_project_delivery/views/menus.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/views/budget_compare_views.xml
+  - tritel_project_delivery/models/budget_compare.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
-An approved Delivery Budget is locked. When the scope, costs or programme change, you **request a revision**: a new version of the budget (budget v2, v3 and so on), copied from the approved one, which you change and submit for approval. The approved version stays in force until the revision is approved.
+An approved Delivery Budget is locked. When the scope or costs change, you **request a revision**: a new version of the budget (budget v2, v3 and so on), copied from the approved one, which you change and submit for approval. The approved version stays in force until the revision is approved.
+
+A revision changes money only. To move the completion date, [request a schedule change](/projects/how-to/delivery-pm/request-a-schedule-change/) on the project instead; milestone dates are changed on the project's **Schedule** tab.
 
 <Illustration name="projects/pm-request-revision" caption="Request Revision on the project's Delivery tab. The number matches step 1." />
 
 ## Steps
 
 1. Open the project from **Project › Delivery › Projects › My Delivery Projects** and go to the **Delivery** tab. Click **Request Revision**. You can also click **Request revision** on the project in **Project › My Actions** when it is listed under **Projects over their approved budget**.
-2. A new version opens: **Budget v2 · Revision**, in **Draft**, with the same costs, dates and milestones as the approved version. No starter items are added.
+2. A new version opens: **Budget v2 · Revision**, in **Draft**, with the same costs as the approved version. It **Runs to** the project's approved completion date. No starter items are added.
 3. Fill in **Reason for revision**: what changed and why, for example scope added by the client or a supplier price change.
-4. Make the changes: add, change or delete cost items on **Costs**, move the **Completion date**, change dates on **Milestones**.
-5. Check the **Change** figures: **Budget vs previous**, **Days vs previous**, **Budget vs original (%)** and **Days vs original**. The **Changes** tab lists every item **Added**, **Changed** or **Removed**, with the amount in each version.
+4. Make the changes: add, change or delete cost items on **Costs**. The **Changes** tab lists every item **Added**, **Changed** or **Removed**, with the amount in each version.
+5. Check the **Change** figures: **Budget vs previous** and **Budget vs original (%)**.
 6. Click **Submit for Approval**. Until it is decided, it is listed in **Project › Delivery › Projects › My Submissions**.
 
 <Illustration name="projects/pm-revision-form" caption="A revision being prepared. The numbers match steps 2 to 6." />
@@ -49,10 +53,10 @@ An approved Delivery Budget is locked. When the scope, costs or programme change
 ## What happens next
 
 - **The Head of Delivery always approves** a revision.
-- **Finance also approves** if any cost item or category total changed. A revision that only moves dates doesn't need finance.
-- **The MD also approves** if the revision is too far from the original budget (version 1): by default, a budget more than 10% above it, or a completion date more than 30 days later. In the example above the budget is 14.3% above the original, so the MD must approve.
+- **Finance also approves**, because a revision must change the costs.
+- **The MD also approves** if the budget is too far above the original budget (version 1): by default, more than 10% above it. In the example above the budget is 14.3% above the original, so the MD must approve.
 - While the revision waits, the project's **Budget status** shows **Revision pending** and tracking carries on against the approved version.
-- On approval, the revision becomes **Approved** and the previous version **Superseded**. The old accounting budget is cancelled and a new one is created. The project's end date and milestones take the new dates.
+- On approval, the revision becomes **Approved** and the previous version **Superseded**. The old accounting budget is cancelled and a new one is created, running to the project's approved completion date plus **Budget runs past completion (days)**.
 - Foreign-currency items you did not change keep their fixed rate. Items whose price, quantity, currency or VAT changed get the rate on the day the budget is approved.
 - If the revision is no longer needed, click **Withdraw**, or click **Withdraw** next to it in **Project › My Actions** under **Revisions in progress**. The approved version stays as it was.
 
@@ -61,13 +65,14 @@ An approved Delivery Budget is locked. When the scope, costs or programme change
 | Message | Why it happens | What to do |
 |---|---|---|
 | *Explain the reason for this revision.* | **Reason for revision** is empty. | Write the reason, then submit again. |
-| *This revision changes nothing compared with v1.* | The costs, completion date and milestones are the same as the approved version. | Make the change, or withdraw the revision. |
-| *This revision needs the MD, but no MD is set in Delivery Settings.* | The revision crosses the MD limits but nobody is named as MD. | Ask the Head of Delivery to set the **MD** in Delivery Settings, then submit again. |
+| *This revision changes nothing in the budget compared with v1. To move dates, request a schedule change on the project.* | The costs are the same as the approved version. | Make the change, or withdraw the revision. To move the completion date, [request a schedule change](/projects/how-to/delivery-pm/request-a-schedule-change/). |
+| *This revision needs the MD, but no MD is set in Delivery Settings.* | The revision crosses the MD limit but nobody is named as MD. | Ask the Head of Delivery to set the **MD** in Delivery Settings, then submit again. |
 | *Data Centre Upgrade is closed. Finance can reopen it first.* | The project has been closed. | Ask finance to reopen the project if the budget really must change. |
-| *Budget v1 is Approved; its budget and milestones can no longer be edited.* | You tried to edit the approved version instead of the revision. | Open the revision (**Open Budget in Progress** on the **Delivery** tab). |
+| *Budget v1 is Approved; it can no longer be edited.* | You tried to edit the approved version instead of the revision. | Open the revision (**Open Budget in Progress** on the **Delivery** tab). |
 
 :::note[Good to know]
-- The MD limits are measured against the **original** budget, not the previous version. Several small revisions add up, so the third small increase may need the MD even if the first two didn't.
-- Only increases count towards the MD limits. A lower budget or an earlier date never needs the MD.
+- The MD limit is measured against the **original** budget, not the previous version. Several small revisions add up, so the third small increase may need the MD even if the first two didn't.
+- Only increases count towards the MD limit. A lower budget never needs the MD.
+- **Runs to** can't be typed in; it follows the project. **Review Changes** and **Compare** show the money only: totals, categories and cost items, with no dates.
 - **Request Revision** is shown only when nothing else is in progress. If a revision is already in draft or waiting, the button is **Open Budget in Progress**.
 :::

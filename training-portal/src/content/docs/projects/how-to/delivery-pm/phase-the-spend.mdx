@@ -5,7 +5,7 @@ module: projects
 pageType: how-to
 roles: [delivery-pm]
 tags: [delivery budgets, budgets]
-keywords: [baseline, phasing, cash flow, cashflow, spend plan, payment schedule, monthly budget, payment months, budget by month, S-curve, forecast]
+keywords: [baseline, phasing, cash flow, cashflow, spend plan, cash out, monthly budget, payment months, budget by month, S-curve, forecast]
 where: [Project, Delivery, Projects, My Delivery Projects]
 before:
   - The Delivery Budget is in <strong>Draft</strong> and its cost items are listed.
@@ -20,7 +20,8 @@ sources:
   - tritel_project_delivery/models/project.py
   - tritel_project_delivery/models/tracking.py
   - tritel_project_delivery/views/menus.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/cash_outlook.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -52,10 +53,14 @@ In this example the switches (500,000) are paid in March, the cabling (300,000) 
 |---|---|---|
 | *"Structured cabling" needs the month it will be paid.* | **Pay from** is empty on a cost item. | Set **Pay from**. Only the contingency line can be left without months. |
 | *"Pay until" is before "Pay from" on Structured cabling.* | The months are the wrong way round. | Swap the two months. |
-| *These costs are paid after the completion date plus 180 days (27 Dec 2026): Retention release.* | An item is paid more than 180 days after the **Completion date** (the number of days is set in Delivery Settings). | Bring the payment month forward, or check the completion date. |
+| *These costs are paid after the completion date plus 180 days (27 Dec 2026): Retention release.* | An item is paid more than 180 days after the approved completion date (the budget's **Runs to**; the number of days is set in Delivery Settings). | Bring the payment month forward, or check the completion date. |
 
 :::note[Good to know]
 - Until at least one item has a payment month, the tab shows *The spend plan appears once costs have payment months.*
 - If no item has months, the contingency is placed in the completion month.
 - The monthly amounts are rounded; the last month takes any remainder, so the months always add up to the item's total.
+:::
+
+:::note[Money coming in]
+This page plans when money goes **out** to suppliers. When the client pays Tritel is set separately, in the project's payment schedule: see [Payment milestones and the payment schedule](/projects/finance/payments/payment-milestones/). Once the budget is approved, this spend plan also feeds **Planned project spend** in the [Cash Outlook](/projects/finance/payments/cash-outlook/).
 :::

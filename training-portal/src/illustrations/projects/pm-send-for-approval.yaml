@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:group:group_delivery_head, tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_projects
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_root, tritel_project_delivery:model:project.delivery.baseline, tritel_project_delivery:selection:project.delivery.baseline.kind
 # docs-sync: shows tritel_project_delivery:selection:project.delivery.baseline.state, tritel_project_delivery:selection:project.delivery.client.delay.state, tritel_project_delivery:selection:project.delivery.handover.state
@@ -17,11 +17,11 @@ blocks:
     status: {steps: [Draft, Waiting for approval, Approved], current: Draft, n: 3}
   - title: {text: P26-049 · Data Centre Upgrade, sub: "Budget v1 · Original"}
   - fields:
-      - [{label: Completion date, value: 30/06/2026, n: 1}, {label: Expected revenue, value: "KES 1,500,000"}]
+      - [{label: Runs to, value: 30/06/2026, n: 1}, {label: Expected revenue, value: "KES 1,500,000"}]
       - [{label: Budget total, value: "KES 1,050,000"}, {label: Margin left, value: "KES 450,000", tone: good}]
       - [{label: Contingency, value: "KES 50,000"}, {label: Margin left (%), value: "30.0"}]
-  - tabs: {items: [Costs, Summary by category, Milestones, Approvals], active: Approvals, n: 4}
+  - tabs: {items: [Costs, Summary by category, Approvals], active: Approvals, n: 4}
   - columns:
       - {panel: true, blocks: [{heading: Submitted}, {fields: [[{label: Confirmed By, value: ""}], [{label: Confirmed On, value: ""}]]}]}
-      - {panel: true, blocks: [{heading: Approvals}, {fields: [[{label: Dates approved by, value: ""}], [{label: Budget approved by, value: ""}], [{label: Approved On, value: ""}]]}]}
-  - text: "Head of Delivery approves dates and every revision. Finance approves the original budget and any budget change. The MD also approves a revision whose budget is above the original by more than the set share, or whose completion date is later than the original by more than the set days."
+      - {panel: true, blocks: [{heading: Approvals}, {fields: [[{label: Head of Delivery approval, value: ""}], [{label: Budget approved by, value: ""}], [{label: Approved On, value: ""}]]}]}
+  - text: "Head of Delivery approves every budget. Finance approves the original budget and any budget change. The MD also approves a revision whose budget is above the original by more than the set share. Dates are approved separately, as schedule changes on the project."

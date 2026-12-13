@@ -1,0 +1,35 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:model:delivery.gap, tritel_project_delivery:selection:delivery.gap.state, tritel_project_delivery:selection:delivery.gap.rhythm, tritel_project_delivery:selection:delivery.gap.weekday
+# docs-sync: shows tritel_project_delivery:selection:delivery.gap.trend, tritel_project_delivery:model:delivery.gap.record, tritel_project_delivery:model:delivery.gap.snapshot, tritel_project_delivery:menu:menu_acc_gap_closure
+type: screen
+title: A gap you own
+desc: The form of a gap, with the Take Snapshot Now, Open Where It Is Fixed, Pause, Close and Reset Starting Point buttons, the Now and Settings groups, what counts and where it is fixed, and the Still open tab listing records, numbered 1 to 8.
+source: tritel_project_delivery/views/gap_views.xml (gap_form)
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, Accounting, {label: Budgets, active: true, n: 1}, Reporting, Configuration]
+  breadcrumb: [Gap Closure, "Orders without a cost account, to bill"]
+blocks:
+  - buttons: [{label: Take Snapshot Now, primary: true, n: 3}, {label: Open Where It Is Fixed, n: 5}, {label: Pause, n: 6}, {label: Close, n: 7}, {label: Reset Starting Point, n: 8}]
+  - status: {steps: [Active, Paused, Closed], current: Active}
+  - title: {text: "Orders without a cost account, to bill"}
+  - columns:
+      - panel: false
+        blocks:
+          - heading: Now
+          - fields: [[{label: At the start, value: "40"}], [{label: Now, value: "28"}], [{label: Closed since the start, value: "18"}], [{label: New since the start, value: "6"}], [{label: Oldest open (days), value: "63"}], [{label: Trend, value: Falling, tone: good}]]
+      - panel: false
+        blocks:
+          - heading: Settings
+            n: 2
+          - fields: [[{label: Owner, value: Employee A}], [{label: Rhythm, value: Weekly}], [{label: "On", value: Monday}], [{label: Target, value: 31/03/2027}], [{label: Next snapshot, value: 15/02/2027}], [{label: Starting point on, value: 04/01/2027 05:00}]]
+  - text: "Confirmed orders with a line without a cost account still to bill (Cost Account Gaps: To bill). · Fixed in: RFQ tiles, Assign Cost Accounts"
+  - tabs: {items: [Still open, Closed since the start, New since the start, Snapshots], active: Still open, n: 4}
+  - table:
+      columns: [Record, First seen, Days open, Amount, ""]
+      widths: [3, 1.6, 1.2, 1.6, 1]
+      rows:
+        - [PO00012, 11/12/2026, "63", "120,000", {text: Open, bold: true}]
+        - [PO00031, 18/01/2027, "25", "45,000", {text: Open, bold: true}]
+        - [PO00044, 08/02/2027, "4", "80,000", {text: Open, bold: true}]

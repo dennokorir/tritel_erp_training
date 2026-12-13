@@ -1,0 +1,99 @@
+---
+title: Employee contracts through Sign
+description: How an employment contract goes out for electronic signature from the contract in Employees, who signs and in what order, what the signature page and initials are, and where the signed copy is filed.
+module: hr
+pageType: concept
+roles: [hr-admin, hr, everyone]
+tags: [contracts, signing]
+keywords: [employment contract, e-signature, electronic signature, odoo sign, sign contract, signature page, initials, witness, company signatory, signed copy, contract signing]
+related: [hr/workflows/contract-signature, hr/how-to/hr/send-contract-for-signature, hr/how-to/hr/contract-texts, hr/how-to/hr/signers, hr/how-to/everyone/sign-my-contract, hr/concepts/employee-documents]
+sidebar: { order: 4 }
+sources:
+  - tritel_hr/models/contract_sign.py
+  - tritel_hr/models/contract_sign_preview.py
+  - tritel_hr/models/contract_text.py
+  - tritel_hr/views/contract_sign_views.xml
+  - tritel_hr/report/contract_sign_report.xml
+  - tritel_hr/models/employee_document_sources.py
+  - tritel_hr/__manifest__.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+An employee's contract is signed electronically through Odoo **Sign**, straight from the contract in Employees. HR (the people who manage contracts) clicks **Send for Signature** on the contract. Odoo adds a **signature page** at the end, puts the employee's and the company's **initials** at the foot of every page, and sends one signature request that each person signs in turn. When everyone has signed, the signed copy comes back to the contract and is filed in the employee's folder.
+
+A contract that was signed on paper is filed with **Upload Signed Copy** instead. Either way the contract shows whether a signed copy exists.
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_hr:wizard:tritel.contract.sign.wizard, tritel_hr:report:action_report_contract_signature_page, tritel_hr:report:action_report_contract_document, tritel_hr:field:hr.contract.contract_signed_attachment_ids
+  T["Contract text of the contract type (approved)"] -->|Generate| D["Contract document (PDF)"]
+  A["A PDF HR prepared"] -->|Attach| D
+  D --> P["+ signature page and initials"]
+  P --> S1["1. Employee signs"]
+  S1 --> S2["2. For the company, or For the Board"]
+  S2 --> S3["3. Witness (if one is chosen)"]
+  S3 --> F["Signed copy: on the contract, on the employee, in their Contracts folder"]
+  Q["Signed on paper"] -->|Upload Signed Copy| F
+```
+
+## Two statuses on a contract
+
+Every contract has two separate statuses:
+
+- **Status** is Odoo's own contract status (**New**, **Running**, **Expired**, **Cancelled**). HR changes it.
+- **Signature** says where the signed copy stands: **Not sent**, **Awaiting signature**, **Signed** or **Signed on paper**.
+
+Signing never changes the contract's **Status**. A contract can be **Running** and **Not sent**, and that is exactly what the **Running without a signed copy** filter finds. See [Contract signature workflow](/hr/workflows/contract-signature/).
+
+## The document
+
+The contract part comes from one of two places, chosen in the **Send for Signature** window:
+
+- **Generate from the contract type text**: Odoo fills the approved wording of the contract type (see [Write and approve a contract text](/hr/how-to/hr/contract-texts/)) with this contract's details. This is the default when the contract type has an approved text.
+- **Attach a PDF**: HR's own document.
+
+The company logo is printed at the top left of every page of a generated contract and of the signature page.
+
+## The signature page and initials
+
+The **signature page** is added after the last page of the contract. It starts with **SIGNATURES**, a sentence naming the contract type, the company, the employee and the start date, then one row per signer with their role and name, a **Signature** line and a **Date** line. Sign puts a signature box and a date box on each row.
+
+With **Initials on every page** ticked (the default), the employee and the company (or the Board) also initial the foot of every contract page. The signature page has no initials.
+
+## Who signs, in order
+
+| Order | Row on the signature page | Who |
+|---|---|---|
+| 1 | **Employee** | The employee, at their work email (else their private email). |
+| 2 | **For the company** | The contract type's **Signs for the company**, else the contract's **HR Responsible**. HR can pick any other internal user when sending. Nobody signs for the company on their own contract. |
+| 2 | **For the Board** (instead) | When the employee has **no manager** (the top of the organisation), a board member signs in the company's place: the **Board signer** from the Employees settings, or another board member. |
+| 3 | **Witness** | Optional: any contact with an email, chosen when sending. Signs last; no initials. |
+
+Each person gets Sign's email only when it is their turn. The line manager can be copied (**Copy to the line manager**, on by default except for the Board case): they get the signed copy by email when everyone has signed. Set up the signers in [Set the HR signer, board signer and company signatory](/hr/how-to/hr/signers/).
+
+## Reminders and expiry
+
+Sign emails the person whose turn it is again every **Remind every (days)** (3 by default; 0 sends none) and cancels the request if it is not fully signed after **Expires after (days)** (14 by default). An expired, cancelled or refused request takes the contract back to **Not sent** with the reason.
+
+## Where the signed copy goes
+
+When the last person signs:
+
+- the signed PDF and Sign's certificate are attached to the contract (**Signature** tab › **Signed copy**);
+- the signed PDF is attached to the employee and filed in their own folder, **HR › Employees › Employee A › Contracts** in Documents (see [Employee documents and folders](/hr/concepts/employee-documents/));
+- each signer, and the line manager when copied, gets the signed copy by email;
+- the employee sees it on the portal under **My Documents › Contracts**.
+
+:::note[Good to know]
+The green banner on a signed contract, and the **Upload Signed Copy** window, still say the copy is in *Documents › HR › Contracts*. Since the employee folders were added, the copy is filed in the employee's own **Contracts** folder instead. Look there, or open it from the contract's **Signature** tab.
+:::
+
+## Tasks
+
+- [Write and approve a contract text](/hr/how-to/hr/contract-texts/)
+- [Generate a contract from the approved text](/hr/how-to/hr/generate-a-contract/)
+- [Send a contract for signature](/hr/how-to/hr/send-contract-for-signature/)
+- [Follow, remind or cancel a contract signature](/hr/how-to/hr/follow-a-contract-signature/)
+- [File a contract signed on paper](/hr/how-to/hr/upload-a-paper-contract/)
+- [Sign my employment contract](/hr/how-to/everyone/sign-my-contract/)
+- [Sign for the Board](/hr/how-to/board/sign-for-the-board/)

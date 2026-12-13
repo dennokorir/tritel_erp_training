@@ -1,0 +1,16 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:field:project.milestone.invoice_left, tritel_project_delivery:menu:menu_acc_milestones_to_invoice
+type: calc
+title: The draft invoice line for a milestone without order lines
+desc: Worked example of Create Invoice on a milestone with 1,160,000 left to invoice and no order lines, where 16 percent VAT is taken out to give a unit price of 1,000,000.
+source: tritel_project_delivery/models/payment_to_invoice.py (_invoice_for_amount, _invoice_taxes)
+heading: "Create Invoice: one line for what is left"
+inputs:
+  - {label: Amount (VAT incl.), value: "1,160,000"}
+  - {label: Already invoiced, value: "0"}
+  - {label: Tax used most on the tender's orders, value: "16%"}
+steps:
+  - {label: "Left to invoice = Amount − Closed short − Invoiced", value: "1,160,000"}
+  - {label: "Unit price = 1,160,000 ÷ 1.16", value: "1,000,000"}
+result: {label: "Invoice total with 16% VAT", value: "1,160,000", tone: good}
+note: When the tax already includes VAT in its price, the unit price is the amount left as it is.

@@ -1,0 +1,31 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:menu:menu_jd_people, tritel_hr:model:tritel.jd.person, tritel_hr:selection:tritel.jd.person.state, tritel_hr:model:tritel.jd.section
+type: screen
+title: A team member's job description, with the manager
+desc: Employee B's personal job description in With manager, as their manager sees it, with the Send to HR for approval button, the details, the box for why it is amended, the Job description and Changes against the position tabs, and the section cards with one marked amended, numbered 1 to 5.
+source: tritel_hr/views/jd_person_views.xml (view_jd_person_form, view_jd_person_search, view_jd_changes_kanban), tritel_hr/views/jd_position_views.xml (view_jd_section_kanban, view_jd_section_form), tritel_hr/views/jd_menus.xml
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, {label: Job Descriptions, active: true, n: 1}, Reporting]
+  breadcrumb: [Personal Job Descriptions, "Employee B · Account Manager 2.0"]
+blocks:
+  - buttons: [{label: Send to HR for approval, primary: true, n: 5}, {label: Preview PDF}]
+    status: {steps: [Draft, With manager, To approve, Approved, Awaiting signature, Signed], current: With manager}
+  - title: {text: Employee B, sub: "Account Manager · version 2.0"}
+  - fields:
+      - [{label: Department, value: Department A, readonly: true}, {label: Position job description, value: Account Manager v2, readonly: true}]
+      - [{label: Reports to, value: Employee A, readonly: true}, {label: Effective Date, value: 01/12/2026, readonly: true}]
+      - [{label: Dotted line to, value: "", readonly: true}, {label: HR responsible, value: Employee C, readonly: true}]
+  - note: {text: "Why it is amended for this person (needed when anything differs from the position)", tone: muted, n: 4}
+  - tabs: {items: [Job description, Changes against the position], active: Job description, n: 3}
+  - table:
+      columns: [Heading, Text]
+      widths: [1.3, 3]
+      n: 2
+      rows:
+        - [Purpose of the role, "Grows revenue from a portfolio of key accounts."]
+        - {cells: [{text: "Key responsibilities · amended", tone: warn}, "• Manage key accounts • Manage partner accounts in Region B"], highlight: true}
+        - [How success is measured, "• Revenue against target • Account plans up to date"]
+        - [Requirements, "• Degree in a business field • 4 years in account management"]
+        - [{text: "Working relationships · from the structure", tone: muted}, "Reports to Employee A, Head of Sales. Part of Department A."]

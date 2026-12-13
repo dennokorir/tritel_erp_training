@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_projects, tritel_project_delivery:menu:menu_delivery_root
 # docs-sync: shows tritel_project_delivery:model:project.delivery.baseline, tritel_project_delivery:model:project.delivery.baseline.line, tritel_project_delivery:selection:project.delivery.baseline.state
 # docs-sync: shows tritel_project_delivery:selection:project.delivery.client.delay.state, tritel_project_delivery:selection:project.delivery.cost.item.basis, tritel_project_delivery:selection:project.project.delivery_baseline_state
@@ -15,7 +15,7 @@ frame:
 blocks:
   - buttons: [{label: Submit for Approval, primary: true}, {label: Withdraw}]
     status: {steps: [Draft, Waiting for approval, Approved], current: Draft}
-  - tabs: {items: [Costs, Summary by category, Milestones, Approvals], active: Costs}
+  - tabs: {items: [Costs, Summary by category, Approvals], active: Costs}
   - text: List what the project will pay for. Pick the type that fits; the accounts behind it are set by finance. Amounts are worked out before VAT and in KES.
   - table:
       columns: [What, Type, Qty, Currency, Unit cost, Pay from, Basis, "Total (before VAT)"]

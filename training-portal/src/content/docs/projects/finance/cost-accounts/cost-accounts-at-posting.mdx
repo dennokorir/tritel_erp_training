@@ -1,0 +1,106 @@
+---
+title: Cost accounts at posting
+description: Expense lines must be on a project or department cost account before they are posted, reconciled, approved or confirmed. What is checked and when, the warning period and the block, and what is exempt.
+module: projects
+pageType: concept
+roles: [delivery-finance, finance, head-delivery]
+tags: [cost accounts, finance, settings]
+keywords: [cost account check, posting lock, cannot post bill, can't be posted yet, heads-up, cost account missing, analytic distribution required, block posting, warn, purchase order approval, reconcile, expense report, mandatory analytic]
+related: [projects/finance/cost-accounts/cost-accounts, projects/finance/cost-accounts/post-without-a-cost-account, projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account, projects/finance/cost-accounts/split-salaries-by-department, projects/how-to/approvers/assign-cost-accounts, projects/how-to/approvers/delivery-settings]
+sidebar: { order: 2 }
+sources:
+  - tritel_project_delivery/models/cost_lock.py
+  - tritel_project_delivery/views/cost_lock_views.xml
+  - tritel_project_delivery/security/cost_lock_security.xml
+  - tritel_project_delivery/models/cost_lock_salaries.py
+  - tritel_project_delivery/views/cost_lock_salaries_views.xml
+  - tritel_project_delivery/models/cost_account_gaps.py
+  - tritel_project_delivery/data/gap_data.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+Every expense must sit on a project or a department. So before an expense line is booked, the system checks that it is **100% on cost accounts that belong to a project or a department**. Finance runs the check in two stages, set in **Delivery Settings** under **Cost accounts at posting**: first a **warning** period, in which the document goes through and the person is told what is missing, then the **block**, in which it stops until the lines have a cost account.
+
+## What is checked
+
+The check looks at expense, direct cost, depreciation and fixed asset lines. Each must be wholly on cost accounts that are active and belong to a project or are marked as a department account. A line fails when:
+
+- it has **no cost account**;
+- it is **only partly** on a cost account, for example 60% on a project and the rest on nothing;
+- its account **isn't linked to a project or a department yet**, such as an old job's account still in [Cost Accounts to Sort Out](/projects/how-to/approvers/sort-out-cost-accounts/).
+
+## When it is checked
+
+| When | Where | What stops in the block stage |
+|---|---|---|
+| Posting a vendor bill, credit note or journal entry | **Confirm** on a bill, **Post** on an entry | The posting |
+| Reconciling a bank statement line | **Validate** in the reconciliation window | The reconciliation |
+| Sending a purchase order for approval | **Request Approval** on the order, or submitting an approval request for the order in the Approvals app | The request |
+| Confirming a purchase order | **Confirm Order** | The confirmation |
+| Approving an expense report | **Approve** on the report | The approval |
+
+Expense claims start on the employee's department cost account, so most pass without anyone choosing one.
+
+## The two stages
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_project_delivery:selection:delivery.settings.cost_lock_level, tritel_project_delivery:group:group_cost_lock_override, tritel_project_delivery:field:account.move.cost_lock_reason, tritel_project_delivery:field:account.move.cost_lock_override_uid, tritel_project_delivery:field:account.move.cost_lock_override_on
+  A["An expense line without a project or department cost account"] --> T{"Today, in Delivery Settings"}
+  T -->|"Warning only (from Warn from)"| W["It goes through. A note goes on the document and a 'Cost account missing' pop-up stays on screen"]
+  T -->|"Blocking (from Block from)"| B["It stops with the list of lines to fix"]
+  B --> X["Fix the lines: Assign Cost Accounts, Split by Department, or the cost split"]
+  B --> R["Holders of 'Post without a cost account': Post with a reason"]
+```
+
+In **Delivery Settings › Cost accounts at posting** finance sets:
+
+- **Check cost accounts at posting**: the check is on.
+- **Warn from**: from this day, a posting without a cost account goes through with a warning.
+- **Block from**: from this day, it is stopped. When **Warn from** is set, **Block from** fills in two weeks later unless finance chooses another day.
+- **Today**: where the check stands today: **Off**, **Warning only** or **Blocking**.
+- **Accounts without the check** and **Journals without the check**: expense accounts and journals that never need a cost account.
+- **Salary accounts**: the accounts whose lines **Split by Department** shares out on a salary entry.
+
+### Warning only
+
+The document is posted, reconciled or sent for approval as usual. The person gets a pop-up titled *Cost account missing* that stays until they close it, and a note goes on the document's history, for example:
+
+> *Heads-up: BILL/2026/11/0012 has spend without a cost account.*
+> *1 line has no cost account:*
+> *• Travel and site expenses · Site visit fuel · KES 12,000.00*
+> *Every expense must sit on a project or a department.*
+> *From 01/12/2026 this will stop it.*
+
+Confirming a purchase order in this stage shows the order's own warning instead: *Confirmed with 2 line(s) without a cost account. Use Assign Cost Accounts so the spend counts against a project or department budget.*
+
+### Blocking
+
+The action stops with the same list, starting *BILL/2026/11/0012 can't be posted yet.* (or *… can't be reconciled yet.*, *… can't go for approval yet.*, *… can't be confirmed yet.*, *… can't be approved yet.*). Up to eight lines are listed, then *• …and 3 more*. A line that is only partly on a cost account says *(only partly on a cost account)*, and an account on no project or department adds *• "Data Centre Upgrade (old)" isn't linked to a project or a department yet. Pick another account, or ask finance to sort it out under Cost Accounts to Sort Out.*
+
+How to get past it:
+
+- **Bills and purchase orders**: the message has an **Assign Cost Accounts** button that opens the window for those documents. See [Set the cost account on order lines and bills](/projects/how-to/approvers/assign-cost-accounts/).
+- **Salary entries**: the message adds *Salary lines: click Split by Department to share them by each department's payroll.* See [Split salaries by department](/projects/finance/cost-accounts/split-salaries-by-department/).
+- **Bank reconciliation**: set the **Project**, or the cost split, on the expense line in the reconciliation window. See [Tag untagged spend](/projects/finance/cost-accounts/tag-untagged-spend/#when-you-reconcile-the-bank).
+- **Anything else**: set the cost account on the lines, then try again.
+- Finance staff with the **Post without a cost account** role get a **Post with a reason** button instead. See [Post without a cost account](/projects/finance/cost-accounts/post-without-a-cost-account/).
+
+## What is never checked
+
+- Lines Odoo makes itself: exchange differences, cash basis entries, tax lines, rounding and payment terms.
+- Balance sheet lines other than fixed assets: bank, receivables, payables, VAT and the like.
+- The accounts and journals in **Accounts without the check** and **Journals without the check**.
+- The reversal of a document that was posted without a cost account with a reason.
+- Documents already posted before the check came on. They are found with the lists in [Cost accounts](/projects/finance/cost-accounts/cost-accounts/) and [Untagged Spend](/projects/finance/cost-accounts/tag-untagged-spend/).
+
+## Following up
+
+- **Accounting › Budgets › Cost accounts › Posted without a cost account** lists every document posted with a reason. **Gap Closure** also counts them, as *Posted without a cost account (finance override)*.
+- **Accounting › Budgets › Cost accounts › Depreciation waiting for a cost account** lists draft depreciation entries the nightly run couldn't post. Set the cost account on the asset, then post the entry.
+
+:::note[Good to know]
+- Switching **Check cost accounts at posting** on with neither **Warn from** nor **Block from** blocks straight away.
+- Expense reports are checked only in the block stage: during the warning period they are approved without a warning.
+- In the block stage the **Post with a reason** button is offered for bills and entries, not for bank reconciliation or purchase orders. A statement line must get its cost account in the reconciliation window.
+:::
