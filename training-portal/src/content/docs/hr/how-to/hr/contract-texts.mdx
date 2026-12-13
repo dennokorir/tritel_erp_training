@@ -1,0 +1,59 @@
+---
+title: Write and approve a contract text
+description: Keep the wording of each contract type in Odoo with fields such as the employee's name and salary filled in automatically, check it with sample values, and approve it so contracts can be generated from it.
+module: hr
+pageType: how-to
+roles: [hr-admin]
+tags: [contracts, contract texts]
+keywords: [contract template, contract wording, employment contract template, contract type, placeholders, merge fields, approve contract text, starting text, permanent contract, fixed-term contract, contract version]
+where: [Employees, Configuration, Contract Texts]
+before:
+  - You are a contract manager (<strong>Contracts › Administrator</strong> in your access rights).
+  - The contract type already exists. New types are added under <strong>Employees › Configuration › Recruitment › Employment Types</strong>.
+related: [hr/how-to/hr/generate-a-contract, hr/calculations/contract-fields, hr/workflows/contract-signature, hr/concepts/contracts-through-sign]
+sidebar: { order: 30 }
+sources:
+  - tritel_hr/views/contract_text_views.xml
+  - tritel_hr/models/contract_text.py
+  - tritel_hr/report/contract_document_report.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Each contract type (for example Permanent or Fixed-Term) can keep its contract wording in Odoo. You write the wording once, with fields such as `{{employee_name}}` where each contract's own details go, and approve it. Contracts of that type can then be generated with one click instead of being typed up.
+
+<Illustration name="hr/contract-text-form" caption="A contract text with changes that are not approved yet. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Employees › Configuration › Contract Texts**. The list shows each contract type with its **Text status**, the version it is **Generating from**, who **Signs for the company** and any **Note for HR**. Click the contract type.
+2. On the **Contract Text** tab, write or paste the wording. If the type has no text yet, you can click **Load Starting Text** instead: it puts the starting wording on the type as a draft (starting texts exist for the Permanent and Fixed-Term types only), with the note *Starting text drafted from the current contract document: HR to review the wording, then Approve.*
+3. Where a contract's own details go, type a field from **Fields you can insert** on the right, exactly as shown, with the double braces: for example `{{employee_name}}`, `{{start_date}}` or `{{salary}}`. [What each contract field is filled with](/hr/calculations/contract-fields/) lists all 17. Leave out signature lines: the signature page and initials are added when the contract is sent for signature. Save.
+4. Click **Preview with Sample Values**. Odoo downloads a sample PDF, *Sample - Permanent.pdf*, with every field filled with made-up values. Read it through: the layout, headings and where each field lands.
+5. Click **Approve Text** and confirm *Approve this text? New contracts of this type will be generated from it.* The **Text status** becomes **Approved** and the wording is frozen as the next version.
+6. Open the **Approved Versions** tab to see each **Version** with **Approved by**, **Approved On** and the number of **Contracts** generated from it. Click a version to read its wording.
+
+### Changing an approved text
+
+Edit the wording and save. The **Text status** goes back to **Draft (not approved)** and a banner says *These changes are not approved yet: contracts are still generated from Permanent, version 1.* Contracts keep being generated from the last approved version until you click **Approve Text** again, which freezes version 2.
+
+## What happens next
+
+- **Generate Contract** appears on contracts of this type, and **Send for Signature** offers *Generate from the contract type text* (see [Generate a contract from the approved text](/hr/how-to/hr/generate-a-contract/)).
+- Every generated contract remembers the version it came from (**Generated from** on its **Signature** tab).
+- Approving clears the **Note for HR**.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *These fields are not known: `{{salary_amount}}`. Use only the fields in the list.* | The text uses a field that is not in **Fields you can insert** (often a typing slip). | Correct the field name to one in the list, then save. |
+| *There is no text to approve.* | **Approve Text** on an empty text. | Write the wording first. |
+| *There is no starting text for this type.* | **Load Starting Text** on a type other than Permanent or Fixed-Term. | Write or paste the wording yourself. |
+
+:::note[Good to know]
+- The sample PDF fills the employee fields with made-up values but prints your company's real name and address. Treat it as a working draft and don't send it out.
+- **Preview with Sample Values** is hidden while the **Text status** is **No text**, and **Load Starting Text** only shows then.
+- The Contract Texts list can't create contract types: add them under **Employees › Configuration › Recruitment › Employment Types**, then come back here.
+- If you edit the wording back to exactly the approved version, the status shows **Approved** again without a new version.
+:::

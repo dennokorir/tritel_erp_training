@@ -1,0 +1,77 @@
+---
+title: Link invoices to payment milestones
+description: As finance, confirm or correct the payment milestone Odoo suggests for each customer invoice in Link Invoices to Milestones, on the invoice itself or on the milestone, and see the links made automatically in Invoice Links Made.
+module: projects
+pageType: how-to
+roles: [finance, delivery-finance]
+tags: [payment milestones, invoicing]
+keywords: [link invoice, match invoice, invoice to milestone, suggested milestone, certain, likely, possible, not a milestone payment, skip, reconcile milestone, unlinked invoices, invoice links made]
+where: [Accounting, Customers, Link Invoices to Milestones]
+before:
+  - You can create customer invoices in Accounting (an invoicing user).
+  - The customer invoice is posted.
+related: [projects/finance/payments/invoice-suggestions-and-amounts, projects/finance/payments/share-an-invoice-across-milestones, projects/finance/payments/invoice-a-payment-milestone, projects/finance/payments/payment-milestones]
+sidebar: { order: 7 }
+sources:
+  - tritel_project_delivery/models/milestone_nomination.py
+  - tritel_project_delivery/models/milestone_links_review.py
+  - tritel_project_delivery/models/milestone_allocation.py
+  - tritel_project_delivery/models/payment_invoice.py
+  - tritel_project_delivery/views/milestone_nomination_views.xml
+  - tritel_project_delivery/views/milestone_links_review_views.xml
+  - tritel_project_delivery/views/payment_milestone_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+A payment milestone only counts as invoiced and paid through the invoices linked to it. Invoices made with **Create Invoice**, and invoices that bill a milestone's own order line, are linked automatically. For the others, such as an invoice typed by hand or a lump-sum order shared by several milestones, Odoo suggests the milestone the invoice pays, with how sure it is and why. You confirm or correct the suggestion.
+
+<Illustration name="projects/fin-pay-link-invoices" caption="Invoices waiting to be linked, with Odoo's suggestion for each. The numbers match steps 1 to 6." />
+
+## Steps
+
+1. Open **Accounting › Customers › Link Invoices to Milestones**. It lists posted customer invoices with a suggested milestone and none linked yet, newest first, and invoices only partly placed on milestones.
+2. Read the **Suggested milestone** (with its amount), the **Confidence** (**Certain**, **Likely** or **Possible**) and **Why**, for example *order SO-2026-001 is P26-049's, amount matches 40%*. Use the **Likely**, **Possible** and **Partly allocated** filters to work through them.
+3. If the suggestion is right, click **Link** on the row.
+4. If the invoice pays no payment milestone (a spare-parts sale, say), click **Skip**. It is marked *Not a milestone payment* and gets no more suggestions.
+5. If the suggestion is wrong, click **Other**. In **Link to payment milestones**, pick one or several **Payment milestones** (the open milestones of this customer's delivery projects) and click **Link**. Picked together, the invoice's amount is shared between them by due date, earliest first.
+6. To link many at once, select the rows and click **Link suggestions**. Only **Likely** and **Certain** suggestions are linked; you see, for example, *3 invoice(s) linked. 1 left for a closer look (Possible suggestions are never linked in bulk).*
+
+### On the invoice
+
+<Illustration name="projects/fin-pay-invoice-banner" caption="A suggestion on a posted customer invoice. The numbers match steps 7 to 9." />
+
+A posted customer invoice with a suggestion shows a blue banner: *Looks like the payment for P26-049 · Delivery (4,640,000)*, the confidence and *Because: …*.
+
+7. Click **Link** to accept it.
+8. Click **Another milestone…** to pick the milestone or milestones yourself, as in step 5.
+9. Click **Not a milestone payment** if it pays none. A grey line then says *Marked as not a milestone payment: no milestone suggestions for this invoice.*, with **Undo**.
+
+### On the milestone
+
+A payment milestone with suggestions shows a **Suggested invoices** list on its form: the invoice, what it **Pays**, its date, amount, confidence and reasons. Click **Link** to link it, or **Reject**. A rejected suggestion is never made again.
+
+## What happens next
+
+- The invoice is linked: it shows under **Payment milestones** on the invoice, and the milestone's **Invoiced** and **Paid** and its status follow. A note goes on the invoice and on the project, for example *Linked to payment milestone P26-049 · Delivery. Linked by Employee C: order SO-2026-001 is P26-049's, amount matches 40%.*
+- How much of the invoice goes to each milestone is worked out for you. If part of the invoice is still not placed, it stays on this list with **Still to place**: see [Share one invoice across several milestones](/projects/finance/payments/share-an-invoice-across-milestones/).
+- **Certain** suggestions (the invoice bills an order line that belongs to one milestone only, or it is a down payment on the project's order and the project has one open advance) are linked automatically, with a note.
+- **Accounting › Customers › Invoice Links Made** lists the links Odoo made itself, filtered on **Linked automatically** and **Last 7 days**. Use **Linked by a person** and **Rejected** to see the decisions people took.
+
+Suggestions are worked out when an invoice is posted, when a milestone changes, and every night at 01:30. How the confidence is decided is in [How invoices are suggested and shared across milestones](/projects/finance/payments/invoice-suggestions-and-amounts/).
+
+**From My Actions:** Delivery Finance users and Accounting managers see **Invoices to link to payment milestones** with the number waiting and a **Link Invoices** button that opens this list.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Linking invoices to payment milestones is for invoicing users.* | You don't have invoicing rights in Accounting. | Ask an Accounting manager. |
+| *Only invoicing users can do this.* | You clicked **Skip**, **Not a milestone payment** or **Undo** without invoicing rights. | Ask an invoicing user. |
+| *Choose the payment milestone(s) this invoice pays.* | Nothing was picked in **Link to payment milestones**. | Pick at least one milestone. |
+
+:::note[Good to know]
+- Suggestions are only made for invoices of delivery projects' customers, dated on or after the project started.
+- Invoices of projects with a payment schedule that pay no milestone, and aren't marked *Not a milestone payment*, are also counted as a gap in [Gap Closure](/projects/finance/gap-closure/gap-closure/).
+- The **Payment milestones** field on the invoice, and the **Link to payment milestones** window, also offer milestones closed short, because they look only for milestones that are not **Paid**. The green note on the invoice, *Paying this invoice closes: …*, can name a closed-short milestone for the same reason. Pick open milestones only.
+:::

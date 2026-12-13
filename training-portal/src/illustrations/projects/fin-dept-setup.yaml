@@ -1,0 +1,34 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:menu:menu_budgets_owners, tritel_project_delivery:menu:menu_budgets_categories, tritel_project_delivery:model:delivery.operating.category, tritel_project_delivery:field:account.analytic.account.department_owner_id, tritel_project_delivery:field:account.analytic.account.hr_department_ids
+type: screen
+title: Department accounts, operating categories and the MD settings
+desc: Accounting › Configuration › Budgets with the Department Accounts list (Budget owner and HR departments per department), the Operating Categories list with their expense accounts, and the Department Budgets block of Delivery Settings, numbered 1 to 5.
+source: tritel_project_delivery/views/department_budget_views.xml (view_department_owner_tree, view_operating_category_tree, delivery_settings_form_department), views/spend_coverage_views.xml (view_department_owner_tree_hr), views/department_tracking_views.xml, views/budget_menus.xml
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, Accounting, Budgets, Reporting, {label: Configuration, active: true, n: 1}]
+  breadcrumb: [Department Accounts]
+blocks:
+  - table:
+      columns: [Analytic Account, Plan, Budget owner, HR departments]
+      widths: [2, 1.4, 1.8, 2.4]
+      rows:
+        - {cells: [Department A, Departments, Employee A, "Department A"], n: 2}
+        - [Department B, Departments, Employee B, "Department B"]
+        - [Department C, Departments, "", ""]
+      n: 3
+  - heading: Operating Categories
+  - table:
+      columns: [Name, Expense accounts, What goes in]
+      widths: [2, 3, 3]
+      n: 4
+      rows:
+        - [Staff costs, "Salaries · Staff welfare", "Pay, benefits and staff welfare"]
+        - [Travel and transport, "Travel · Fuel and transport", "Trips, fuel, taxis"]
+        - [IT and communication, "Internet · Software subscriptions", "Connectivity, licences, devices"]
+        - [Other, "Every other expense account", "What no other category takes"]
+  - heading: "Delivery Settings › Department Budgets"
+  - fields:
+      - [{label: "MD (MD approval of revisions)", value: Employee C}, {label: "Department budgets: MD approves from (amount)", value: "0.00", n: 5}]
+      - [{label: "Department budgets: MD approves orders over by (%)", value: "10.00"}]

@@ -1,0 +1,71 @@
+---
+title: Plan a department budget
+description: As a head of department, start next year's budget from last year's actuals, set each category's amount and monthly spread, and submit it for approval; and revise an approved budget when the year changes.
+module: projects
+pageType: how-to
+roles: [head-department, delivery-finance, head-delivery]
+tags: [budgets, approvals]
+keywords: [department budget, annual budget, plan budget, next year budget, start from last year, last year actual, spread, phasing, monthly budget, submit budget, revise budget, head of department, opex]
+where: [Budgets, Department Budgets]
+before:
+  - You are the <strong>Budget owner</strong> of the department account (usually the head of department), or you are in Delivery Finance or are the Head of Delivery.
+  - Delivery Finance has set up the department account and the operating categories.
+related: [projects/finance/budgets/department-budgets, projects/finance/budgets/department-budget-approval, projects/finance/budgets/approve-a-department-budget, projects/finance/budgets/track-a-department-budget]
+sidebar: { order: 11 }
+sources:
+  - tritel_project_delivery/models/department_budget.py
+  - tritel_project_delivery/views/department_budget_views.xml
+  - tritel_project_delivery/security/department_budget_security.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Each year, plan what your department will spend in the next one: by category, and month by month. Start from last year's actual spending, change what will be different, and send it to finance.
+
+<Illustration name="projects/fin-dept-plan" caption="A draft budget for Department A, FY 2027, after Start from last year and some changes. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Budgets › Department Budgets**. Delivery Finance uses **Accounting › Budgets › Departments › Department Budgets**. The list opens on **Current** budgets, grouped by **Year**; **My departments** shows only yours. Click **New**.
+2. Pick the **Department** and check the **Year**: a new budget starts on next year. The **Owner** comes from the department. Save.
+3. Click **Start from last year**. Every operating category gets a row with its **Last year actual**: what the department spent on it last year. **Budget** starts at that figure rounded to the nearest thousand, spread **Like last year** (or **Even** when last year's spending fell in one month or none).
+4. On **Budget by category**, go through the rows:
+   - change **Budget** to this year's figure; **Change %** shows the difference from last year;
+   - pick the **Spread**: **Even** (twelve equal parts), **Like last year**, or **By month**, where you type **Jan** to **Dec** and **Budget** becomes their total;
+   - add a **Note** to explain a big change.
+
+   The totals at the top, **Last year actual**, **Budget** and **Change (%)**, add up the rows.
+5. Click **Submit for approval**.
+
+## What happens next
+
+- The budget is **Waiting for approval** and locked. Delivery Finance gets a to-do, *Approve department budget*; then the MD approves. See [Department budget approval](/projects/finance/budgets/department-budget-approval/).
+- If it is returned, you get a to-do, *Department budget returned*, with the approver's note, and the budget is a **Draft** again. Change it and submit it again.
+- Once it is **Approved**, a **Tracking** tab shows how the year is going. See [Track a department budget](/projects/finance/budgets/track-a-department-budget/).
+- To drop a budget before it is approved, click **Withdraw** and confirm *Withdraw this budget?*
+
+## Change an approved budget
+
+1. Open the approved budget and click **Revise**. A new version (v2) opens as a **Draft**, with the same rows.
+2. In **Reason for revision**, say why the budget is changing.
+3. Change the rows and click **Submit for approval**. It goes through the same approvals. When it is approved, v1 becomes **Superseded**.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Department A already has a budget for 2027: revise it instead.* | There is already a budget for that department and year. | Open it. If it is approved, click **Revise**. |
+| *Put an amount on at least one category.* | Every **Budget** is 0. | Enter the amounts, or click **Start from last year**. |
+| *Say why the budget is being revised.* | A revision has no **Reason for revision**. | Fill it in and submit again. |
+| *Travel and transport: the months add up to 230,000.00, not 240,000.00.* | A row's months don't add up to its **Budget**. | Correct the months, or pick **Even** or **Like last year**. |
+| *Department A · FY 2027 · v1 is waiting for approval; only a draft can be changed. Revise it for a new version.* | You tried to change a budget that is no longer a draft. | Wait for the decision, ask for it to be returned, or revise it once approved. |
+| *Only the owner, finance or the Head of Delivery can change a draft department budget.* | You aren't the department's budget owner. | Ask the owner, or Delivery Finance. |
+| *A revision of this budget is already in progress.* | A v2 is already in draft or waiting. | Open that version instead. |
+| *Only the approved budget can be revised.* | **Revise** is for the approved version. | Open the approved version. |
+
+:::note[Good to know]
+- **Start from last year** counts posted lines on the department account last year, on the expense accounts in each category. Refunds and credit notes reduce it.
+- Clicking **Start from last year** again refreshes **Last year actual** on the existing rows but leaves your **Budget** figures alone.
+- Every category is kept on the approved budget, even at 0, so spending on it still shows (and an order on it shows **Budget planned at 0**).
+- As a head of department you can plan only the departments you own.
+:::

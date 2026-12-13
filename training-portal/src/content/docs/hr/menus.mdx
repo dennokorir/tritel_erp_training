@@ -1,0 +1,90 @@
+---
+title: HR menus
+description: Every menu item Tritel adds to the Employees app, what it opens and who sees it, the smart buttons on positions, employees and departments, the contracts list filters, and the My Documents pages on the portal.
+module: hr
+pageType: reference
+roles: [hr, hr-admin, everyone]
+tags: [employees, access]
+keywords: [employees menu, where is, menu missing, structure editor menu, job descriptions menu, contract texts, headings, employee documents, document timeline, smart button, portal page, /my/documents]
+related: [hr/who-can-do-what, hr/index, hr/how-to/hr/structure-editor, hr/how-to/hr/organisation-clean-up, hr/how-to/hr/job-description-coverage, hr/how-to/hr/contract-texts, hr/how-to/hr/employee-documents-register, hr/how-to/everyone/my-documents]
+sidebar: { order: 3 }
+sources:
+  - tritel_hr/views/structure_menus.xml
+  - tritel_hr/views/jd_menus.xml
+  - tritel_hr/views/contract_text_views.xml
+  - tritel_hr/views/employee_document_register_views.xml
+  - tritel_hr/views/jd_settings_views.xml
+  - tritel_hr/views/hr_job_views.xml
+  - tritel_hr/views/hr_employee_views.xml
+  - tritel_hr/views/hr_department_views.xml
+  - tritel_hr/views/jd_hr_views.xml
+  - tritel_hr/views/jd_position_views.xml
+  - tritel_hr/views/contract_sign_views.xml
+  - tritel_hr/views/employee_documents_portal.xml
+  - tritel_hr/models/employee_document_sources.py
+  - tritel_hr/controllers/employee_documents_portal.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../components/Illustration.astro';
+
+Tritel's HR screens live in Odoo's **Employees** app, alongside Odoo's own menus. Which items you see depends on your rights: see [Who can do what](/hr/who-can-do-what/) for how each role is given.
+
+<Illustration name="hr/menus" caption="Which HR menu items each role sees." />
+
+## Employees › Employees
+
+| Item | What it opens | Who sees it |
+|---|---|---|
+| **Structure Editor** | The organisation chart you edit as a draft. See [Change who reports to whom in the Structure Editor](/hr/how-to/hr/structure-editor/). | HR administrators |
+| **Organisation Clean-up** | The screen where you decide each reporting-line change and apply the draft. See [Review and apply changes in the Organisation Clean-up](/hr/how-to/hr/organisation-clean-up/). | HR administrators |
+| **Employee Documents** | One row per employee: contract and job description status, payslips filed, shares, last activity. See [Check who is missing a signed contract or job description](/hr/how-to/hr/employee-documents-register/). | HR officers |
+| **Document Timeline** | Every event on employees' documents. See [See what happened to an employee's documents](/hr/how-to/hr/document-timeline/). | HR officers |
+
+**Employee Documents** and **Document Timeline** come at the end of the menu.
+
+## Employees › Job Descriptions
+
+A top menu of its own, open to every member of staff.
+
+| Item | What it opens | Who sees it |
+|---|---|---|
+| **Coverage** | Where everyone's job description stands, with tiles and reasons. See [Track job descriptions with Coverage](/hr/how-to/hr/job-description-coverage/). | HR officers |
+| **Personal Job Descriptions** | Personal copies, opening on the **Current** filter. Staff see their own and those of everyone below them; HR officers see all. See [Job descriptions: position and personal](/hr/concepts/job-descriptions/). | Everyone |
+| **Position Job Descriptions** | The job description of each position and version, opening on **Current**. See [Write and approve a position job description](/hr/how-to/hr/position-job-description/). | HR officers |
+
+## Employees › Configuration
+
+| Item | What it opens | Who sees it |
+|---|---|---|
+| **Structure Editor** | The same screen as under **Employees › Employees**. | HR administrators |
+| **Organisation Clean-up** | The same screen as under **Employees › Employees**. | HR administrators |
+| **Contract Texts** | Each contract type with its wording, status and approved versions. See [Write and approve a contract text](/hr/how-to/hr/contract-texts/). | Contract managers who are also HR officers |
+| **Headings** | The job description headings (*Job Description Headings*), editable in the list. | HR officers |
+| **Settings**, block **Job Descriptions** | **HR signer** and **Board signer**. See [Set the HR signer, board signer and company signatory](/hr/how-to/hr/signers/). | System administrators |
+
+## Smart buttons and form buttons
+
+| Where | Button | What it does | Who sees it |
+|---|---|---|---|
+| Position, employee and department forms | **Structure Editor** | Opens the Structure Editor on that position, person or department. | HR administrators |
+| Position form | **Job description** (for example *v2 approved · v3 draft*, or *None yet*) | Opens the position's job description. | HR officers |
+| Employee form | **Job description** (status and version, for example *Signed 1.1*) | Opens the person's current copy, or their position's job description if they have none. | HR officers |
+| Employee form | **Documents** | Opens Documents on the employee's own folder. See [Open and file an employee's documents](/hr/how-to/hr/an-employees-documents/). | Documents users |
+| Contract form | **Generate Contract**, **Send for Signature**, **Upload Signed Copy**, **Remind Now**, **Cancel Request** | Contract signing. See [Send a contract for signature](/hr/how-to/hr/send-contract-for-signature/). | Contract managers |
+
+## Contracts without a signed copy
+
+There is no menu for the list of running contracts without a signed copy. Open it from the **People** gap **Running contracts without a signed copy** on the [Gap Closure board](/projects/finance/gap-closure/gap-closure/), if you see that board. It opens the contracts list on the filter **Running without a signed copy**.
+
+On any contracts list you can also use the filters **Running without a signed copy**, **Awaiting signature** and **Signed copy filed** yourself. See [Follow, remind or cancel a contract signature](/hr/how-to/hr/follow-a-contract-signature/).
+
+## Portal pages
+
+| Page | What it shows | Who sees it |
+|---|---|---|
+| **My Documents** (**/my/documents**) | Your own contracts, job descriptions, payslips and personal files, with a viewer and **Download**. Reached from the **My Documents** tile on the portal home or the menu under your name. See [View and download My Documents](/hr/how-to/everyone/my-documents/). | Anyone linked to an employee record |
+
+:::note[Good to know]
+- **Structure Editor** and **Organisation Clean-up** appear twice, under **Employees › Employees** and **Employees › Configuration**. Both open the same screens.
+- **Employees › Employees › Contracts** (Odoo's own menu, for contract managers) opens the contract history, not the contracts list with the signature filters. Use the **People** gap on the Gap Closure board to open that list.
+:::

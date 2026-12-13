@@ -1,0 +1,58 @@
+---
+title: Approve a schedule change
+description: As Head of Delivery, approve or return a project's first schedule or a change to its completion date; as the MD, approve changes that slip the project past the set number of days.
+module: projects
+pageType: how-to
+roles: [head-delivery, md]
+tags: [schedule changes, approvals, my actions]
+keywords: [approve schedule change, approve dates, approve completion date, first schedule, extension of time, EOT, return, send back, MD approval, Head of Delivery, waiting for me]
+where: [Project, Delivery, To approve, Schedule Changes]
+before:
+  - "You are the Head of Delivery: you approve every first schedule and every change. You get a to-do called <em>Approve schedule change</em>."
+  - "Or you are the MD named in Delivery Settings: you approve changes more than the set number of days after the first approved date (30 by default). Your to-do is <em>Approve schedule change (MD)</em>."
+related: [projects/concepts/project-schedule, projects/workflows/schedule-change, projects/how-to/delivery-pm/request-a-schedule-change, projects/how-to/delivery-pm/set-the-first-schedule, projects/how-to/approvers/delivery-settings]
+sidebar: { order: 1 }
+sources:
+  - tritel_project_delivery/views/schedule_change_views.xml
+  - tritel_project_delivery/models/schedule_change.py
+  - tritel_project_delivery/models/my_actions.py
+  - tritel_project_delivery/models/delivery_settings.py
+  - tritel_project_delivery/views/menus.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+A project's completion date is set by its first schedule and moved only by approved schedule changes. The Head of Delivery approves every one. When a change would end the project more than the set number of days after its first approved completion date, the MD approves it too. The approvals can come in either order.
+
+<Illustration name="projects/appr-schedule-change" caption="A schedule change waiting for approval. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Project › Delivery › To approve › Schedule Changes**. It opens on **Waiting for Me**; when nothing is waiting it says *Nothing waiting for you*. Click the change. You can also open it from the to-do, or from **Project › My Actions** under **Schedule changes to approve** (the MD: **Schedule changes to approve (MD)**, where the MD works, as the MD has no **To approve** menu).
+2. Check the dates under **Dates**. For a first schedule there is only the **New completion date**. For a change: **Approved completion now**, **New completion date** and **Shift (days)**, then **First approved completion** and **Days after the first approved date**. A blue banner says when the MD approves too.
+3. Read the **Reason**.
+4. If you agree, click **Approve (Head of Delivery)**, or **Approve (MD)** if you are the MD. (On **My Actions** the button is **Approve**.)
+5. If it needs work, type what to change in **Note for the project manager**, then click **Return**. On **My Actions**, click **Return**, type the note in the box that opens, and click **Return** again.
+
+## What happens next
+
+- **After your approval:** your name goes in **Head of Delivery approval** (or **MD approval**), your to-do is removed and the chatter says *Approved by the Head of Delivery* or *MD approval given*. If the other approval is still needed, the change stays **Waiting for approval**.
+- **When the last approval is in,** the change is **Approved**. The project's **Approved completion date** and end date move, any budget in draft or waiting **Runs to** the new date, and the project's accounting budget now ends that many days later (**Budget runs past completion (days)**, 180 by default). The project manager gets a message.
+- **After a first schedule is approved,** the project manager can submit the project's first Delivery Budget.
+- **After Return:** the change goes back to **Draft**, approvals already given are cleared, every approver's to-do is removed, and the project manager gets a *Schedule change returned* to-do with your note.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Write a note for the project manager before returning the change.* | **Note for the project manager** is empty. | Type the note, then click **Return**. |
+| *You cannot give this approval, or it has already been given.* | Another Head of Delivery approved it first, or you are not the MD named in Delivery Settings. | Refresh and check the **Approvals** group. |
+| *This schedule change is not waiting for approval.* | It was returned, withdrawn or approved while you had it open. | Refresh and check the status bar. |
+| *Only a schedule change waiting for approval can be returned.* | Same: it is no longer waiting. | Refresh the page. |
+
+:::note[Good to know]
+- Any one Head of Delivery can approve. When one does, the change leaves the other Heads' lists.
+- The MD limit is **MD approval above date extension (days)** in Delivery Settings, under **MD approval of revisions**. It applies to schedule changes only; budget revisions go to the MD on money alone.
+- **Return** shows only while your own approval is pending. Once you have approved, you no longer see it.
+- Budget approval is separate. See [Approve a Delivery Budget's costs](/projects/how-to/approvers/approve-budget/) and [Who approves what](/projects/concepts/approvals/).
+:::

@@ -5,7 +5,7 @@ module: projects
 pageType: faq
 roles: [delivery-pm, head-delivery, delivery-finance, md, everyone]
 tags: [faq, budget, close-out]
-keywords: [FAQ, help, why can't I, baseline, over budget, budget planned at 0, not scored, completion date locked, MD approval, contingency, project code, KPI]
+keywords: [FAQ, help, why can't I, baseline, over budget, budget planned at 0, not scored, completion date locked, MD approval, contingency, project code, KPI, Budget Available, Budget vs Actual, payment milestone, retention, schedule change]
 related: [projects/index, projects/who-can-do-what, projects/calculations/tracking-figures, projects/calculations/close-and-kpi, projects/calculations/revisions-and-approvals]
 sidebar: { order: 3 }
 sources:
@@ -37,12 +37,24 @@ sources:
   - tritel_project_delivery/views/purchase_budget_views.xml
   - tritel_project_delivery/views/accounting_menus.xml
   - tritel_project_delivery/views/baseline_views.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/schedule_change.py
+  - tritel_project_delivery/models/tracking_refresh.py
+  - tritel_project_delivery/models/budget_overview.py
+  - tritel_project_delivery/models/department_tracking.py
+  - tritel_project_delivery/models/bill_projects.py
+  - tritel_project_delivery/models/cost_lock.py
+  - tritel_project_delivery/models/payment_board.py
+  - tritel_project_delivery/views/budget_menus.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 ## Why can't I edit the completion date?
 
-Once a budget is approved, the project's end date comes from it: *The completion date of Data Centre Upgrade comes from its approved budget. Request a revision to change it.* Click **Request Revision** on the **Delivery** tab, change the **Completion date** and give a reason. See [Request a revision](/projects/how-to/delivery-pm/request-a-revision/).
+The completion date belongs to the project, not to the budget. It is set by the project's first schedule and moved only by an approved schedule change: *The completion date of Data Centre Upgrade comes from its approved schedule. Request a schedule change on its Schedule tab to move it.* Open the project's **Schedule** tab and click **Request Schedule Change**. See [Request a schedule change](/projects/how-to/delivery-pm/request-a-schedule-change/).
+
+## Why can't I submit my first budget?
+
+The project's first schedule isn't approved yet: *Data Centre Upgrade has no approved completion date yet. Set its first schedule (Request Schedule Change on the budget or the project's Schedule tab) and have it approved, then submit the budget.* See [Set the project's first schedule](/projects/how-to/delivery-pm/set-the-first-schedule/).
 
 ## Why can't I change the cost items on my Delivery Budget?
 
@@ -62,11 +74,11 @@ Foreign-currency items use today's rate until finance clicks **Approve Budget**.
 
 ## Why does my revision need the MD?
 
-Its budget is more than 10% above the original (v1), or its completion date more than 30 days after the original's, using the limits in Delivery Settings. It is always measured against v1, never against the version before. See [What changed, and which approvals a revision needs](/projects/calculations/revisions-and-approvals/).
+Its budget is more than 10% above the original (v1), using the limit in Delivery Settings. It is always measured against v1, never against the version before. Dates don't count: a later completion date goes to the MD as a schedule change when it is more than 30 days after the first approved date. See [What changed, and which approvals a revision needs](/projects/calculations/revisions-and-approvals/).
 
 ## Why does my revision say it "changes nothing"?
 
-A revision must change the budget, the completion date or a milestone. Moving only payment months, the basis or the reference of items does not count. See [revisions](/projects/calculations/revisions-and-approvals/).
+A revision must change the budget: a category total or a cost item. Moving only payment months, the basis or the reference of items does not count, and dates can't be changed on a budget at all (*This revision changes nothing in the budget compared with v1. To move dates, request a schedule change on the project.*). See [revisions](/projects/calculations/revisions-and-approvals/).
 
 ## Why does my purchase order say "Over the delivery plan"?
 
@@ -78,11 +90,31 @@ The status looks at each budget line. One line over its plan makes the whole pro
 
 ## Why does my order show "Budget planned at 0" or "Over budget" when the project has money left?
 
-The order's **Budget status** compares it with the accounting budget, which is planned month by month. An order dated in a month with no planned spend shows **Budget planned at 0**, and an order bigger than its month's line shows **Over budget**, even when the project as a whole has room. Neither stops the order being confirmed. See [How orders count against an accounting budget](/projects/calculations/purchase-commitments/).
+The order's **Budget status** compares it with the accounting budget of each cost category it touches, all months together, whatever the order's date. **Budget planned at 0** means the whole category plans nothing; **Over budget** means the category as a whole would be over, even if other categories of the project have money left. Neither stops the order being confirmed. See [A delivery budget counts per category as a whole](/projects/finance/budgets/delivery-budget-as-a-whole/).
 
-## Why do "Budget status" and "Budget Available" on my order disagree?
+## Why do "Budget status" and the Project button on my order disagree?
 
-They measure different things. **Budget status** compares the order with the accounting budget line for its cost account, budgetary position and month. **Budget Available** is what is left of the project's whole Delivery Budget, and turns red when the order would take a budget category over its plan. An order can be **Within budget** for its month and still turn **Budget Available** red, or the other way round. See [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/).
+They measure different things. **Budget status** compares the order with each cost category it touches. The **Project** button (which replaced **Budget Available**) shows what is left of the project's whole Delivery Budget, and turns red when the project is over its approved budget or the order would take a budget line over its plan. See [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/).
+
+## Where did Budget Available go?
+
+It is now the **Project** button on the order. See [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/).
+
+## Where did Budget vs Actual go?
+
+It became **Budget Overview**: **Accounting › Budgets › Overview › Budget Overview**, or **Project › Delivery › Projects › Budget Overview**. See [Budget Overview](/projects/finance/budgets/budget-overview/).
+
+## Why can't the buyer confirm an order for my department?
+
+It takes a department budget category more than the set share over (10% unless changed). The MD clicks **Approve over budget** on the order first. See [Approve an order over a department budget](/projects/finance/budgets/approve-an-order-over-a-department-budget/).
+
+## Why can't I post this bill?
+
+Its expense lines have no project or department cost account, and the check at posting is blocking. Click **Assign Cost Accounts** on the message. See [Cost accounts at posting](/projects/finance/cost-accounts/cost-accounts-at-posting/).
+
+## Which project is this bill for?
+
+Use the **Project** button on the bill. See [Find a bill's project](/projects/concepts/odoo-budget-and-cost-account/#find-a-bills-project).
 
 ## Why doesn't my purchase order count as committed?
 
@@ -90,7 +122,7 @@ Only confirmed orders count, and only lines carrying the project's cost account.
 
 ## Why do the smart buttons show different figures from the tracking table?
 
-The buttons and the **Budget status** show the last refresh (every night, or when someone clicks **Refresh**). The table on the **Delivery** tab is worked out each time you open the project. Click **Refresh** to bring them together.
+The buttons and the **Budget status** show the last count. The figures are recounted as soon as a bill on the project's cost account is posted or an order is confirmed or changed, every night, and when someone clicks **Refresh**. The table on the **Delivery** tab is worked out each time you open the project. Click **Refresh** to bring them together.
 
 ## Why is my project never "Fully committed"?
 
@@ -142,7 +174,7 @@ Everyone with access to the Project app. There is no restriction by project. See
 
 ## Why can't I see Delivery Settings or Cost Types?
 
-They sit under **Project › Delivery › Setup**. The Head of Delivery sees all the set-up lists; Delivery Finance sees **Delivery Settings**, **Budget Categories**, **Starter Items** and **Cost Accounts to Sort Out**, but not **Cost Types** or **Standard Milestones**. Finance also finds them under **Accounting › Configuration › Project Budgets**. See [Project Delivery menus](/projects/menus/).
+They sit under **Project › Delivery › Setup**. The Head of Delivery sees all the set-up lists; Delivery Finance sees **Delivery Settings**, **Budget Categories**, **Starter Items** and **Cost Accounts to Sort Out**, but not **Cost Types** or **Standard Milestones**. Finance also finds them under **Accounting › Configuration › Budgets**. See [Project Delivery menus](/projects/menus/).
 
 ## Where did "Waiting for My Approval" and "All Baselines" go?
 
@@ -159,3 +191,19 @@ The project code. Every project gets one when it is created: P, the two-digit ye
 ## Why can't I change the code on a project's cost account?
 
 The cost account carries the project's code, so it changes only through the project. A settings administrator corrects it with **Correct Code** on the project. See [Correct a project code](/projects/how-to/approvers/correct-a-project-code/).
+
+## How do I tell finance a payment is due?
+
+Mark the payment milestone **Reached** and attach the acceptance; finance gets an *Invoice:* to-do. See [Mark a payment milestone reached](/projects/finance/payments/mark-a-payment-milestone-reached/).
+
+## Why can't I change the amounts in my payment schedule?
+
+Finance has confirmed it; ask them to reopen it. See [Confirm or reopen a payment schedule](/projects/finance/payments/confirm-a-payment-schedule/).
+
+## Part of a milestone will never be delivered. What do I do?
+
+Ask finance to close it short with **Close the Rest**. See [Close the rest of a payment milestone](/projects/finance/payments/close-the-rest-of-a-milestone/).
+
+## When is the retention due?
+
+The set number of days after the confirmed handover (**Due days after handover**, 365 by default). See [Payment milestones and the payment schedule](/projects/finance/payments/payment-milestones/).

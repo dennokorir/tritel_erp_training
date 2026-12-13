@@ -1,0 +1,22 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:selection:hr.contract.contract_sign_state
+type: screen
+title: Contracts without a signed copy
+desc: The list of employee contracts opened from the People gap on the Gap Closure board, filtered on Running without a signed copy, with the Awaiting signature and Signed copy filed filters and the Signature column, numbered 1 and 2.
+source: tritel_hr/views/contract_sign_views.xml (action_contracts_unsigned, hr_contract_search_contract_sign, hr_contract_tree_contract_sign), tritel_project_delivery/data/gap_data.xml (gap_contracts_unsigned)
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Running contracts without a signed copy, Contracts without a signed copy]
+blocks:
+  - note: {text: "Opened with Open Where It Is Fixed on the People gap of the Gap Closure board", tone: muted, n: 1}
+  - search: {facets: [Running without a signed copy], placeholder: "Search…", filters: [Filters, Group By], n: 2}
+  - text: "Filters: Running without a signed copy · Awaiting signature · Signed copy filed"
+  - table:
+      columns: [Contract Reference, Employee, Start Date, Status, Signature]
+      widths: [2, 2, 2, 1, 2]
+      rows:
+        - [CTR-2026-001, Employee A, 01/01/2027, {text: Running, badge: true, tone: good}, {text: Awaiting signature, badge: true, tone: warn}]
+        - [CTR-2026-002, Employee B, 01/03/2026, {text: Running, badge: true, tone: good}, {text: Not sent, badge: true}]
+        - [CTR-2026-003, Employee C, 01/06/2026, {text: Running, badge: true, tone: good}, {text: Not sent, badge: true}]

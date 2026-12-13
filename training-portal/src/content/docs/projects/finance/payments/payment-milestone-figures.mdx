@@ -1,0 +1,95 @@
+---
+title: Expected cash, flags and status
+description: How a payment milestone's amount, payment due date, status, flags, who it is waiting on, expected cash date, outstanding amount, days late and closed-short amount are worked out, with worked examples.
+module: projects
+pageType: calculation
+roles: [delivery-finance, finance, delivery-pm, head-delivery]
+tags: [payment milestones, cash]
+keywords: [expected cash date, due soon, work late, not invoiced, payment overdue, days late, outstanding, waiting on us, waiting on the client, retention due date, fully invoiced, tolerance, closed short amount, payment terms]
+related: [projects/finance/payments/payment-milestones, projects/finance/payments/payment-milestone, projects/finance/payments/payment-milestones-board, projects/finance/payments/cash-outlook-figures, projects/finance/payments/invoice-suggestions-and-amounts]
+sidebar: { order: 13 }
+sources:
+  - tritel_project_delivery/models/payment_milestone.py
+  - tritel_project_delivery/models/payment_invoice.py
+  - tritel_project_delivery/models/payment_board.py
+  - tritel_project_delivery/models/payment_to_invoice.py
+  - tritel_project_delivery/models/milestone_short_close.py
+  - tritel_project_delivery/models/milestone_allocation.py
+  - tritel_project_delivery/models/delivery_settings.py
+  - tritel_project_delivery/views/delivery_settings_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Every figure on a payment milestone is worked out by the system. The day counts used below are set in **Delivery Settings**, under **Budgets and cost accounts**: **Retention due after handover (days)** (365), **Days to invoice after reaching** (7), **Flag "not invoiced" after (days)** (5) and **"Due soon" within (days)** (14). All amounts include VAT and are in company currency.
+
+## Amount and schedule cover
+
+- A **% of contract** milestone's **Amount** = **Contract sum** × **% of contract** ÷ 100. While the schedule is in draft it follows the contract sum; once confirmed it stays.
+- **Scheduled** = the amounts of all payment milestones added up. **Scheduled (%)** = **Scheduled** ÷ **Contract sum** × 100.
+- A warning shows when **Scheduled (%)** is more than 0.5 points away from 100%, or when there is no contract sum.
+
+<Illustration name="projects/fin-pay-calc-schedule" caption="A schedule that covers 87.5% of an 8,000,000 contract sum." />
+
+## Payment due
+
+- **Payment due** = the milestone's **Date**.
+- For a **Retention**: the confirmed handover date (or, until there is one, the project's planned completion date) plus **Due days after handover**. A handover confirmed on 15 Jul 2026 with 365 days makes the retention due on 15 Jul 2027.
+
+## Status
+
+The status comes from the milestone's linked invoices, using the share of each invoice that pays this milestone:
+
+- **Invoiced** = the shares of its posted invoices (reversed ones don't count).
+- **Paid** = each share × the part of that invoice already paid.
+- It is **invoiced in full** when invoiced ≥ (amount − closed short) − the tolerance, where the tolerance is 1 or 0.5% of that amount, whichever is larger. For a 1,000,000 milestone, 995,000 invoiced counts as in full.
+- **Paid** when invoiced in full and every linked invoice is paid; **Payment received** when every one is paid or registered as paid but not yet matched to the bank; **Invoiced** otherwise. **Partly invoiced** when more than 0.5 is invoiced but not in full. Then **Reached** if ticked, else **Planned**.
+- **Left to invoice** (Milestones to Invoice) = amount − closed short − invoiced, never below zero.
+
+## Flags and days late
+
+Flags are refreshed every night at 03:00, whenever a milestone changes, and each time the Payment Milestones board opens.
+
+| Flag | When | **Days late** counts from |
+|---|---|---|
+| **Due soon** | **Planned**, and its payment due date is between today and 14 days ahead. | — |
+| **Work late** | **Planned**, and its payment due date has passed. | the payment due date |
+| **Not invoiced** | **Reached** at least 5 days ago and still not invoiced. | the reached date |
+| **Payment overdue** | **Invoiced** or **Partly invoiced**, and an open invoice is past its due date. | the earliest overdue invoice's due date |
+| **Over-invoiced** | Invoiced more than (amount − closed short) plus the tolerance. | — |
+
+## Who it is waiting on
+
+| Waiting on | Milestones |
+|---|---|
+| **Waiting on us** | **Reached**; **Work late**; **Partly invoiced** without an overdue invoice (the rest is ours to invoice). |
+| **Waiting on the client** | **Invoiced** or **Payment received**; **Partly invoiced** with an overdue invoice. |
+| **Coming up** | Everything else still open. |
+| **Paid** | **Paid** or **Closed short**. |
+
+## Expected cash and outstanding
+
+- **Invoiced, partly invoiced or payment received:** the latest due date of its open invoices.
+- **Paid or closed short:** the date it was paid.
+- **Otherwise:** the later of the payment due date and today, plus **Days to invoice after reaching**, plus the client's payment-term days. The terms come from the sales order, else the project's customer, else the tender's customer. With no terms, 30 days.
+- **Outstanding** = amount − closed short − paid.
+
+<Illustration name="projects/fin-pay-calc-expected-cash" caption="A milestone due 10 March 2027, seen on 1 March, is expected to be paid on 16 April 2027." />
+
+## Closed short
+
+- **To close short** (shown when asking) = amount − invoiced.
+- On confirmation, **Closed short** = amount − invoiced at that moment. The milestone keeps its amount.
+- The project's **Closed short** = the closed-short amounts of its milestones added up, shown beside the contract sum.
+
+<Illustration name="projects/fin-pay-calc-close-short" caption="A 1,000,000 milestone with 400,000 invoiced: 600,000 is closed short." />
+
+## Edge cases
+
+- **No date.** A milestone without a payment due date gets no flag and no expected cash date. Finance can't confirm a schedule until every milestone has one.
+- **Recurring payments** marked reached automatically take their own date as the reached date, so **Not invoiced** counts from when they fell due.
+- **Rounding.** Amounts within 0.5 are treated as nothing: a milestone with 0.50 or less invoiced is not partly invoiced.
+
+:::note[Good to know]
+The money bar on the milestone form and the percentages on the project card use the full milestone amount, so a part closed short shows there as **Not reached**. The figures above, the board's amounts and the Cash Outlook leave it out.
+:::

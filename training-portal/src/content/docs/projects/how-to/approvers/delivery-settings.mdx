@@ -1,16 +1,16 @@
 ---
 title: Change the Delivery settings
-description: Set the KPI rules, the MD and the MD approval limits, how new cost accounts are created, the VAT rate, and how budget categories map to accounting budget positions.
+description: Set the KPI rules, the cost account check at posting, the MD and the MD approval limits, how new cost accounts are created, the payment milestone settings, the VAT rate, how budget categories map to accounting budget positions, the department budget thresholds and what Untagged Spend lists.
 module: projects
 pageType: how-to
 roles: [head-delivery, delivery-finance]
 tags: [settings, budgets, approvals]
-keywords: [delivery settings, delivery setup, configuration, grace period, baseline due, budget due, contingency cap, MD threshold, approval limit, VAT, cost account, analytic plan, budgetary position, budget mapping]
+keywords: [delivery settings, delivery setup, configuration, grace period, baseline due, budget due, contingency cap, MD threshold, approval limit, VAT, cost account, analytic plan, budgetary position, budget mapping, cost account check, warn from, block from, retention, collections team, department budget threshold, untagged bank spend]
 where: [Project, Delivery, Setup, Delivery Settings]
 before:
   - You have the <strong>Head of Delivery</strong> or <strong>Delivery Finance</strong> role.
   - There is one settings page per company. Agree changes to the KPI rules and MD limits with management first; they change how projects are measured.
-related: [projects/concepts/approvals, projects/concepts/odoo-budget-and-cost-account, projects/concepts/contingency, projects/concepts/delivery-kpi, projects/how-to/approvers/cost-types-and-categories]
+related: [projects/concepts/approvals, projects/concepts/odoo-budget-and-cost-account, projects/concepts/contingency, projects/concepts/delivery-kpi, projects/how-to/approvers/cost-types-and-categories, projects/finance/cost-accounts/cost-accounts-at-posting, projects/finance/payments/payment-milestones, projects/finance/budgets/set-up-department-budgets, projects/finance/cost-accounts/tag-untagged-spend, projects/concepts/project-schedule]
 sidebar: { order: 10 }
 sources:
   - tritel_project_delivery/views/delivery_settings_views.xml
@@ -27,28 +27,63 @@ sources:
   - tritel_project_delivery/models/tracking.py
   - tritel_project_delivery/security/delivery_security.xml
   - tritel_project_delivery/views/buttons_views.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/models/schedule_change.py
+  - tritel_project_delivery/models/cost_lock.py
+  - tritel_project_delivery/views/cost_lock_views.xml
+  - tritel_project_delivery/models/cost_lock_salaries.py
+  - tritel_project_delivery/views/cost_lock_salaries_views.xml
+  - tritel_project_delivery/models/bank_spend.py
+  - tritel_project_delivery/views/bank_spend_views.xml
+  - tritel_project_delivery/models/spend_coverage.py
+  - tritel_project_delivery/views/spend_coverage_views.xml
+  - tritel_project_delivery/models/department_budget.py
+  - tritel_project_delivery/models/department_tracking.py
+  - tritel_project_delivery/views/department_budget_views.xml
+  - tritel_project_delivery/views/department_tracking_views.xml
+  - tritel_project_delivery/models/payment_board.py
+  - tritel_project_delivery/models/recurring_reach.py
+  - tritel_project_delivery/models/payment_actions.py
+  - tritel_project_delivery/models/cash_outlook.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
-**Delivery Settings** hold the rules every delivery project follows: when a handover still counts as on time, when a Delivery Budget is due, how much contingency is allowed, who the MD is, and how budgets reach Accounting Budgets.
+**Delivery Settings** hold the rules every delivery project follows: when a handover still counts as on time, when a Delivery Budget is due, how much contingency is allowed, when expense lines must carry a cost account, who the MD is, how payment milestones are followed up, how budgets reach Accounting Budgets, when the MD approves department budgets, and what **Untagged Spend** lists.
 
 <Illustration name="projects/appr-delivery-settings" caption="The Delivery Settings page. The numbers match the steps below." />
 
 ## Steps
 
-1. Open **Project › Delivery › Setup › Delivery Settings**. Delivery Finance can also use **Accounting › Configuration › Project Budgets › Delivery Settings**. The settings page opens directly.
+1. Open **Project › Delivery › Setup › Delivery Settings**. Delivery Finance can also use **Accounting › Configuration › Budgets › Delivery Settings**. The settings page opens directly.
 2. Under **KPI rules**, set:
    - **Completion date grace (days)**: a handover up to this many days after the deadline still counts as on time (7 by default);
    - **Budget due after award (days)**: when a project without an approved Delivery Budget is flagged (14);
    - **Contingency cap (%)**: the most contingency a budget may carry, as a share of its total (5).
-3. Under **MD approval of revisions**, choose the **MD** (one person) and the limits: **MD approval above budget increase (%)** (10) and **MD approval above date extension (days)** (30).
+3. Under **MD approval of revisions**, choose the **MD** (one person) and the limits: **MD approval above budget increase (%)** (10), for budget revisions, and **MD approval above date extension (days)** (30), for schedule changes: the MD also approves a change whose new completion date is more than this many days after the project's first approved completion date. The **MD** also approves department budgets and orders far over a department budget, and gets access to the [Cash Outlook](/projects/finance/payments/cash-outlook/).
 4. Under **Budgets and cost accounts**, set:
    - **New cost accounts**: **A new plan per project, named after it** or **One shared plan for all delivery projects**. If you choose the shared plan, also pick the **Shared plan for project cost accounts**;
    - **Budget runs past completion (days)**: how long the accounting budget runs after the completion date, so late bills still count (180);
+   - **Retention due after handover (days)**: a new retention payment milestone is due this many days after the confirmed handover, the defects liability period (365);
+   - **Days to invoice after reaching**: added to a milestone's due date to work out its expected cash date before it is invoiced (7);
+   - **Flag "not invoiced" after (days)**: a reached payment milestone not invoiced after this many days is flagged **Not invoiced** (5);
+   - **"Due soon" within (days)**: planned payment milestones due within this many days are flagged **Due soon** and shown to the project manager in My Actions (14);
+   - **Mark recurring payments reached from**: each night, recurring payment milestones dated from this day on (schedule confirmed, project open, **Mark reached on its date** ticked) are marked reached on their date. Clearing it turns this off;
+   - **Collections team**: the people who see overdue payment milestone invoices in My Actions (**Payment milestone invoices overdue**). When empty, Delivery Finance sees them;
    - **VAT rate (%)**: the VAT taken out of prices entered with **Incl. VAT** (16).
-5. Under **Accounting budget mapping** (usually finance), choose the ledger **Accounts** for **Direct project costs**, **Project travel and site** and **Project bonds and insurance**, and the **Reserve account** for **Project contingency**. Each account may sit in one group only.
-6. Click **Apply mapping**. Odoo saves the page and confirms *Budget mapping applied. New approvals create accounting budget lines per position and month.*
+5. Under **Cost accounts at posting**, set when expense lines must be on a project or department cost account:
+   - **Check cost accounts at posting**: the check is on;
+   - **Warn from**: from this day a posting without a cost account goes through with a warning;
+   - **Block from**: from this day it is stopped (filled in two weeks after **Warn from** unless you choose another day);
+   - **Today** shows where it stands: **Off**, **Warning only** or **Blocking**;
+   - **Accounts without the check** and **Journals without the check**: expense accounts and journals that never need a cost account;
+   - **Salary accounts**: the accounts whose lines **Split by Department** shares out on a salary entry.
+
+   See [Cost accounts at posting](/projects/finance/cost-accounts/cost-accounts-at-posting/).
+6. Under **Accounting budget mapping** (usually finance), choose the ledger **Accounts** for **Direct project costs**, **Project travel and site** and **Project bonds and insurance**, and the **Reserve account** for **Project contingency**. Each account may sit in one group only.
+7. Click **Apply mapping**. Odoo saves the page and confirms *Budget mapping applied. New approvals create accounting budget lines per position and month.*
+8. Under **Department Budgets**, set **Department budgets: MD approves from (amount)** (0: every department budget needs the MD) and **Department budgets: MD approves orders over by (%)** (10: an order that takes a department category more than this share over needs the MD's **Approve over budget**). See [Set up department accounts and categories](/projects/finance/budgets/set-up-department-budgets/).
+9. Under **Untagged Bank Spend** (the section for [Untagged Spend](/projects/finance/cost-accounts/tag-untagged-spend/)), choose the **Bank journals** it lists (empty: every bank and cash journal), **List lines from** (empty: every year), whether it lists **Untagged Spend: vendor bills** and **Untagged Spend: journal entries** (both on), the **Salary journals** (empty: journals named Salary…), the **Leave out expense accounts** (never project costs, such as bank charges) and the **Department accounts** offered for department spend.
 
 Changes to the other settings are saved when you leave the page, or when you click the save icon.
 
@@ -57,7 +92,11 @@ Changes to the other settings are saved when you leave the page, or when you cli
 - **Completion date grace (days)** is used when finance closes a project, and is frozen on the project as **Grace at close (days)**. Projects already closed keep the grace they closed with.
 - **Budget due after award (days)** moves every project's **Budget due** date at once.
 - **Contingency cap (%)**, **VAT rate (%)** and **Budget runs past completion (days)** apply to Delivery Budgets submitted from now on. The VAT rate is the default for new cost items; existing items keep theirs.
-- The **MD** and the MD limits apply at once, including to revisions already waiting (see Good to know).
+- The **MD** and the MD limits apply at once, including to revisions and schedule changes already waiting (see Good to know). The days limit applies to schedule changes only; budget revisions go to the MD on money alone.
+- The **MD** you name also gets the Cash Outlook and sees every gap in Gap Closure.
+- Moving **Block from** or **Warn from** changes the check at once for every posting from then on. Switching the check on with neither date blocks straight away.
+- The payment milestone settings apply from the next nightly run: flags, expected cash dates and recurring milestones reached on their date.
+- **Department accounts** is also filled when finance clicks **Department Account** in Cost Accounts to Sort Out.
 - **New cost accounts** applies only when a delivery project is opened without an existing cost account.
 - **Apply mapping** creates or updates the four budget positions (**Direct project costs**, **Project travel and site**, **Project bonds and insurance**, **Project contingency**) and links each budget category to one. Delivery Budgets approved from then on get accounting budget lines per position and month. Accounting budgets already created are not changed.
 
@@ -66,14 +105,17 @@ Changes to the other settings are saved when you leave the page, or when you cli
 | Message | Why it happens | What to do |
 |---|---|---|
 | *Delivery settings cannot be negative.* | A number is below 0. | Enter 0 or more. |
-| *Choose at least one direct project cost account (usually 500000 Cost of sales).* | **Accounts** under **Direct project costs** is empty. | Add at least one account. |
-| *Account 600000 is in both "Direct project costs" and "Travel and site". Each account may sit in one position only, or the same cost would count twice.* | The same ledger account is in two groups. | Remove it from one of them. |
+| *Choose at least one direct project cost account (usually 5xxxxx Cost of sales).* | **Accounts** under **Direct project costs** is empty. | Add at least one account. |
+| *Account 6xxxxx is in both "Direct project costs" and "Travel and site". Each account may sit in one position only, or the same cost would count twice.* | The same ledger account is in two groups. | Remove it from one of them. |
 | *Only finance or the Head of Delivery can change the budget mapping.* | You are not in either group (or an accounting adviser). | Ask finance or the Head of Delivery. |
 | *Set the shared plan for project cost accounts in Delivery Settings first.* | A project manager opened a project while **One shared plan** is chosen and no plan is set. | Pick the **Shared plan for project cost accounts**. |
 
 :::note[Good to know]
 - The Head of Delivery and Delivery Finance both see **Delivery Settings** under **Project › Delivery › Setup**, and both can change it. Project managers don't see **Setup**.
 - The yellow box under **Accounting budget mapping** lists what is still to do, for example *Categories without a budgetary position: Logistics. Press Apply mapping.* Until the mapping is applied, those categories are budgeted together on the direct project costs position.
+- The note under **Department Budgets** says *Owners and categories: Budgets › Setup.* That menu is switched off; the screens are under **Accounting › Configuration › Budgets** (**Department Accounts**, **Operating Categories**).
+- The section for Untagged Spend is still titled **Untagged Bank Spend**, although it now also covers bills and journal entries.
+- Naming a different MD adds the new one to the Cash Outlook but doesn't remove the previous one; ask a system administrator.
 - The MD limits are read live. Lowering them can make a revision already waiting need the MD, but the MD gets no to-do for it, only an item on their My Actions. Raising them can mean the MD's approval is no longer needed, but their to-do stays, and if the MD's was the only approval missing, the revision stays **Waiting for approval** with nobody able to approve it. Change the limits when no revision is waiting, if you can.
 - The contingency reserve account is one nobody posts to, so contingency shows as planned only and never fills up in budget tracking.
 :::

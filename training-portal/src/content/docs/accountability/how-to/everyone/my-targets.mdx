@@ -33,7 +33,8 @@ sources:
   - tritel_accountability_framework/views/accountability_progress_brief_views.xml
   - tritel_accountability_framework/views/hr_employee_views.xml
   - tritel_accountability_framework/views/menu.xml
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_accountability_framework/models/accountability_target_setting.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -43,7 +44,7 @@ import Illustration from '../../../../../components/Illustration.astro';
 
 ## Steps
 
-1. Open **Accountability › My Performance › My Targets**. Check the period at the top left. It opens on the active period; pick another one to look back.
+1. Open **Accountability › My Performance › My Targets**. Check the period at the top left. It opens on the active period; pick another one to look back. At the start of a period, a note may say where your targets stand, for example *2 target(s) drafted for you, waiting for your manager to agree them. They are due by 15 Jan.* or *No FY 2027 targets yet; your manager will agree them with you.*
 2. Read the chips next to it: number of targets, **pending** reviews, your **% overall** score, your rating, **due soon** and **awaiting activation**. If you get progress briefs, a **Progress brief** chip opens the latest one.
 3. Choose a view: **Cadence** (the default list), **Table**, **Scorecard** (grouped by objective, with a score ring per target) or **Board** (columns **Not Started**, **Below expectations**, **Meets or better**, **Reviewed**).
 4. In **Cadence**, narrow the list with **All**, **Weekly**, **Monthly**, **Quarterly**, **Semi-Annual** or **Annual**. Tick **Group by objective** to group targets under their objectives. Tick **Show withdrawn and closed** to see targets that no longer run.
@@ -62,6 +63,7 @@ To add a target of your own, click **+ New Target**, pick the **Objective** it s
 
 - **Request Review** moves the target to **Pending Review**. It appears in your manager's **My Actions** under **Targets waiting for review**. When they have reviewed it, you are asked to acknowledge the result.
 - **+ New Target** gives your manager an *Activate Target* to-do. **Propose a change** gives your manager a *Scorecard change proposed* to-do. They submit it or decline it with a note.
+- Until enough of your targets are agreed for the period, your manager is reminded, not you: see [Track target setting](/accountability/how-to/line-managers/track-target-setting/). The note on My Targets disappears once you are covered.
 - When a target is added, withdrawn or reweighted, you are asked to [acknowledge your new priorities](/accountability/how-to/everyone/acknowledge-new-priorities/).
 
 ## Common mistakes

@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:field:project.project.approved_budget_total, tritel_project_delivery:field:project.project.track_committed, tritel_project_delivery:field:project.project.track_forecast
 # docs-sync: shows tritel_project_delivery:field:project.project.track_refreshed_on, tritel_project_delivery:field:project.project.tracking_html, tritel_project_delivery:menu:menu_delivery_config
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_projects, tritel_project_delivery:menu:menu_delivery_root, tritel_project_delivery:model:project.delivery.commitment
@@ -8,8 +8,8 @@
 # docs-sync: shows tritel_project_delivery:view_ext:project.edit_project:page:handover-amp-close, tritel_project_delivery:wizard:delivery.cost.account.card
 type: screen
 title: Tracking a delivery budget
-desc: A delivery project with the Approved delivery budget, Spent so far, Committed and Budget left smart buttons, and the Budget tracking table on the Delivery tab with planned, expected by now, committed, spent, left, forecast and status per budget line, the Refresh link and the Figures as of time, numbered 1 to 5.
-source: tritel_project_delivery/views/buttons_views.xml (project_form_buttons); views/tracking_views.xml (project_form_tracking); models/tracking.py
+desc: A delivery project with the Approved delivery budget, Spent so far, Committed and Budget left smart buttons, and the Budget tracking table on the Delivery tab with planned, expected by now, committed, spent, left, forecast and status per budget line, the Refresh link, the Figures as of time and the Open Budget Tracking button, numbered 1 to 6.
+source: tritel_project_delivery/views/buttons_views.xml (project_form_buttons); views/tracking_views.xml (project_form_tracking); models/tracking.py; models/tracking_screen.py
 frame:
   grid: true
   app: Project
@@ -25,6 +25,7 @@ blocks:
   - tabs: {items: [Description, Settings, Delivery, "Handover & close"], active: Delivery}
   - heading: "Budget tracking   On track   ·   Figures as of 16/11/2026 06:00   ·   ↻ Refresh"
     n: 4
+  - buttons: [{label: Open Budget Tracking, primary: true, n: 6}]
   - table:
       columns: [Budget line, Planned, Expected by now, Committed, Spent, Left, Forecast at completion, Status]
       widths: [2.4, 1.2, 1.2, 1.2, 1.1, 1.1, 1.3, 1.4]

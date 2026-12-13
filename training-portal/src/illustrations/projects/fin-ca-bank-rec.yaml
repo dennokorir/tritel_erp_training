@@ -1,0 +1,23 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:view_ext:account_accountant.view_bank_rec_widget_form:field:project, tritel_project_delivery:view_ext:account_accountant.view_bank_rec_widget_form:button:use
+# docs-sync: shows tritel_project_delivery:field:bank.rec.widget.spend_hint, tritel_project_delivery:field:bank.rec.widget.spend_account_id
+type: screen
+title: Project in bank reconciliation
+desc: The bank reconciliation window with an expense line open, the Project picker listing suggestions first, the Suggested line with its Use button, and Validate, numbered 1 to 4.
+source: tritel_project_delivery/views/bank_rec_spend_views.xml (view_bank_rec_widget_form_spend), models/bank_rec_spend.py
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, Accounting, Reporting, Configuration]
+  breadcrumb: [Bank, "P26-051 cabling materials"]
+blocks:
+  - table:
+      columns: [Account, Label, Amount]
+      widths: [2, 3, 1]
+      rows:
+        - ["Bank", "P26-051 cabling materials", "-18,000"]
+        - {cells: ["Materials", "P26-051 cabling materials", "18,000"], highlight: true, n: 1}
+  - fields:
+      - [{label: Account, value: Materials}, {label: Project, value: "Certain · [P26-051] Branch Wi-Fi Rollout", n: 2}]
+      - [{label: Label, value: P26-051 cabling materials}, {label: Suggested, value: "Certain · P26-051 · Branch Wi-Fi Rollout — The project code P26-051 is in the label   Use", n: 3}]
+  - buttons: [{label: Validate, primary: true, n: 4}, {label: Reset}]

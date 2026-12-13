@@ -1,0 +1,30 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:menu:menu_jd_people, tritel_hr:menu:menu_jd_positions, tritel_hr:menu:menu_jd_coverage, tritel_hr:menu:menu_contract_texts, tritel_hr:menu:menu_employee_document_register, tritel_hr:menu:menu_employee_document_events
+type: matrix
+title: Who can do what in HR
+desc: "Permission grid for job descriptions, contracts, the Structure Editor, employee documents and My Documents, for everyone, line managers, HR officers, HR administrators, contract managers and the board signer."
+source: tritel_hr/security/ir.model.access.csv, security/jd_rules.xml, views/jd_menus.xml, views/jd_person_views.xml, views/jd_position_views.xml, views/contract_sign_views.xml, views/contract_text_views.xml, views/structure_menus.xml, views/employee_document_register_views.xml, models/employee_folders.py, models/structure.py (_check_hr), models/jd.py (_check_hr, _compute_rights), models/contract_sign.py, controllers/employee_documents_portal.py
+columns: [Everyone, Line manager, HR officer, HR administrator, Contract manager, Board signer]
+labelWidth: 262
+rows:
+  - {group: Your own documents}
+  - {action: "See and download My Documents on the portal", cells: [y, y, y, y, y, n]}
+  - {action: "Sign your own job description and contract", cells: [y, y, y, y, y, n]}
+  - {group: Job descriptions}
+  - {action: "Read your own personal job description", cells: [y, y, y, y, y, n]}
+  - {action: "Read other people's personal job descriptions", cells: [n, p, y, y, n, n]}
+  - {action: "Amend a copy and send it to HR for approval", cells: [n, p, y, y, n, n]}
+  - {action: "Write and approve position job descriptions", cells: [n, n, y, y, n, n]}
+  - {action: "Approve, return, send for signature, remind, re-issue, cancel", cells: [n, n, y, y, n, n]}
+  - {action: "Use Coverage and Headings", cells: [n, n, y, y, n, n]}
+  - {action: "Sign for the Board (no manager)", cells: [n, n, n, n, n, y]}
+  - {group: Contracts}
+  - {action: "Generate, send, remind, cancel or file a signed copy", cells: [n, n, n, n, y, n]}
+  - {action: "Write and approve contract texts", cells: [n, n, n, n, y, n]}
+  - {group: Structure}
+  - {action: "Structure Editor and Organisation Clean-up", cells: [n, n, n, y, n, n]}
+  - {group: Employee documents}
+  - {action: "Employee Documents and Document Timeline", cells: [n, n, y, y, n, n]}
+  - {action: "Open employee folders in Documents", cells: [n, n, y, y, n, n]}
+  - {action: "Tick No employee folder", cells: [n, n, y, y, n, n]}
+legend: {p: "Only for people below them in the reporting line"}

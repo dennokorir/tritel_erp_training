@@ -1,11 +1,11 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_baselines, tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_root
 # docs-sync: shows tritel_project_delivery:model:project.delivery.baseline, tritel_project_delivery:model:project.delivery.baseline.line, tritel_project_delivery:selection:project.delivery.baseline.kind
 # docs-sync: shows tritel_project_delivery:selection:project.delivery.baseline.state, tritel_project_delivery:selection:project.delivery.client.delay.state, tritel_project_delivery:selection:project.project.delivery_baseline_state
 # docs-sync: shows tritel_project_delivery:selection:project.project.handover_state, tritel_project_delivery:view_ext:project.edit_project:button:delivery-budget
 type: screen
 title: A delivery budget revision
-desc: A Delivery Budget form for revision v2 in Draft, with the Submit for Approval button, the status bar, the completion date and budget total, the Change group comparing it with earlier versions, the Reason for revision and the tabs, numbered 1 to 6.
+desc: A Delivery Budget form for revision v2 in Draft, with the Submit for Approval button, the status bar, the Runs to date and budget total, the Change group comparing its money with earlier versions, the Reason for revision and the tabs, numbered 1 to 6.
 source: tritel_project_delivery/views/baseline_views.xml (baseline_form); views/tracking_views.xml (baseline_form_changes)
 frame:
   grid: true
@@ -20,7 +20,7 @@ blocks:
       - panel: false
         blocks:
           - fields:
-              - [{label: Completion date, value: 15/06/2026, n: 3}]
+              - [{label: Runs to, value: 31/03/2027, n: 3}]
               - [{label: Budget total, value: "1,155,000"}]
               - [{label: Contingency, value: "55,000"}]
               - [{label: Project manager, value: Employee A}]
@@ -29,8 +29,6 @@ blocks:
           - heading: Change
           - fields:
               - [{label: Budget vs previous, value: "105,000", n: 4}]
-              - [{label: Days vs previous, value: "15"}]
               - [{label: Budget vs original (%), value: "10.0"}]
-              - [{label: Days vs original, value: "15"}]
   - fields: [[{label: Reason for revision, value: "Client added two sites to the scope.", n: 5}]]
-  - tabs: {items: [Costs, Changes, Summary by category, Milestones, Approvals], active: Costs, n: 6}
+  - tabs: {items: [Costs, Changes, Summary by category, Approvals], active: Costs, n: 6}

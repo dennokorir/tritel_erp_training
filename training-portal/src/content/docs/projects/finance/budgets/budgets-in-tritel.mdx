@@ -1,0 +1,93 @@
+---
+title: "Budgets in Tritel: delivery, department and company spend"
+description: The three ways Tritel measures spend (a delivery project's Delivery Budget, a department's yearly budget and Company Spend), how orders and bills are checked against them, and who works in the Budgets app or in Accounting › Budgets.
+module: projects
+pageType: concept
+roles: [delivery-finance, finance, head-delivery, delivery-pm, md, head-department]
+tags: [budgets, finance]
+keywords: [budget, department budget, opex budget, operating budget, overheads, delivery budget, project budget, baseline, company spend, budget vs actual, Project Budgets, cost centre, budget owner, head of department]
+related: [projects/finance/budgets/budget-menus, projects/finance/budgets/department-budgets, projects/concepts/budget-tracking, projects/finance/budgets/company-spend, projects/finance/budgets/delivery-budget-as-a-whole, projects/concepts/odoo-budget-and-cost-account]
+sidebar: { order: 1 }
+sources:
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/views/accounting_menus.xml
+  - tritel_project_delivery/views/department_budget_views.xml
+  - tritel_project_delivery/models/department_budget.py
+  - tritel_project_delivery/models/department_tracking.py
+  - tritel_project_delivery/models/purchase_budget.py
+  - tritel_project_delivery/models/bill_budget.py
+  - tritel_project_delivery/models/spend_coverage.py
+  - tritel_project_delivery/views/spend_coverage_views.xml
+  - tritel_project_delivery/views/spend_tagger_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+Every shilling Tritel spends lands on a **cost account**: a delivery project's or a department's. Two kinds of budget sit on those cost accounts, and one screen shows the whole company's spend:
+
+- **Delivery Budget**: one per delivery project, planned by its project manager in cost items and budget categories. It is the plan the project is tracked against and closed on. See [Budget tracking](/projects/concepts/budget-tracking/).
+- **Department budget**: one per department per year, planned by the head of department in nine operating categories, by month. See [Department budgets](/projects/finance/budgets/department-budgets/).
+- **Company Spend**: not a budget, but the year's posted spend split into **Projects**, **Departments**, **Other cost accounts** and **Untagged**, with both kinds of budget side by side. See [Company Spend](/projects/finance/budgets/company-spend/).
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_project_delivery:model:delivery.department.budget, tritel_project_delivery:client_action:action_company_spend, tritel_project_delivery:field:crossovered.budget.delivery_baseline_ids
+  O["Purchase order or vendor bill"] --> CA{"Cost account on the line"}
+  CA -->|"A project's"| DB["Delivery Budget (approved)"]
+  CA -->|"A department's"| DPB["Department budget (approved)"]
+  CA -->|"None"| U["Untagged spend"]
+  DB --> AB1["Accounting budget: each category as a whole"]
+  DPB --> AB2["Accounting budget: each category for the year"]
+  AB1 --> BS["Budget status on the order or bill"]
+  AB2 --> BS
+  AB2 --> MD["More than the set share over: the MD approves the order"]
+  DB --> CS["Company Spend"]
+  DPB --> CS
+  U --> CS
+```
+
+## How orders and bills are checked
+
+When a Delivery Budget or a department budget is approved, the system creates an accounting budget on its cost account. From then on every purchase order and vendor bill whose lines carry that cost account shows a **Budget status**: **Within budget**, **No cost account**, **No budget line**, **Budget planned at 0** or **Over budget**, with a **Budget impact** tab that shows the figures.
+
+The two kinds of budget are measured differently:
+
+| | Delivery Budget | Department budget |
+|---|---|---|
+| What an order or bill counts against | The whole cost category, all months together, whatever the document's date | The category's line for the year the document is dated in |
+| When an order goes over | A warning: the order can still be confirmed and the project manager is told | A warning up to the set share; beyond it the MD approves the order before it can be confirmed |
+| Bills over budget | A flag only | A flag only |
+
+The rules, with worked examples, are on [A delivery budget counts per category as a whole](/projects/finance/budgets/delivery-budget-as-a-whole/) and [Department budget tracking figures](/projects/finance/budgets/department-tracking-figures/).
+
+Spend with no cost account counts against no budget at all. Finance, spend taggers and heads of department tag it; see [Spend taggers and heads of department](/projects/finance/budgets/spend-taggers/).
+
+## The Budgets app and Accounting › Budgets
+
+There are two places to work with budgets, for two kinds of user:
+
+- **The Budgets app** (its own icon on the home screen) is for people who don't work in Accounting: heads of department, the MD, the Head of Delivery, spend taggers and gap owners. It holds **Company Spend**, **Department Budgets**, **Untagged Spend**, and, for those who have them, **Cash Outlook** and **Gap Closure**. Delivery Finance does not get this app from their finance role.
+- **Accounting › Budgets** (it used to be **Accounting › Project Budgets**) is for Delivery Finance and accounting managers. It holds the same screens for the whole company, grouped under **To approve**, **Overview**, **Projects**, **Departments**, **Spend** and **Cost accounts**. Setup is under **Accounting › Configuration › Budgets**.
+
+Project managers keep working in **Project › Delivery**, where **Budget Overview** shows their own projects.
+
+Which menu each role sees is on [Budget menus by role](/projects/finance/budgets/budget-menus/).
+
+## Who uses what
+
+| Role | Plans | Approves | Watches |
+|---|---|---|---|
+| Delivery project manager | The project's Delivery Budget | — | Budget Tracking, Budget Overview (own projects) |
+| Head of department | Their department's budget | — | The department budget's **Tracking** tab |
+| Delivery Finance | Can draft any department budget | Delivery Budgets' figures; every department budget first | Budget Overview, Company Spend, Budget Commitments |
+| Head of Delivery | Can draft any department budget | Delivery Budgets | Budget Overview, Company Spend |
+| MD | — | Large revisions; department budgets after finance; orders far over a department budget | Company Spend, the board's **Spend against budget** card |
+| Spend tagger | — | — | Tags untagged spend |
+
+## Tasks that use this
+
+- [Set up department accounts and categories](/projects/finance/budgets/set-up-department-budgets/)
+- [Plan a department budget](/projects/finance/budgets/plan-a-department-budget/)
+- [Approve a department budget](/projects/finance/budgets/approve-a-department-budget/)
+- [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/)
+- [Check a bill against the budget](/projects/finance/budgets/check-a-bill-against-the-budget/)
+- [Budget Overview](/projects/finance/budgets/budget-overview/)

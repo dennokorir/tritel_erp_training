@@ -1,0 +1,16 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:client_action:action_cash_outlook
+type: calc
+title: Withholding VAT in the Cash Outlook
+desc: Worked example of an open invoice of 1,160,000 to a customer who withholds VAT at 2 percent, which counts as 1,140,000 of cash expected in.
+source: tritel_project_delivery/models/cash_outlook.py (_whvat_factor, _in_invoices, _in_milestones)
+heading: "Customer B withholds VAT"
+inputs:
+  - {label: Open invoice (VAT incl.), value: "1,160,000"}
+  - {label: VAT rate (Delivery Settings), value: "16%"}
+  - {label: Withholding VAT rate, value: "2%"}
+steps:
+  - {label: "Amount before VAT = 1,160,000 ÷ 1.16", value: "1,000,000"}
+  - {label: "Withheld = 2% of 1,000,000", value: "20,000"}
+  - {label: "Factor = 1 − (2% ÷ 1.16)", value: "0.98276"}
+result: {label: Counted as cash in, value: "1,140,000", tone: good}

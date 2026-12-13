@@ -1,0 +1,19 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:field:hr.contract.type.contract_text_fields, tritel_hr:report:action_report_contract_document
+type: calc
+title: Contract length and salary in words
+desc: Worked example of two contract fields for a fixed-term contract from 15/01/2027 to 31/07/2027 at KES 150,000 a month, giving a length of 6 months and the salary in words One Hundred and Fifty Thousand.
+source: tritel_hr/models/contract_text.py (CONTRACT_FIELDS, _contract_values)
+heading: Employee A, fixed-term contract
+inputs:
+  - {label: Contract Start Date, value: "15/01/2027"}
+  - {label: Contract End Date, value: "31/07/2027"}
+  - {label: Wage, value: "150,000 / month"}
+steps:
+  - {label: "End date + 1 day", value: "01/08/2027"}
+  - {label: "From 15/01/2027 to 01/08/2027", value: "6 months and 17 days"}
+  - {label: "{{term_months}}: whole months only", value: "6"}
+  - {label: "{{salary}}: figures, thousands separated", value: "150,000"}
+  - {label: "{{salary_words}}: whole shillings in words", value: "One Hundred and Fifty Thousand"}
+result: {label: "Length in months · salary in words", value: "6 · One Hundred and Fifty Thousand", tone: good}
+note: Part months are dropped. A contract shorter than one whole month, or with no end date, has no length, so a text that uses {{term_months}} can't be generated for it.

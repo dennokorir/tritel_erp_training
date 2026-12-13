@@ -1,0 +1,35 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr_leave:menu:menu_leave_uncovered, tritel_hr_leave:wizard:tritel.leave.uncovered.line
+type: screen
+title: Leave Not Covered
+desc: "The Leave Not Covered list under Time Off › Reporting, filtered on No allocation covers the dates, with rows for Employee B and Employee C and the Cover it, Request and Allocations buttons, and below it the Not covered by an allocation window for Employee B with the Cover 2027 (2 days) button, numbered 1 to 6."
+source: tritel_hr_leave/views/leave_uncovered_views.xml (view_leave_uncovered_tree, view_leave_uncovered_search, menu_leave_uncovered), tritel_hr_leave/static/src/uncovered/uncovered_dialog.xml (UncoveredDialog), tritel_hr_leave/models/leave_uncovered.py
+frame:
+  grid: true
+  app: Time Off
+  menu: [Home, My Leave, Team Presence, To Approve, Manage, {label: Reporting, active: true, n: 1}, Configuration]
+  breadcrumb: [Leave Not Covered]
+blocks:
+  - search: {facets: [No allocation covers the dates], placeholder: "Search…", filters: [Filters, Group By], n: 2}
+  - table:
+      columns: [Person, Leave type, From, To, Days on request, Days not covered, Why, ""]
+      widths: [3, 3, 2, 2, 2, 2, 4, 4]
+      n: 3
+      rows:
+        - {cells: [Employee B, Annual Leave, 04/01/2027, 05/01/2027, "2", {text: "2", tone: bad}, {text: No allocation covers these dates, badge: true, tone: bad}, "Cover it · Request · Allocations"], highlight: true, n: 4}
+        - [Employee C, Annual Leave, 28/12/2026, 30/12/2026, "3", {text: "1", tone: bad}, {text: No allocation covers these dates, badge: true, tone: bad}, "Cover it · Request · Allocations"]
+        - [{text: Total, bold: true}, "", "", "", "5", {text: "3", bold: true}, "", ""]
+  - dialog:
+      title: Not covered by an allocation
+      n: 5
+      blocks:
+        - text: "Employee B · Annual Leave: 2 days of approved leave that no allocation covers. Time Off does not count these days as taken, but still takes them off the balance, every year, until an allocation covers them or the request is refused."
+        - table:
+            columns: [Dates, On request, Not covered, ""]
+            widths: [3, 2, 2, 2]
+            rows:
+              - ["4 Jan – 5 Jan 2027", 2 days, {text: 2 days, tone: bad}, Open request]
+        - heading: Fix it
+        - buttons: [{label: "Cover 2027 (2 days)", primary: true, n: 6}]
+        - text: "Adds and approves a Annual Leave 2027 allocation of 2 days, so these days come out of 2027's entitlement."
+        - buttons: [{label: Leave Not Covered list}, {label: Close}]

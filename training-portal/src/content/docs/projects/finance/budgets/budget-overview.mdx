@@ -1,0 +1,62 @@
+---
+title: Budget Overview
+description: Every delivery project with an approved budget, and every approved department budget, on one screen with Budget, Committed, Actual, Left and a status, opening into budgetary positions and the documents behind each figure. It replaces Budget vs Actual.
+module: projects
+pageType: report
+roles: [delivery-finance, head-delivery, delivery-pm, finance]
+tags: [budget tracking, budgets, reports]
+keywords: [Budget vs Actual, budget overview, all projects budget, portfolio, over budget projects, budget report, department budgets overview, variance report, nearly used, export budgets]
+where: [Accounting, Budgets, Overview, Budget Overview]
+related: [projects/reports/projects-over-budget, projects/finance/budgets/budget-tracking-screen, projects/finance/budgets/company-spend, projects/finance/budgets/track-a-department-budget, projects/calculations/tracking-figures]
+sidebar: { order: 21 }
+sources:
+  - tritel_project_delivery/models/budget_overview.py
+  - tritel_project_delivery/static/src/budget_overview/budget_overview.xml
+  - tritel_project_delivery/static/src/budget_overview/budget_overview.js
+  - tritel_project_delivery/controllers/budget_overview.py
+  - tritel_project_delivery/views/budget_overview_views.xml
+  - tritel_project_delivery/models/department_tracking.py
+  - tritel_project_delivery/views/accounting_menus.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**Budget Overview** shows every delivery project's approved budget against what is committed and spent, on one screen, and (for finance and the Head of Delivery) every approved department budget for the year. It replaces the **Budget vs Actual** list.
+
+## Where to open it
+
+| Menu | Who sees it | Which rows |
+|---|---|---|
+| **Accounting › Budgets › Overview › Budget Overview** | Delivery Finance | Every project; departments too |
+| **Project › Delivery › Projects › Budget Overview** | Delivery project managers, the Head of Delivery, Delivery Finance | Project managers: the projects they manage. The Head of Delivery and Delivery Finance: every project, departments too |
+
+It also opens from the **Projects** card on [Company Spend](/projects/finance/budgets/company-spend/).
+
+<Illustration name="projects/fin-budget-overview" caption="Two projects in delivery: Data Centre Upgrade is opened into its positions, where travel is over. The numbers match the list below." />
+
+## Reading the screen
+
+1. **Show**: **Projects**, **Departments** or **All**. Only finance, the Head of Delivery and accounting managers have this switch; departments are measured on the current year.
+2. **Filters**: **Projects** (**In delivery**, **All, including closed** or **Over budget only**), **Budgetary position** (one position across every project; department categories are listed as *Travel and transport (departments)*), **Project manager** (for those who see every project) and **Search** by code or name.
+3. **The totals**: **Budget** (with the number of projects or departments), **Committed** (*orders not billed yet*), **Actual** (*posted costs*) and **Left**, with how many are over.
+4. **One row per project** (code, name and project manager) or department (marked **Dept**, with **FY 2027** and its owner), with **Budget**, **Committed**, **Actual**, **Left**, a small bar and a **Status**: **On track**, **Nearly used** (committed and actual at least 90% of the budget), **Over** (Left below zero) or **Not budgeted** (spend with no budget). Click the arrow to open a row into its budgetary positions (and **Not split yet**), or **Show positions for all**. Click a column heading to sort. A project's code opens its [Budget Tracking](/projects/finance/budgets/budget-tracking-screen/); a department's name opens the department budget. On a department's bar, a thin line marks where its spending should be by today.
+5. **The side panel**: click a **Committed**, **Actual** or **Left** figure to see what makes it up: the orders, bills and entries, with **Open** on each.
+6. **Export** downloads an Excel file with the sheets **Projects** and **Documents**. **Refresh** recounts the figures.
+
+**Left** = **Budget** − **Committed** − **Actual**: the same figures as each project's **Delivery** tab and Budget Tracking, where **Actual** is called **Spent**. All amounts are in KES, before VAT.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Budget Overview is open to project managers, the Head of Delivery and Delivery Finance.* | You have none of those roles. | Ask Delivery Finance. |
+| *You can only see the projects you manage.* | As a project manager, you opened a figure on someone else's project. | Ask that project's manager. |
+| *Department budgets in Budget Overview are for finance and the Head of Delivery.* | You opened a department figure without the right role. | Use the department budget's **Tracking** tab. |
+
+When nothing matches the filters it says *Nothing with an approved budget matches these filters.*
+
+:::note[Good to know]
+- A project's status here is worked out on the **whole project**. A project with one budget line over plan (shown **Over plan** on its **Delivery** tab and in [My Actions](/projects/reports/projects-over-budget/)) can show **On track** or **Nearly used** here while money is left on its other lines; open the row to see the position marked **Over**. **Over budget only** likewise lists only projects whose whole budget is over.
+- A department that is ahead of its spread shows no status label here. Its own **Tracking** tab shows **Ahead of plan**.
+- The old **Budget vs Actual** menu now opens this screen.
+:::

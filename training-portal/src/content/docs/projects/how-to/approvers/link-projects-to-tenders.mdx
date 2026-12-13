@@ -5,11 +5,11 @@ module: projects
 pageType: how-to
 roles: [head-delivery, delivery-finance]
 tags: [delivery projects, tenders]
-keywords: [link tender, unlinked project, old project, finished project, project without tender, suggested tender, match tender, link only, for reference, no tender, internal project, bulk link, clean up]
+keywords: [link tender, unlinked project, old project, finished project, project without tender, suggested tender, match tender, link only, for reference, no tender, internal project, bulk link, clean up, other customer, All customers]
 where: [Project, Delivery, Setup, Link Projects to Tenders]
 before:
   - You have the <strong>Head of Delivery</strong> or <strong>Delivery Finance</strong> role.
-  - Delivery Finance also finds the list under <strong>Accounting › Project Budgets › Tracking › Link Projects to Tenders</strong>.
+  - Delivery Finance also finds the list under <strong>Accounting › Budgets › Projects › Link Projects to Tenders</strong>.
 related: [projects/how-to/delivery-pm/link-an-existing-project, projects/concepts/delivery-projects, projects/concepts/project-codes, projects/how-to/approvers/sort-out-cost-accounts, projects/menus]
 sidebar: { order: 16 }
 sources:
@@ -21,7 +21,9 @@ sources:
   - tritel_project_delivery/security/ir.model.access.csv
   - tritel_project_delivery/views/menus.xml
   - tritel_project_delivery/views/accounting_menus.xml
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/models/customer_links.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -31,14 +33,14 @@ Many projects in Odoo were set up before the delivery flow, or for jobs that are
 
 ## Steps
 
-1. Open **Project › Delivery › Setup › Link Projects to Tenders**, or **Accounting › Project Budgets › Tracking › Link Projects to Tenders**.
+1. Open **Project › Delivery › Setup › Link Projects to Tenders**, or **Accounting › Budgets › Projects › Link Projects to Tenders**.
 2. Read the suggestion on each row. Rows with no suggestion are greyed out. For each project the list shows its **Project code**, **Name**, **Customer** and the date it was **Opened**, and:
-   - **Match**: **Certain** (green) when the tender number, for example TND-2026-003, appears in the project's name or its cost account's name. **Possible** (amber) when the tender is a won tender of the same customer; the one whose title is closest to the project's name comes first.
+   - **Match**: **Certain** (green) when the tender number, for example TND-2026-003, appears in the project's name or its cost account's name. **Possible** (amber) when the tender is a won tender of the same customer; the one whose title is closest to the project's name comes first. When the customer has no matching tender (or the project has no customer), a won tender of another customer with a very similar title is offered as **Possible** too.
    - **Suggested tender**: the best match. Only won tenders are suggested.
-   - **Why**: *Tender number TND-2026-003 is in the project or its cost account* or *Won tender for the same customer*.
+   - **Why**: *Tender number TND-2026-003 is in the project or its cost account*, *Won tender for the same customer*, or for the title matches *Similar title; other customer: Customer B*, *Similar title; the project has no customer* or *Similar title; the tender has no customer*. A **Certain** match on another customer's tender adds *· other customer: Customer B*.
    - **Other candidates**: up to two more won tenders that could fit.
 3. Click **Link…** on the project's row.
-4. The **Link to Won Tender** window opens with **Won tender** filled with the suggestion and **Existing project** with the project. If one of the **Other candidates**, or another won tender, is the right one, choose it in **Won tender**. Check **Client** and **Award Date**.
+4. The **Link to Won Tender** window opens with **Won tender** filled with the suggestion and **Existing project** with the project. If one of the **Other candidates**, or another won tender, is the right one, choose it in **Won tender**: the list shows the project's customer's won tenders first, then tenders with no customer, marked *(no customer)*. To pick another customer's tender, or to accept a suggestion that says *other customer*, tick **All customers**. Check **Client** and **Award Date**.
 5. Leave **Link as** on **Link only**. The window explains: *Link only records the tender on the project for reference. It stays out of delivery tracking: no stages, budget or reminders, and it doesn't count in the delivery KPIs. You can make it a delivery project later with Link to Won Tender.*
    - A Head of Delivery who wants the project measured can choose **Delivery project** instead. The window then asks for the **Project manager**, **Start date** and **Cost account**, as in [Link an existing project to its tender](/projects/how-to/delivery-pm/link-an-existing-project/).
 6. Click **Link Tender**. The project opens; go back to the list for the next one.
@@ -64,11 +66,12 @@ When the list is empty it says *Every active project is linked to a tender or ma
 | *Only a won tender can be linked.* | The tender you chose isn't **Won**. | Choose the won tender. |
 | *P26-021 · LAN Upgrade is already linked to tender CCTV Works.* | Someone linked the project while you were working. | Refresh the list. A link can't be moved to another tender from a screen. |
 | *Link only needs an existing project.* | **Existing project** was cleared while **Link only** was chosen. | Close the window and click **Link…** on the row again. |
+| *P26-021 · LAN Upgrade is for Customer B, not Customer A. Tick All customers to link it anyway.* | The project's customer differs from the tender's. | Check the tender is right, then tick **All customers**. |
 | *Only delivery project managers can open delivery projects.* | You chose **Link as › Delivery project** in Delivery Finance. Only delivery project managers and the Head of Delivery can make a delivery project. | Choose **Link only**, or ask the Head of Delivery. |
 
 :::note[Good to know]
 - Delivery Finance sees both **Link as** options, but **Delivery project** stops with *Only delivery project managers can open delivery projects.* Use **Link only**.
-- A **Possible** suggestion is only a guess from the customer and the title. It can name a tender that is already linked to another project. Check it before you link.
+- A **Possible** suggestion is only a guess from the customer and the title. It can name a tender that is already linked to another project, or another customer's tender. Check it before you link, especially when **Why** says *other customer*.
 - **Action › Link to Suggested Tender (link only)** appears in the **Action** menu of every project list, not only this one. It links each ticked project that has no tender to its suggested tender, **Possible** ones included, and skips the rest.
 - Neither a link nor **No Tender** can be undone from a screen. A linked project can't be moved to another tender. The **No Tender** mark has no button to clear it: it goes only when the project is linked to a tender for reference. Check before you click, and ask your system administrator if you made a mistake.
 - **Projects Not in Delivery**, and **Projects not linked to a won tender** in My Actions, list projects that aren't delivery projects. They still include the projects you linked for reference and the ones marked **No Tender**.

@@ -5,9 +5,9 @@ module: projects
 pageType: report
 roles: [delivery-pm, head-delivery, delivery-finance, finance, md, account-manager]
 tags: [tracking, reports]
-keywords: [smart buttons, Delivery projects button, project dashboard, budget left, spent so far, committed, cost account, analytic account, vendor bills, LPO, margin, Budget Available]
+keywords: [smart buttons, Delivery projects button, project dashboard, budget left, spent so far, committed, cost account, analytic account, vendor bills, LPO, margin, Budget Available, Project button, Budget Tracking]
 where: [Project, Delivery, Projects, Delivery Projects]
-related: [projects/concepts/delivery-projects, projects/concepts/budget-tracking, projects/calculations/tracking-figures, projects/calculations/margin, projects/how-to/delivery-pm/track-the-budget]
+related: [projects/finance/budgets/budget-tracking-screen, projects/concepts/delivery-projects, projects/concepts/budget-tracking, projects/calculations/tracking-figures, projects/calculations/margin, projects/how-to/delivery-pm/track-the-budget]
 sidebar: { order: 1 }
 sources:
   - tritel_project_delivery/views/buttons_views.xml
@@ -28,11 +28,16 @@ sources:
   - tritel_project_delivery/views/purchase_budget_views.xml
   - tritel_project_delivery/models/tender.py
   - tritel_project_delivery/models/tender_links.py
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+  - tritel_project_delivery/models/bill_projects.py
+  - tritel_project_delivery/views/bill_projects_views.xml
+  - tritel_project_delivery/models/budget_compare.py
+  - tritel_project_delivery/views/budget_compare_views.xml
+  - tritel_project_delivery/models/tracking_refresh.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
-Open a project from **Project › Delivery › Projects › My Delivery Projects** (or **Delivery Projects** if you are the Head of Delivery or in Delivery Finance). The project code, such as *P26-049*, sits above the project name. The buttons along the top of the form summarise the delivery plan, the money and the handover. Hover over a button for a short explanation. The money figures are in KES, before VAT, and come from the last tracking refresh (see **Figures as of** on the **Delivery** tab).
+Open a project from **Project › Delivery › Projects › My Delivery Projects** (or **Delivery Projects** if you are the Head of Delivery or in Delivery Finance). The project code, such as *P26-049*, sits above the project name. The buttons along the top of the form summarise the delivery plan, the money and the handover. Hover over a button for a short explanation. The money figures are in KES, before VAT, and come from the stored tracking figures (see **Figures as of** on the **Delivery** tab), which follow bills and orders straight away.
 
 <Illustration name="projects/report-project-buttons" caption="A delivery project with an approved revision, a travel line over plan and a handover waiting. The numbers match the list below." />
 
@@ -67,14 +72,16 @@ Buttons 1 to 8 have no access restriction: anyone who can open the project sees 
 7. **Delivery budgets**: the total of each delivery project's approved budget, or its latest draft or waiting version. Opens the budget, or the list when there are several projects.
 8. **Margin left** (tender): the tender's Expected Revenue at today's rate − Delivery budgets. Red below zero.
 9. **Untagged order lines** (tender): Head of Delivery and Delivery Finance only.
+10. **Budget Tracking** (budget): **Left 400,000**, or how much the project is **over** (in red): the approved budget minus what is committed and spent, before VAT. Opens [the Budget Tracking screen](/projects/finance/budgets/budget-tracking-screen/). Shown to the project manager, the Head of Delivery and Delivery Finance once a budget is approved.
 
-Two more places carry a delivery button:
+Three more places carry a delivery button:
 
-- **Budget Available** on a purchase order (once called **Left in delivery plan**): the project's **Budget left**, red when this order takes a budget line over its plan. Opens the project. The order may also show **Over the delivery plan.** and **Not tagged to the project.** Separately, the order's **Budget status** badge compares it with the accounting budget; see [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/). See [tracking figures](/projects/calculations/tracking-figures/).
+- **Project** on a purchase order (it replaced **Budget Available**, once called **Left in delivery plan**, and the separate project count): the project's code with **Left 400,000** (its **Budget left**) or **12,000 over**; **Project** for a project with no Delivery Budget; for an order on several projects, their number and **Projects**. Red when a delivery project is over its approved budget or this order takes a budget line over its plan. Opens the project, or the list. The order may also show *Over the delivery plan. You can still confirm; the project manager will be told.* and **Not tagged to the project.** Separately, the order's **Budget status** badge compares it with the accounting budget; see [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/). See [tracking figures](/projects/calculations/tracking-figures/).
+- **Project** on a vendor bill or refund: the project whose cost account is on its lines (its code, or *3 projects*). For lines without a cost account it falls back to the delivery project of the order's tender, and reads **Project (via order)**. Opens the project, or the list. Shown to project users.
 - **Delivery project** and **Delivery budget** on an analytic account used as a project's cost account.
 
 :::note[Good to know]
-The money buttons show the figures from the last refresh, which happens every night and when someone clicks **Refresh** on the **Delivery** tab. The **Budget tracking** table on that tab is worked out each time you open the project, so it can be a step ahead of the buttons.
+The money buttons show the stored figures. They are recounted when a bill is posted, reset or cancelled or an order is confirmed, cancelled or changed, every night, and when someone clicks **Refresh** on the **Delivery** tab. The **Budget tracking** table on that tab is worked out each time you open the project, so it can be a step ahead of the buttons.
 
 Everyone who can open a delivery project sees its budget figures. There is no per-project restriction.
 :::

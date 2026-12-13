@@ -1,0 +1,98 @@
+---
+title: Employee documents and folders
+description: How every HR document in Documents is linked to its employee, the folder each employee gets under HR › Employees, what is filed where automatically, who sees which folder, and what happens for leavers and service accounts.
+module: hr
+pageType: concept
+roles: [hr, everyone]
+tags: [documents, employees]
+keywords: [employee file, personnel file, HR file, documents app, folder, workspace, payslips folder, contracts folder, leavers, filing, employee field, medical certificate]
+related: [hr/how-to/hr/an-employees-documents, hr/how-to/hr/employee-documents-register, hr/how-to/hr/document-timeline, hr/how-to/hr/service-accounts, hr/how-to/everyone/my-documents, hr/who-can-do-what]
+sidebar: { order: 20 }
+sources:
+  - tritel_hr/models/employee_documents.py
+  - tritel_hr/models/employee_folders.py
+  - tritel_hr/models/employee_document_sources.py
+  - tritel_hr/models/employee_document_move.py
+  - tritel_hr/models/employee_document_scope.py
+  - tritel_hr/models/contract_sign.py
+  - tritel_hr/controllers/employee_documents_portal.py
+  - tritel_hr/views/employee_documents_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+HR keeps each person's papers in Odoo's **Documents** app: contracts, job descriptions, payslips, sick notes, certificates. Tritel's HR module makes sure every one of those files knows whose it is, and keeps them together in one folder per employee.
+
+## The Employee field
+
+Every document in Documents has an **Employee** field. It is filled in for you:
+
+- from the record the file belongs to: the employee's own record, their contract, a payslip, a time off request, their personal job description, or a Sign request sent for one of these;
+- otherwise, for files in the HR workspace only, from the file's **Contact** when that contact is exactly one employee's work contact, private address or user.
+
+HR can also set it by hand on a file. A link from a record always wins over a hand-set value. The **Employee** field is in the Documents search, as a list column and as a **Group By** option, so you can find or group files by person.
+
+The employee's **Documents** smart button counts and lists the files whose **Employee** is that person, wherever they are filed.
+
+## One folder per employee
+
+Each employee gets a folder in Documents, made when the employee is created:
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_hr:selection:documents.folder.tritel_folder_kind, tritel_hr:field:documents.document.employee_id
+  HR["HR"] --> EMP["Employees"]
+  EMP --> A["Employee A"]
+  EMP --> B["Employee B"]
+  EMP --> LV["Leavers"]
+  LV --> C["Employee C (archived)"]
+  A --> CT["Contracts"]
+  A --> JD["Job Descriptions"]
+  A --> PS["Payslips"]
+  A --> LM["Leave & Medical"]
+  A --> PE["Personal"]
+```
+
+- The folder is named after the employee and renamed when their name changes. Two employees with the same name get their record number added, for example *Employee A · #12*.
+- When an employee is archived, their folder moves under **Leavers**. If they are restored, it moves back.
+- HR can rename the folders: the system finds them by employee and kind, not by name.
+
+## What is filed where
+
+| File | Goes to |
+|---|---|
+| A file attached to the employee's record, or uploaded from their **Documents** button while their own folder (not a sub-folder) is selected | **Personal** |
+| A file attached to a contract, and a signed or paper-signed contract | **Contracts** |
+| A signed job description | **Job Descriptions** |
+| A payslip | **Payslips** |
+| A file attached to a time off request, such as a sick note | **Leave & Medical** |
+| A document signed through Odoo's own employee signing (not a contract or job description) | **Personal** |
+
+Each file is filed once per employee. If the same file reaches the employee by a second route (a signed contract arrives both from Sign and from the contract), no second copy is made. Sign's certificate of completion gets no entry of its own.
+
+## Who sees which folder
+
+| Folder | Who sees it |
+|---|---|
+| **HR › Employees** and every employee's folder | HR officers only. Folder names are colleagues' names, so nobody else sees the tree. |
+| **Payslips** | HR officers, and the people who look after the payroll workspace. |
+| **Leave & Medical** | HR officers only. These files never appear on the employee's **My Documents**. |
+| **Contracts**, **Job Descriptions**, **Personal** | HR officers. The employee sees their own files from these folders, and from **Payslips**, on [My Documents](/hr/how-to/everyone/my-documents/). |
+
+Employees never browse Documents for their own files: they use **My Documents** on the portal, which shows only files linked to them and filed in their **Contracts**, **Job Descriptions**, **Payslips** or **Personal** folder.
+
+## Service accounts
+
+Some employee records are not people: the Administrator, a shared HR mailbox. Ticking **No employee folder** on such a record removes its empty folder and leaves it out of the [Employee Documents register](/hr/how-to/hr/employee-documents-register/). See [Keep service accounts out of employee folders](/hr/how-to/hr/service-accounts/).
+
+## Where to go next
+
+- [Open and file an employee's documents](/hr/how-to/hr/an-employees-documents/)
+- [Check who is missing a signed contract or job description](/hr/how-to/hr/employee-documents-register/)
+- [See what happened to an employee's documents](/hr/how-to/hr/document-timeline/)
+- [View and download My Documents](/hr/how-to/everyone/my-documents/)
+
+:::note[Good to know]
+- When the employee folders were introduced, files HR already held in the old flat folders (**HR**, **HR › Contracts**, **HR › Job Descriptions**, **HR › Payroll**, **HR › Personal Files**) were moved into each employee's folders. Other HR workspaces, such as company documents, stayed where they were.
+- A file you upload straight into an employee's folder from the Documents app, rather than from their **Documents** button, is linked to them only if its **Contact** is theirs. Check its **Employee** field, or it won't count for them and won't show on their **My Documents**.
+- The banner on a signed contract says the copy is *in Documents › HR › Contracts*. The file is in the employee's own **Contracts** folder (**HR › Employees › Employee A › Contracts**).
+:::

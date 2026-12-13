@@ -5,8 +5,8 @@ module: end-to-end
 pageType: overview
 roles: [everyone, account-manager, bid-liaison, presales, head-commercial, head-channel, channel-user, delivery-pm, head-delivery, delivery-finance, finance, line-manager, hr, accountability-admin, md, board]
 tags: [start here, end to end]
-keywords: [end to end, process, workflow, handover between teams, how does it connect, lifecycle, sales to delivery, order to cash, big picture, flow, who does what next]
-related: [end-to-end/opportunity-to-accountability, end-to-end/oem-booking-to-revenue-target, end-to-end/customer-activity-to-coverage, end-to-end/account-plan-to-am-kpi, end-to-end/bid-desk-to-bid-kpis, end-to-end/project-to-delivery-kpi]
+keywords: [end to end, process, workflow, handover between teams, how does it connect, lifecycle, sales to delivery, order to cash, big picture, flow, who does what next, payment milestones, collections]
+related: [finance, end-to-end/opportunity-to-accountability, end-to-end/oem-booking-to-revenue-target, end-to-end/customer-activity-to-coverage, end-to-end/account-plan-to-am-kpi, end-to-end/bid-desk-to-bid-kpis, end-to-end/project-to-delivery-kpi]
 sidebar: { order: 0 }
 sources:
   - tritel_tender_tracker/models/account_plans.py
@@ -52,7 +52,13 @@ sources:
   - tritel_tender_tracker/views/account_ownership_views.xml
   - tritel_tender_tracker/views/hr_employee.xml
   - tritel_tender_tracker/views/partner_activity_touchpoints_views.xml
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+  - tritel_project_delivery/models/tracking_refresh.py
+  - tritel_project_delivery/models/payment_board.py
+  - tritel_project_delivery/data/gap_data.xml
+  - tritel_tender_tracker/models/ar_snapshot_config.py
+  - tritel_accountability_framework/models/accountability_target_setting.py
+  - tritel_hr_leave/data/leave_uncovered_cron.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 Each system section of this site explains one app. The work itself doesn't stay in one app: an opportunity in CRM becomes a tender, a won tender becomes a delivery project, and what happens in all of them ends up as figures on people's targets and, in the end, on the board's summary. The journeys on these pages follow one piece of work across those handovers, step by step, and link to the guide for each step.
@@ -68,6 +74,7 @@ flowchart TD
   WON --> ATT["Achievement attribution"]
   WON --> PRJ["Delivery project"]
   PRJ --> CLO["Handover and close-out"]
+  PRJ --> PAY["Payment milestones, invoices and collections"]
   ACT["Customer activities"] --> COV["Market and activity coverage"]
   TIER["Key and Major growth accounts"] --> PLAN["Account plans and quarterly reviews"]
   PO["Purchase orders with OEM lines"] --> BK["OEM bookings"]
@@ -84,6 +91,7 @@ flowchart TD
 - **Tender to bid desk.** The Bid Liaison and Technical Presales are nominated, work the readiness checklist and submit the bid. Every step is timed, and the bid's quality is scored.
 - **Won tender to revenue.** The heads attribute the win to the people who worked on it. Those attribution lines are what the Accountability revenue metrics count.
 - **Won tender to delivery.** The delivery team opens a delivery project from the won tender. Its handover and close-out decide whether it was on time and on budget.
+- **Delivery to cash.** The project's payment schedule says when the client pays; finance invoices each payment milestone once it is reached, and AR Collections follows what customers still owe. See [Finance and budgets](/finance/).
 - **Customer activities to coverage.** Every logged customer touch moves the customer up the coverage ladder and counts towards the account manager's activity coverage.
 - **Account plans to the account manager's KPI.** Every Key and Major growth account gets a yearly plan, approved by the account manager's supervisor and reviewed each quarter. Approved reviews, and the awarded value attributed to the account manager, feed two account manager metrics.
 - **Purchases to OEM revenue.** Purchase lines tagged with an OEM are booked against what the OEM recognises. Confirmed bookings are the OEM-recognised revenue.
@@ -130,7 +138,12 @@ Most handovers between systems are not instant. A figure reaches a target throug
 | Wait: bid desk and bid quality | 14 days |
 | Wait: OEM-recognised revenue and delivery | 30 days |
 | Manager confirms an automatic review | *Confirm Metric Review* to-do, due in 5 days by default |
-| Budget tracking on delivery projects | Every night |
+| Budget tracking on delivery projects | As soon as a bill is posted or an order is confirmed, and every night |
+| Payment milestone flags (**Due soon**, **Not invoiced**) and recurring milestones reached on their date | Every night |
+| Gap Closure snapshots and the Monday summary to gap owners | Each gap on its own rhythm, about 05:00; the summary about 05:30 every Monday |
+| AR snapshot email | With the daily morning run, on the frequency set in **AR Snapshot Settings** |
+| Target-setting reminders and escalations | Daily while a period's target setting is open |
+| *Leave Not Covered* reminder to Time Off officers | Weekly |
 | Project Manager role check (*Project Delivery: Project Manager role follows the projects*) | Every day, and when a project's manager changes |
 | Purchase order budget status (*Purchase: refresh budget status of open orders*) | Every night, and when an order changes |
 | Board **As at** month-end figures | Rebuilt from the reviews covering up to that month end |

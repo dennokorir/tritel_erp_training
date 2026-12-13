@@ -1,0 +1,66 @@
+---
+title: Reorganise departments in the Structure Editor
+description: Switch the Structure Editor to Departments to move a department under another, rename it, set its head position, add a sub-department or archive one, all in the draft that you apply in the Organisation Clean-up.
+module: hr
+pageType: how-to
+roles: [hr-admin]
+tags: [org structure, departments]
+keywords: [department, sub-department, reorganise, restructure, merge departments, rename department, head of department, department manager, archive department, close department, new department, division, unit]
+where: [Employees, Employees, Structure Editor]
+before:
+  - You have <strong>Employees › Administrator</strong> rights (HR administrators).
+  - Department changes go into the same draft as position changes and go live together when you apply it.
+related: [hr/how-to/hr/structure-editor, hr/how-to/hr/organisation-clean-up, hr/concepts/positions-and-reporting-lines, hr/workflows/structure-change, hr/how-to/hr/structure-checks]
+sidebar: { order: 2 }
+sources:
+  - tritel_hr/static/src/structure_editor/structure_editor.xml
+  - tritel_hr/static/src/structure_editor/structure_editor.js
+  - tritel_hr/models/structure_departments.py
+  - tritel_hr/models/structure.py
+  - tritel_hr/models/hr_department.py
+  - tritel_hr/views/hr_department_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+The **Departments** switch shows the department tree on the Structure Editor's canvas. Use it to move, rename, add or archive departments and to choose the position that heads each one. Like every other change in the editor, it is a draft until you apply it in the [Organisation Clean-up](/hr/how-to/hr/organisation-clean-up/).
+
+<Illustration name="hr/structure-departments" caption="The Structure Editor showing departments, with one department open in the panel. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Employees › Employees › Structure Editor** and click **Departments**. From a department form, the **Structure Editor** button opens this view straight on that department. Each card shows the department's head position and who holds it (or **No head position**), how many positions and people it has, and its manager today.
+2. To move a department into another, drag its card onto the other department's card, or click it and choose under **Part of** (**Nothing (top)** for the top). To put it at the top, drop it on **Drop here: a department at the top**. If the department has a head position, a window asks what happens to it:
+   - **Also make … report to …'s head (or its manager's position)**: the head position moves under the new parent's line;
+   - **Move the department only; … keeps its reporting line**.
+
+   Click **Confirm**.
+3. To rename it, click the card and change **Name**.
+4. To choose the position that heads it, pick one under **Head position** (only positions in that department are listed; **No head position** clears it). *Its holder becomes the department's manager when the draft is applied.*
+5. To add a department, click **+ Add Department** in the toolbar (at the top), or type a name under **Add a department in it** in the panel and click **+ Add** (inside the open department). To put positions in it, switch back to **Positions** and set each position's **Department**.
+6. To archive a department, click **Archive**. The button stays greyed while anything is still in it: the panel lists what to move first (*To archive it, first move: …*). If it still has vacant positions, a window asks what to do with them: **Remove them (archived with the department when applied)** or **Move them to** its parent department. Click **Confirm**.
+7. To set a department aside while you work, drop it on empty space: it is parked (*Parked · still part of …*). **Back to layout** puts it back. Parking changes nothing in the draft's structure.
+
+When you are done, click **Review Changes** in the draft strip.
+
+## What happens next
+
+- In the Clean-up, the **Structure changes** tab lists the department changes in words, for example *New department Department C, part of Head Office*, *Department B archived*, *Department A renamed Sales* or *Department A moved from Head Office to the top*.
+- When the draft is applied, the department tree is written first (names, new departments, parents), then positions and holders. The holder of each head position becomes the department's **Manager** when exactly one person holds it.
+- People's departments are not changed by moving departments. A person's department follows their **position**: when a position moves to another department, the person is listed under **Department changes** in the Clean-up, and only the ones you apply change.
+- A department you archived is archived after people's departments are written. If someone is still in it at that point (because you kept their department), it stays active and the draft notes *Department B was not archived: Employee D still in it (their department change was kept)*.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Department A can't go inside one of its own departments.* | You dropped a department onto one of its own sub-departments. | Move the sub-department out first. |
+| *Give the department a name.* | The **Name** was cleared. | Type a name. |
+| *The head must be a position in Department A.* | The chosen head position isn't in that department. | Set the position's **Department** first (in **Positions**), then choose it. |
+| *Department A cannot be archived yet: Employee C (Account Manager) is in it. Move them first.* | People (or sub-departments) are still in it. | Move them to other positions or departments, then archive. |
+| *Head of Sales keeps its reporting line: Head Office has no head position or manager position.* | You chose to make the head position follow, but the new parent has nobody for it to report to. | Set a head position on the parent department, or set **Reports to** on the position yourself. |
+| *Head Office already has a position called "Sales Coordinator": … Odoo allows one position per title in each department; give this one a different title.* | Moving vacant positions to the parent would give two positions the same title there. | Rename one of them, or choose **Remove them**. |
+
+:::note[Good to know]
+A department you add in the editor exists in Odoo straight away, archived, so that positions can be put in it while the draft is open. Applying the draft makes it active. If you undo it or discard the draft, it is deleted again as long as nothing uses it.
+:::

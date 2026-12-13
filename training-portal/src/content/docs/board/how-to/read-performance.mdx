@@ -5,11 +5,11 @@ module: board
 pageType: how-to
 roles: [board]
 tags: [portal, scores, tenders]
-keywords: [board pack, directors, dashboard, revenue, sales, spend, net position, win rate, tenders won, pipeline, organisation score, KPI, expenses]
+keywords: [board pack, directors, dashboard, revenue, sales, spend, net position, win rate, tenders won, pipeline, organisation score, KPI, expenses, spend against budget, department budgets]
 where: [Portal, E-Board, Performance]
 before:
   - You have a board portal login. Signing in takes you straight to <strong>E-Board</strong>.
-related: [board/concepts/the-board-portal, board/concepts/as-at-figures, board/calculations/organisation-score, board/how-to/financial-position, board/how-to/profitability, board/faq]
+related: [board/concepts/the-board-portal, board/concepts/as-at-figures, board/calculations/organisation-score, board/how-to/financial-position, board/how-to/profitability, board/faq, projects/finance/budgets/company-spend]
 sidebar: { order: 7 }
 sources:
   - e_board/controllers/e_board_controller.py
@@ -17,7 +17,9 @@ sources:
   - e_board/models/accountability_board_summary.py
   - tritel_accountability_framework/models/accountability_snapshot.py
   - e_board/models/access_log.py
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_accountability_framework/models/accountability_target_setting.py
+  - tritel_project_delivery/models/spend_coverage.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -37,8 +39,21 @@ The **Performance** tab is the board's summary of the company: invoiced revenue 
    - **Win Rate**: won tenders as a share of decided tenders. Green from 50%, amber from 30%, red below.
 4. In the **Accountability** block, the **As at** list starts on **Today**. Pick a past month end to see the figures as they stood then. The page says *Figures as they stood on 30 Sep 2026, rebuilt from the reviews covering up to that date.*
 5. Read the four accountability tiles: **Organisation Score**, **Objectives Meeting Expectations**, **Targets Reviewed** and **Staff with Targets**. See [Organisation score and rating](/board/calculations/organisation-score/).
-6. **Strategic Objectives** lists each top-level objective with its **Score**, **%**, **Reviewed** (targets with a signed review, *x of y*) and **Status**. The weakest objectives come first.
+6. **Strategic Objectives** lists each top-level objective with its **Score**, **%**, **Reviewed** (targets with a signed review, *x of y*) and **Status**. The weakest objectives come first. While target setting for a new period is under way, a card below it, for example **FY 2027 target setting**, shows the share of staff with agreed targets (*41 of 50 staff have agreed targets · 12 days to deadline*) and one chip per department, such as *Department A 90%*. Hover over a chip to see *9 of 10 covered*.
 7. Scroll down for **Commercial Performance — Tenders & Pipeline** (win rate, pipeline value and tenders by stage), **Revenue — Sales Invoices** and **Procurement — Purchase Invoices** (**Total Invoiced**, **Collected** or **Paid**, **Outstanding**, and the top five customers or vendors) and **Expenses by Account** (the eight biggest expense accounts on vendor bills). Click **Profitability →**, **Sales →** or **Purchases →** to open the detail.
+
+## The Spend against budget card
+
+Above **Expenses by Account**, the **Spend against budget** card shows where the company's spend went in the period you picked. Its header gives **This period**: everything posted on expense accounts in the period, before VAT. Four bars split it into **Projects**, **Departments**, **Other cost accounts** and **Untagged** (spend with no cost account).
+
+Under the bars, one line sums up the department budgets for the year the period ends in, for example *Department budgets 2027: KES 3.3M spent of 14.4M (expected by today 3.6M); over: Department A.*, or *No approved department budgets for 2027 yet.* When more than 10% of the period's spend has no cost account, it adds *12% of spend has no cost account yet.*
+
+The same figures, for the whole year and with more detail, are on [Company Spend](/projects/finance/budgets/company-spend/), which the MD opens in the **Budgets** app.
+
+:::note[Good to know]
+- The bars follow the period you pick, but the department budget line is for the whole year, as it stands today. A period that starts in one year and ends in the next counts only the months of the later year.
+- A department is listed as **over** when what it has spent and ordered is more than its budget.
+:::
 
 ## What happens next
 
@@ -49,6 +64,7 @@ The **Performance** tab is the board's summary of the company: invoiced revenue 
 :::note[Good to know]
 - The accountability figures build up over the year, so the quarter buttons don't change them. The page says so: *Scores build up over the year, so the quarter buttons don't change them.* To look back, use **As at** instead.
 - If no accountability period covers your dates, the block shows *No accountability period covers the selected dates.*
+- The target-setting card always shows the period currently being set, whatever year, quarter or **As at** date you pick. It disappears once HR stops chasing target setting for that period. A department chip covers everyone in that department, so in a very small department it reflects one or two people. Staff with no department are grouped as *No department*.
 - The **Organisation Score** and the rating word under it can tell different stories, for example 57% with *Meets Expectations*. The word judges running totals such as revenue against what is expected by now. See [Organisation score and rating](/board/calculations/organisation-score/).
 - Tender figures follow the tender periods that overlap your dates. If tender periods run for a whole year, picking a quarter still shows that year's tenders.
 - **Revenue** and **Total Spend** include tax and count invoices and bills only; credit notes are not taken off. The order counts and values use amounts before tax.

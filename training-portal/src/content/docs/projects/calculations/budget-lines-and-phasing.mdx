@@ -17,7 +17,7 @@ sources:
   - tritel_project_delivery/models/project.py
   - tritel_project_delivery/views/buttons_views.xml
   - tritel_project_delivery/views/menus.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -31,7 +31,7 @@ Each cost item's **Type** belongs to one budget category (for example **Work by 
 
 - Each item (except contingency) is spread evenly over the months from **Pay from** to **Pay until**. With no **Pay until**, the whole amount falls in the **Pay from** month. Both dates are moved to the 1st of their month.
 - Each month's share is rounded to the cent, and the last month takes what is left.
-- Contingency is spread over the same months in proportion to the other spend in each month. If nothing else has a payment month yet, it all falls in the month of the **Completion date**.
+- Contingency is spread over the same months in proportion to the other spend in each month. If nothing else has a payment month yet, it all falls in the month of the approved completion date (**Runs to**).
 - The table shows a **Month total** and a **Running total** for each month, a **Total** row and a **Planned to date** row: every month up to and including the current one. The current month is highlighted.
 
 <Illustration name="projects/calc-spend-plan" caption="Switches over three months, installation over two, and contingency following the shape of the other spend." />
@@ -40,7 +40,7 @@ Each cost item's **Type** belongs to one budget category (for example **Work by 
 
 When the budget is approved, the system creates an accounting budget named *Data Centre Upgrade · delivery budget v1*, confirmed and validated. People with accounting access can open it from the **Accounting Budget** button on the budget.
 
-- **Period.** From the project's start date (else the award date) to the **Completion date** plus **Budget runs past completion (days)** (180 by default), so late bills still count. If a payment month is earlier than the start, or later than that end, the budget stretches to cover it.
+- **Period.** From the project's start date (else the award date) to the project's approved completion date (the budget's **Runs to**) plus **Budget runs past completion (days)** (180 by default), so late bills still count. If a payment month is earlier than the start, or later than that end, the budget stretches to cover it.
 - **One series per budgetary position.** Categories that share a position share one series. The five direct categories (equipment, software, subcontractors, installation materials and logistics) all sit on **Direct project costs**. A category with no position of its own goes with the direct costs.
 - **One line per month with planned spend**, dated from the 1st to the last day of the month. The first line starts on the project start date and the last line runs to the end of the budget.
 - **Months with nothing planned** between or after are merged into one line of 0.

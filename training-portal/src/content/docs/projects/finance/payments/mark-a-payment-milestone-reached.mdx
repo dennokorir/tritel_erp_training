@@ -1,0 +1,57 @@
+---
+title: Mark a payment milestone reached
+description: As project manager, tell finance a payment is due by attaching the client's acceptance to the payment milestone and ticking Reached, from the milestone or from My Actions.
+module: projects
+pageType: how-to
+roles: [delivery-pm]
+tags: [payment milestones, my actions]
+keywords: [milestone reached, milestone done, ready to invoice, raise invoice, bill the client, acceptance certificate, delivery note, sign-off, completion, mark reached, due soon]
+where: [Project, Delivery, Projects, Payment Milestones]
+before:
+  - The project has a payment schedule, and the work for this payment is done.
+  - You have the client's acceptance certificate, signed delivery note or sign-off, if there is one.
+related: [projects/finance/payments/payment-milestones, projects/finance/payments/payment-milestone, projects/finance/payments/invoice-a-payment-milestone, projects/finance/payments/payment-milestones-board, projects/finance/payments/close-the-rest-of-a-milestone]
+sidebar: { order: 5 }
+sources:
+  - tritel_project_delivery/models/payment_actions.py
+  - tritel_project_delivery/models/payment_milestone.py
+  - tritel_project_delivery/models/recurring_reach.py
+  - tritel_project_delivery/models/milestone_context.py
+  - tritel_project_delivery/models/my_actions.py
+  - tritel_project_delivery/views/milestone_context_views.xml
+  - tritel_project_delivery/views/payment_milestone_views.xml
+  - tritel_project_delivery/views/payment_board_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Finance invoices a payment milestone once you say the work is done. Marking it **Reached**, with the client's acceptance attached, is that signal: finance gets a to-do straight away, with everything they need to raise the invoice.
+
+<Illustration name="projects/fin-pay-mark-reached" caption="A payment milestone that has fallen due. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Project › Delivery › Projects › Payment Milestones**, tick **My projects** if you want only yours, and click the milestone's row. The milestone form opens. You can also open it from the project's **Payment Schedule** tab while the schedule is still in draft.
+2. Under **Payment**, attach the acceptance certificate, signed delivery note or client sign-off in **Acceptance**.
+3. Tick **Reached** and save.
+
+**From My Actions:** a payment milestone on one of your projects that falls due within the next 14 days (the **"Due soon" within (days)** in Delivery Settings) appears under **Payment milestones due soon** in **Project › My Actions**, with its due date and amount. Click **Mark reached**. Attach the acceptance on the milestone form afterwards if there is one.
+
+## What happens next
+
+- The milestone's status becomes **Reached** and the status bar moves to **Reached**.
+- Every Delivery Finance user gets a to-do on the project, *Invoice: P26-049 · Delivery*, saying *P26-049 · Data Centre Upgrade: payment milestone reached by Employee A.* with the amount (VAT included), the order lines and the acceptance document. Finance also sees it in **Accounting › Customers › Milestones to Invoice** and under **Payment milestones to invoice** in **My Actions**.
+- On the Payment Milestones board it moves to **Waiting on us** until it is invoiced. If it is not invoiced within 5 days (**Flag "not invoiced" after (days)**), it is flagged **Not invoiced**.
+- Once invoiced it moves to **Waiting on the client**, and when the client pays, the project gets a note saying it is closed, and you are notified.
+
+## Recurring payments
+
+Recurring milestones, such as quarterly maintenance, with **Mark reached on its date** ticked are marked reached automatically overnight on their date, once finance has confirmed the schedule and while the project is open. Finance then gets the same to-do, headed *recurring payment reached automatically on its date*. You don't need to do anything, unless the payment depends on something else: then ask finance to reopen the schedule so you can untick **Mark reached on its date** (**On its date** in the schedule list) and mark each one reached yourself.
+
+Delivery, advance and retention milestones are always marked reached by hand.
+
+:::note[Good to know]
+- A milestone whose date has passed and isn't reached is flagged **Work late** on the Payment Milestones board, and appears under **Overdue milestones** in your **My Actions**.
+- Ticking **Reached** is not locked by a confirmed schedule. If you ticked it by mistake before anything is invoiced, untick it; the to-do stays with finance until you tell them.
+- If part of the milestone will never be delivered, use [Close the Rest](/projects/finance/payments/close-the-rest-of-a-milestone/) instead.
+:::

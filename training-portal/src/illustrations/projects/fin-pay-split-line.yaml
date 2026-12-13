@@ -1,0 +1,30 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:wizard:project.payment.line.split, tritel_project_delivery:wizard:project.payment.line.split.row, tritel_project_delivery:view_ext:project.edit_project:page:payment-schedule
+type: screen
+title: Splitting one order line into payment milestones
+desc: The Split an Order Line window for a lump-sum order, with the order line, its amount including VAT and the four default rows Advance payment 20 percent, Delivery 40 percent, Acceptance 30 percent and Retention 10 percent, numbered 4.
+source: tritel_project_delivery/views/milestone_links_review_views.xml (payment_line_split_form); models/milestone_links_review.py (PaymentLineSplit)
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, My Actions, {label: Delivery, active: true}, Reporting, Configuration]
+  breadcrumb: [My Delivery Projects, P26-049 · Data Centre Upgrade]
+blocks:
+  - dialog:
+      title: Split an Order Line
+      n: 4
+      blocks:
+        - fields:
+            - [{label: Project, value: P26-049 · Data Centre Upgrade}]
+            - [{label: Order line, value: "SO-2026-001: Data centre upgrade, lump sum"}]
+            - [{label: Line amount (VAT incl.), value: "11,600,000.00 KES", bold: true}]
+        - table:
+            columns: [Milestone, Type, Share (%), Amount, Due]
+            widths: [2.2, 1.6, 1.1, 1.6, 1.3]
+            rows:
+              - [Advance payment, Advance, "20.00", "2,320,000.00", 15/01/2027]
+              - [Delivery, Work payment, "40.00", "4,640,000.00", 30/04/2027]
+              - [Acceptance, Work payment, "30.00", "3,480,000.00", 30/06/2027]
+              - [Retention, Retention, "10.00", "1,160,000.00", ""]
+              - [{text: Total, bold: true}, "", {text: "100.00", bold: true}, {text: "11,600,000.00", bold: true}, ""]
+        - buttons: [{label: Add to Schedule, primary: true}, {label: Cancel}]

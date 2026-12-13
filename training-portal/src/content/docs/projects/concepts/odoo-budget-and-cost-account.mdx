@@ -5,8 +5,8 @@ module: projects
 pageType: concept
 roles: [delivery-finance, finance, head-delivery, delivery-pm]
 tags: [budgets, finance]
-keywords: [analytic account, cost centre, project code, Odoo budget, accounting budget, budgetary position, committed, available, tagging, analytic distribution, LPO, baseline]
-related: [projects/concepts/budget-tracking, projects/how-to/approvers/tag-orders-to-a-project, projects/how-to/approvers/delivery-settings, projects/calculations/budget-lines-and-phasing, projects/reports/project-at-a-glance]
+keywords: [analytic account, cost centre, project code, Odoo budget, accounting budget, budgetary position, committed, available, tagging, analytic distribution, LPO, baseline, which project is this bill for, Project button, Budget Available]
+related: [projects/finance/cost-accounts/cost-accounts, projects/concepts/budget-tracking, projects/how-to/approvers/tag-orders-to-a-project, projects/how-to/approvers/delivery-settings, projects/calculations/budget-lines-and-phasing, projects/reports/project-at-a-glance]
 sidebar: { order: 5 }
 sources:
   - tritel_project_delivery/models/project.py
@@ -30,7 +30,11 @@ sources:
   - tritel_project_delivery/views/cost_account_sort_views.xml
   - tritel_project_delivery/wizards/assign_cost_accounts_views.xml
   - tritel_project_delivery/views/baseline_views.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/bill_projects.py
+  - tritel_project_delivery/views/bill_projects_views.xml
+  - tritel_project_delivery/models/cost_account_unlink.py
+  - tritel_project_delivery/models/customer_links.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 Every delivery project has a **cost account**: an analytic account in Odoo that finance uses to collect the project's costs. A cost counts for the project when the purchase order line, vendor bill line or expense **carries the project's cost account**. That is how Odoo knows a bill belongs to *P26-049 · Data Centre Upgrade* and not to another job.
@@ -57,7 +61,11 @@ Every project has a code such as *P26-049*, and its cost account carries the sam
 
 - The code on a project's cost account is read-only: *For a project's cost account this is the project code. It changes through the project.* Changing it any other way stops with *Data Centre Upgrade is the cost account of P26-049 · Data Centre Upgrade, so its code comes from the project. A settings administrator can correct the project code instead.*
 - A cost account can belong to one project only. Linking one that is already taken stops with *… is already the cost account of …* or *… carries the code of …*, followed by *Choose another cost account for Data Centre Upgrade.*
-- A cost account that belongs to no project, and isn't marked as a **Department account**, shows in **Cost Accounts to Sort Out**. Delivery Finance, the Head of Delivery or an accounting manager links it to a project, marks it as a department account (it then gets no project code) or archives it. See [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/).
+- A cost account that belongs to no project, and isn't marked as a **Department account**, shows in **Cost Accounts to Sort Out**. Delivery Finance, the Head of Delivery or an accounting manager links it to a project, creates a link-only project for it, marks it as a department account (it then gets no project code) or archives it. See [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/).
+- When a project's cost account changes, the code comes off the old account and the project's tracking is recounted at once. A wrongly linked account is taken off with **Unlink Cost Account**. See [Unlink a cost account from a project](/projects/finance/cost-accounts/unlink-a-cost-account/).
+- The cost account takes the project's customer. See [Fix customer mismatches](/projects/finance/cost-accounts/fix-customer-mismatches/).
+
+Every expense must sit on a project's or a department's cost account. The lists that find what doesn't are described in [Cost accounts: where every expense belongs](/projects/finance/cost-accounts/cost-accounts/).
 
 ## Where the cost account comes from
 
@@ -71,9 +79,21 @@ Non-finance users open the **Cost account** smart button to see a read-only card
 - **Tenders with several delivery projects.** The buyer must choose the cost account on each line. The order shows *This tender has 2 delivery projects: choose the cost account on each line.*
 - **Automatic tagging rules.** Finance can set rules in Odoo that put the cost account on bills automatically. The **Automatic tagging rules** smart button lists them.
 - **Lines that were missed.** Tender order lines with no cost account show on the **Untagged tender order lines** smart button. The Head of Delivery or Delivery Finance uses **Tag tender orders** to tag them in one go. Until then they don't count as committed or spent.
-- **Any purchase order.** A purchase user can click **Assign Cost Accounts** on the order (or pick it from the **Action** menu of the list) to set the cost account on all lines, the lines without one, or selected lines, in one go, with a preview of the budget impact. See [Set the cost account on order lines](/projects/how-to/approvers/assign-cost-accounts/).
+- **Any purchase order or bill.** A purchase user can click **Assign Cost Accounts** on the order (or pick it from the **Action** menu of the list) to set the cost account on all lines, the lines without one, or selected lines, in one go, with a preview of the budget impact. Bills have the same button for billing users. See [Set the cost account on order lines and bills](/projects/how-to/approvers/assign-cost-accounts/).
+- **Bills from a tagged order.** A bill line without a cost account can take its order line's with **Action › Copy cost account from order**, and tagging a bill line gives an untagged order line the same account. See [Find and tag orders and bills without a cost account](/projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account/).
+- **Bank and petty cash.** Lines booked from statements are tagged in reconciliation or later in [Untagged Spend](/projects/finance/cost-accounts/tag-untagged-spend/).
+- **At posting.** From the dates finance sets, a document whose expense lines have no project or department cost account is first warned about, then stopped. See [Cost accounts at posting](/projects/finance/cost-accounts/cost-accounts-at-posting/).
 
 A confirmed purchase order on the tender with lines that carry no delivery project's cost account shows a blue note: **Not tagged to the project.**
+
+## Find a bill's project
+
+Bills and orders point back to their projects, whoever raised them:
+
+- **On a vendor bill or refund**, the **Project** smart button shows the project's code, or *2 projects* when the lines go to several. It counts every project whose cost account is on the bill's lines. A line without a cost account that comes from a purchase order on a tender falls back to that tender's delivery project, and the button then reads **Project (via order)**. Click it to open the project, or the list when there are several. Project users see it, and only for projects they may open.
+- **In the bill list**, the **Projects** column shows them. Search **Project** with a code or name, such as *P26-049*, to find a project's bills, or use the filters **Has a project** and **No project**. On the bill's lines, the optional **Projects** column says which project each line goes to.
+- **In Orders vs Bills**, the **Project** column shows the project behind each bill line.
+- **On a purchase order**, one **Project** smart button replaces the old **Budget Available** button and project count. For a tracked delivery project it shows the code and what is **Left** of the approved budget (for example *Left 120,000*) or how much it is *over*; for any other project it says **Project**; for several it shows the number and **Projects**. It turns red when a project is over its budget or the order goes over the delivery plan. See [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/).
 
 ## The accounting budget
 
@@ -105,24 +125,26 @@ Finance maps the budget categories to positions once, in **Delivery Settings** u
 
 | Position | Budget categories | Default accounts |
 |---|---|---|
-| **Direct project costs** | Equipment and hardware, Software and licences, Subcontractors, Installation materials, Logistics | 500000 |
-| **Project travel and site** | Travel and site expenses | 750610, 850000, 750120 |
-| **Project bonds and insurance** | Bonds, guarantees and insurance | 791010 |
-| **Project contingency** | Contingency | 500900 (a reserve account nobody posts to) |
+| **Direct project costs** | Equipment and hardware, Software and licences, Subcontractors, Installation materials, Logistics | The cost of sales account (5xxxxx) |
+| **Project travel and site** | Travel and site expenses | Three travel and site expense accounts (7xxxxx, 8xxxxx) |
+| **Project bonds and insurance** | Bonds, guarantees and insurance | A bonds and insurance account (7xxxxx) |
+| **Project contingency** | Contingency | A reserve account nobody posts to (5xxxxx) |
 
 Each account may sit in one position only, or the same cost would count twice. Spent counts only expense accounts, so payments, bank and VAT lines never show as spend.
 
 :::note[Good to know]
 - Until the mapping is applied, the budget shows *Accounting budget mapping is not finished.* and some categories share one accounting budget line. Finance completes it in **Delivery Settings**.
 - On a tender with several delivery projects nothing is tagged automatically. Each order line needs the right cost account by hand, or tagging afterwards.
-- Tagging order lines afterwards does not change bills already created from them. A bill line without the cost account doesn't count as spent, so finance tags it on the bill.
+- **Tag tender orders** changes only the order lines: bills already created from them keep their own cost account. **Assign Cost Accounts** on the orders also fills bill lines that have none (**Also set it on bill lines from these order lines**). A bill line without the cost account doesn't count as spent.
 - The accounting budget is phased by month. An order dated in a month with no planned spend falls on a line planned at 0, and an order bigger than its month's line shows as over budget, even when the project as a whole has room.
 :::
 
 ## Tasks that use this
 
 - [Tag orders to their project](/projects/how-to/approvers/tag-orders-to-a-project/)
-- [Set the cost account on order lines](/projects/how-to/approvers/assign-cost-accounts/)
+- [Set the cost account on order lines and bills](/projects/how-to/approvers/assign-cost-accounts/)
+- [Find and tag orders and bills without a cost account](/projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account/)
+- [Tag untagged spend](/projects/finance/cost-accounts/tag-untagged-spend/)
 - [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/)
 - [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/)
 - [Change the Delivery settings](/projects/how-to/approvers/delivery-settings/)

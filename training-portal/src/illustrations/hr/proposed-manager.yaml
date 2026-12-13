@@ -1,0 +1,18 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:field:hr.job.reports_to_id, tritel_hr:field:hr.job.is_department_head, tritel_hr:field:hr.job.holder_names
+# docs-sync: shows tritel_hr:selection:hr.structure.draft.person.manager_kind, tritel_hr:field:hr.employee.structure_exception
+type: calc
+title: Proposed manager, worked example
+desc: Worked example of the proposed manager for Employee D, whose position Sales Coordinator reports to Sales Lead, which is vacant, so the search goes up to Head of Sales, held by Employee B, who becomes the acting proposed manager.
+source: tritel_hr/models/structure.py (propose_managers, cleanup_load)
+heading: Employee D, Sales Coordinator in Department A
+inputs:
+  - {label: Employee D holds, value: Sales Coordinator}
+  - {label: Sales Coordinator reports to, value: Sales Lead}
+  - {label: Sales Lead reports to, value: Head of Sales}
+steps:
+  - {label: "1. Who holds Sales Lead (not counting Employee D)?", value: "Nobody: vacant, keep going up"}
+  - {label: "2. Who holds Head of Sales?", value: "One person: Employee B"}
+  - {label: "3. A vacant position was skipped on the way", value: "Flag: Acting"}
+result: {label: Proposed manager, value: "Employee B (Acting)", tone: warn}
+note: "Had two people held Head of Sales, the Clean-up would list Employee D under Needs a decision. Had Employee D's reporting line been kept as an exception, the Clean-up would list them under Exceptions and never change their manager."

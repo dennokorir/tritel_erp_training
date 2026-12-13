@@ -1,0 +1,67 @@
+---
+title: Cover leave that no allocation covers
+description: As a Time Off officer, find approved leave that no allocation covers in Leave Not Covered, add the missing allocation with Cover it, or refuse the request if it should not count.
+module: leave
+pageType: how-to
+roles: [hr]
+tags: [time off, allocations, balances]
+keywords: [leave not covered, not covered, uncovered leave, missing allocation, cover it, negative balance, wrong balance, balance too low, leave outside allocation, allocation ended, next year leave]
+where: [Time Off, Reporting, Leave Not Covered]
+before:
+  - You are a <strong>Time Off officer</strong>. The <strong>Leave Not Covered</strong> menu and <strong>Cover it</strong> are hidden from everyone else.
+related: [leave/concepts/balances, leave/concepts/allocations, leave/how-to/hr/leave-coverage, leave/how-to/hr/adjust-a-balance, leave/calculations/reminders-and-escalation, leave/menus]
+sidebar: { order: 8 }
+sources:
+  - tritel_hr_leave/models/leave_uncovered.py
+  - tritel_hr_leave/views/leave_uncovered_views.xml
+  - tritel_hr_leave/static/src/uncovered/uncovered_dialog.xml
+  - tritel_hr_leave/static/src/uncovered/uncovered_dialog.js
+  - tritel_hr_leave/static/src/home/leave_home.xml
+  - tritel_hr_leave/static/src/coverage/leave_coverage.xml
+  - tritel_hr_leave/models/leave_approval_lists.py
+  - tritel_hr_leave/data/leave_uncovered_cron.xml
+  - tritel_hr_leave/models/leave_home.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Sometimes approved leave falls on dates that none of the person's allocations covers: leave in January 2027 when their allocation ended on 31 December 2026, for example, or more days than their allocations hold. Odoo does not count those days as taken, but still takes them off the balance, every year, until an allocation covers them or the request is refused. Their **Balance** looks too low and nobody can see why. **Leave Not Covered** lists every such request so you can fix it in one click.
+
+<Illustration name="leave/hr-leave-not-covered" caption="Leave Not Covered, and the window that opens from a Not covered figure. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Time Off › Reporting › Leave Not Covered**. You can also click **Leave Not Covered (N)** at the top of **Leave Coverage** or in the line under the buttons on **My Team**. **My Actions** lists the same requests in the group **Leave not covered by an allocation** (*1 day not covered · 30 Dec 2026 · Cover it from Leave Not Covered*); each item opens the request.
+2. The list opens on the filter **No allocation covers the dates**. The other filter, **No allocation of this type**, shows approved leave of a type the person has no allocation of at all. Group by **Person**, **Department**, **Leave type** or **Year** if the list is long.
+3. Read each row: **Person**, **Department**, **Leave type**, **From**, **To**, **Days on request**, **Days not covered** and **Why**. The totals at the foot add up the days.
+4. Decide whether the leave should count:
+   - **It should count** (the person was entitled to it): click **Cover it**. It adds and approves one allocation for that person, leave type and year, sized to the days not covered, and the list refreshes. *2 days of Annual Leave 2027 allocated to Employee B; their balance is corrected.* appears (titled **Covered**).
+   - **It should not count** (taken by mistake, or never taken): click **Request** to open the leave request, then refuse or cancel it.
+   - **You want to fix the allocation yourself** (extend its dates, for example): click **Allocations** to open the person's allocations of that leave type, and add or change one.
+5. You can also start from any **Not covered** figure: on **My Leave**, **My Team** or **Leave Coverage**. It opens the window **Not covered by an allocation**, listing the requests (**Dates**, **On request**, **Not covered**, **Open request**).
+6. In that window, under **Fix it**, click **Cover 2027 (2 days)** (one button per year): *Adds and approves a Annual Leave 2027 allocation of 2 days, so these days come out of 2027's entitlement.* When everything is covered, the window closes. **Leave Not Covered list** opens the full list.
+
+## What happens next
+
+- The new allocation is called, for example, *Annual Leave 2027 (covering)*. It runs from 1 January to 31 December of that year, is a regular allocation (not on an accrual plan) and is approved straight away, even if the leave type normally asks someone else to approve allocations.
+- Its notes and its chatter say *Added by Employee H on 2026-12-13 from Leave Not Covered, to cover approved leave no allocation covered: 4 Jan – 5 Jan 2027 (2 days).*
+- The person's **Not covered** figure goes to 0 and their **Balance** goes back up, on **My Leave**, **My Team**, **Leave Coverage** and the portal.
+- The row leaves **Leave Not Covered**, and the item leaves **My Actions**.
+- The weekly **Time Off: Leave Not Covered reminder** gives each Time Off officer one To-do, *Leave not covered: N*, while anything is left; it closes the To-do with *Every approved leave is covered by an allocation now.* once everything is covered. See [Reminders, escalation and automatic refusal](/leave/calculations/reminders-and-escalation/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Only Time Off Officers can cover leave or see the Leave Not Covered list.* | You aren't a Time Off officer. | Ask HR to cover it. Anyone who may see the person's time off can still open the requests behind the figure; it then says *HR can add the missing allocation.* |
+| *Nothing left to cover for Employee B in 2027.* | Someone has already covered it, or added an allocation by hand, since the list was built. | Nothing to do. **Cover it** checks again first, so pressing it twice never adds days twice. |
+| *You can't see Employee B's time off.* | You opened a **Not covered** figure for someone outside your reporting line. | Ask HR or the person's manager. |
+| *That person or leave type no longer exists.* | The employee or leave type was deleted after the list was built. | Open the menu again to rebuild the list. |
+
+:::note[Good to know]
+- **Cover it** adds days on top of the person's other allocations for that year. If their usual allocation for that year is still to come (a yearly grant made in January, for example), it may cover the dates by itself once it is added. Check before covering leave in a year that hasn't started.
+- Rows with **No allocation of this type** are for information only: they have no **Cover it**, don't count in **Leave Not Covered (N)** or **My Actions**, and don't change the person's balance. Allocate the leave type from **Allocations** or [Leave Coverage](/leave/how-to/hr/leave-coverage/), or refuse the request.
+- The list is rebuilt from the current figures each time you open the menu, and is read-only. It covers the companies you have selected and active employees.
+- **Adjust balance** in Leave Coverage only helps when the allocation it changes runs over the leave's dates. **Cover it** dates and sizes the allocation for you.
+- Requests still waiting for approval never show here: they count as **Requested** until they are approved.
+:::

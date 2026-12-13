@@ -1,0 +1,25 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:view_ext:project.edit_project:button:unlink-cost-account, tritel_project_delivery:wizard:delivery.cost.account.sort
+type: screen
+title: Unlink Cost Account
+desc: A project form with the Unlink Cost Account button, and the Unlink Cost Account window with the account's figures, the order and bill lines still on it, the Reason and the Unlink button, numbered 1 to 4.
+source: tritel_project_delivery/views/project_code_views.xml (project_form_code), views/cost_account_sort_views.xml (cost_account_sort_form), models/cost_account_unlink.py, wizards/cost_account_sort.py
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, My Actions, Delivery, Reporting]
+  breadcrumb: [Projects, P26-051 · Branch Wi-Fi Rollout]
+blocks:
+  - buttons: [{label: Correct Code}, {label: Unlink Cost Account, n: 1}]
+  - title: {text: Branch Wi-Fi Rollout, sub: "P26-051 · Customer B"}
+  - dialog:
+      title: Unlink Cost Account
+      blocks:
+        - fields:
+            - [{label: Cost account, value: "[P26-051] Data Centre Upgrade (old)"}, {label: Project, value: P26-051 · Branch Wi-Fi Rollout}]
+            - [{label: Cost lines, value: "14"}, {label: Total, value: "-480,000"}]
+            - [{label: Last used, value: 2026-10-31}, {label: Order lines with this account, value: "3", n: 2}]
+            - [{label: Bill lines with this account, value: "5"}]
+            - [{label: Reason, value: "Linked by mistake; the costs belong to P26-049 · Data Centre Upgrade", n: 3}]
+        - note: {text: "The project loses this cost account and its code comes off the account. Its costs no longer count towards the project, and its tracking figures are recounted now. Orders and bills keep the account: use Assign Cost Accounts on any that belong to another project. The account goes back on Cost Accounts to Sort Out.", tone: warn}
+        - buttons: [{label: Unlink, primary: true, n: 4}, {label: Cancel}]

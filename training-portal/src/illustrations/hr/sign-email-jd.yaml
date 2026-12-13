@@ -1,0 +1,30 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:report:action_report_person_jd, tritel_hr:wizard:tritel.jd.sign.wizard
+type: screen
+title: The email asking you to sign your job description
+desc: The signature email for Employee B's job description with the Sign document button, then the signing page with the Signatures page of the job description, the signature and date boxes for Employee B, the Adopt Your Signature window, the Validate and Send Completed Document button and the Refuse Document button, numbered 1 to 5.
+source: tritel_hr/models/jd_sign.py (_send_jd_for_signature, _sign_subject), tritel_hr/report/jd_report.xml (report_jd_body), sign/data/mail_templates.xml (sign_template_mail_request), sign/views/sign_request_templates.xml, sign/static/src/js/common/document_signable.js
+frame:
+  app: Email
+  breadcrumb: ["Please sign your job description: Account Manager"]
+blocks:
+  - text: "Hello Employee B, Employee C (c@example.com) has requested your signature on the document Job description - Employee B - 2.0."
+  - note: {text: "Updated for your new accounts.", tone: muted}
+  - buttons: [{label: Sign document, primary: true, n: 1}]
+  - divider: true
+  - buttons: [{label: Validate & Send Completed Document, primary: true, n: 4}, {label: Refuse Document, n: 5}]
+  - heading: Signatures
+  - text: "Job description of Employee B, Account Manager, version 2.0. By signing, each of us confirms this is the job description that applies from 2026-12-01."
+  - table:
+      columns: [Signer, Signature, Date]
+      widths: [1.6, 2, 1]
+      rows:
+        - {cells: ["Employee · Employee B", {text: "Click to start", badge: true, tone: accent}, "13/12/2026"], highlight: true, n: 2}
+        - ["Manager · Employee A", {text: "(their turn next)", tone: muted}, ""]
+        - ["HR · Employee C", {text: "(last)", tone: muted}, ""]
+  - dialog:
+      title: Adopt Your Signature
+      n: 3
+      blocks:
+        - text: "Draw, type or load your signature."
+        - buttons: [{label: Cancel}, {label: Sign}, {label: Sign all, primary: true}]

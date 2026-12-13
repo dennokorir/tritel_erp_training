@@ -1,0 +1,30 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:client_action:action_structure_editor, tritel_hr:model:hr.structure.draft.person, tritel_hr:selection:hr.structure.draft.person.manager_kind
+type: screen
+title: The window that opens when you drop a person on someone
+desc: The Structure Editor's window after dragging Employee C onto the Head of Operations card, with Take an existing position and its list of positions, the other choices (a new position, or a personal line), the preview of who they will report to, and Confirm, numbered 1 to 4.
+source: tritel_hr/static/src/structure_editor/structure_editor.xml (tritel_hr.StructureEditor, the o_hs_modal window)
+frame:
+  grid: true
+  app: Employees
+  menu: [{label: Employees, active: true}, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Structure Editor]
+blocks:
+  - dialog:
+      title: "Employee C → Head of Operations"
+      blocks:
+        - text: "Employee C shares Account Manager with others."
+        - buttons: [{label: "◉ Take an existing position", n: 1}]
+        - search: {placeholder: "Filter positions"}
+        - table:
+            columns: [Position, Department, Holder]
+            widths: [3, 2, 2]
+            rows:
+              - ["Reports to Head of Operations", "", ""]
+              - {cells: [Operations Coordinator, Department B, {text: Vacant, badge: true, tone: warn}], highlight: true}
+              - ["In Department B", "", ""]
+              - [Operations Analyst, Department B, "Held by Employee A"]
+        - buttons: [{label: "○ A new position for Employee C, reporting to Head of Operations", n: 2}]
+        - buttons: [{label: "○ Keep Account Manager; a personal line (an exception to the position rule)", n: 2}]
+        - note: {text: "They will report to Employee B (Head of Operations).", tone: accent, n: 3}
+        - buttons: [{label: Confirm, primary: true, n: 4}, {label: Cancel}]

@@ -1,38 +1,80 @@
 ---
 title: HR
-description: "For HR and the accountability administrators who run periods, objectives, the targets library and settings."
+description: "For HR (structure, job descriptions, contracts and employee documents) and the accountability administrators who run periods, objectives, the targets library and settings."
 module: general
 pageType: role-path
-roles: [hr, accountability-admin]
+roles: [hr, hr-admin, accountability-admin]
 tags: [learning paths]
-keywords: [learning path, training plan, where do I start, onboarding, new starter, hr]
+keywords: [learning path, training plan, where do I start, onboarding, new starter, hr, target setting, leave not covered, department cost account, structure editor, job descriptions, contracts, employee documents]
 sidebar: { order: 7 }
 sources:
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/views/menu_people.xml
   - tritel_accountability_framework/static/src/session_coverage/accountability_session_coverage.xml
   - tritel_accountability_framework/tests/test_menus_by_role.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 Read the [Everyone](/roles/everyone/) and [Line managers](/roles/line-managers/) paths first. In Accountability, HR works from the **People** menu, not **My Team**, unless you also manage people. Then:
 
 1. [Accountability menus](/accountability/menus/) (what's under **People**, **Organisation** and **Configuration**)
 2. [Periods and objectives](/accountability/concepts/periods-and-objectives/)
 3. [Open and close a period](/accountability/how-to/hr-admin/open-and-close-periods/)
-4. [Set up objectives](/accountability/how-to/hr-admin/objectives/)
-5. [Maintain the targets library](/accountability/how-to/hr-admin/targets-library/)
-6. [Set up and test a metric](/accountability/how-to/hr-admin/metrics/)
-7. [Change the Accountability settings](/accountability/how-to/hr-admin/settings/)
-8. [Fix someone's access](/accountability/how-to/hr-admin/access-rights/)
-9. [Exempt a member of staff](/accountability/how-to/hr-admin/exempt-staff/)
-10. [Decide scorecard changes and escalations](/accountability/how-to/hr-admin/decide-changes-and-escalations/)
-11. [Check compliance and review coverage](/accountability/how-to/hr-admin/compliance-and-coverage/)
-12. [Compliance](/accountability/reports/compliance/)
-13. [Review Coverage](/accountability/reports/session-coverage/)
-14. [Review analysis](/accountability/reports/review-analysis/)
-15. [Snapshots and Compare](/accountability/reports/snapshots-and-compare/)
-16. [Exempt staff, withdrawn and development targets](/accountability/concepts/exempt-withdrawn-development/)
-17. [Who can do what](/accountability/who-can-do-what/)
+4. [Track target setting](/accountability/how-to/line-managers/track-target-setting/)
+5. [Set up objectives](/accountability/how-to/hr-admin/objectives/)
+6. [Maintain the targets library](/accountability/how-to/hr-admin/targets-library/)
+7. [Set up and test a metric](/accountability/how-to/hr-admin/metrics/)
+8. [Change the Accountability settings](/accountability/how-to/hr-admin/settings/)
+9. [Fix someone's access](/accountability/how-to/hr-admin/access-rights/)
+10. [Exempt a member of staff](/accountability/how-to/hr-admin/exempt-staff/)
+11. [Decide scorecard changes and escalations](/accountability/how-to/hr-admin/decide-changes-and-escalations/)
+12. [Check compliance and review coverage](/accountability/how-to/hr-admin/compliance-and-coverage/)
+13. [Compliance](/accountability/reports/compliance/)
+14. [Review Coverage](/accountability/reports/session-coverage/)
+15. [Review analysis](/accountability/reports/review-analysis/)
+16. [Snapshots and Compare](/accountability/reports/snapshots-and-compare/)
+17. [Exempt staff, withdrawn and development targets](/accountability/concepts/exempt-withdrawn-development/)
+18. [Who can do what](/accountability/who-can-do-what/)
+
+## HR: structure and reporting lines
+
+For HR administrators (**Employees › Administrator**):
+
+1. [Positions, reporting lines and dotted lines](/hr/concepts/positions-and-reporting-lines/)
+2. [Change who reports to whom in the Structure Editor](/hr/how-to/hr/structure-editor/)
+3. [Reorganise departments in the Structure Editor](/hr/how-to/hr/structure-departments/)
+4. [Set or remove a dotted line](/hr/how-to/hr/dotted-lines/)
+5. [Review and apply changes in the Organisation Clean-up](/hr/how-to/hr/organisation-clean-up/)
+6. [Fix what the structure checks flag](/hr/how-to/hr/structure-checks/)
+
+## HR: job descriptions
+
+1. [Job descriptions: position and personal](/hr/concepts/job-descriptions/)
+2. [Write and approve a position job description](/hr/how-to/hr/position-job-description/)
+3. [Preview a position's job description for a person](/hr/how-to/hr/preview-a-position/)
+4. [Approve or return a personal job description](/hr/how-to/hr/approve-a-job-description/)
+5. [Send a job description for signature](/hr/how-to/hr/send-job-description-for-signature/)
+6. [Track job descriptions with Coverage](/hr/how-to/hr/job-description-coverage/)
+7. [Re-issue an out-of-date job description](/hr/how-to/hr/reissue-a-job-description/)
+
+## HR: contracts and signing
+
+1. [Employee contracts through Sign](/hr/concepts/contracts-through-sign/)
+2. [Write and approve a contract text](/hr/how-to/hr/contract-texts/)
+3. [Generate a contract from the approved text](/hr/how-to/hr/generate-a-contract/)
+4. [Send a contract for signature](/hr/how-to/hr/send-contract-for-signature/)
+5. [Follow, remind or cancel a contract signature](/hr/how-to/hr/follow-a-contract-signature/)
+6. [File a contract signed on paper](/hr/how-to/hr/upload-a-paper-contract/)
+7. [Set the HR signer, board signer and company signatory](/hr/how-to/hr/signers/)
+
+## HR: employee documents
+
+1. [Employee documents and folders](/hr/concepts/employee-documents/)
+2. [Check who is missing a signed contract or job description](/hr/how-to/hr/employee-documents-register/)
+3. [See what happened to an employee's documents](/hr/how-to/hr/document-timeline/)
+4. [Open and file an employee's documents](/hr/how-to/hr/an-employees-documents/)
+5. [Keep service accounts out of employee folders](/hr/how-to/hr/service-accounts/)
+6. [Who can do what in HR](/hr/who-can-do-what/)
+7. [HR menus](/hr/menus/)
 
 ## The Board portal
 
@@ -44,14 +86,19 @@ Read the [Everyone](/roles/everyone/) and [Line managers](/roles/line-managers/)
 1. [How staff get leave: allocations](/leave/concepts/allocations/)
 2. [Find and fill allocation gaps with Leave Coverage](/leave/how-to/hr/leave-coverage/)
 3. [Adjust a leave balance](/leave/how-to/hr/adjust-a-balance/)
-4. [Set how staff get each leave type](/leave/how-to/hr/set-up-leave-types/)
-5. [Set reminders, escalation and flags](/leave/how-to/hr/settings/)
-6. [Give HR the company-wide view](/leave/how-to/hr/company-wide-view/)
-7. [Hide service accounts from Time Off](/leave/how-to/hr/hide-service-accounts/)
-8. [Download Team Presence to Excel](/leave/how-to/hr/download-presence/)
-9. [Reminders, escalation and automatic refusal](/leave/calculations/reminders-and-escalation/)
-10. [Who can do what](/leave/who-can-do-what/)
-11. [Time Off menus](/leave/menus/)
+4. [Cover leave that no allocation covers](/leave/how-to/hr/cover-leave-not-covered/)
+5. [Set how staff get each leave type](/leave/how-to/hr/set-up-leave-types/)
+6. [Set reminders, escalation and flags](/leave/how-to/hr/settings/)
+7. [Give HR the company-wide view](/leave/how-to/hr/company-wide-view/)
+8. [Hide service accounts from Time Off](/leave/how-to/hr/hide-service-accounts/)
+9. [Download Team Presence to Excel](/leave/how-to/hr/download-presence/)
+10. [Reminders, escalation and automatic refusal](/leave/calculations/reminders-and-escalation/)
+11. [Who can do what](/leave/who-can-do-what/)
+12. [Time Off menus](/leave/menus/)
+
+## Salaries and cost accounts
+
+HR managers set the cost account each department's salaries and expense claims go to: see [Split salaries by department](/projects/finance/cost-accounts/split-salaries-by-department/).
 
 ## How your work connects
 

@@ -1,0 +1,124 @@
+---
+title: Job description workflow
+description: Every status of a personal job description, from Draft through With manager, To approve and Approved to Awaiting signature and Signed, plus Cancelled and Superseded, with who moves it at each step.
+module: hr
+pageType: workflow
+roles: [everyone, line-manager, hr, board]
+tags: [job descriptions, workflows]
+keywords: [JD status, job description status, with manager, to approve, awaiting signature, signed, superseded, cancelled, refused signature, for the Board, job description approval]
+related: [hr/concepts/job-descriptions, hr/how-to/line-managers/amend-a-job-description, hr/how-to/hr/approve-a-job-description, hr/how-to/hr/send-job-description-for-signature, hr/how-to/hr/reissue-a-job-description, hr/how-to/everyone/sign-my-job-description, hr/calculations/job-description-status]
+sidebar: { order: 2 }
+sources:
+  - tritel_hr/models/jd.py
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/models/jd_sign_preview.py
+  - tritel_hr/views/jd_person_views.xml
+  - tritel_hr/views/jd_position_views.xml
+  - tritel_hr/data/jd_sign_data.xml
+  - tritel_sign/models/sign_request.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+A **personal job description** moves through the statuses below. HR officers (Employees › Officer) move most steps; the person's manager amends it and sends it to HR; Sign moves it when everyone has signed, or when someone refuses. How the copy is made and what it contains is on [Job descriptions: position and personal](/hr/concepts/job-descriptions/).
+
+```mermaid
+stateDiagram-v2
+%% docs-sync: shows tritel_hr:selection:tritel.jd.person.state, tritel_hr:model:tritel.jd.person, tritel_hr:wizard:tritel.jd.sign.wizard
+  state "Draft" as draft
+  state "With manager" as manager
+  state "To approve" as to_approve
+  state "Approved" as approved
+  state "Awaiting signature" as sent
+  state "Signed" as signed
+  state "Cancelled" as cancelled
+  state "Superseded" as superseded
+  [*] --> draft: Create for everyone (HR)
+  draft --> manager: Send to manager (HR)
+  draft --> to_approve: Send to HR for approval
+  manager --> to_approve: Send to HR for approval (manager)
+  to_approve --> manager: Return to manager (HR)
+  to_approve --> approved: Approve (HR)
+  approved --> sent: Send for signature (HR)
+  sent --> signed: Everyone signed (Sign)
+  sent --> approved: Refused, cancelled or expired
+  approved --> draft: Back to draft (HR)
+  cancelled --> draft: Back to draft (HR)
+  signed --> superseded: Re-issue (HR)
+  approved --> cancelled: Cancel (HR)
+  note right of draft
+    HR can also Approve
+    from Draft or With manager.
+    No manager: HR approves,
+    there is no manager step.
+  end note
+  note right of signed
+    Cancel (HR) is offered in
+    every status but Cancelled.
+    Re-issue also from Approved
+    or Awaiting signature.
+  end note
+```
+
+| Status | What it means | Moves to | Who moves it |
+|---|---|---|---|
+| **Draft** | The copy has just been made from the approved position version (or re-issued, or put back to draft). HR can edit it; the person's managers can amend it. | **With manager** with **Send to manager**; **To approve** with **Send to HR for approval**; **Approved** with **Approve** | HR officers; **Send to HR for approval** also the person's manager or anyone above them |
+| **With manager** | Waiting for the manager to check it and amend it for this person. They have a To-Do: *Review the job description of Employee A*. | **To approve** with **Send to HR for approval**; **Approved** with **Approve** | The manager, anyone above the person, or HR |
+| **To approve** | Waiting for HR. The copy's **HR responsible** has a To-Do: *Approve the job description of Employee A*. | **Approved** with **Approve**; back to **With manager** with **Return to manager** (with a reason) | HR officers |
+| **Approved** | HR approved it. Ready to send for signature, unless it is out of date. | **Awaiting signature** with **Send for signature**; **Draft** with **Back to draft**; **Superseded** with **Re-issue** | HR officers |
+| **Awaiting signature** | Sent through Sign. The person signs first, then their manager (or the board signer, for the Board), then the HR signer. | **Signed** when everyone has signed; back to **Approved** when a signer refuses, HR cancels the request, or it expires; **Superseded** with **Re-issue** | Sign; HR officers |
+| **Signed** | Everyone signed. The signed PDF is filed with the employee's documents and on the copy. | **Superseded** with **Re-issue** when it goes out of date | HR officers |
+| **Cancelled** | No longer used. Also set automatically on the person's older **Approved** copy when HR approves a newer one. | **Draft** with **Back to draft** | HR officers |
+| **Superseded** | Replaced by a re-issued copy. Kept for the record and greyed in the list. | — | — |
+
+The position job description has its own, shorter path: **Draft** → **Approve** → **Approved** → (when a newer version is approved) **Superseded**. See [Write and approve a position job description](/hr/how-to/hr/position-job-description/).
+
+## Who does what
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_hr:selection:tritel.jd.person.state, tritel_hr:report:action_report_person_jd
+  subgraph HR["HR officer"]
+    H1["Approve the position text, Create for everyone in this position"]
+    H2["Send to manager"]
+    H3["Approve, or Return to manager"]
+    H4["Send for signature"]
+  end
+  subgraph MGR["Manager (or anyone above the person)"]
+    M1["Amend, say why, Send to HR for approval"]
+    M2["Sign second"]
+  end
+  subgraph EMP["The person"]
+    E1["Sign first, or refuse with a reason"]
+  end
+  subgraph BRD["Board signer (no manager only)"]
+    B1["Sign second, For the Board"]
+  end
+  subgraph HRS["HR signer"]
+    S1["Sign last"]
+  end
+  subgraph SIGN["Sign (system)"]
+    G1["Emails each signer in turn, reminds, expires"]
+    G2["Signed: PDF filed"]
+  end
+  H1 --> H2 --> M1 --> H3
+  H1 -.->|"no manager"| H3
+  H3 -->|"returned"| M1
+  H3 --> H4 --> G1 --> E1
+  E1 --> M2 --> S1
+  E1 -.->|"no manager"| B1 --> S1
+  S1 --> G2
+  E1 -.->|"refused"| H4
+```
+
+## What the system does on its own
+
+- **To-Dos.** **Send to manager** gives the manager a To-Do, *Review the job description of Employee A*; when HR returned the copy, the To-Do's note is HR's reason. **Send to HR for approval** closes it and gives the copy's **HR responsible** a To-Do, *Approve the job description of Employee A*. **Approve** and **Return to manager** close that one. If the manager has no user, nobody is notified and the copy's messages say so.
+- **Signing order.** Sign emails the person first. When they sign, it emails the manager (or the board signer), then the HR signer: the **HR signer** in Employees settings, or the copy's **HR responsible** when none is set.
+- **Reminders and expiry.** Every day, Sign emails a reminder (subject *Reminder: Please sign your job description: Head of Sales*) to whoever's turn it is, every **Remind every (days)** chosen when sending (3 unless HR changed it; 0 sends none). A request not fully signed in the number of days set in Sign's settings (**Valid for**, 30 days unless changed) is cancelled; the copy goes back to **Approved** and the sender is told.
+- **Refusal.** A signer who refuses gives a reason. The copy goes back to **Approved** and shows *The signature was refused: Employee A: …* until it is sent again.
+- **Signed.** The signed PDF goes into the employee's **Job Descriptions** folder in Documents (and so onto their **My Documents** page), onto the employee, and onto the copy's messages with Sign's certificate.
+- **Out of date.** An **Approved**, **Awaiting signature** or **Signed** copy whose position has a newer approved version, or whose person now holds another position, reports to someone else, is in another department or has another dotted line, is flagged out of date. **Send for signature** is hidden until HR re-issues it. See [Job description status and "out of date"](/hr/calculations/job-description-status/).
+
+:::note[Good to know]
+**Cancel** is offered in every status except **Cancelled**, including **Signed**. Cancelling a copy that is awaiting signature also cancels its Sign request; the copy's messages first say it is *back to Approved*, then it shows as **Cancelled**. Cancelling a signed copy does not remove the signed PDF from the employee's documents. If you cancel by mistake, use **Back to draft** and take the copy through approval again.
+:::

@@ -1,0 +1,23 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:view_ext:hr_contract.hr_contract_view_form:page:signature, tritel_hr:view_ext:hr_contract.hr_contract_view_form:button:remind-now, tritel_hr:view_ext:hr_contract.hr_contract_view_form:button:cancel-request
+# docs-sync: shows tritel_hr:field:hr.contract.contract_sign_progress, tritel_hr:field:hr.contract.contract_sign_waiting_for, tritel_hr:field:hr.contract.contract_sent_on, tritel_hr:field:hr.contract.contract_sign_request_id
+# docs-sync: shows tritel_hr:field:hr.contract.contract_sign_company_id, tritel_hr:field:hr.contract.contract_sign_witness_id, tritel_hr:field:hr.contract.contract_sign_note
+type: screen
+title: A contract awaiting signature
+desc: An employee's contract awaiting signature, with the yellow banner showing how many have signed and who it is waiting for, the Remind Now and Cancel Request buttons, and the Signature tab with the signers, dates and the signature request, numbered 3 to 6.
+source: tritel_hr/views/contract_sign_views.xml (hr_contract_form_contract_sign), tritel_hr/views/contract_text_views.xml (hr_contract_form_contract_text)
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Contracts without a signed copy, CTR-2026-001]
+blocks:
+  - buttons: [{label: Remind Now, n: 5}, {label: Cancel Request, n: 6}]
+    status: {steps: [New, Running, Expired, Cancelled], current: Running}
+  - note: {text: "Awaiting signature · 1 / 2 signed · waiting for Employee B (For the company) · sent 05/12/2026", tone: warn, n: 3}
+  - title: {text: CTR-2026-001, sub: Employee A}
+  - tabs: {items: [Contract Details, Salary Information, Signature], active: Signature, n: 4}
+  - fields:
+      - [{label: Signature, value: Awaiting signature}, {label: Sent for signature on, value: 05/12/2026}]
+      - [{label: Signs for the company, value: Employee B}, {label: Signature request, value: Contract - Employee A}]
+      - [{label: Witness, value: Contact A}, {label: Generated from, value: "Fixed-Term, version 2"}]

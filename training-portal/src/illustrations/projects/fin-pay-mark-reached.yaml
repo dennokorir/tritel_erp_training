@@ -1,0 +1,36 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:menu:menu_delivery_payment_board, tritel_project_delivery:selection:project.milestone.ctx_stage, tritel_project_delivery:field:project.milestone.ctx_customer_id
+# docs-sync: shows tritel_project_delivery:field:project.milestone.ctx_tender_ref, tritel_project_delivery:field:project.milestone.ctx_pm_id, tritel_project_delivery:field:project.milestone.project_code
+# docs-sync: shows tritel_project_delivery:view_ext:project.project_milestone_view_form:button:action-ctx-project, tritel_project_delivery:view_ext:project.project_milestone_view_form:button:action-ctx-tender
+# docs-sync: shows tritel_project_delivery:view_ext:project.project_milestone_view_form:button:action-ctx-orders, tritel_project_delivery:view_ext:project.project_milestone_view_form:field:sales-orders
+# docs-sync: shows tritel_project_delivery:view_ext:project.project_milestone_view_form:button:action-ctx-schedule, tritel_project_delivery:view_ext:project.project_milestone_view_form:button:action-ctx-acceptance
+# docs-sync: shows tritel_project_delivery:view_ext:project.project_milestone_view_form:field:acceptance, tritel_project_delivery:field:project.milestone.acceptance_attachment_ids
+# docs-sync: shows tritel_project_delivery:selection:project.milestone.payment_type, tritel_project_delivery:field:project.milestone.payment_amount, tritel_project_delivery:field:project.milestone.payment_due_date
+# docs-sync: shows tritel_project_delivery:field:project.milestone.sale_order_id, tritel_project_delivery:field:project.milestone.sale_lines_label, tritel_project_delivery:selection:project.milestone.payment_status
+type: screen
+title: Marking a payment milestone reached
+desc: A payment milestone form opened from Payment Milestones, with the Planned, Due, Reached, Invoiced, Paid bar at Due, the project, customer, tender and PM band, the smart buttons, the Reached box, the payment details and the Acceptance attachment, numbered 1 to 3.
+source: tritel_project_delivery/views/milestone_context_views.xml (project_milestone_form_context); views/payment_milestone_views.xml (project_milestone_form_payment)
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, My Actions, {label: Delivery, active: true, n: 1}, Reporting, Configuration]
+  breadcrumb: [Payment Milestones, P26-049 · Delivery]
+blocks:
+  - buttons: []
+    status: {steps: [Planned, Due, Reached, Invoiced, Paid], current: Due}
+  - text: "P26-049 · Data Centre Upgrade  ·  Customer A  ·  Tender TND-2026-001  ·  PM Employee A"
+  - smart:
+      - {label: Project, value: P26-049}
+      - {label: Tender, value: TND-2026-001}
+      - {label: Sales Orders, value: "1"}
+      - {label: Payment Schedule, value: "2 / 4"}
+  - fields:
+      - [{label: Name, value: Delivery}, {label: Deadline, value: 30/04/2027}]
+      - [{label: Reached, value: "☐", bold: true, n: 3}]
+  - heading: Payment
+  - fields:
+      - [{label: Payment, value: Work payment}, {label: Order, value: SO-2026-001}]
+      - [{label: Amount as, value: "% of contract"}, {label: Order lines, value: "SO-2026-001: Core switches"}]
+      - [{label: Amount, value: "4,640,000.00 KES"}, {label: Acceptance, value: delivery-note-signed.pdf, n: 2}]
+      - [{label: Payment due, value: 30/04/2027}]

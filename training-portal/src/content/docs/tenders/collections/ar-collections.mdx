@@ -1,0 +1,115 @@
+---
+title: AR Collections
+description: What the AR Collections screen shows (money customers still owe, aged by due date and grouped by account manager, and what each won tender has collected and still has to invoice), who sees what, and how it ties in with the tender's Collections tab and payment milestones.
+module: tenders
+pageType: concept
+roles: [account-manager, head-commercial, head-channel, finance, tender-admin]
+tags: [collections, finance, customers, invoices]
+keywords: [AR, accounts receivable, receivables, debtors, ageing, aging, debt collection, overdue invoices, collections, aged debtors, statement, outstanding, to invoice, collected, AR dashboard]
+related: [tenders/collections/chase-overdue-invoices, tenders/collections/the-collections-pipeline, tenders/collections/schedule-ar-snapshots, tenders/collections/ageing-and-collection-figures, tenders/who-can-do-what, tenders/how-to/bids/link-orders-and-invoices]
+sidebar: { order: 1 }
+sources:
+  - tritel_tender_tracker/models/ar_collections.py
+  - tritel_tender_tracker/models/ar_tender_collection.py
+  - tritel_tender_tracker/models/ar_snapshot_config.py
+  - tritel_tender_tracker/security/ar_collections_groups.xml
+  - tritel_tender_tracker/security/ir.model.access.csv
+  - tritel_tender_tracker/views/ar_collections_menus.xml
+  - tritel_tender_tracker/views/ar_snapshot_config_views.xml
+  - tritel_tender_tracker/views/ar_tender_collection_views.xml
+  - tritel_tender_tracker/static/src/ar_collections/dashboard/tritel_ar_dashboard.xml
+  - tritel_tender_tracker/static/src/ar_collections/dashboard/tritel_ar_dashboard.js
+  - tritel_tender_tracker/static/src/ar_collections/widgets/tender_pipeline_bar.js
+  - tritel_tender_tracker/models/account_move.py
+  - tritel_project_delivery/models/payment_ar.py
+  - tritel_project_delivery/static/src/payment_ar/payment_ar.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+**AR Collections** is one screen for the money customers owe Tritel. It lists every posted customer invoice that is not yet fully paid, ages it by its due date, and groups it by the customer's **account manager**, so each account manager can see what to chase and finance can see the whole book. A second tab, **Tender Pipeline**, looks at the same money tender by tender: how much of each won tender has been collected, how much is invoiced but still owed, and how much is left to invoice.
+
+Open it from **Accounting › Customers › AR Collections** or **Tender Manager › AR Collections**. Both open the same screen.
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_tender_tracker:client_action:action_tritel_ar_dashboard, tritel_tender_tracker:wizard:tritel.ar.collections, tritel_tender_tracker:menu:menu_ar_collections_accounting, tritel_tender_tracker:menu:menu_ar_collections_tenders, tritel_tender_tracker:group:group_ar_user, tritel_tender_tracker:group:group_ar_manager, tritel_tender_tracker:model:tender.initial
+  I["Posted customer invoices not fully paid"] --> A["By Account Manager: ageing per account manager and customer"]
+  C["Customer's Account Manager"] --> A
+  T["Won tender: Expected Revenue in KES"] --> P["Tender Pipeline: Collected, Outstanding, To Invoice"]
+  I -->|"Tender on the invoice"| P
+  M["Payment milestones of the tender's delivery projects"] --> P
+  A --> E["Snapshot email to account managers and finance"]
+  P --> F["Tender form: Collections tab and smart buttons"]
+```
+
+## By Account Manager
+
+The first tab shows four tiles and a table of account managers.
+
+- **Total Receivable**: everything still owed on open invoices.
+- **Total Overdue**: what is past its due date, with its share of the total (*% of portfolio*).
+- **90+ Days Exposure**: what is more than 90 days overdue, the *Highest risk bucket*.
+- **AMs Needing Follow-up**: account managers whose customers have had no logged contact for more than 20 days (*No contact in 20+ days*).
+
+Each row splits an account manager's money into the ageing buckets **Current**, **1–30 Days**, **31–60 Days**, **61–90 Days** and **90+ Days**, then **Total Outstanding**, an **Ageing Profile** bar and **Last Contact**. Account managers with the most money more than 60 days overdue come first. Invoices for customers with no account manager are grouped under **Unassigned** (*No account manager assigned — assign one on the customer record*), always last.
+
+Click a row to see that account manager's customers, with a **Status** badge showing the oldest bucket each customer has money in, and the **Statement** and **Log contact** buttons. The worked rules are in [Ageing buckets and collection figures](/tenders/collections/ageing-and-collection-figures/).
+
+<Illustration name="tenders/ar-dashboard" caption="AR Collections, by account manager. The numbers match the steps in Chase overdue invoices." />
+
+Key terms:
+
+- **Account manager**: the **Account Manager** on the customer's form. Each invoice counts for the account manager of its customer, whatever tender it belongs to.
+- **Last Contact**: the date of the latest message or note in the customer's chatter, including the notes **Log contact** adds. It shows in green within 5 days, amber up to 20 days and red after that.
+- **Statement**: the customer's outstanding invoices with their age. Click **ⓘ** on an invoice to see its **Linked Tender**.
+
+## Tender Pipeline
+
+The **Tender Pipeline** tab lists **Won** tenders with their **Contract** (the tender's **Expected Revenue** in KES), **Collected**, **Outstanding** and **To Invoice**. Only invoices that name the tender in their **Tender** field count, so link invoices to their tender (see [Link orders and invoices to a tender](/tenders/how-to/bids/link-orders-and-invoices/)). A tender drops off the list once it is fully invoiced and fully paid.
+
+Some won tenders will never be invoiced in full, or are invoiced some other way. Tick **Exclude from Collections Pipeline** on the tender, with an **Exclusion Reason**, and it stops counting in the pipeline totals. See [Work the collections pipeline](/tenders/collections/the-collections-pipeline/).
+
+### Payment milestones and closed short
+
+When a won tender has delivery projects with payment milestones, AR Collections shows them too (see [Payment milestones](/projects/finance/payments/payment-milestones/)):
+
+- On the **Tender Pipeline** tab, under **To Invoice**, a line such as *Next: 2027-04-30 · KES 0.50M* gives the next milestone still to invoice (planned, reached or partly invoiced) and how much of it is left to invoice. It turns red when the milestone is late: the work is late, it was reached and not invoiced, or its payment is overdue.
+- In the **Linked Tender** window (from a customer's statement), a **Payment milestones** table lists each milestone with its project, **Due**, **Amount**, **Status** and **Invoice**. A milestone that was closed short shows, for example, *KES 0.20M closed short: scope reduced*, and the window ends with *Closed short on this tender: KES 0.20M will not be delivered or invoiced.*
+
+## On the tender
+
+A **Won** or **Prequalified** tender shows three smart buttons, **Collected** (as a percentage of the contract), **Outstanding** and **To Invoice**, and a **Collections** tab with:
+
+- **Pipeline Overview**: a bar of collected, outstanding and still to invoice against the **Contract Value**;
+- **Pipeline Settings**: **Exclude from Collections Pipeline** and its **Exclusion Reason**;
+- the tender's posted customer invoices, with **Invoice**, **Date**, **Due**, **Amount**, **Outstanding** and **Status**. Overdue ones are highlighted.
+
+<Illustration name="tenders/ar-tender-collections" caption="A won tender's Collections tab, here excluded from the pipeline. The numbers match the steps in Work the collections pipeline." />
+
+## Who sees what
+
+Nobody is given AR Collections by hand. It comes with other roles:
+
+| You are | You see |
+|---|---|
+| An **Account Manager**, or the **Head of Channel** (Tender Manager roles) | **My Portfolio** only: the customers whose **Account Manager** you are, and the won tenders where you are the **Account Manager**. |
+| An accountant in Accounting | **My Portfolio** only (see the note below). |
+| The **Head of Commercial**, a **Tender administrator**, or an accounting administrator | Every account manager. You can switch between **All AMs** and **My Portfolio**, filter the pipeline by account manager, and change the [snapshot email](/tenders/collections/schedule-ar-snapshots/). |
+
+Your user must be linked to an employee for **My Portfolio** to find your customers. The full grid is on [Who can do what](/tenders/who-can-do-what/#ar-collections).
+
+## Tasks
+
+- [Chase overdue invoices](/tenders/collections/chase-overdue-invoices/)
+- [Work the collections pipeline](/tenders/collections/the-collections-pipeline/)
+- [Schedule the AR snapshot email](/tenders/collections/schedule-ar-snapshots/)
+- [Ageing buckets and collection figures](/tenders/collections/ageing-and-collection-figures/)
+
+:::note[Good to know]
+- Accountants get the account-manager level of access, so they see only customers where they are themselves the account manager. That is usually nobody, so the screen is empty for them. Finance staff who need the whole book need accounting administrator access, or should use the snapshot email.
+- The Head of Channel sees only their own portfolio, not their team's.
+- **Contract** is the tender's **Expected Revenue** in KES. In the **Linked Tender** window opened from a statement, **Contract Value** and **To Invoice** use the **Expected Revenue** in the tender's own currency, so for a tender priced in another currency they can differ from the **Tender Pipeline** tab.
+- **To Invoice** is worked out from the contract, so it still includes any amount closed short on a payment milestone. The closed-short lines in the **Linked Tender** window tell you how much of it will never be invoiced.
+- The time at the top of the screen shows when the figures were loaded. It is marked *EAT* but given in UTC, three hours behind East Africa Time.
+:::

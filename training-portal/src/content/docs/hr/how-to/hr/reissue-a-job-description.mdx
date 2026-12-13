@@ -1,0 +1,56 @@
+---
+title: Re-issue an out-of-date job description
+description: Find job descriptions that no longer match the position or the person, re-issue them as new drafts with the manager's earlier amendments carried over, and take them through approval and signing again.
+module: hr
+pageType: how-to
+roles: [hr]
+tags: [job descriptions]
+keywords: [re-issue JD, reissue job description, out of date, outdated job description, new version, promotion, transfer, manager change, superseded, update job description]
+where: [Employees, Job Descriptions, Personal Job Descriptions]
+before:
+  - You are an HR officer (<strong>Employees › Officer</strong>).
+  - The person's position has an approved job description.
+related: [hr/calculations/job-description-status, hr/how-to/hr/approve-a-job-description, hr/how-to/hr/position-job-description, hr/workflows/job-description, hr/how-to/hr/job-description-coverage]
+sidebar: { order: 15 }
+sources:
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/models/jd.py
+  - tritel_hr/views/jd_person_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+A job description is **out of date** when it no longer matches: the position has a newer approved version, or the person now holds another position, reports to someone else, is in another department or has another dotted line. **Re-issue** replaces it with a new draft from the current approved version, ready to go through the manager, HR and signing again.
+
+<Illustration name="hr/jd-reissue" caption="Re-issuing two out-of-date copies from the list. The numbers match the steps below." />
+
+## Steps
+
+1. Find the out-of-date copies: in **Employees › Job Descriptions › Personal Job Descriptions**, add the **Out of date** filter. They show in red with the reason in **Out of date because**, for example *They now report to Employee D.* Opened, a copy shows a red banner: *Out of date: They now report to Employee D. HR re-issues it.* The **out of date** tile on [Coverage](/hr/how-to/hr/job-description-coverage/) lists them too.
+2. Click **Re-issue** on the copy, or tick several in the list and click **Re-issue** above it.
+3. The list **Re-issued job descriptions** opens with the new copies, each in **Draft**. The version follows the position version: Employee B's copy of version 2 is **2.0**; Employee C, re-issued from the same version 1 after a manager change, gets **1.1**.
+4. Open each new copy and check it. **Re-issued from** names the old copy, and the messages say why, for example *Re-issued from 1.0 (The position is now on version 2.). 1 amended section(s) carried over for the manager to check.* Working relationships shows the person's current reporting lines.
+5. Click **Send to manager** and take it through approval and signing as usual: see [Approve or return a personal job description](/hr/how-to/hr/approve-a-job-description/).
+
+## What happens next
+
+- The old copy becomes **Superseded** (greyed in the list). If it was awaiting signature, its Sign request is cancelled.
+- **Amendments carried over:** when the person is still in the same position, every heading their manager had amended keeps the amended text, and **Why it was amended** is copied too, for the manager to check. When the person has moved to another position, the new copy is that position's text with no amendments.
+- The person's **Job description** status on Coverage and on their employee form now follows the new copy.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Employee B: Account Manager has no approved job description* | The person's current position has no approved job description yet (or they have no position: *… no position has no approved job description*). | Write and approve the position's job description first: see [Write and approve a position job description](/hr/how-to/hr/position-job-description/). |
+| *Only HR can do this.* | You are not an HR officer. | Ask HR. |
+
+When you re-issue several and only some are skipped, the others are re-issued and each new copy notes *Not re-issued: …* with the ones that were skipped.
+
+:::note[Good to know]
+On the form, **Re-issue** appears only on out-of-date copies. Above the list it works on any copy you tick, out of date or not (the new copy then says *requested by HR*), so filter on **Out of date** first.
+
+After a new version of a position, re-issue the existing copies rather than using **Create for everyone in this position**: that button makes a fresh copy for every holder and leaves their old copies in the list, still marked out of date. If that has happened, cancel the old copies.
+
+Only copies that are **Approved**, **Awaiting signature** or **Signed** are checked. A copy still in **Draft**, **With manager** or **To approve** is never out of date: it keeps the reporting lines it was made with, so if the person moves while it is being prepared, tick it in the list and click **Re-issue** to start again from their current lines.
+:::

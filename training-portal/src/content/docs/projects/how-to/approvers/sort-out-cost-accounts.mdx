@@ -1,50 +1,58 @@
 ---
 title: Sort out cost accounts with no project
-description: Work through Cost Accounts to Sort Out, the cost accounts that belong to no project, and link each one to its project, mark it as a department account, or archive it.
+description: Work through Cost Accounts to Sort Out, the cost accounts that belong to no project or department, sorted by this year's spend with a suggested tender and project, and link, create a project for, mark or archive each one.
 module: projects
 pageType: how-to
 roles: [delivery-finance, head-delivery, finance]
 tags: [cost accounts, budget tracking]
-keywords: [analytic account, cost account, cost centre, orphan account, unlinked account, duplicate account, clean up, link account to project, department account, archive analytic account, project code]
-where: [Accounting, Project Budgets, Tracking, Cost Accounts to Sort Out]
+keywords: [analytic account, cost account, cost centre, orphan account, unlinked account, old job, duplicate account, clean up, link account to project, create project from account, link-only project, department account, archive analytic account, project code, suggested tender, Project Budgets Tracking]
+where: [Accounting, Budgets, Cost accounts, Cost Accounts to Sort Out]
 before:
   - You have the <strong>Delivery Finance</strong> or <strong>Head of Delivery</strong> role, or you are an <strong>accounting manager</strong>.
   - Heads of Delivery open the same list from <strong>Project › Delivery › Setup › Cost Accounts to Sort Out</strong>.
-related: [projects/concepts/project-codes, projects/concepts/odoo-budget-and-cost-account, projects/how-to/approvers/tag-orders-to-a-project, projects/how-to/approvers/correct-a-project-code, projects/menus]
+related: [projects/finance/cost-accounts/cost-accounts, projects/concepts/project-codes, projects/concepts/odoo-budget-and-cost-account, projects/finance/cost-accounts/unlink-a-cost-account, projects/how-to/approvers/link-projects-to-tenders, projects/how-to/approvers/correct-a-project-code, projects/menus]
 sidebar: { order: 14 }
 sources:
   - tritel_project_delivery/views/cost_account_sort_views.xml
   - tritel_project_delivery/wizards/cost_account_sort.py
   - tritel_project_delivery/models/project_code.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/cost_account_cleanup.py
+  - tritel_project_delivery/views/cost_account_gaps_views.xml
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/models/cost_account_ranking.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
-A cost account (Odoo's analytic account) should belong to a project, or be a department's own account. Accounts that are neither, such as an old duplicate made before the project existed in Odoo, collect costs that count towards no project's budget. **Cost Accounts to Sort Out** lists them so you can decide, one by one, what each is.
+A cost account (Odoo's analytic account) should belong to a project, or be a department's own account. Accounts that are neither, such as an old customer job that never had a project in Odoo, collect costs that count towards no project's or department's budget, so the spend looks like overheads. **Cost Accounts to Sort Out** lists them, biggest spender this year first, with the tender and project each most likely belongs to, so you can decide what each one is.
 
-<Illustration name="projects/appr-sort-cost-accounts" caption="Linking an old account to P26-049. The numbers match the steps below." />
+<Illustration name="projects/appr-sort-cost-accounts" caption="Creating a link-only project for an old job's account. The numbers match the steps below." />
 
 ## Steps
 
-1. Open **Accounting › Project Budgets › Tracking › Cost Accounts to Sort Out**, or **Project › Delivery › Setup › Cost Accounts to Sort Out**. The list shows every active cost account that has no project and isn't marked as a department account.
-2. Use **Filters** to see the accounts that matter first: **Has costs** shows accounts that already hold costs, **No costs** the empty ones (shown greyed out). For each account the list shows:
-   - **Cost lines**: how many costs are posted to it;
-   - **Total**: what they add up to (costs show as minus amounts);
-   - **Last used**: the date of the latest one.
-
-   You can also search by **Cost account** name or by **Customer**.
+1. Open **Accounting › Budgets › Cost accounts › Cost Accounts to Sort Out**, or **Project › Delivery › Setup › Cost Accounts to Sort Out**. The list refreshes its figures each time it opens, and shows every active cost account that has no project and isn't marked as a department account.
+2. Use **Filters** to see what matters first: **Spent this year**, **Tender found**, **No suggestion**, **No customer**, **Has costs** or **No costs** (empty accounts show greyed out). You can also search by **Cost account** name or by **Customer**. For each account the list shows:
+   - **Spent this year** (totalled at the bottom) and **Spent, all years**: posted expenses on it;
+   - **Last used**: the date of the latest cost;
+   - **Suggested tender** and **Suggested project**, with **Why**, for example *Tender number TND-2026-003 is in the cost account name*, *Won tender of the same customer with a similar title (72%)*, *Very similar tender title (85%); other customer: Customer B* or *Project with the same customer and a similar name*.
 3. Decide what each account is, and click the button on its row:
-   - **Link to Project**: the account's costs belong to a project. Go on to step 4.
-   - **Department Account**: it is a department's own account, not a project's. Odoo asks *Mark this as a department cost account? It leaves this list and gets no project code.* Click **OK**.
-   - **Archive**: it is an unused duplicate or a mistake. A window opens with the account's figures. If it holds costs it warns *This account holds costs. Archiving hides it from new orders and bills; its costs stay in the books.* Click **Archive**.
-4. In the **Link to Project** window, check the account's figures and choose the **Project**. Only projects without a cost account are offered. The window explains: *The cost account takes the project's code, and its costs count towards that project.*
-5. Click **Link to Project**.
+   - **Create Project**: an old job with no project in Odoo. Go on to step 4. The button shows only when there is no **Suggested project**.
+   - **Link to Project**: the account's costs belong to a project that exists but has no cost account. The window opens with the **Suggested project** filled in; check it, choose another **Project** if needed (only projects without a cost account are offered), and click **Link to Project**. The window says *The cost account takes the project's code, and its costs count towards that project.*
+   - **Department Account**: it is a department's own account. Odoo asks *Mark this as a department cost account? It leaves this list and gets no project code.* Click **OK**.
+   - **Archive**: it is an unused duplicate or a mistake. If it holds costs, the window warns *This account holds costs. Archiving hides it from new orders and bills; its costs stay in the books.* Click **Archive**.
+4. In the **Create Project** window, check the **Project name** (the account's name), the **Customer**, the **Tender** (the suggested won tender, if any) and the **Suggestion**, and choose a **Project manager** if there is one. The window explains: *Creates a link-only project for this old job: it gets a project code and this cost account, and its costs count as project spend. It stays out of delivery tracking (no stages, budget or delivery KPIs).*
+5. Click **Create Project**.
+
+To create link-only projects for many accounts at once, tick the accounts whose **Suggested tender** you have checked and choose **Action › Create link-only projects**.
 
 ## What happens next
 
-- **Linked**: the account becomes the project's cost account and takes its code, for example **[P26-049] Data Centre Upgrade**. Its costs now count towards that project. The project's chatter records *Cost account linked:* and the account's name. The account leaves this list.
-- **Department account**: the account leaves this list for good and its chatter records *Marked as a department cost account.*
-- **Archived**: the account can't be picked on new orders and bills any more, and leaves this list. Its costs stay in the books.
+- **Created**: Odoo says *P26-052 · Data Centre Upgrade (old) created; Data Centre Upgrade (old) now counts as its cost account.* The new project gets the next project code, the account takes it, and its costs now count as project spend. If you chose a tender, the project is linked to it for reference. The project's history says *Created from cost account Data Centre Upgrade (old) in Cost Accounts to Sort Out.*
+- **Bulk**: Odoo reports, for example, *3 project(s) created and linked to their tender. 2 skipped (already linked, or no suggested tender: use Create Project on those).*
+- **Linked**: the account becomes the project's cost account and takes its code, for example **[P26-049] Data Centre Upgrade**. Its costs now count towards that project. The project's chatter records *Cost account linked:* and the account's name.
+- **Department account**: the account leaves this list for good, its chatter records *Marked as a department cost account.*, and it is added to the department accounts that [Untagged Spend](/projects/finance/cost-accounts/tag-untagged-spend/) offers.
+- **Archived**: the account can't be picked on new orders and bills any more. Its costs stay in the books.
+- In **Assign Cost Accounts**, an account suggested for a tender here is listed near the top for that tender's orders and bills, marked *(suggested for this tender)*.
 
 When the list is empty it says *Every cost account belongs to a project or is marked as a department account.*
 
@@ -54,11 +62,14 @@ When the list is empty it says *Every cost account belongs to a project or is ma
 |---|---|---|
 | *Only Delivery Finance, the Head of Delivery or an accounting manager can sort out cost accounts.* | You don't have one of those roles. | Ask someone who has. |
 | *Choose the project.* | You clicked **Link to Project** without choosing one. | Choose the **Project**. |
-| *P26-049 · Data Centre Upgrade already has a cost account.* | The project got a cost account while the window was open. | Close the window. If the project's account is the wrong one, ask finance to move its costs. |
-| *Data Centre Upgrade (old) is already linked to a project.* | Someone linked the account while you were working. | Close the window and refresh the list. |
+| *P26-049 · Data Centre Upgrade already has a cost account.* | The project got a cost account while the window was open. | Close the window. If the project's account is the wrong one, [unlink it](/projects/finance/cost-accounts/unlink-a-cost-account/) first. |
+| *Data Centre Upgrade (old) is already linked to a project.* | Someone linked or created a project for the account while you were working. | Close the window and refresh the list. |
 | *Data Centre Upgrade (old) carries the code of P26-047 · Office Wi-Fi Refresh. Choose another cost account for Data Centre Upgrade.* | The account already has another project's code as its **Reference**. | Check which project the account really belongs to, and link it to that one. |
 
 :::note[Good to know]
 - **Department Account** can't be undone from any screen: the mark isn't shown on the account form. If you mark an account by mistake, ask your system administrator to clear it. Check before you click.
-- **Cost lines** and **Total** count costs already posted to the account, such as bills and journal entries. Purchase orders that aren't billed yet aren't in these figures, and they don't make an account show under **Has costs**.
+- **Spent this year** and **Spent, all years** count posted expenses only (bills, journal entries, bank lines). Purchase orders that aren't billed yet aren't in these figures.
+- A link-only project is an ordinary project with a code: it isn't a delivery project and the Delivery KPI doesn't measure it. Make it a delivery project later from its **Delivery** tab if it should be tracked.
+- **Action › Create link-only projects** shows in the **Action** menu of every cost account list, not only this one. It still creates projects only for accounts with a **Suggested tender** and no project.
+- An account wrongly linked to a project comes back on this list once it is unlinked. See [Unlink a cost account from a project](/projects/finance/cost-accounts/unlink-a-cost-account/).
 :::

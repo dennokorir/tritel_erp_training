@@ -1,0 +1,121 @@
+---
+title: Gap Closure
+description: "What Gap Closure tracks: 21 kinds of record that need fixing (orders and bills without a cost account, unmatched payments, projects without a schedule, unsigned contracts), who owns each gap, and how the snapshots show whether it is closing."
+module: projects
+pageType: concept
+roles: [delivery-finance, finance, head-delivery, md, gap-owner]
+tags: [gap closure, cost accounts, snapshots]
+keywords: [gap closure, gaps, data quality, clean-up, backlog, exceptions, missing cost account, unmatched payments, unsigned contracts, gap owner, starting point, Monday summary]
+related: [projects/finance/gap-closure/gap-closure-board, projects/finance/gap-closure/own-a-gap, projects/finance/gap-closure/gap-snapshots, projects/concepts/project-schedule, projects/how-to/approvers/sort-out-cost-accounts]
+sidebar: { order: 1 }
+sources:
+  - tritel_project_delivery/models/gap_snapshot.py
+  - tritel_project_delivery/models/gap_board.py
+  - tritel_project_delivery/data/gap_data.xml
+  - tritel_project_delivery/data/gap_summary_cron.xml
+  - tritel_project_delivery/security/gap_security.xml
+  - tritel_project_delivery/security/cash_outlook_security.xml
+  - tritel_project_delivery/security/ir.model.access.csv
+  - tritel_project_delivery/models/cash_outlook.py
+  - tritel_project_delivery/views/gap_views.xml
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/views/accounting_menus.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+A **gap** is a kind of record that needs fixing: confirmed orders without a cost account, payments not matched to the bank, delivery projects without an approved first schedule, running contracts without a signed copy. **Gap Closure** counts each gap on a regular rhythm and shows whether it is closing: how many records are still open, how many were closed and how many are new since the count started.
+
+Each gap counts its records with the same rule as the screen where they are fixed, so the count on Gap Closure and the list on that screen agree. Gap Closure doesn't fix anything itself. It tells you how big each gap is, which way it is moving, and where to go to fix it.
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_project_delivery:model:delivery.gap, tritel_project_delivery:model:delivery.gap.snapshot, tritel_project_delivery:model:delivery.gap.record, tritel_project_delivery:cron:ir_cron_gap_snapshots, tritel_project_delivery:cron:ir_cron_gap_weekly_summary, tritel_project_delivery:client_action:action_gap_board
+  R["The gap's rule finds today's records"] --> S["Snapshot: count, amount, every record"]
+  S --> L["Each record: first seen, last seen, closed on"]
+  L --> B["Gap Closure board: now, closed, new, trend"]
+  L --> M["Monday summary to each owner"]
+  B --> F["Open Where It Is Fixed"]
+  F -->|"records fixed"| R
+```
+
+## Key terms
+
+- **Gap**: one kind of record to fix, with its rule, its **Area**, an **Owner**, a **Rhythm** and a **Target** date. A gap is **Active**, **Paused** or **Closed**.
+- **Snapshot**: the count taken on the gap's rhythm (every day, every week on a chosen day, or every month on a chosen date), with the amount and every record found. The nightly job takes the snapshots that are due; anyone who can change the gap can also take one by hand with **Take Snapshot Now**.
+- **Starting point**: the gap's first snapshot. **At the start**, **Closed since the start** and **New since the start** are measured from it. It can be moved to the latest snapshot with **Reset Starting Point**.
+- **Now**: the count in the latest snapshot. **Oldest open (days)** is how long the oldest record still open has been in the gap.
+- **Owner**: the person who answers for the gap. They see it on the board, get its messages and the Monday summary. A gap without an owner sends its messages to every Delivery Finance user.
+
+See [How gap snapshots count](/projects/finance/gap-closure/gap-snapshots/) for the rules behind each figure.
+
+## Who sees Gap Closure
+
+- **Every gap:** Delivery Finance, the Head of Delivery, accounting managers and the MD named in **Delivery Settings**. These are the people who can open the Cash Outlook.
+- **Their own gaps:** each gap's **Owner**. Naming someone as **Owner** gives them access to Gap Closure for the gaps they own; when they no longer own any, the access goes.
+
+Gap Closure is in two places: **Accounting › Budgets › Gap Closure** (finance's Accounting app) and **Budgets › Gap Closure** (the Budgets app). Both open the [Gap Closure board](/projects/finance/gap-closure/gap-closure-board/). Gaps are set up by the system; nobody creates or deletes them.
+
+## The 21 gaps
+
+Gaps with no rhythm noted are counted **weekly, on Monday**. Finance can change any gap's rhythm, owner and target; those changes are kept when the system is updated.
+
+### Cost accounts on purchasing
+
+| Gap | What counts | Where it is fixed |
+|---|---|---|
+| **Orders without a cost account, to bill** | Confirmed orders with a line without a cost account still to bill (Cost Account Gaps: To bill). | RFQ tiles, Assign Cost Accounts |
+| **Orders without a cost account, fully billed** | Confirmed orders whose lines without a cost account are all billed (Cost Account Gaps: Fully billed). | Cost Account Gaps |
+| **RFQs without a cost account** (daily) | Draft, sent or waiting RFQs with a line without a cost account (Cost Account Gaps: RFQs). | RFQ tiles |
+| **Cost accounts to sort out** (monthly, day 1) | Active cost accounts with no project that are not departments (Cost Accounts to Sort Out). | Cost Accounts to Sort Out |
+| **Posted without a cost account (finance override)** | Documents a finance manager posted without a cost account, giving a reason, that still have expense lines without a project or department. | Posted without a cost account |
+
+### Bills and spend
+
+| Gap | What counts | Where it is fixed |
+|---|---|---|
+| **Bills without a cost account** | Posted vendor bills and refunds with an expense line without a cost account. | Cost Account Gaps |
+| **Bills from a tender order without the tender** (monthly, day 1) | Posted bills from a purchase order that has a tender, while the bill has none. | Bill form (Tender field) |
+| **Untagged bank and petty cash spend** | Bank and cash lines in Untagged Spend (its own date scope); its bills are the bills gap. | Untagged Spend |
+
+### Cash and bank
+
+| Gap | What counts | Where it is fixed |
+|---|---|---|
+| **Payments and receipts not matched to the bank** | Unreconciled lines on the outstanding payments and receipts accounts (Cash Outlook's warning). | Bank reconciliation |
+| **Open orders past their expected date** | Confirmed orders not fully billed with a line expected in the last year (Cash Outlook's rule). | The order: bill it, set to 0 or move the date |
+| **Open orders over a year late** (monthly, day 1) | Confirmed orders not fully billed with a line expected more than a year ago. | The order: close or cancel |
+
+### Delivery projects
+
+| Gap | What counts | Where it is fixed |
+|---|---|---|
+| **Projects without an approved first schedule** | Open delivery projects with no approved completion date. | Project: Schedule tab ([Set the project's first schedule](/projects/how-to/delivery-pm/set-the-first-schedule/)) |
+| **Projects without an approved budget** | Open delivery projects whose Delivery Budget is not approved. | Delivery Budget |
+| **Projects without a payment schedule** | Open delivery projects with no payment milestone. | Project: Payment Schedule tab |
+| **Orders not assigned to a project** | Confirmed sales orders of tenders with several projects that have lines no project takes; amount not assigned (VAT included). | Tender: Split across Projects |
+| **Contract sums kept from before the split** | Projects whose contract sum was set before orders were assigned to projects (several projects on a tender, or changed by hand); kept until finance splits the tender. | Tender: Split across Projects |
+| **Payment milestones reached, not invoiced** (daily) | Payment milestones reached or partly invoiced (Milestones to Invoice); amount left to invoice. | Milestones to Invoice |
+| **Projects not linked to a won tender** (monthly, day 1) | Active projects that are not delivery projects (Projects Not in Delivery). | Projects Not in Delivery |
+| **Invoices not linked to a payment milestone** | Customer invoices of delivery projects with a payment schedule, since each project started, that pay no payment milestone and are not marked "Not a milestone payment". | Link Invoices to Milestones |
+| **Payment milestones invoiced above their amount** | Payment milestones whose invoices pay more than the milestone amount (beyond 0.5%), usually because an invoice's amounts went to the wrong milestone. | Check the amounts on the milestone's invoices (Payment milestones tab) |
+
+### People
+
+| Gap | What counts | Where it is fixed |
+|---|---|---|
+| **Running contracts without a signed copy** | Running employee contracts that have not been signed through Sign or uploaded as signed on paper (including those sent and still awaiting signature). | Contracts: Send for Signature or Upload Signed Copy (see [Follow, remind or cancel a contract signature](/hr/how-to/hr/follow-a-contract-signature/)) |
+
+The People gap is fixed by HR in the employee contracts screens, outside Project Delivery: see [Follow, remind or cancel a contract signature](/hr/how-to/hr/follow-a-contract-signature/). Its records carry no amount.
+
+:::note[Good to know]
+- Each gap's **What counts** and **Fixed in** text is shown on its form and card, so you don't need this table open while you work.
+- **Projects not linked to a won tender** counts every active project that is not a delivery project, internal projects included. A project marked **No tender** still counts until it is archived.
+- Amounts are in KES. Orders and bills in another currency are converted at today's rate when the snapshot is taken.
+:::
+
+## Tasks that use this
+
+- [Read the Gap Closure board](/projects/finance/gap-closure/gap-closure-board/)
+- [Own a gap: snapshot, pause, close and reset](/projects/finance/gap-closure/own-a-gap/)
+- [How gap snapshots count](/projects/finance/gap-closure/gap-snapshots/)
+- [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/)

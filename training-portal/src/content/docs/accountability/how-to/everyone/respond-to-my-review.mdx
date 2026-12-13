@@ -26,7 +26,11 @@ sources:
   - tritel_accountability_framework/models/accountability_snapshot.py
   - tritel_accountability_framework/models/accountability_weight_change.py
   - tritel_accountability_framework/views/menu.xml
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_accountability_framework/static/src/review_lines/review_lines.xml
+  - tritel_accountability_framework/models/accountability_review_metric_lines.py
+  - tritel_accountability_framework/models/accountability_review_reopen.py
+  - tritel_accountability_framework/models/accountability_review_stages.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -39,7 +43,12 @@ After a review session your manager scores each of your targets and submits your
 1. Open **Accountability › My Performance › My Reviews**. The list opens on **Needs My Response**. Click your review. The yellow banner shows the date you must respond by.
 2. Check the **Average (%)** and **Rating** at the top right. **Based on** says how many targets were counted.
 3. Read **Your manager's comment**.
-4. In the **Targets** tab, check each target's **Actual**, **Score (%)** and **Rating**. The **How the average is reached** tab shows the sum step by step.
+4. In the **Targets** tab, check each target. Choose **Split** (a list on the left and the chosen target on the right), **Cards** or **Table** at the top right; the system remembers your choice. For each target you see its rating (and *On pace* for running totals), what it is **Measured against**, the **Window**, the **Actual** and score, and **How the score is reached**:
+   - a target calculated by a metric says where the figure came from, for example *Calculated from Pipeline value for 1 Jul 2026 – 30 Sep 2026*, or *Entered by your manager instead of the calculated 90:* followed by their reason;
+   - a milestone target shows **Stages at review**: its stages, scores and points as they stood when the review was submitted;
+   - **Note from your manager** shows any note on that target.
+
+   The **How the average is reached** tab shows the sum step by step.
 5. If you agree, click **Acknowledge**. Add a comment if you wish, then click **Acknowledge** in the window that opens.
 6. If you disagree with some scores, click **Raise a Concern** instead:
    1. Under **Which targets?**, tick the targets you are questioning.
@@ -51,6 +60,7 @@ You can do the same on the portal: open **/my/performance/reviews** and pick you
 ## What happens next
 
 - **After Acknowledge:** the review is closed. Your scores are written to your targets and your Overview updates. Your manager is notified.
+- **If your manager reopens targets** before you respond, your to-do closes and you get an email, *Your review is being revised: Q3 2026 — Quarterly Review*, with the targets and the reason. The review shows *Your manager reopened some targets to revise them:* and the reason. When they resubmit it, you are told it *was revised by your manager* and get a new window to acknowledge it.
 - **After Raise a Concern:** the deadline stops. Your manager gets a to-do to answer you. They either revise the scores and resubmit the review, or keep the scores and reply.
   - If they **revise**, you get the review back to acknowledge again.
   - If they **keep the scores**, you can acknowledge it, or click **Escalate** (only shown at that point) to send it for a decision. It goes to your manager's own manager, or to the escalation contacts HR has named, or to HR.
@@ -69,4 +79,6 @@ The full path, with every role, is in the [review pack workflow](/accountability
 
 :::note[Good to know]
 Only one concern can be open at a time, and you can escalate only after your manager has kept the scores. While a concern or escalation is open, nothing is signed off automatically.
+
+The targets in your review are read-only: there are no buttons and no focus mode. Each signed-off review of a milestone target keeps its stages on the review's **Stages** tab (*The target's stages as they stood when this review was made.*).
 :::

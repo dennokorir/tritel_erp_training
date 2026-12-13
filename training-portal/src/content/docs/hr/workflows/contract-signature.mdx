@@ -1,0 +1,110 @@
+---
+title: Contract signature workflow
+description: Every Signature status of an employee contract, from Not sent to Awaiting signature, Signed or Signed on paper, what sends it back to Not sent, and the three statuses of a contract text.
+module: hr
+pageType: workflow
+roles: [hr-admin]
+tags: [contracts, signing, workflows]
+keywords: [signature status, not sent, awaiting signature, signed, signed on paper, refused, expired, cancelled, contract text status, approve text, draft not approved, contract workflow]
+related: [hr/concepts/contracts-through-sign, hr/how-to/hr/send-contract-for-signature, hr/how-to/hr/follow-a-contract-signature, hr/how-to/hr/upload-a-paper-contract, hr/how-to/hr/contract-texts]
+sidebar: { order: 3 }
+sources:
+  - tritel_hr/models/contract_sign.py
+  - tritel_hr/models/contract_text.py
+  - tritel_hr/views/contract_sign_views.xml
+  - tritel_hr/views/contract_text_views.xml
+  - tritel_sign/models/sign_request.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+A contract's **Signature** status follows its signature request in Sign. It is separate from the contract's own **Status** (**New**, **Running**, **Expired**, **Cancelled**), which HR changes by hand: signing never moves it. Only contract managers see the **Signature** status, its banners and its buttons.
+
+```mermaid
+stateDiagram-v2
+%% docs-sync: shows tritel_hr:selection:hr.contract.contract_sign_state, tritel_hr:field:hr.contract.contract_sign_note, tritel_hr:view_ext:hr_contract.hr_contract_view_form:button:send-for-signature, tritel_hr:view_ext:hr_contract.hr_contract_view_form:button:upload-signed-copy, tritel_hr:view_ext:hr_contract.hr_contract_view_form:button:cancel-request
+  state "Not sent" as st_none
+  state "Awaiting signature" as st_sent
+  state "Signed" as st_signed
+  state "Signed on paper" as st_paper
+  [*] --> st_none
+  st_none --> st_sent: Send for Signature (HR)
+  st_sent --> st_signed: Last signer signs (Sign)
+  st_sent --> st_none: Refused, cancelled or expired
+  st_none --> st_paper: Upload Signed Copy (HR)
+  st_paper --> st_paper: Upload Signed Copy again (HR)
+  note right of st_sent
+    Remind Now and Cancel Request
+    are on the contract.
+    Sign reminds every 3 days
+    and expires it after 14
+    (set when sending).
+  end note
+```
+
+| Status | What it means | Moves to | Who moves it |
+|---|---|---|---|
+| **Not sent** | No signed copy and no request waiting. A new contract starts here. After a refusal, cancellation or expiry, a blue banner shows the reason. | **Awaiting signature** with **Send for Signature**; **Signed on paper** with **Upload Signed Copy** | Contract managers |
+| **Awaiting signature** | A request is out in Sign. A yellow banner shows how many have signed, who it is waiting for and when it was sent. | **Signed** when the last person signs; **Not sent** when someone refuses, HR clicks **Cancel Request**, or the request expires | Sign (the signers); contract managers (**Cancel Request**); the daily Sign job (expiry) |
+| **Signed** | Everyone signed. The signed copy and certificate are on the contract; the signed copy is on the employee and in their Contracts folder. **Signed on** is the day the last person signed. | — | — |
+| **Signed on paper** | HR filed a scan of a paper contract. **Signed on** is the date HR entered. | **Signed on paper** again with **Upload Signed Copy** (a new scan replaces the one on the contract) | Contract managers |
+
+The note left on the contract when it goes back to **Not sent** is one of: *Refused by Employee A: reason*, *The signature request was cancelled.* or *The signature request expired.* The chatter adds *The contract is back to Not sent.*
+
+:::note[Good to know]
+- **Signed** has no way back on the contract: there is no button to cancel or resend once everyone has signed. For a new version of the contract, make a new contract.
+- **Send for Signature** is offered only on **Not sent** contracts. A **Signed on paper** contract can't be sent through Sign, but a new scan can be uploaded on it.
+:::
+
+## Who does what
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_hr:field:hr.contract.contract_sign_waiting_for, tritel_hr:field:hr.contract.contract_sign_progress, tritel_hr:view_ext:hr_contract.hr_contract_view_form:button:remind-now
+  subgraph HR["HR (contract manager)"]
+    H1["Send for Signature: document, signers, Preview, tick, Send"]
+    H2["Remind Now or Cancel Request"]
+  end
+  subgraph Signers["Signers, in order"]
+    E["1. Employee: signs and initials"]
+    C["2. For the company or For the Board: signs and initials"]
+    W["3. Witness (optional): signs"]
+  end
+  subgraph System["Sign and the system"]
+    R["Reminder email every N days to whoever is next"]
+    X["Expiry after N days: back to Not sent"]
+    F["Signed: copy filed on the contract, the employee and their Contracts folder"]
+  end
+  H1 --> E --> C --> W --> F
+  E -.->|Refuse| B["Back to Not sent, with the reason"]
+  R -.-> E
+  X -.-> B
+  H2 -.-> B
+```
+
+## Contract text status
+
+Each contract type has a **Text status** for its wording, on **Employees › Configuration › Contract Texts**. Only an approved text can generate contracts. See [Write and approve a contract text](/hr/how-to/hr/contract-texts/).
+
+```mermaid
+stateDiagram-v2
+%% docs-sync: shows tritel_hr:selection:hr.contract.type.contract_text_state, tritel_hr:model:tritel.contract.text.version
+  state "No text" as st_none
+  state "Draft (not approved)" as tx_draft
+  state "Approved" as tx_approved
+  [*] --> st_none
+  st_none --> tx_draft: Type a text or Load Starting Text
+  tx_draft --> tx_approved: Approve Text (HR)
+  tx_approved --> tx_draft: Edit the text
+  tx_draft --> st_none: Empty the text
+  note right of tx_draft
+    Edited back to exactly the
+    approved wording, it shows
+    Approved again.
+  end note
+```
+
+| Status | What it means | Moves to | Who moves it |
+|---|---|---|---|
+| **No text** | The contract type has no wording. Contracts of this type can't be generated (attach a PDF instead). | **Draft (not approved)** by typing a text or **Load Starting Text** | Contract managers |
+| **Draft (not approved)** | Wording that is not approved yet. If an earlier version was approved, contracts are still generated from that version, and a blue banner says so. | **Approved** with **Approve Text** | Contract managers |
+| **Approved** | The wording is frozen as a numbered version (see **Approved Versions**). New contracts of this type are generated from it. | **Draft (not approved)** as soon as the text is changed | Contract managers |

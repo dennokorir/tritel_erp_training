@@ -5,7 +5,7 @@ module: projects
 pageType: calculation
 roles: [delivery-pm, head-delivery, delivery-finance, finance]
 tags: [tracking, budget]
-keywords: [budget variance, overrun, over budget, burn rate, actuals, commitments, open PO, LPO, unbilled, forecast, EAC, Left in delivery plan]
+keywords: [budget variance, overrun, over budget, burn rate, actuals, commitments, open PO, LPO, unbilled, forecast, EAC, Left in delivery plan, Budget Available, Project button]
 related: [projects/concepts/budget-tracking, projects/workflows/budget-status, projects/how-to/delivery-pm/track-the-budget, projects/how-to/approvers/tag-orders-to-a-project, projects/reports/projects-over-budget]
 sidebar: { order: 3 }
 sources:
@@ -18,7 +18,9 @@ sources:
   - tritel_project_delivery/models/cost_item.py
   - tritel_project_delivery/models/project.py
   - tritel_project_delivery/views/menus.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/tracking_refresh.py
+  - tritel_project_delivery/models/bill_projects.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -58,17 +60,19 @@ The **Spent so far** button shows Spent and, underneath, *Spent 66%*: Spent ÷ P
 On a purchase order that carries a delivery project's cost account, the system checks each budget line the order touches:
 
 - room = Planned − Committed on other orders − Spent, for that line;
-- if this order's amount not yet billed is more than the room (by over 0.50), the order shows **Over the delivery plan.** with a line per project and budget line.
+- if this order's amount not yet billed is more than the room (by over 0.50), the order shows a yellow banner with a line per project and budget line: *Over the delivery plan. You can still confirm; the project manager will be told.* on a request for quotation, *This order's unbilled amount is over the delivery plan.* on a confirmed order.
+
+Each line reads *Data Centre Upgrade · Direct project costs: this order adds 100,000; 80,000 was left in the plan (over by 20,000).* When the line was already over before this order it reads *…this order adds 100,000; the category was already over by 5,000 (now over by 105,000).*, and when nothing was left, *…nothing was left in the plan (over by 100,000).* An order that adds nothing (fully billed, or at a zero price or quantity) never warns.
 
 <Illustration name="projects/calc-po-over-plan" caption="The order is 20,000 more than what is left on the Direct project costs line." />
 
-The warning never blocks. When the order is confirmed, the order's chatter records *Over the delivery plan when confirmed* and the project manager gets *Order over the delivery plan: P00045* on the Delivery Budget. If the room is already used up, the message says *nothing was left in the plan*.
+The warning never blocks. When the order is confirmed, the order's chatter records *Over the delivery plan when confirmed* and the project manager gets *Order over the delivery plan: P00045* on the Delivery Budget.
 
-The order's **Budget Available** button (once **Left in delivery plan**) shows the project's **Left**, in red while this warning applies. It is separate from the order's **Budget status** badge, which compares the order with the monthly lines of the accounting budget instead; see [How orders count against an accounting budget](/projects/calculations/purchase-commitments/).
+The order's **Project** button (which replaced **Budget Available**, once **Left in delivery plan**) shows the project's **Left** (**Left 400,000**, or **12,000 over**), in red while this warning applies or while the project is over its approved budget. It is separate from the order's **Budget status** badge, which compares the order with the accounting budget, each category as a whole; see [A delivery budget counts per category as a whole](/projects/finance/budgets/delivery-budget-as-a-whole/).
 
 ## When the figures update
 
-The **Budget status** and the smart-button figures are stored. They are refreshed every night, when someone clicks **Refresh**, after tender orders are tagged, when a budget is approved and when the project closes. The **Figures as of** time shows the last refresh. The table on the **Delivery** tab is worked out each time you open the project.
+The **Budget status** and the smart-button figures are stored. They are recounted as soon as a vendor bill or journal entry on the cost account is posted, reset to draft or cancelled, when a posted line's cost account or amount changes, and when an order is confirmed, cancelled or locked or an order line's cost account, quantity or price changes (both the old and the new cost account's projects). They are also refreshed every night, when someone clicks **Refresh**, after tender orders are tagged, when a budget is approved and when the project closes. The **Figures as of** time shows the last refresh. The table on the **Delivery** tab is worked out each time you open the project.
 
 ## Edge cases
 
@@ -82,5 +86,5 @@ Because contingency never fills up, a project almost never shows **Fully committ
 
 A cost posted with the project's cost account on an expense account that is in no budgetary position lands in **Not split yet**. With the standard set-up nothing is planned on that row, so any such cost above 0.50 makes the project **Over plan**. Ask finance to check the account if you see this row.
 
-The table you see on the **Delivery** tab is live, while the **Budget status** badge and the buttons show the last refresh. If they disagree, click **Refresh**.
+The table you see on the **Delivery** tab is live, while the **Budget status** badge and the buttons show the stored figures. If they disagree, click **Refresh**.
 :::

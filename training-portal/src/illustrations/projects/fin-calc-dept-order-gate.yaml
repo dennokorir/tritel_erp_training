@@ -1,0 +1,19 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:field:purchase.order.dept_over_note, tritel_project_delivery:field:purchase.order.dept_over_md_approved_by
+type: calc
+title: When an order needs the MD
+desc: Worked example of a 60,000 order on Department B's Travel and transport category that leaves it 30,000 over, which is 25% of the category's budget and more than the 10% limit, so the MD approves the order before it can be confirmed.
+source: tritel_project_delivery/models/department_tracking.py (_dept_over_rows, _compute_dept_over, button_confirm), models/purchase_budget.py (_budget_impact)
+heading: "P00071 on Department B · Travel and transport, FY 2027"
+inputs:
+  - {label: "Planned (the category's budget for the year)", value: "120,000"}
+  - {label: "Actual", value: "70,000"}
+  - {label: "Committed (other orders)", value: "20,000"}
+  - {label: "This order", value: "60,000"}
+  - {label: "Department budgets: MD approves orders over by (%)", value: "10"}
+steps:
+  - {label: "Left after = 120,000 − 70,000 − 20,000 − 60,000", value: "-30,000", tone: bad}
+  - {label: "Share over = 30,000 ÷ 120,000", value: "25%"}
+  - {label: "25% is more than 10%", value: "MD needed", tone: bad}
+result: {label: On the order, value: "Approve over budget, then Confirm Order", tone: bad}
+note: "At 10% or less over, the order shows the amber Over a department budget banner and can be confirmed. A category planned at 0 counts as 100% over."

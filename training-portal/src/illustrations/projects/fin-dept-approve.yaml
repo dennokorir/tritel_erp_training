@@ -1,0 +1,27 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:menu:menu_acc_pb_dept_to_approve, tritel_project_delivery:selection:delivery.department.budget.state
+type: screen
+title: Approving a department budget
+desc: A department budget waiting for approval, opened from Accounting › Budgets › To approve › Department Budgets to Approve, with the totals, the Approval tab, the Note for the owner, and the Approve and Return buttons, numbered 1 to 5.
+source: tritel_project_delivery/views/department_budget_views.xml (view_department_budget_form), views/budget_menus.xml (action_department_budgets_to_approve), models/department_budget.py (action_approve_finance, action_approve_md, action_return)
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, Accounting, {label: Budgets, active: true, n: 1}, Reporting, Configuration]
+  breadcrumb: [Department Budgets to Approve, "Department A · FY 2027 · v1"]
+blocks:
+  - buttons: [{label: Approve, primary: true, n: 4}, {label: Return, n: 5}, {label: Withdraw}]
+    status: {steps: [Draft, Waiting for approval, Approved], current: Waiting for approval}
+  - smart: [{label: Odoo budget, value: "—"}]
+  - title: {text: "Department A · FY 2027 · v1"}
+  - fields:
+      - [{label: Department, value: Department A}, {label: Last year actual, value: "KES 1,620,700", n: 2}]
+      - [{label: Year, value: "2027"}, {label: Budget, value: "KES 1,800,000"}]
+      - [{label: Owner, value: Employee A}, {label: Change (%), value: "11.1"}]
+  - tabs: {items: [Budget by category, Approval], active: Approval, n: 3}
+  - fields:
+      - [{label: Submitted By, value: Employee A}, {label: MD, value: Employee C}]
+      - [{label: Submitted On, value: "05/12/2026 10:14"}, {label: Md Approved By, value: ""}]
+      - [{label: Finance Approved By, value: ""}, {label: Approved On, value: ""}]
+  - fields:
+      - [{label: Note for the owner, value: "Why the budget is being returned (needed to Return)", n: 5}]

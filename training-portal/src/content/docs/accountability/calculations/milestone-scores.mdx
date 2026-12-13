@@ -5,7 +5,7 @@ module: accountability
 pageType: calculation
 roles: [everyone, line-manager, accountability-admin]
 tags: [scores, milestones]
-keywords: [milestone, stage, task, project, deliverable, partial credit, binary, done, confirm, supervisor assessment, KPI, percentage]
+keywords: [milestone, stage, stage score, points, confirm and score, deliverable, partial credit, binary, supervisor assessment, KPI, percentage]
 related: [accountability/how-to/everyone/update-a-milestone, accountability/workflows/milestone-stage, accountability/how-to/line-managers/milestone-dates-and-confirmations, accountability/calculations/target-scores]
 sidebar: { order: 2 }
 sources:
@@ -17,7 +17,10 @@ sources:
   - tritel_accountability_framework/models/accountability_score.py
   - tritel_accountability_framework/security/ir_groups.xml
   - tritel_accountability_framework/views/menu.xml
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_accountability_framework/views/accountability_milestone_views.xml
+  - tritel_accountability_framework/models/accountability_review_stages.py
+  - tritel_accountability_framework/models/accountability_snapshot.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -27,23 +30,32 @@ A **Milestone / Task** target is scored from its stages. The **Scoring Mode** on
 
 | Scoring Mode | Score |
 |---|---|
-| **Weighted milestones (partial credit)** | The sum of the **Weight (%)** of every stage with status **Confirmed**. Stage weights must add up to 100. |
+| **Weighted milestones (partial credit)** | Each **Confirmed** stage earns **Weight (%)** × its **Score (out of 100)** ÷ 100 points. The target's score is the sum of those points. Stage weights must add up to 100. |
 | **Binary — done / not done** | 100% when every stage is **Confirmed**, otherwise 0%. |
-| **Supervisor assessment (0–100)** | The **Supervisor Score (0–100)** your manager types. Anything outside 0–100 is treated as 0 or 100. |
+| **Supervisor assessment (0–100)** | The **Supervisor Score (0–100)**. Your manager enters it on the target's line in a review; when the review is signed off it is written to the target. Anything outside 0–100 is treated as 0 or 100. |
 
-Only **Confirmed** stages count. When you click **Mark Done**, the stage moves to **Awaiting Confirmation**. It adds to the score only once your manager clicks **Confirm**.
+Only **Confirmed** stages count. When you click **Mark Done**, the stage moves to **Awaiting Confirmation**. It adds to the score only once your manager confirms it. On a weighted target, **Confirm** opens the **Confirm and Score Stage** window: the manager gives the work a **Score (out of 100)** from 1 to 100 and, below 100, a reason. The stage then earns that share of its weight. On a binary target, **Confirm** confirms the stage in one click, with no score.
 
-<Illustration name="accountability/calc-milestone" caption="Stages weighted 30, 30 and 40. Two are confirmed, so the score is 60%. The third is waiting for the manager." />
+<Illustration name="accountability/calc-milestone" caption="Stages weighted 30, 30 and 40. Stage 1 is confirmed at 100 and stage 2 at 80; stage 3 is still open and past its due date. The score is 54%." />
+
+## When the target starts to count
+
+- **Weighted targets** count in your own score from the day after the first stage's **Due** date has passed, even if nothing has been confirmed yet. Stages that aren't confirmed earn 0 until they are. They also count as soon as any stage is confirmed. The same rule applies to snapshots taken "as at" a date.
+- **Binary targets** count once a stage has been confirmed.
+- **Supervisor assessment** targets count once a supervisor score above 0 has been recorded.
 
 ## Edge cases
 
-- **No confirmed stage yet.** A weighted or binary target with no confirmed stage has no result, so it doesn't count in your own score yet.
 - **Sent back.** If your manager clicks **Send Back**, the stage returns to **Open** with the reason in **Sent Back Because**. It adds nothing until it is marked done and confirmed again.
-- **Reopened.** An accountability administrator can **Reopen** a confirmed stage (*Undo this confirmation? The stage stops counting towards the score.*). The score drops by that stage's weight.
-- **Late stages still count.** Finishing a stage after its **Due** date doesn't reduce the score. The **Timing** column shows it, for example "Completed 4 day(s) late".
+- **Scored below 100.** The reason is shown in the stage list (**Score Reason**) and on the stage card, for example *Scored 80/100 · 24 of 30 points*, and you are told when the stage is confirmed.
+- **Score changed in a review.** While your manager scores a review, they can change the score of a confirmed stage from the review line (**Stages**). A change needs a reason, and you are told.
+- **Reopened.** An accountability administrator can **Reopen** a confirmed stage (*Undo this confirmation? The stage stops counting towards the score.*). Its score is cleared, so the target loses the points that stage had earned.
+- **Late stages are not deducted.** Finishing a stage after its **Due** date doesn't reduce the score by itself. The **Timing** column shows it, for example "Completed 4 day(s) late", and the confirm window shows it so the manager can allow for it in the score.
 - **Stage weights are locked once the target is live.** *Stage weights on a live target are locked: they decide its score.* To change them, ask an administrator.
-- **Reviews of a milestone target** record the completion % from the confirmed stages. It can't be typed over: *This figure comes from the confirmed stages and can't be typed over.*
+- **Reviews of a milestone target** record the completion % from the confirmed stages and their points. It can't be typed over: *This figure comes from the confirmed stages and can't be typed over.* Each signed-off review keeps a copy of the stages as they stood (the review's **Stages** tab).
 
 :::note[Good to know]
-In **Supervisor assessment** mode there are no stages to tick. The score is whatever the manager types in **Supervisor Score (0–100)**, and it counts once a score above 0 has been entered.
+- A weighted target starts counting at 0 for its unconfirmed stages as soon as its first stage is past due. If your stages are done, mark them done and ask your manager to confirm them so the points show.
+- Stages confirmed before stage scores were introduced were given a score of 100, so their points didn't change.
+- In **Supervisor assessment** mode there are no stages to tick. The score is entered on the target's review line (it starts from the current supervisor score) and is copied to **Supervisor Score (0–100)** when the review is signed off: when you acknowledge it, when the deadline passes, or when an escalation is upheld. On the target form only accountability administrators can change it; everyone else sees it read-only.
 :::

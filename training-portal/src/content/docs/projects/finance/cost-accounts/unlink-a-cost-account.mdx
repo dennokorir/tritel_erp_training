@@ -1,0 +1,56 @@
+---
+title: Unlink a cost account from a project
+description: Take a wrongly linked cost account off a project with Unlink Cost Account, giving a reason, so its costs stop counting there and the account goes back on Cost Accounts to Sort Out.
+module: projects
+pageType: how-to
+roles: [delivery-finance, head-delivery, finance]
+tags: [cost accounts, delivery projects]
+keywords: [unlink cost account, remove analytic account, wrong cost account, linked by mistake, detach account, change project cost account, project code on account, recount tracking]
+where: [Project, Projects]
+before:
+  - You have the <strong>Delivery Finance</strong> or <strong>Head of Delivery</strong> role, or are an <strong>accounting manager</strong>.
+  - The project has no delivery budget waiting for approval or approved whose lines are on this cost account.
+related: [projects/how-to/approvers/sort-out-cost-accounts, projects/finance/cost-accounts/cost-accounts, projects/how-to/approvers/assign-cost-accounts, projects/concepts/project-codes]
+sidebar: { order: 15 }
+sources:
+  - tritel_project_delivery/models/cost_account_unlink.py
+  - tritel_project_delivery/wizards/cost_account_sort.py
+  - tritel_project_delivery/views/cost_account_sort_views.xml
+  - tritel_project_delivery/views/project_code_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+A cost account linked to the wrong project makes that project's budget count someone else's costs. **Unlink Cost Account** takes the account off the project, with a reason, takes the project's code off the account, recounts the project's tracking figures at once and puts the account back on **Cost Accounts to Sort Out**, where it can be linked to the right project.
+
+<Illustration name="projects/fin-ca-unlink" caption="Unlinking an old account that was linked to P26-051 by mistake. The numbers match the steps below." />
+
+## Steps
+
+1. Open the project and click **Unlink Cost Account** at the top of the form. It shows only when the project has a cost account.
+2. The **Unlink Cost Account** window shows the **Cost account**, its **Cost lines**, **Total** and **Last used**, the **Project**, and how many **Order lines with this account** and **Bill lines with this account** there are. Read the warning: orders and bills keep the account.
+3. Type the **Reason**, for example *Linked by mistake; the costs belong to P26-049 · Data Centre Upgrade*.
+4. Click **Unlink**.
+
+## What happens next
+
+- A message confirms *Data Centre Upgrade (old) is no longer the cost account of P26-051 · Branch Wi-Fi Rollout. It is back on Cost Accounts to Sort Out.*
+- The project's history records who unlinked it, the reason, and how much of the costs no longer count towards it. The account's history records the same.
+- The project's code comes off the account (unless another project still uses it), and the project's tracking figures are recounted straight away.
+- The account shows in [Cost Accounts to Sort Out](/projects/how-to/approvers/sort-out-cost-accounts/) again. Link it to the right project there, or mark it as a department account.
+- Orders and bills still carry the account. If some of them belong to another project, move them with [Assign Cost Accounts](/projects/how-to/approvers/assign-cost-accounts/).
+- The project has no cost account now. Give it one, for example with **Link to Project** in Cost Accounts to Sort Out.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *P26-051 · Branch Wi-Fi Rollout has a delivery budget that is waiting for approval, and its budget lines are on this cost account. Withdraw or revise the budget first.* | A delivery budget waiting for approval or approved uses the account. | Withdraw the waiting budget, or request a revision, then unlink. |
+| *Give the reason for unlinking the cost account.* | **Reason** is empty. | Type the reason. |
+| *Data Centre Upgrade (old) is no longer the cost account of P26-051 · Branch Wi-Fi Rollout.* | Someone changed the project's cost account while the window was open. | Close the window and reload the project. |
+| *Only Delivery Finance, the Head of Delivery or an accounting manager can sort out cost accounts.* | You don't have one of those roles. | Ask someone who has. |
+
+:::note[Good to know]
+- Any delivery budget of the project that is **Waiting for approval** or **Approved** stops the unlink, whichever account its lines use. A project with an approved budget keeps it approved until a revision replaces it, so for such a project ask the Head of Delivery before planning an unlink.
+- Changing a project's cost account anywhere else, for example in the project's settings, now does the same tidying: the code comes off the old account and the tracking is recounted.
+:::

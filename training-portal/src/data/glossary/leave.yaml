@@ -13,7 +13,7 @@
   module: leave
   see: [leave/how-to/everyone/my-leave, leave/how-to/everyone/on-the-portal]
 - term: Leave balance
-  definition: "What you can still request: Allocated minus Taken (approved, including days still to come) minus Requested (waiting for approval)."
+  definition: "What you can still request: Allocated minus Taken (approved, including days still to come) minus Requested (waiting for approval) minus Not covered (approved days no allocation covers)."
   module: leave
   see: [leave/concepts/balances]
 - term: Accrual plan
@@ -97,3 +97,8 @@
   definition: "A change of a set number of days, up or down, to someone's leave allocation, made in Leave Coverage with a reason. It is logged on the allocation and counted in Leave Coverage."
   module: leave
   see: [leave/how-to/hr/adjust-a-balance]
+- term: Leave not covered by an allocation
+  aliases: [Leave Not Covered, uncovered leave]
+  definition: "Approved leave on dates no allocation of that leave type covers. Odoo doesn't count it as taken, but still takes it off the balance every year, until HR covers it with an allocation or the request is refused."
+  module: leave
+  see: [leave/how-to/hr/cover-leave-not-covered, leave/concepts/balances]

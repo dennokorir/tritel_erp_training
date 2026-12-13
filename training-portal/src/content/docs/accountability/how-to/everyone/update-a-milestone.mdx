@@ -28,7 +28,8 @@ sources:
   - tritel_accountability_framework/security/ir_groups.xml
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/wizard/milestone_action_wizard.py
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_accountability_framework/models/accountability_review_stages.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -52,7 +53,7 @@ You can do the same from the target's form (the stages list has the same **Mark 
 
 - The stage moves to **Awaiting Confirmation**. Your manager gets a *Confirm Milestone Stage* to-do. If you have no manager with a user account, accountability administrators get it.
 - Your manager either:
-  - clicks **Confirm**: the stage becomes **Confirmed**, you get a notice, and its weight counts towards the target's score straight away; or
+  - clicks **Confirm**: the stage becomes **Confirmed**, you get a notice, and it counts towards the target's score straight away. On a weighted target your manager also scores the work out of 100, and the stage earns that share of its weight. The notice says so, for example *Your stage Go live on Launch the partner portal has been confirmed and scored 80/100 (24 of 30 points): Two follow-up visits were needed.* The stage list then shows *Scored 80/100 · 24 of 30 points* with the reason; or
   - clicks **Send Back** with a reason: the stage returns to **Open** and shows *Sent back:* followed by the reason. Fix what's needed, then mark it done again.
 - Reminders: you are reminded 7, 3 and 1 days before an open stage is due. Once it is overdue, you and your manager are reminded every week.
 
@@ -68,6 +69,9 @@ You can do the same from the target's form (the stages list has the same **Mark 
 
 :::note[Good to know]
 - Only **Confirmed** stages count. A stage that is **Awaiting Confirmation** adds nothing to your score yet.
+- A weighted target starts counting in your score from the day after its first stage was due, even if nothing is confirmed yet. Stages that aren't confirmed count as 0, so mark stages done as soon as they are finished.
+- Finishing late isn't deducted by itself, but your manager sees the timing when scoring the stage.
+- While scoring a review, your manager can change the score of a confirmed stage. A change needs a reason and you are told.
 - On a target scored "done or not done", you score 100% only when every stage is confirmed.
 - A warning such as *Starts before System configured (#2)* means a stage starts before one listed above it. It is a warning only and does not change your score.
 - Once a stage is confirmed you can't undo it. Only an accountability administrator can reopen it.

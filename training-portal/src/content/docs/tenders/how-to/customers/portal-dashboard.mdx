@@ -5,7 +5,7 @@ module: tenders
 pageType: how-to
 roles: [account-manager, bid-liaison, presales]
 tags: [portal, reports]
-keywords: [portal, website, my account, /my, phone, mobile, dashboard, pipeline, my tenders, win rate, customers, KPI]
+keywords: [portal, website, all portals, commercial tile, /my, phone, mobile, dashboard, pipeline, my tenders, win rate, customers, KPI]
 where: [Portal, Dashboard]
 before:
   - You have a tender role (Account Manager, Bid Liaison or Technical Presales, or a head of department) and your user is linked to an employee record. Without the employee link the pages refuse to open.
@@ -16,6 +16,8 @@ sources:
   - tritel_tender_tracker/views/portal_customer_templates.xml
   - tritel_tender_tracker/controllers/portal_tender.py
   - tritel_tender_tracker/models/portal_home.py
+  - tritel_portal_home/views/portal_launcher_templates.xml
+  - tritel_portal_home/models/res_users.py
   - crm_tender/security/crm_tender_security.xml
   - tritel_tender_tracker/models/crm_lead.py
   - tritel_tender_tracker/models/digest.py
@@ -34,17 +36,17 @@ sources:
   - tritel_tender_tracker/views/target_views.xml
   - tritel_tender_tracker/views/tender_views.xml
   - tritel_tender_tracker/wizards/partner_activity_wizards.py
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
-The commercial portal is the simple website view of your tender work. When you sign in with a tender role you land on its **Dashboard**. The tabs across the top lead to **My Actions**, **Targets**, **Pipeline**, **Summaries**, **Tenders**, **Achievements** and **Customers**.
+The commercial portal is the simple website view of your tender work. Open it from the **Commercial** tile on the portal home (**/my**); it starts on its **Dashboard**. The tabs across the top lead to **My Actions**, **Targets**, **Pipeline**, **Summaries**, **Tenders**, **Achievements** and **Customers**.
 
 <Illustration name="tenders/cust-portal-dashboard" caption="The Dashboard for an account manager. The numbers match the steps below." />
 
 ## Steps
 
-1. Open the portal (**/my**). With a tender role you land on **/my/dashboard**. The tabs at the top move between the pages.
+1. Open the portal (**/my**) and click the **Commercial** tile (*Dashboard, targets and achievements*). You land on **/my/dashboard**. (The tile's quick links **Tenders**, **Pipeline** and **Customers** go straight to those pages.) The tabs at the top move between the pages. To open the Commercial portal every time you go to **/my**, pick **Commercial** under **Start on** on the portal home (see [The portal home](/getting-started/logging-in/#the-portal-home)).
 2. Pick the **Period:** to look at. It starts on the current period; ★ marks active ones.
 3. Read the cards. Click a card to open the page behind it (**View Pipeline →**, **View Tenders →**, **View Targets →**). What you see depends on your role:
 

@@ -1,0 +1,22 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:menu:menu_structure_editor_employees, tritel_hr:menu:menu_structure_cleanup_employees, tritel_hr:menu:menu_employee_document_register, tritel_hr:menu:menu_employee_document_events
+# docs-sync: shows tritel_hr:menu:menu_jd_root, tritel_hr:menu:menu_jd_coverage, tritel_hr:menu:menu_jd_people, tritel_hr:menu:menu_jd_positions
+# docs-sync: shows tritel_hr:menu:menu_structure_editor, tritel_hr:menu:menu_structure_cleanup, tritel_hr:menu:menu_contract_texts, tritel_hr:menu:menu_jd_headings
+type: matrix
+title: HR menus by role
+desc: "Which menu items Tritel adds to the Employees app everyone, HR officers, HR administrators and contract managers see, under Employees › Employees, Employees › Job Descriptions and Employees › Configuration."
+source: tritel_hr/views/structure_menus.xml, views/jd_menus.xml, views/contract_text_views.xml, views/employee_document_register_views.xml; hr/views/hr_views.xml (menu_hr_employee_payroll, menu_human_resources_configuration)
+columns: [Everyone, HR officer, HR administrator, Contract manager]
+labelWidth: 300
+rows:
+  - {group: Employees › Employees}
+  - {action: "Structure Editor, Organisation Clean-up", cells: [n, n, y, n]}
+  - {action: "Employee Documents, Document Timeline", cells: [n, y, y, n]}
+  - {group: Employees › Job Descriptions}
+  - {action: "Personal Job Descriptions", cells: [y, y, y, y]}
+  - {action: "Coverage, Position Job Descriptions", cells: [n, y, y, n]}
+  - {group: Employees › Configuration}
+  - {action: "Structure Editor, Organisation Clean-up", cells: [n, n, y, n]}
+  - {action: "Contract Texts", cells: [n, n, p, p]}
+  - {action: "Headings", cells: [n, y, y, n]}
+legend: {p: "Needs both rights: HR officer and contract manager"}

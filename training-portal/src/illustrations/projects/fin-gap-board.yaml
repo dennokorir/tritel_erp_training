@@ -1,0 +1,36 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:client_action:action_gap_board, tritel_project_delivery:menu:menu_acc_gap_closure, tritel_project_delivery:menu:menu_budgets_gap_closure
+# docs-sync: shows tritel_project_delivery:model:delivery.gap, tritel_project_delivery:selection:delivery.gap.area, tritel_project_delivery:selection:delivery.gap.state, tritel_project_delivery:selection:delivery.gap.rhythm
+type: screen
+title: The Gap Closure board
+desc: The Gap Closure board in the Accounting app, with the Owner filter, Snapshot now and List buttons, the state, area and trend filters, Compared with, the totals line and two gap cards with their trend badge, figures and snapshot switch, numbered 1 to 12.
+source: tritel_project_delivery/static/src/gap_board/gap_board.xml; models/gap_board.py (get_gap_board)
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, Accounting, {label: Budgets, active: true, n: 1}, Reporting, Configuration]
+  breadcrumb: [Gap Closure]
+blocks:
+  - buttons: [{label: "Owner: All owners (21)", n: 2}, {label: Snapshot 18 gaps now, primary: true, n: 3}, {label: List, n: 4}]
+  - buttons: [{label: Active 18, primary: true, n: 5}, {label: Paused 2}, {label: Closed 1}, {label: All 21}]
+  - buttons: [{label: All areas, primary: true, n: 6}, {label: Cost accounts on purchasing}, {label: Bills and spend}, {label: Cash and bank}, {label: "…"}]
+  - buttons: [{label: All 18, primary: true, n: 7}, {label: Rising 3}, {label: Dropping 9}, {label: Constant 5}, {label: Not measured yet 1}]
+  - buttons: [{label: "Compared with:  Last snapshot", primary: true, n: 8}, {label: Since the start}]
+  - note: {text: "3 rising · 9 dropping · 5 constant · 1 not measured yet · 240 closed and 85 new since the start", tone: muted, n: 9}
+  - columns:
+      - panel: true
+        blocks:
+          - heading: Orders without a cost account, to bill
+          - text: "Cost accounts on purchasing · Weekly · Monday · Employee A"
+          - note: {text: "Dropping −3", tone: good, n: 10}
+          - fields: [[{label: Now, value: "28", n: 11}], [{label: At the start, value: "40"}], [{label: Closed / new, value: "18 closed · 6 new"}], [{label: Oldest open, value: "63 days"}], [{label: Target, value: "2027-03-31"}]]
+          - buttons: [{label: Snapshots on, n: 12}]
+          - text: "Fixed in: RFQ tiles, Assign Cost Accounts"
+      - panel: true
+        blocks:
+          - heading: Projects without an approved first schedule
+          - text: "Delivery projects · Weekly · Monday · Employee B"
+          - note: {text: "Rising +2", tone: bad}
+          - fields: [[{label: Now, value: "7"}], [{label: At the start, value: "5"}], [{label: Closed / new, value: "1 closed · 3 new"}], [{label: Oldest open, value: "41 days"}]]
+          - buttons: [{label: Snapshots on}]
+          - text: "Fixed in: Project: Schedule tab"

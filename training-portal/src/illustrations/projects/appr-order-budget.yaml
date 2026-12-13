@@ -1,22 +1,22 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:field:purchase.order.budget_impact_html, tritel_project_delivery:selection:purchase.order.budget_status, tritel_project_delivery:selection:purchase.order.line.budget_flag
-# docs-sync: shows tritel_project_delivery:view_ext:purchase.purchase_order_form:field:budget, tritel_project_delivery:view_ext:purchase.purchase_order_form:page:budget-impact, tritel_project_delivery:view_ext:purchase.purchase_order_form:button:budget-available
+# docs-sync: shows tritel_project_delivery:view_ext:purchase.purchase_order_form:field:budget, tritel_project_delivery:view_ext:purchase.purchase_order_form:page:budget-impact, tritel_project_delivery:view_ext:purchase.purchase_order_form:button:action-open-order-projects, tritel_project_delivery:field:purchase.order.order_project_label
 type: screen
 title: A purchase order against the budget
-desc: A purchase order for Vendor A with the Over budget status badge under its title, the Budget column on each product line, the Budget impact tab with Budget line, Planned, Actual, Committed (other orders), This order and Left after, and the Budget Available button, numbered 1 to 5.
-source: tritel_project_delivery/views/purchase_budget_views.xml (purchase_order_form_budget), models/purchase_budget.py (_budget_impact, _budget_impact_render), views/buttons_views.xml (purchase_order_form_buttons)
+desc: A request for quotation for Vendor A with the Over budget status badge under its title, the Budget column on each product line, the Budget impact tab with Budget line, Planned, Actual, Committed (other orders), This order and Left after for the whole cost category, and the red Project button, numbered 1 to 5.
+source: tritel_project_delivery/views/purchase_budget_views.xml (purchase_order_form_budget), models/purchase_budget.py (_budget_impact, _budget_impact_render), views/bill_projects_views.xml, models/bill_projects.py (_compute_order_projects)
 frame:
   grid: true
   app: Purchase
   menu: [{label: Orders, active: true}, Products, Reporting, Configuration]
-  breadcrumb: [Purchase Orders, P00052]
+  breadcrumb: [Requests for Quotation, P00052]
 blocks:
   - buttons: [{label: Confirm Order, primary: true}, {label: Assign Cost Accounts}, {label: Cancel}]
     status: {steps: [RFQ, RFQ Sent, Purchase Order], current: RFQ}
-  - smart: [{label: Budget Available, value: "KES 120,000", n: 5}]
+  - smart: [{label: "Left 120,000", value: "P26-049", tone: bad, n: 5}]
   - title: {text: Request for Quotation P00052}
   - note: {text: "Over budget", tone: bad, n: 1}
-  - fields: [[{label: Vendor, value: Vendor A}, {label: Order Deadline, value: "2026-11-19"}]]
+  - fields: [[{label: Vendor, value: Vendor A}, {label: Order Deadline, value: "2027-02-10"}]]
   - tabs: {items: [Products, Budget impact, Other Information], active: Products}
   - table:
       columns: [Product, Analytic, Quantity, Unit Price, Subtotal, Budget]
@@ -28,9 +28,9 @@ blocks:
   - tabs: {items: [Products, Budget impact, Other Information], active: Budget impact, n: 3}
   - table:
       columns: [Budget line, Planned, Actual, "Committed (other orders)", This order, Left after, ""]
-      widths: [2.4, 1, 1, 2.5, 1, 1.1, 1.5]
+      widths: [2.6, 1, 1, 2.3, 1, 1.1, 1.5]
       n: 4
       rows:
-        - {cells: ["[P26-049] Data Centre Upgrade · Direct project costs", "400,000", "150,000", "200,000", "80,000", {text: "-30,000", bold: true}, {text: Over budget, badge: true, tone: bad}], highlight: true}
+        - {cells: ["[P26-049] Data Centre Upgrade · Direct project costs", "800,000", "450,000", "300,000", "80,000", {text: "-30,000", bold: true}, {text: Over budget, badge: true, tone: bad}], highlight: true}
         - [No cost account, "", "", "", "20,000", not budgeted, {text: No cost account, badge: true, tone: warn}]
-  - text: "Amounts before tax in KES. \"Left after\" = planned − actual − committed by other confirmed orders − this order."
+  - text: "Data Centre Upgrade · delivery budget v1 · whole budget, all months. Amounts before tax in KES. \"Left after\" = planned − actual − committed by other confirmed orders − this order. A project's delivery budget counts as a whole: each cost category with all its months together, whatever the order date."

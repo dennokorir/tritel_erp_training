@@ -21,12 +21,15 @@ sources:
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/wizard/cascade_pull_wizard.py
   - tritel_accountability_framework/tests/test_menus_by_role.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_accountability_framework/models/accountability_target_setting.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 A **period** is the performance year, for example **FY 2026**. Every target, review and score belongs to one period. A period has a **Period Name**, a **Start Date**, an **End Date** and a **Target-Setting Deadline**, and its **Status** is **Draft**, **Active** or **Closed**. Only one period can be active at a time. Accountability administrators open and close periods under **Accountability › Configuration › Periods**.
 
 The **Target-Setting Deadline** matters all year. Up to that date, managers can add, change and remove targets freely. After it, every change to a live scorecard becomes a scorecard change request that needs approval, and targets created after it are marked **Late Set**.
+
+The deadline also drives target setting. Each period has a **Target setting** rule: the **Minimum Agreed Targets** a person needs (3 by default) to count as covered, how long joiners have, and when managers are reminded. Until the deadline, managers are reminded about the people in their team who aren't covered yet; after it, they and their own managers are chased weekly. See [Track target setting](/accountability/how-to/line-managers/track-target-setting/).
 
 **Objectives** are the goals inside a period, such as *Grow revenue* or *Deliver projects on time*. They form a tree: a top-level objective can have **Sub-objectives**, each with its own **Owner** and **Department**. Every target sits under exactly one objective, so you can see how each person's work adds up to the company's goals. Line managers and administrators keep objectives under **Accountability › Organisation › Objectives**.
 
@@ -46,7 +49,8 @@ flowchart TD
 
 | Label | What it means |
 |---|---|
-| **Target-Setting Deadline** | After this date, changes to live targets need approval. |
+| **Target-Setting Deadline** | After this date, changes to live targets need approval. It is also the due date for target setting. |
+| **Minimum Agreed Targets** | How many agreed targets (Active or later) a person needs to count as covered for target setting. |
 | **Copy Last Year's Objectives** | A button on the period. It copies the previous period's objective tree, owners and weights as drafts. Running it again only adds what is missing. |
 | **Parent Objective** / **Sub-objectives** | Where the objective sits in the tree. |
 | **Default Weight for New Targets** | The starting weight for a new target under this objective when the person has no other live target there. It is not used in any score. |

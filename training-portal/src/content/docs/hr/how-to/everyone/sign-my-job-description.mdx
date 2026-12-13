@@ -1,0 +1,53 @@
+---
+title: Read and sign my job description
+description: Read your job description in Odoo, then sign it from the email Sign sends you, or refuse it with a reason, and find the signed copy afterwards.
+module: hr
+pageType: how-to
+roles: [everyone]
+tags: [job descriptions, signing]
+keywords: [sign JD, sign job description, e-signature, signature email, refuse, decline, role profile, my job description, Odoo Sign, signed copy]
+where: [Email, Sign document]
+before:
+  - HR has approved your job description and sent it for signature. You get an email from Sign.
+related: [hr/concepts/job-descriptions, hr/workflows/job-description, hr/how-to/everyone/my-documents, hr/how-to/line-managers/amend-a-job-description, getting-started/my-actions]
+sidebar: { order: 1 }
+sources:
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/models/jd.py
+  - tritel_hr/report/jd_report.xml
+  - tritel_hr/views/jd_person_views.xml
+  - tritel_hr/security/jd_rules.xml
+  - tritel_sign/models/sign_request.py
+  - tritel_sign/models/my_actions.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Your job description is signed electronically through Odoo Sign: first by you, then by your manager, then by HR. Sign emails each person in turn. Read it before you sign; if something is wrong, refuse it with a reason and HR will sort it out.
+
+<Illustration name="hr/sign-email-jd" caption="The signature email and the signing page. The numbers match the steps below." />
+
+## Read it first
+
+You can read your job description in Odoo at any time: **Employees › Job Descriptions › Personal Job Descriptions**, then open yours. The **Job description** tab has the text; **Changes against the position** shows what your manager changed for you compared with the position's text, marked **amended** or **as the position**. To ask a question, write in the messages under the form; HR and your manager can see it.
+
+## Steps
+
+1. Open the email *Please sign your job description: Account Manager*. It says who requested your signature and may include a short message from HR. Click **Sign document**. Signature requests also appear in **My Actions** under **Documents to sign**.
+2. The job description opens in your browser. Read it, then go to the last page, **Signatures**. Click **Click to start**, or your own signature box (in your row, **Employee · Employee B**).
+3. In the window *Adopt Your Signature*, draw or type your signature and click **Sign all**. The date box fills in with today's date when you click it.
+4. Click **Validate & Send Completed Document**.
+5. If the job description is wrong, click **Refuse Document** instead, write why in the window that opens, and click **Refuse**. **Refuse** stays greyed until you write a reason.
+
+## What happens next
+
+- **After you sign:** Sign emails your manager, then HR. If you have no manager (the top of the organisation), a board member signs **For the Board** in your manager's place.
+- **When everyone has signed:** each signer gets the completed PDF by email. The signed job description is filed with your documents: you can view and download it on the portal under **My Documents › Job Descriptions**. See [View and download My Documents](/hr/how-to/everyone/my-documents/).
+- **If you don't sign:** Sign sends you a reminder (*Reminder: Please sign your job description: Account Manager*) every few days, 3 unless HR chose otherwise. If it is still not signed when the request expires (30 days unless HR changed the setting), the link stops working and HR sends it again.
+- **If you refuse:** the request stops for everyone. HR sees your reason on your job description (*The signature was refused: Employee B: …*), sorts it out with you and your manager, and sends it again.
+
+:::note[Good to know]
+Don't forward the email: anyone with the link can sign as you.
+
+You can read your own job description and those of people below you in the reporting lines, but only your manager and HR can change it. If your position, manager, department or dotted line changes after you have signed, HR re-issues your job description and you sign the new one.
+:::

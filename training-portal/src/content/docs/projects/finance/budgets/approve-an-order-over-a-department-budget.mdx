@@ -1,0 +1,58 @@
+---
+title: Approve an order over a department budget
+description: As the MD, approve a request for quotation that would take a department's budget category more than the set share over, so the buyer can confirm it; and what the buyer sees before and after.
+module: projects
+pageType: how-to
+roles: [md, finance, delivery-finance, purchasing]
+tags: [budgets, purchase orders, approvals]
+keywords: [over budget approval, MD approval, approve over budget, department budget exceeded, overspend, LPO approval, RFQ blocked, cannot confirm order, budget control, purchase order over budget]
+where: [Purchase, Orders, Requests for Quotation]
+before:
+  - You are the <strong>MD</strong> set in Delivery Settings.
+  - "The department has an approved budget, and the order's lines carry the department's cost account. The order shows the red banner <em>Over a department budget: the MD approves this order before it is confirmed.</em>"
+related: [projects/finance/budgets/department-tracking-figures, projects/finance/budgets/department-budgets, projects/how-to/approvers/check-an-order-against-the-budget, projects/finance/budgets/plan-a-department-budget]
+sidebar: { order: 14 }
+sources:
+  - tritel_project_delivery/models/department_tracking.py
+  - tritel_project_delivery/views/department_tracking_views.xml
+  - tritel_project_delivery/models/purchase_budget.py
+  - tritel_project_delivery/models/delivery_settings.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+An order that takes a department's budget category more than a set share over (10% unless Delivery Finance changes **Department budgets: MD approves orders over by (%)**) cannot be confirmed until the MD approves it on the order. This is the only budget check that stops an order. Below that share the order shows an amber warning and can be confirmed as usual.
+
+<Illustration name="projects/fin-order-dept-over" caption="A request for quotation that takes Department B's travel budget 25% over. The numbers match the steps below." />
+
+## Steps
+
+1. Open the order the buyer sends you, from **Purchase › Orders › Requests for Quotation**. The red banner reads *Over a department budget: the MD approves this order before it is confirmed.*, with one line per category, for example *Department B · Travel and transport: 30,000 over (25%)*.
+2. Open the **Budget impact** tab to see the category's **Planned**, **Actual**, **Committed (other orders)**, **This order** and **Left after**.
+3. If the spend is justified, click **Approve over budget**, then **Ok** on *Approve this order although it takes a department budget over?*
+4. The buyer can now click **Confirm Order**.
+
+If the spend isn't justified, leave the order as it is and tell the buyer: they can reduce it, or the head of department can [revise the department budget](/projects/finance/budgets/plan-a-department-budget/).
+
+## What happens next
+
+- The order's chatter logs *Over the department budget, approved by the MD*, with the categories and amounts.
+- The banner turns amber, **Over a department budget**, with *Approved by the MD: Employee C*.
+- Once confirmed, the order counts in the category's **Committed**, and the category shows **Over** on the budget's **Tracking** tab.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *This order takes a department budget more than 10% over: Department B · Travel and transport: 30,000 over (25%) The MD approves it on the order (Approve over budget) before it can be confirmed, or the department budget is revised.* | The buyer clicked **Confirm Order** before the MD approved. | Ask the MD to open the order and click **Approve over budget**. |
+| *Only the MD approves an order this far over a department budget.* | You aren't the **MD** in Delivery Settings. | Ask the MD. |
+
+How the share over is worked out is on [Department budget tracking figures](/projects/finance/budgets/department-tracking-figures/#when-an-order-needs-the-md).
+
+:::note[Good to know]
+- The system doesn't send the MD a message: the buyer asks the MD to look at the order.
+- The approval stays on the order. If the order is changed afterwards, even to a bigger amount, it can still be confirmed without asking again.
+- The check is made only while the order is a request for quotation. A confirmed order can still take a category over through later changes, which then shows on the **Tracking** tab.
+- A category planned at 0 counts as 100% over, so any order on it needs the MD.
+- Delivery Budgets have no such step: an order over a project's plan only warns.
+:::

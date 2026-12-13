@@ -1,0 +1,65 @@
+---
+title: Set the project's first schedule
+description: Give a new delivery project its completion date with the first schedule on its Schedule tab, and submit it so the Head of Delivery approves it before the first Delivery Budget goes for approval.
+module: projects
+pageType: how-to
+roles: [delivery-pm]
+tags: [schedule changes, milestones, delivery budgets]
+keywords: [first schedule, completion date, end date, programme, go-live, practical completion, contract completion, set dates, milestones, schedule tab, set dates and milestones]
+where: [Project, Delivery, Projects, My Delivery Projects]
+before:
+  - The project is a delivery project with no approved completion date yet.
+  - You are a Delivery Project Manager (or the Head of Delivery).
+  - You know the completion date agreed with the client.
+related: [projects/concepts/project-schedule, projects/workflows/schedule-change, projects/how-to/delivery-pm/build-a-baseline, projects/how-to/delivery-pm/send-for-approval, projects/how-to/delivery-pm/request-a-schedule-change]
+sidebar: { order: 6 }
+sources:
+  - tritel_project_delivery/views/schedule_change_views.xml
+  - tritel_project_delivery/models/schedule_change.py
+  - tritel_project_delivery/views/baseline_views.xml
+  - tritel_project_delivery/models/baseline.py
+  - tritel_project_delivery/models/my_actions.py
+  - tritel_project_delivery/views/menus.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+A new delivery project has no completion date until its **first schedule** is approved. Set it as soon as you know the date agreed with the client: the project's first Delivery Budget can't be submitted for approval until the Head of Delivery has approved the first schedule.
+
+<Illustration name="projects/pm-first-schedule" caption="A project with no schedule yet. The number matches step 1." />
+
+## Steps
+
+1. Open the project from **Project › Delivery › Projects › My Delivery Projects** and click the **Schedule** tab. Click **Set First Schedule**. You can also click **Set First Schedule** in the blue banner on the project's draft first budget, which says *The project has no approved completion date yet. Set its first schedule and have it approved by the Head of Delivery before submitting this budget.*
+2. The first schedule opens in **Draft**, named after the project, for example *P26-051 · Branch Wi-Fi Rollout · first schedule*, with **Kind** **First schedule**.
+3. Set the **New completion date**: the date the project is to be finished.
+4. If it helps the Head of Delivery, write where the date comes from in **Reason**, for example the contract clause. It is optional on a first schedule.
+5. Click **Submit for Approval**.
+
+<Illustration name="projects/pm-first-schedule-form" caption="The first schedule in draft. The numbers match steps 2 to 5." />
+
+## What happens next
+
+- Every Head of Delivery gets an *Approve schedule change* to-do, and the change is listed under **Schedule changes to approve** on their **Project › My Actions**.
+- When it is approved, the project's **Approved completion date** and **First approved completion** are set, its end date follows, and the draft budget's **Runs to** shows the date. You get a message: *Approved / First approved completion: 30/06/2027*.
+- You can now [submit the budget](/projects/how-to/delivery-pm/send-for-approval/) and date the milestones on the **Schedule** tab, on or before the completion date.
+- If the Head of Delivery returns it, you get a *Schedule change returned* to-do and it is listed under **Schedule changes sent back to you** in **My Actions**. Fix it and submit it again.
+- To move the date later, [request a schedule change](/projects/how-to/delivery-pm/request-a-schedule-change/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Set the completion date.* | **New completion date** is empty. | Set it, then submit again. |
+| *These milestones are after the completion date (30/06/2027): • Handover: 15/07/2027 (15 days after) Pick 15/07/2027 or later, or move these milestones on or before 30/06/2027 on the project's Schedule tab.* | A milestone already dated on the project is later than the date you chose. Retention and recurring payments don't count. | Pick a later date, or move the milestone on the **Schedule** tab. |
+| *P26-051 · Branch Wi-Fi Rollout · first schedule is already waiting for approval. Withdraw it or wait for it first.* | A first schedule was already submitted. | Wait for the Head of Delivery, or open it and withdraw it. |
+| *Branch Wi-Fi Rollout already has an approved first schedule. Request a schedule change instead.* | The project's first schedule was approved in the meantime. | Withdraw this one and use **Request Schedule Change**. |
+| *Only the project manager or the Head of Delivery can request a schedule change.* | You are not a delivery project manager, the project's manager or the Head of Delivery. | Ask the project manager. |
+| *Link this project to its won tender first.* | The project isn't a delivery project yet. | [Link it to its tender](/projects/how-to/delivery-pm/link-an-existing-project/) first. |
+| *Branch Wi-Fi Rollout has no approved completion date yet. Set its first schedule (Request Schedule Change on the budget or the project's Schedule tab) and have it approved, then submit the budget.* | You submitted the first budget before the first schedule was approved. | Set the first schedule and wait for its approval. |
+
+:::note[Good to know]
+- The first schedule needs only the Head of Delivery, never the MD.
+- While the first schedule is in draft or waiting, the **Schedule** tab shows **Open Change in Progress** instead of **Set First Schedule**.
+- Gap Closure counts open delivery projects with no approved completion date under **Projects without an approved first schedule**.
+:::

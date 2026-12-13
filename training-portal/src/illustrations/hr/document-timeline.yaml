@@ -1,0 +1,24 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:menu:menu_employee_document_events, tritel_hr:model:tritel.employee.document.event, tritel_hr:selection:tritel.employee.document.event.event
+type: screen
+title: The Document Timeline
+desc: "The Document Timeline list in the Employees app, newest first, with the Filters menu (Shared, Signed, Downloaded by the employee, Viewed by the employee), the When, Employee, Event, Document, By, With and Note columns, and the Open button on a row, numbered 1 to 4."
+source: tritel_hr/views/employee_document_register_views.xml (view_employee_document_event_tree, view_employee_document_event_search)
+frame:
+  grid: true
+  app: Employees
+  menu: [{label: Employees, active: true, n: 1}, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Document Timeline]
+blocks:
+  - search: {facets: [Employee B], placeholder: "Search…", filters: [Filters, Group By], n: 2}
+  - text: "Filters: Shared · Signed · Downloaded by the employee · Viewed by the employee   Group By: Employee · Event · Department"
+  - table:
+      columns: [When, Employee, Event, Document, By, With, Note, ""]
+      widths: [2.6, 2.4, 3.4, 3.6, 2.2, 2, 2.6, 1.6]
+      n: 3
+      rows:
+        - [12/12/2026 09:10, Employee B, {text: Viewed by the employee, badge: true, tone: muted}, Contract - Employee B.pdf, Employee B, "", "", Open]
+        - [10/12/2026 16:42, Employee B, {text: Signed, badge: true, tone: good}, Contract - Employee B.pdf, Employee F, "", "", Open]
+        - [03/12/2026 11:05, Employee B, {text: Sent for signature, badge: true, tone: warn}, Contract - Employee B, Employee F, "", "", ""]
+        - {cells: [28/11/2026 14:20, Employee B, {text: Shared, badge: true, tone: accent}, Payslip October.pdf, Employee F, Bank A, Loan letter, Open], highlight: true, n: 4}
+        - [01/11/2026 08:00, Employee B, {text: Filed, badge: true, tone: muted}, Payslip October.pdf, Employee F, "", "", Open]

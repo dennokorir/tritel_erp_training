@@ -5,8 +5,8 @@ module: projects
 pageType: concept
 roles: [delivery-pm, head-delivery, delivery-finance]
 tags: [handover, close-out]
-keywords: [handover, hand over, completion certificate, acceptance certificate, practical completion, close project, project closure, final cost, final account, sign-off, reopen, Submit for Confirmation]
-related: [projects/workflows/handover, projects/workflows/close-out, projects/how-to/delivery-pm/record-a-handover, projects/how-to/approvers/confirm-a-handover, projects/how-to/approvers/close-a-project, projects/calculations/close-and-kpi]
+keywords: [handover, hand over, completion certificate, acceptance certificate, practical completion, close project, project closure, final cost, final account, sign-off, reopen, Submit for Confirmation, retention, defects liability period]
+related: [projects/workflows/handover, projects/workflows/close-out, projects/how-to/delivery-pm/record-a-handover, projects/how-to/approvers/confirm-a-handover, projects/how-to/approvers/close-a-project, projects/calculations/close-and-kpi, projects/finance/payments/payment-milestones]
 sidebar: { order: 8 }
 sources:
   - tritel_project_delivery/models/closeout.py
@@ -20,7 +20,9 @@ sources:
   - tritel_project_delivery/security/delivery_security.xml
   - tritel_project_delivery/views/menus.xml
   - tritel_project_delivery/views/baseline_views.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/payment_milestone.py
+  - tritel_project_delivery/models/delivery_settings.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -49,6 +51,10 @@ The project manager clicks **Record Handover** on the project and fills in:
 **Submit for Approval** sends it to the Head of Delivery, who clicks **Confirm Handover**, or **Return** with a **Note when returning**. Only a **Confirmed** handover counts. A project can have one handover waiting or confirmed at a time. Returned handovers stay on record, greyed out.
 
 The project's **Handover** smart button shows where it stands: **Not recorded**, **Draft**, **Waiting**, **Confirmed**, **Returned**, or **Closed** once the project is closed.
+
+## Retention falls due after the handover
+
+Many contracts hold back a **retention** until the defects period after handover is over. On the project's payment schedule, a payment milestone of type **Retention** has no fixed date: its **Payment due** is the confirmed handover date plus its **Due days after handover**, 365 days unless changed (**Retention due after handover (days)** in Delivery Settings). Until the handover is confirmed, it counts from the project's planned completion date. So confirming the handover sets when the retention is expected, on the Payment Milestones board and in the Cash Outlook. See [Payment milestones and the payment schedule](/projects/finance/payments/payment-milestones/).
 
 ## The close-out
 
@@ -93,3 +99,4 @@ Finance then either:
 - [Review costs posted after close](/projects/how-to/approvers/review-costs-after-close/)
 - [Close figures, the result and the Delivery KPI](/projects/calculations/close-and-kpi/)
 - [Handover workflow](/projects/workflows/handover/) and [Close-out workflow](/projects/workflows/close-out/)
+- [Payment milestones and the payment schedule](/projects/finance/payments/payment-milestones/), for the retention released after handover

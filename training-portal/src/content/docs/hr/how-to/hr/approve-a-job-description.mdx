@@ -1,0 +1,69 @@
+---
+title: Approve or return a personal job description
+description: Send a new personal job description to the manager, check what they amended, then approve it or return it with a reason; also when to use Back to draft and Cancel.
+module: hr
+pageType: how-to
+roles: [hr]
+tags: [job descriptions]
+keywords: [approve JD, approve job description, return to manager, send to manager, reject job description, back to draft, cancel job description, HR approval, to approve]
+where: [Employees, Job Descriptions, Personal Job Descriptions]
+before:
+  - You are an HR officer (<strong>Employees › Officer</strong>).
+  - The copy was made from an approved position job description (<strong>Create for everyone in this position</strong> or <strong>Re-issue</strong>).
+related: [hr/workflows/job-description, hr/how-to/line-managers/amend-a-job-description, hr/how-to/hr/send-job-description-for-signature, hr/how-to/hr/position-job-description, hr/how-to/hr/job-description-coverage]
+sidebar: { order: 12 }
+sources:
+  - tritel_hr/models/jd.py
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/models/jd_hr.py
+  - tritel_hr/views/jd_person_views.xml
+  - tritel_hr/views/jd_hr_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Every personal job description goes through HR before it is signed. A new copy starts in **Draft**: you send it to the person's manager, who checks it and sends it back to you. You then approve it, or return it to the manager with a reason.
+
+<Illustration name="hr/person-jd-hr" caption="A copy waiting for HR approval. The numbers match the steps below." />
+
+## Steps
+
+1. Open the copy. New copies: **Employees › Job Descriptions › Personal Job Descriptions**, open a **Draft** copy and click **Send to manager**; the manager gets a To-Do and the status moves to **With manager**. Copies back from the manager: click the To-Do *Approve the job description of Employee B*, or use the **To approve** filter. You can also open someone's current copy from the **Job description** button on their employee form; it shows the status and version, for example *To approve 2.0*.
+2. Check what the manager changed: their reason in the box under the details, and the **Changes against the position** tab (each heading **amended** or **as the position**, added lines marked, removed lines struck out).
+3. To accept it, click **Approve**. The status moves to **Approved**, and the copy is ready to [send for signature](/hr/how-to/hr/send-job-description-for-signature/).
+4. To send it back, write why in the box *Why HR returns it (HR only)*, then click **Return to manager**. The copy goes back to **With manager** and the manager gets a new To-Do with your reason as its note.
+5. If the copy should not be used at all, click **Cancel**. It moves to **Cancelled** and any open To-Do on it is removed.
+
+## Other buttons
+
+| Button | Shown when | What it does |
+|---|---|---|
+| **Send to manager** | **Draft**, and the copy has a **Reports to** | Moves it to **With manager** and gives the manager a To-Do, *Review the job description of Employee B*. |
+| **Send to HR for approval** | **Draft** or **With manager** | Moves it to **To approve** without the manager step, with a To-Do for the copy's **HR responsible**. |
+| **Approve** | **Draft**, **With manager** or **To approve** | You can approve without waiting for the manager. |
+| **Back to draft** | **Approved** or **Cancelled** | Puts it back to **Draft** to change it, for example after a refused signature. |
+| **Cancel** | Every status except **Cancelled** | Stops it. A Sign request still waiting is cancelled too. |
+| **Preview PDF** | Always | Prints the job description as it would be signed. |
+
+The **HR responsible** on the copy (whoever made it, unless you change it) gets the approval To-Dos, and signs it for HR when no **HR signer** is set in the Employees settings.
+
+## What happens next
+
+- **Approve** writes *Approved by HR.* in the messages and closes the approval To-Do. If the person already had another **Approved** copy, that one becomes **Cancelled**.
+- After **Return to manager**, your reason stays on the copy until the manager sends it to HR again; then it is cleared.
+- Your list of copies to chase is on [Coverage](/hr/how-to/hr/job-description-coverage/).
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Write why it is returned (Returned by HR because) first.* | You clicked **Return to manager** with the reason box empty. | Write the reason, then click **Return to manager** again. |
+| *This job description cannot be approved in its current state.* | It is already approved, sent, signed, cancelled or superseded. | Refresh and check the status bar. |
+| *Only a draft can go to the manager.* | The copy is no longer **Draft**. | Use **Back to draft** first if you really need the manager to see it again. |
+| *Only HR can do this.* | You are not an HR officer. | Ask HR. |
+
+:::note[Good to know]
+Someone with no manager (the top of the organisation) has no manager step: their copy shows *No manager: there is no manager step. HR approves it, and a board member signs it for the Board (the board signer in Employees settings), after the person and before HR.* **Send to manager** and **Return to manager** are hidden; approve it directly. If you have to change it, use **Back to draft** and edit it yourself.
+
+**Cancel** stays available in every status, including **Signed**. Cancelling a signed copy does not remove the signed PDF from the employee's documents, and the person's **Job description** status falls back to their previous copy, or to none. Use it only for copies made by mistake; for copies that no longer match, use [Re-issue](/hr/how-to/hr/reissue-a-job-description/).
+:::

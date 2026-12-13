@@ -1,0 +1,68 @@
+---
+title: Confirm, return or reopen a close-short
+description: As Delivery Finance, decide a project manager's request to close the rest of a payment milestone short, return it with a note, or reopen a milestone closed short so its amount is expected again.
+module: projects
+pageType: how-to
+roles: [delivery-finance, finance]
+tags: [payment milestones, approvals, my actions]
+keywords: [close short, confirm close short, return request, reopen closed short, write off, descope, lower sales order, close short to confirm, short close]
+where: [Project, My Actions]
+before:
+  - You have the <strong>Delivery Finance</strong> role, or are an <strong>Accounting manager</strong>.
+  - A project manager has clicked <strong>Close the Rest</strong>. Delivery Finance users get a <em>Close short:</em> to-do.
+related: [projects/finance/payments/close-the-rest-of-a-milestone, projects/finance/payments/payment-milestone, projects/finance/payments/payment-milestone-figures, projects/finance/payments/cash-outlook]
+sidebar: { order: 10 }
+sources:
+  - tritel_project_delivery/models/milestone_short_close.py
+  - tritel_project_delivery/models/payment_actions.py
+  - tritel_project_delivery/models/payment_invoice.py
+  - tritel_project_delivery/views/milestone_short_close_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+When a project manager says part of a payment milestone will never be delivered, you decide. Confirming closes the part not yet invoiced: it is no longer expected, invoiced or chased, and it leaves the cash forecast. Check the reason against the client's correspondence first.
+
+<Illustration name="projects/fin-pay-confirm-close-short" caption="A close-short request waiting for finance. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Project › My Actions**. Under **Close short to confirm**, each request shows the milestone, the amount to close, the reason and who asked. Click it to open the milestone. You can also open it from your *Close short:* to-do on the project.
+2. Read the yellow banner: who asked, how much not yet invoiced would be closed, and why.
+3. To agree, click **Confirm Close Short**, then **OK** in the box that asks *Close the rest of this milestone short? It will no longer be expected or invoiced.* You can also confirm from the check icon on the milestone's line on the project's **Payment Schedule** tab.
+4. To refuse, click **Return the Request**, type why in the window that opens, and click **Return**.
+
+### Reopen a milestone closed short
+
+If the work comes back, open the milestone, click **Reopen**, type why, and click **Reopen**. The closed-short part is expected again and the milestone returns to its earlier status.
+
+### Close short yourself
+
+You can also click **Close the Rest** on a milestone yourself and give the reason. As finance, this closes it short straight away, without a request.
+
+## What happens next
+
+- **After Confirm Close Short:** the amount not yet invoiced at that moment becomes **Closed short**, with the reason, who requested it, **Confirmed by** and **Confirmed on** in a **Closed short** section on the milestone. The project's chatter says, for example, *Installation closed short by Employee B: 600,000.00 KES will not be delivered or invoiced. Reason: …*
+- The *Close short:* to-dos are removed, and so is the milestone's *Invoice:* to-do if it had one.
+- If the milestone's order lines are not fully invoiced, every Delivery Finance user gets one *Lower sales order lines: P26-051 · Installation* to-do listing each line with its ordered and invoiced quantities. Lower them on the sales order so the order stops showing quantity to invoice. Nothing on the order changes by itself.
+- The status becomes **Closed short** at once when nothing was invoiced. When part was invoiced, it becomes **Closed short** once that invoice is paid.
+- The total closed short shows beside the contract sum on the project's **Payment Schedule** tab, on the project and tender headers of the Payment Milestones board and AR Collections, and on the project card. The contract sum itself doesn't change.
+- **After Return the Request:** the milestone goes back to **Not closed short** and the requester is notified with your note: *Close-short request for Installation returned by Employee B: …*
+- **After Reopen:** *Installation reopened by Employee B: the 600,000.00 KES closed short is expected again. Reason: …*, and the *Lower sales order lines:* to-do is removed.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Installation has been invoiced in full since the request; nothing is left to close.* | An invoice covering the rest was posted after the request. | Return the request; nothing needs closing. |
+| *Installation has no close-short request to confirm.* | It was already confirmed or returned. | Refresh the page. |
+| *Installation has no close-short request to return.* | It was already decided. | Refresh the page. |
+| *Say why the request is returned.* | The note is empty. | Type why. |
+| *Say why the milestone is reopened.* | The reason is empty. | Type why. |
+| *Installation is not closed short.* | You clicked **Reopen** on a milestone that isn't closed short. | Nothing to reopen. |
+| *Only finance can confirm, return or reopen a milestone closed short.* | You are not in Delivery Finance or an Accounting manager. | Ask Delivery Finance. |
+
+:::note[Good to know]
+- Closing short doesn't need the payment schedule to be reopened: the milestone's amount stays, so the schedule still adds up to the contract.
+- **Collected this quarter** on the Payment Milestones board counts only milestones that are **Paid**, so a milestone that becomes **Closed short** this quarter is not counted there, even though its invoiced part was paid.
+:::

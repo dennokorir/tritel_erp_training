@@ -1,0 +1,51 @@
+---
+title: Track job descriptions with Coverage
+description: See where everyone's job description stands on one screen, filter by status, department or manager, find out why someone is flagged, remind everyone awaiting signature and export the list to Excel.
+module: hr
+pageType: how-to
+roles: [hr]
+tags: [job descriptions, reports]
+keywords: [JD coverage, job description report, who has no job description, unsigned job descriptions, missing JD, chase signatures, remind, export Excel, status of job descriptions]
+where: [Employees, Job Descriptions, Coverage]
+before:
+  - You are an HR officer (<strong>Employees › Officer</strong>).
+related: [hr/calculations/job-description-status, hr/how-to/hr/approve-a-job-description, hr/how-to/hr/send-job-description-for-signature, hr/how-to/hr/reissue-a-job-description, hr/how-to/hr/employee-documents-register]
+sidebar: { order: 14 }
+sources:
+  - tritel_hr/static/src/jd_coverage/jd_coverage.xml
+  - tritel_hr/static/src/jd_coverage/jd_coverage.js
+  - tritel_hr/models/jd.py
+  - tritel_hr/models/jd_hr.py
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/controllers/jd_coverage_export.py
+  - tritel_hr/views/jd_menus.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**Coverage** lists every employee of the company with the status of their current job description and, in plain words, why. Use it to see who still has no job description, whose copy is stuck with a manager, and who has not signed.
+
+<Illustration name="hr/jd-coverage" caption="Job Description Coverage. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Employees › Job Descriptions › Coverage**. The tiles count everyone by status: **staff** (everyone), **no job description**, **draft or with the manager**, **waiting for HR approval**, **approved, not yet sent**, **awaiting signature**, **signed and current** and **out of date**. Click a tile to list only those people; click it again to show everyone.
+2. To narrow it down, choose a department in **All departments** (its sub-departments are included) or a manager in **Any manager** (everyone below them). The tiles recount.
+3. To find someone, type in *Find a person, position or manager*. It also matches the department.
+4. Read the table: **Person**, **Position**, **Department**, **Manager**, **Job description** (the status) and **Why**, for example *Sent 2.0 on 2026-12-01; waiting for Employee A (Manager).* or *Analyst has no job description yet.* What each status and reason means is on [Job description status and "out of date"](/hr/calculations/job-description-status/).
+5. Click a row to act on it. It opens the person's current job description, or their employee form when they have none.
+6. To chase everyone who has not signed, click **Remind everyone awaiting signature** (greyed when nobody is). A message says *Reminders sent for 6 job description(s).*
+7. Click **Export** to download the list as an Excel file, *Job description coverage 2026-12-13.xlsx*, with the same columns.
+
+## What happens next
+
+- **Remind everyone awaiting signature** sends Sign's email again to whoever is next on each copy awaiting signature, and writes *Reminder sent to …* on each copy.
+- Coverage does not change anything by itself: open a row to approve, send or re-issue.
+
+:::note[Good to know]
+**Remind everyone awaiting signature** reminds every job description awaiting signature in the company, not only the people shown after a filter or search. To remind one person, open their copy and click **Send a reminder**.
+
+**Export** follows the tile, department and manager you chose, but not the text in the search box. The tile counts also ignore the search box.
+
+Coverage shows current employees only. A copy that is **Approved** but out of date is still counted under **approved, not yet sent**; its **Why** says *Approved 2.0 but out of date: … Re-issue it.* Only copies already sent or signed count as **out of date**.
+:::

@@ -1,0 +1,38 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:client_action:action_structure_editor, tritel_hr:model:hr.structure.draft.department, tritel_hr:view_ext:hr.view_department_form:button:action-open-structure-editor
+type: screen
+title: Departments in the Structure Editor
+desc: The Structure Editor switched to Departments, with department cards in a tree, the drop area for the top, a parked department, and the department panel with Name, Part of, Head position, + Add and Archive, numbered 1 to 7.
+source: tritel_hr/static/src/structure_editor/structure_editor.xml (tritel_hr.DeptNode and the department panel)
+frame:
+  grid: true
+  app: Employees
+  menu: [{label: Employees, active: true}, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Structure Editor]
+blocks:
+  - search: {placeholder: "Find a person, position or department"}
+  - buttons: [{label: Positions}, {label: People}, {label: Departments, primary: true, n: 1}, {label: "☐ Dotted lines"}, {label: "+ Add Department", n: 5}, {label: Undo}]
+  - note: {text: "Draft: 1 department change. Nothing is live until you apply it in the Organisation Clean-up.", tone: warn}
+  - columns:
+      - panel: true
+        blocks:
+          - text: "Drop here: a department at the top"
+          - kanban:
+              - title: Top
+                cards: [{title: Head Office, lines: ["Head: Director"]}]
+              - title: Part of Head Office
+                cards:
+                  - {title: Department A, lines: ["Head: Head of Sales"], tag: Changed, tagTone: warn, n: 2}
+                  - {title: Department B, lines: [No head position]}
+          - note: {text: "Parked · still part of Head Office   [Back to layout]", tone: muted, n: 7}
+      - panel: true
+        blocks:
+          - heading: Department
+          - fields:
+              - {label: Name, value: Department A, n: 3}
+              - {label: Part of, value: Head Office, n: 2}
+              - {label: Head position, value: Head of Sales, n: 4}
+          - text: "Its holder becomes the department's manager when the draft is applied. Today: Employee B."
+          - fields:
+              - {label: Add a department in it, value: Name}
+          - buttons: [{label: "+ Add", n: 5}, {label: Archive, n: 6}]

@@ -1,0 +1,33 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:client_action:action_cash_outlook, tritel_project_delivery:menu:menu_acc_cash_outlook, tritel_project_delivery:menu:menu_budgets_cash_outlook
+# docs-sync: shows tritel_project_delivery:group:group_cash_outlook, tritel_project_delivery:route:/tritel_project_delivery/cash_outlook/xlsx
+type: screen
+title: The Cash Outlook
+desc: The Cash Outlook screen with the 3, 6 and 12 months buttons and Export, four tiles for cash today, expected in, expected out and lowest month-end cash, the in and out by month figures, and the Projects table with spent, collected, position, in, out, net and a Self-funding or Funding ahead status, numbered 1 to 6.
+source: tritel_project_delivery/static/src/cash_outlook/cash_outlook.xml; models/cash_outlook.py; views/cash_outlook_views.xml
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, Accounting, {label: Budgets, active: true}, Reporting, Configuration]
+  breadcrumb: [Cash Outlook]
+blocks:
+  - buttons: [{label: 3 months}, {label: 6 months, primary: true, n: 1}, {label: 12 months}, {label: Export, n: 6}]
+  - tiles:
+      - {label: Cash today, value: "18.0M", n: 2}
+      - {label: "Expected in · 6 months", value: "42.5M", tone: good}
+      - {label: "Expected out · 6 months", value: "39.0M", tone: warn}
+      - {label: Lowest month-end cash, value: "9.5M · Mar 27", tone: good}
+  - table:
+      columns: [Month, In, Out, Net, Cash at month end]
+      widths: [1.2, 1.4, 1.4, 1.4, 1.8]
+      rows:
+        - {cells: [Jan 27, "6,000,000", "8,500,000", {text: "-2,500,000", tone: bad}, "15,500,000"], n: 3}
+        - [Feb 27, "5,000,000", "7,000,000", {text: "-2,000,000", tone: bad}, "13,500,000"]
+        - [Mar 27, "4,000,000", "8,000,000", {text: "-4,000,000", tone: bad}, {text: "9,500,000", bold: true}]
+  - tabs: {items: [Projects, Departments, Not linked], active: Projects, n: 4}
+  - table:
+      columns: [Name, Owner, Spent, Collected, Position, In, Out, Net, Status]
+      widths: [2.4, 1.2, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 2.2]
+      rows:
+        - {cells: [P26-051 · Branch Wi-Fi Rollout, Employee B, "3,000,000", "1,200,000", {text: "-1,800,000", tone: bad}, "6,800,000", "2,500,000", "4,300,000", {text: Funding ahead, badge: true, tone: warn}], n: 5}
+        - [P26-049 · Data Centre Upgrade, Employee A, "1,500,000", "2,320,000", "820,000", "9,280,000", "4,000,000", "5,280,000", {text: Self-funding, badge: true, tone: good}]

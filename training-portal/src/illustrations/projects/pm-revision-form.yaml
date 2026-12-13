@@ -1,11 +1,11 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:field:project.project.delivery_baseline_version, tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_projects
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_root, tritel_project_delivery:model:project.delivery.baseline.line, tritel_project_delivery:selection:project.delivery.baseline.kind
 # docs-sync: shows tritel_project_delivery:selection:project.delivery.baseline.state, tritel_project_delivery:selection:project.delivery.client.delay.state, tritel_project_delivery:selection:project.project.delivery_baseline_state
 # docs-sync: shows tritel_project_delivery:selection:project.project.handover_state
 type: screen
 title: A revision being prepared
-desc: Budget version 2, a revision in Draft, with the Reason for revision box, the Change figures against the previous and original versions, and the Changes tab listing added and changed cost items, numbered 2 to 6.
+desc: Budget version 2, a revision in Draft, with the Reason for revision box, the Change figures comparing its money with the previous and original versions, and the Changes tab listing added and changed cost items, numbered 2 to 6.
 source: tritel_project_delivery/views/baseline_views.xml (baseline_form); views/tracking_views.xml (baseline_form_changes)
 frame:
   grid: true
@@ -18,12 +18,11 @@ blocks:
   - smart: [{label: Project, value: ""}, {label: Revisions, value: "1"}, {label: Margin left, value: "300,000", tone: good}]
   - title: {text: P26-049 · Data Centre Upgrade, sub: "Budget v2 · Revision", n: 2}
   - fields:
-      - [{label: Completion date, value: 20/07/2026, n: 4}, {label: Budget vs previous, value: "150,000", n: 5}]
-      - [{label: Budget total, value: "KES 1,200,000"}, {label: Days vs previous, value: "20"}]
-      - [{label: Contingency, value: "KES 57,143"}, {label: Budget vs original (%), value: "14.3", tone: warn}]
-      - [{label: "", value: ""}, {label: Days vs original, value: "20"}]
-      - [{label: Reason for revision, value: "Client added 4 access points and a second floor; installation moves 3 weeks.", n: 3}]
-  - tabs: {items: [Costs, Changes, Summary by category, Milestones, Approvals], active: Changes}
+      - [{label: Runs to, value: 30/06/2026}, {label: Budget vs previous, value: "150,000", n: 5}]
+      - [{label: Budget total, value: "KES 1,200,000"}, {label: Budget vs original (%), value: "14.3", tone: warn}]
+      - [{label: Contingency, value: "KES 57,143"}, {label: "", value: ""}]
+      - [{label: Reason for revision, value: "Client added 4 access points and a second floor.", n: 3}]
+  - tabs: {items: [Costs, Changes, Summary by category, Approvals], active: Changes, n: 4}
   - table:
       columns: ["", Item, v1, v2, Change]
       widths: [1.2, 4, 1.4, 1.4, 1.4]

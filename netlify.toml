@@ -33,3 +33,15 @@
   from   = "/reference/tags/baselines/"
   to     = "/reference/tags/delivery-budgets/"
   status = 301
+
+# Budgets carry money only (Project Delivery 16.0.1.44–45, 13 Dec 2026): completion dates moved to the project's
+# Schedule tab and schedule changes, so the budget date pages were retired
+[[redirects]]
+  from   = "/projects/how-to/delivery-pm/set-dates-and-milestones/"
+  to     = "/projects/how-to/delivery-pm/set-the-first-schedule/"
+  status = 301
+
+[[redirects]]
+  from   = "/projects/how-to/approvers/approve-dates/"
+  to     = "/projects/how-to/approvers/approve-a-schedule-change/"
+  status = 301

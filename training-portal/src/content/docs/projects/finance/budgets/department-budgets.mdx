@@ -1,0 +1,79 @@
+---
+title: Department budgets
+description: What a department budget is, the nine operating categories, department accounts and their budget owners, versions, the monthly spread, who approves it, and how orders, bills and bank spend are measured against it once it is approved.
+module: projects
+pageType: concept
+roles: [head-department, delivery-finance, head-delivery, md, finance]
+tags: [budgets, finance]
+keywords: [department budget, operating budget, opex, overheads budget, annual budget, yearly budget, cost centre budget, head of department, budget owner, operating categories, spread, phasing, FY budget]
+related: [projects/finance/budgets/department-budget-approval, projects/finance/budgets/plan-a-department-budget, projects/finance/budgets/approve-a-department-budget, projects/finance/budgets/track-a-department-budget, projects/finance/budgets/department-tracking-figures, projects/finance/budgets/set-up-department-budgets]
+sidebar: { order: 3 }
+sources:
+  - tritel_project_delivery/models/department_budget.py
+  - tritel_project_delivery/views/department_budget_views.xml
+  - tritel_project_delivery/models/department_tracking.py
+  - tritel_project_delivery/views/department_tracking_views.xml
+  - tritel_project_delivery/security/department_budget_security.xml
+  - tritel_project_delivery/data/department_budget_data.xml
+  - tritel_project_delivery/models/spend_coverage.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+A **department budget** is what one department plans to spend in one financial year on everything that isn't a delivery project: staff, the office, travel, marketing, IT, licences, tendering and training. The head of department plans it by category and month, Delivery Finance approves it, and then the MD. Once approved, every order, bill, bank payment and journal entry on the department's cost account is measured against it.
+
+<Illustration name="projects/fin-dept-plan" caption="A draft department budget for Department A, FY 2027." />
+
+## The parts
+
+| On screen | What it is |
+|---|---|
+| **Department** | A **department account**: a cost account marked as a department rather than a project (from **Cost Accounts to Sort Out**). Each has a **Budget owner** and the **HR departments** it covers. |
+| **Owner** | The department account's **Budget owner**, usually the head of department. They draft and submit the budget and see their own departments' budgets in the **Budgets** app. |
+| **Year** | The financial year, January to December. A new budget starts on next year. |
+| **Department A · FY 2027 · v1** | The budget's name: department, year and version. |
+| **Budget by category** | One row per **operating category**: **Last year actual**, **Budget**, **Change %**, **Spread**, the months **Jan** to **Dec**, and a **Note**. |
+| **Spread** | How the year's amount is split over the months: **Even** (twelve equal parts), **Like last year** (in the same shape as last year's spending) or **By month** (you type each month and the amount is their total). |
+| **Tracking** | On an approved budget: **Expected to date**, **Committed**, **Actual**, **Left** and a status per category. See [Track a department budget](/projects/finance/budgets/track-a-department-budget/). |
+
+## Operating categories
+
+There are nine: **Staff costs**, **Office and premises**, **Travel and transport**, **Marketing and events**, **IT and communication**, **Licences and compliance**, **Tendering**, **Training** and **Other**. Each holds a set of expense accounts, so a cost lands in its category from its account alone: nobody picks a category on a bill. **Other** takes the expense accounts no other category has. Delivery Finance keeps the lists under **Accounting › Configuration › Budgets › Operating Categories**.
+
+## One budget per department and year, in versions
+
+A department has one budget per year. To change an approved budget, its owner, Delivery Finance or the Head of Delivery clicks **Revise**: a new draft version (v2) opens with the same figures, and needs a **Reason for revision**. When v2 is approved, v1 becomes **Superseded**. The statuses are on [Department budget approval](/projects/finance/budgets/department-budget-approval/).
+
+## Approval
+
+1. The owner (or Delivery Finance, or the Head of Delivery) clicks **Submit for approval**. Every Delivery Finance user gets a to-do, *Approve department budget*.
+2. Delivery Finance clicks **Approve**.
+3. The MD clicks **Approve (MD)** when the budget's total is at least **Department budgets: MD approves from (amount)** in Delivery Settings. That setting is 0, which means every department budget goes to the MD.
+
+Any approver, or the Head of Delivery, can **Return** the budget to its owner with a note. See [Approve a department budget](/projects/finance/budgets/approve-a-department-budget/).
+
+## What approval does
+
+When the last approval is in, the system creates an accounting budget named like the department budget (*Department A · FY 2027 · v1*), with one line per category for the whole year on the department account, even for a category at 0. From then on:
+
+- purchase orders and vendor bills on the department account show their **Budget status** and **Budget impact** against it;
+- the budget's **Tracking** tab and **Budget Overview** (on **Departments**) show **Committed**, **Actual** and **Left**;
+- an order that takes a category more than **Department budgets: MD approves orders over by (%)** over (10% unless changed) needs the MD's **Approve over budget** before it can be confirmed. See [Approve an order over a department budget](/projects/finance/budgets/approve-an-order-over-a-department-budget/). This is the only budget check that stops an order being confirmed.
+
+## Who sees which budgets
+
+| Who | Sees |
+|---|---|
+| Heads of department | The budgets of the departments they own |
+| The MD | Every budget they are the MD on (in practice, all of them) |
+| Delivery Finance, the Head of Delivery, accounting managers | Every department budget |
+
+Budget owners and the MD get the **Budgets** app automatically: there is no access to set by hand. Setting a department's **Budget owner** is enough.
+
+## Tasks that use this
+
+- [Set up department accounts and categories](/projects/finance/budgets/set-up-department-budgets/)
+- [Plan a department budget](/projects/finance/budgets/plan-a-department-budget/)
+- [Approve a department budget](/projects/finance/budgets/approve-a-department-budget/)
+- [Track a department budget](/projects/finance/budgets/track-a-department-budget/)
+- [Approve an order over a department budget](/projects/finance/budgets/approve-an-order-over-a-department-budget/)

@@ -1,0 +1,19 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:selection:hr.employee.jd_status, tritel_hr:selection:hr.employee.doc_jd_status, tritel_hr:selection:tritel.jd.person.state
+type: calc
+title: When a signed job description goes out of date
+desc: Worked example for Employee C, whose signed job description 1.0 named Employee A as manager, after Employee C moves to report to Employee D, checking the five out-of-date rules in order and showing the result on Coverage, the employee form and the Employee Documents register.
+source: tritel_hr/models/jd_sign.py (_out_of_date), tritel_hr/models/jd_hr.py (_jd_status, LABELS, GROUP), tritel_hr/models/employee_document_register.py (_doc_jd_status)
+heading: "Employee C, HR Officer: signed copy 1.0, manager changed"
+inputs:
+  - {label: Current copy, value: "1.0 · Signed"}
+  - {label: "Reports to on the copy", value: Employee A}
+  - {label: "Reports to now (employee form)", value: Employee D}
+  - {label: "HR Officer job description", value: "v1 approved"}
+steps:
+  - {label: "1. Is the copy Approved, Awaiting signature or Signed?", value: "Yes: check it"}
+  - {label: "2. Does the position have a newer approved version?", value: "No"}
+  - {label: "3. Do they still hold the same position?", value: "Yes"}
+  - {label: "4. Do they still report to the same person?", value: "No: stop here"}
+result: {label: Out of date because, value: "They now report to Employee D.", tone: bad}
+note: "Coverage: out of date tile, Why: Signed 1.0 They now report to Employee D.; re-issue it. Employee form button: Out of date 1.0. Employee Documents register: Out of date."

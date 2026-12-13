@@ -1,12 +1,12 @@
-# docs-sync: verified_commit bba3de2bf860
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_baselines, tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_projects
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_root, tritel_project_delivery:model:project.delivery.baseline, tritel_project_delivery:model:project.delivery.commitment
 # docs-sync: shows tritel_project_delivery:selection:project.project.delivery_baseline_state, tritel_project_delivery:view_ext:project.edit_project:button:won-tender, tritel_project_delivery:view_ext:project.edit_project:field:untagged-lines
 # docs-sync: shows tritel_project_delivery:view_ext:tritel_tender_tracker.view_tender_form:button:projects, tritel_project_delivery:field:tender.initial.delivery_project_codes
 type: screen
 title: Delivery budget and tender smart buttons
-desc: The smart buttons on a Delivery Budget (Accounting Budget, Project, Tender, Budget Versions and Margin left) and on a won tender (Projects with the linked projects' codes, Delivery budgets, Margin left and Untagged order lines), numbered 1 to 9.
-source: tritel_project_delivery/views/buttons_views.xml (baseline_form_buttons, tender_form_buttons), views/baseline_views.xml, views/tender_views.xml, models/tender_links.py
+desc: The smart buttons on a Delivery Budget (Accounting Budget, Project, Tender, Budget Versions, Margin left and Budget Tracking) and on a won tender (Projects with the linked projects' codes, Delivery budgets, Margin left and Untagged order lines), numbered 1 to 10.
+source: tritel_project_delivery/views/buttons_views.xml (baseline_form_buttons, tender_form_buttons), views/budget_compare_views.xml (baseline_form_tracking_button), views/baseline_views.xml, views/tender_views.xml, models/tender_links.py
 frame:
   grid: true
   app: Project
@@ -21,6 +21,7 @@ blocks:
   - smart:
       - {label: Revisions, value: "1", n: 4}
       - {label: Margin left, value: "150,000", tone: good, n: 5}
+      - {label: Budget Tracking, value: "Left 400,000", n: 10}
   - divider: true
   - heading: On the won tender TND-2026-001
   - smart:

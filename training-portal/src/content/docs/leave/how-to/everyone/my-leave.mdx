@@ -20,7 +20,9 @@ sources:
   - tritel_hr_leave/models/hr_leave_allocation.py
   - tritel_hr_leave/views/leave_allocation_views.xml
   - tritel_hr_leave/models/leave_type_rules.py
-verified_commit: 83d4cd69791094ea2f3440c9ee07e2d7ff0e7a02
+  - tritel_hr_leave/models/leave_uncovered.py
+  - tritel_hr_leave/static/src/uncovered/uncovered_dialog.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -32,7 +34,7 @@ import Illustration from '../../../../../components/Illustration.astro';
 
 1. Open the **Time Off** app. It opens on **Home**.
 2. If people report to you, Home opens on **My Team**: click **My Leave** at the top.
-3. Read your balance, for example **Annual Leave balance 12 days**. The line underneath shows how it is made up: *15 allocated so far · 2 taken · 1 requested*, and, for leave that builds up on an accrual plan, the total *by 31 Dec*. See [Balances: allocated, taken, requested](/leave/concepts/balances/).
+3. Read your balance, for example **Annual Leave balance 12 days**. The line underneath shows how it is made up: *15 allocated so far · 2 taken · 1 requested*, and, for leave that builds up on an accrual plan, the total *by 31 Dec*. If some approved days are on dates no allocation covers, a red link follows, for example *2 not covered by an allocation ›*: click it to see the requests (they come off your balance until HR adds the missing allocation). If the balance is limited to the working days left before your allocation ends, it says *Limited to the working days left (N fewer)*. See [Balances: allocated, taken, requested](/leave/concepts/balances/).
 4. Next to it, **Next** shows your next accrual (for example *+1.75 on 1 Dec*), and **Sick Leave left** shows your sick days left and how many you have taken this year.
 5. **Waiting for approval** shows your first request still waiting, with its days and dates and whether it is **Waiting for approval** (your manager) or **Waiting for HR**. *+1 more* means another request is waiting too.
 6. **Requests in 2026** lists your requests this year with their status: **Waiting for approval**, **Waiting for HR**, **Approved** or **Refused**. Beside it, **Your team this week** shows the colleagues who share your manager, as *In all week* or *Away Mon, Tue*. **Taken each month** charts the days you have taken.
@@ -41,7 +43,7 @@ import Illustration from '../../../../../components/Illustration.astro';
 ## What happens next
 
 - Your request goes to your time-off approver, usually your manager, and shows under **Waiting for approval**. Some leave types also need HR's approval: after your manager approves, the request shows **Waiting for HR**.
-- Your **Requested** figure goes up and your **Balance** goes down by the days asked for, until the request is decided.
+- Your **Requested** figure goes up and your **Balance** goes down by the days asked for, until the request is decided. Once it is approved, the days move to **Taken**, or to **Not covered** if no allocation covers their dates.
 - Your manager and HR see the request in Team Presence, striped, until it is approved.
 - If your approver asks a question, you are notified and reply on the request. See [Answer a question on my request](/leave/how-to/everyone/answer-a-question/).
 - If the request is still waiting for your manager when the leave starts, it is refused automatically, and you are told to request it again. See [Time off request workflow](/leave/workflows/time-off-request/).

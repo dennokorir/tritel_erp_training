@@ -1,0 +1,38 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:client_action:action_bank_spend, tritel_project_delivery:menu:menu_acc_pb_bank_spend, tritel_project_delivery:menu:menu_delivery_bank_spend
+# docs-sync: shows tritel_project_delivery:model:delivery.spend.word, tritel_project_delivery:model:delivery.spend.habit, tritel_project_delivery:cron:ir_cron_bank_spend_learning
+type: screen
+title: Untagged Spend
+desc: The Untagged Spend screen with its four figures, the Source, Suggestion, Expenses and date filters, a bank line with a Certain suggestion, and the side panel with the reasons, the Tag picker, Split by % and Accept all Certain, numbered 1 to 7.
+source: tritel_project_delivery/static/src/bank_spend/bank_spend.xml, static/src/bank_spend/bank_spend.js; models/bank_spend.py; views/bank_spend_views.xml, views/budget_menus.xml
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, Accounting, {label: Budgets, active: true, n: 1}, Reporting, Configuration]
+  breadcrumb: [Untagged Spend]
+blocks:
+  - buttons: [{label: Learn from tagged lines}, {label: "Accept all Certain (12)", n: 7}]
+  - tiles:
+      - {label: Untagged lines, value: "148"}
+      - {label: Amount, value: "1,250,000"}
+      - {label: With a suggestion, value: "96"}
+      - {label: Certain, value: "12", tone: good}
+  - search: {facets: ["Source: All", "Suggestion: Any", "Expenses: Possible project costs"], placeholder: "Label: e.g. fuel", filters: [From, To], n: 2}
+  - columns:
+      - panel: false
+        blocks:
+          - table:
+              columns: [Date · source, Statement label · expense account, KES, Suggestions]
+              widths: [1.6, 3, 1, 3]
+              rows:
+                - {cells: ["2026-11-14 · Bank", "P26-049 site transport · Travel and site expenses", "4,500", {text: "Certain · P26-049 · Data Centre Upgrade", badge: true, tone: good}], highlight: true, n: 3}
+                - ["2026-11-13 · Bills", "Vendor A · Printing", "2,000", {text: "Dept · Department B", badge: true, tone: accent}]
+                - ["2026-11-12 · Entries", "Branch Wi-Fi cabling · Materials", "18,000", {text: "Likely · P26-051 · Branch Wi-Fi Rollout", badge: true, tone: warn}]
+      - panel: true
+        blocks:
+          - heading: "Line · P26-049 site transport"
+          - note: {text: "Why — Certain · P26-049 · Data Centre Upgrade: The project code P26-049 is in the label", tone: good, n: 4}
+          - fields:
+              - [{label: Tag this line to, value: "P26-049 · Data Centre Upgrade", n: 5}]
+          - buttons: [{label: Tag, primary: true}, {label: "Split by %", n: 6}, {label: Open entry}]
+          - note: {text: "Tagging puts the cost account on the posted line. Budget Tracking and Budget Overview count it straight away; the entry's history records who did it.", tone: muted}

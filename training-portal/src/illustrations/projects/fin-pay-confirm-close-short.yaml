@@ -1,0 +1,21 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:selection:project.milestone.short_state, tritel_project_delivery:field:project.milestone.short_left, tritel_project_delivery:field:project.milestone.short_reason
+# docs-sync: shows tritel_project_delivery:field:project.milestone.short_requested_by, tritel_project_delivery:field:project.milestone.short_amount, tritel_project_delivery:field:project.milestone.short_confirmed_by
+# docs-sync: shows tritel_project_delivery:field:project.milestone.short_confirmed_on, tritel_project_delivery:wizard:delivery.milestone.short
+type: screen
+title: A close-short request waiting for finance
+desc: A payment milestone with a yellow banner saying the project manager asked to close 600,000 not yet invoiced, with the reason, and the Confirm Close Short and Return the Request buttons, numbered 1 to 4.
+source: tritel_project_delivery/views/milestone_short_close_views.xml (project_milestone_form_short_close)
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, {label: My Actions, active: true, n: 1}, Delivery, Reporting, Configuration]
+  breadcrumb: [My Actions, P26-051 · Installation]
+blocks:
+  - buttons: [{label: Confirm Close Short, primary: true, n: 3}, {label: Return the Request, n: 4}]
+    status: {steps: [Planned, Due, Reached, Invoiced, Paid], current: Invoiced}
+  - note: {text: "Close short requested by Employee A: 600,000.00 not yet invoiced would be closed. Site 3 withdrawn by the client (letter of 2 Dec). Waiting for finance.", tone: warn, n: 2}
+  - fields:
+      - [{label: Name, value: Installation}, {label: Status, value: Partly invoiced}]
+      - [{label: Amount, value: "1,000,000.00 KES"}, {label: Invoiced, value: "400,000.00 KES"}]
+      - [{label: Invoices, value: "INV/2027/0031 (Not Paid)"}, {label: Paid, value: "0.00 KES"}]

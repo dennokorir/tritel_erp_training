@@ -1,0 +1,52 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:wizard:tritel.contract.sign.wizard, tritel_hr:view_ext:hr_contract.hr_contract_view_form:button:send-for-signature, tritel_hr:report:action_report_contract_signature_page
+# docs-sync: shows tritel_hr:selection:tritel.contract.sign.wizard.document_source
+type: screen
+title: Send for Signature
+desc: The Send for Signature window over an employee's contract, with the document choice, the signers in order, initials, reminders and expiry, the message, Preview, the signature page box editor, the check tick and Send, numbered 1 to 10.
+source: tritel_hr/views/contract_sign_views.xml (contract_sign_wizard_form), tritel_hr/views/contract_text_views.xml (contract_sign_wizard_form_text), tritel_hr/views/contract_sign_preview_views.xml (contract_sign_wizard_form_preview)
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Contracts, Employee A, CTR-2026-001]
+blocks:
+  - buttons: [{label: Generate Contract}, {label: Send for Signature, primary: true, n: 1}, {label: Upload Signed Copy}]
+  - dialog:
+      title: Send for Signature
+      blocks:
+        - columns:
+            - panel: true
+              blocks:
+                - heading: Document
+                - fields:
+                    - [{label: Contract, value: CTR-2026-001}]
+                    - [{label: Document, value: "◉ Generate from the contract type text  ○ Attach a PDF", n: 2}]
+                    - [{label: Text used, value: "Fixed-Term, version 2"}]
+                    - [{label: Initials on every page, value: "☑", n: 4}]
+            - panel: true
+              blocks:
+                - heading: Who signs, in this order
+                - fields:
+                    - [{label: 1. Employee, value: Employee A}]
+                    - [{label: Employee signs at, value: "employee.a@example.com (work)"}]
+                    - [{label: 2. For the company, value: Employee B, n: 3}]
+                    - [{label: 3. Witness (optional), value: ""}]
+        - fields:
+            - [{label: Remind every (days), value: "3", n: 5}, {label: Copy to the line manager, value: "☑"}]
+            - [{label: Expires after (days), value: "14"}]
+        - fields:
+            - [{label: "", value: "A note for the signers (optional)", n: 6}]
+        - buttons: [{label: Preview, n: 7}]
+        - text: "Signature boxes placed from the lines measured on the signature page."
+        - heading: "Signature page: drag the boxes onto their lines"
+        - buttons: [{label: Save as default for this contract type, n: 8}, {label: Reset}, {label: Clear the contract type's positions}]
+        - table:
+            columns: [Row, Signature box, Date box]
+            widths: [2, 2, 2]
+            rows:
+              - [Employee, On its line, On its line]
+              - ["For the company", {text: Moved by hand, badge: true, tone: warn}, On its line]
+        - fields:
+            - [{label: "I have checked the document, the boxes and the signers", value: "☑", n: 9}]
+        - buttons: [{label: Send, primary: true, n: 10}, {label: Cancel}]

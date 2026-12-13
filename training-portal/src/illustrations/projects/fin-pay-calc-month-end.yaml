@@ -1,0 +1,18 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:client_action:action_cash_outlook
+type: calc
+title: Cash at month end
+desc: Worked example of three months of the Cash Outlook starting from 18,000,000 cash today, with in and out each month, giving month-end cash of 15,500,000, 13,500,000 and 9,500,000 and a lowest month-end cash of 9,500,000 in March.
+source: tritel_project_delivery/models/cash_outlook.py (_outlook)
+heading: Cash Outlook, 3 months
+inputs:
+  - {label: Cash today, value: "18,000,000"}
+  - {label: "Jan · in 6,000,000 · out 8,500,000", value: "−2,500,000"}
+  - {label: "Feb · in 5,000,000 · out 7,000,000", value: "−2,000,000"}
+  - {label: "Mar · in 4,000,000 · out 8,000,000", value: "−4,000,000"}
+steps:
+  - {label: "Jan: 18,000,000 − 2,500,000", value: "15,500,000"}
+  - {label: "Feb: 15,500,000 − 2,000,000", value: "13,500,000"}
+  - {label: "Mar: 13,500,000 − 4,000,000", value: "9,500,000"}
+result: {label: Lowest month-end cash · Mar, value: "9,500,000", tone: warn}
+note: "Coverage is in ÷ out for the month: 6,000,000 ÷ 8,500,000 = 71% in January."

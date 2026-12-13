@@ -1,32 +1,52 @@
 ---
 title: "Balances: allocated, taken, requested"
-description: What Allocated, Taken, Requested and Balance mean on My Leave and My Team, how leave that builds up on an accrual plan is shown, which leave type a page leads with, and how sick leave is shown.
+description: What Allocated, Taken, Requested, Not covered and Balance mean on My Leave and My Team, how leave that builds up on an accrual plan is shown, which leave type a page leads with, and how sick leave is shown.
 module: leave
 pageType: concept
 roles: [everyone, line-manager, hr]
 tags: [time off, balances]
-keywords: [leave balance, days left, leave days, annual leave, accrual, accrued leave, carried over, carry forward, sick days, how many days do I have, remaining leave, allocation]
-related: [leave/how-to/everyone/my-leave, leave/how-to/line-managers/my-team, leave/calculations/busy-days-and-flags, leave/index]
+keywords: [leave balance, days left, leave days, annual leave, accrual, accrued leave, carried over, carry forward, sick days, how many days do I have, remaining leave, allocation, not covered, uncovered leave, limited to the working days left]
+related: [leave/how-to/everyone/my-leave, leave/how-to/line-managers/my-team, leave/calculations/busy-days-and-flags, leave/how-to/hr/cover-leave-not-covered, leave/index]
 sidebar: { order: 1 }
 sources:
   - tritel_hr_leave/models/leave_home.py
   - tritel_hr_leave/static/src/home/leave_home.xml
   - tritel_hr_leave/static/src/home/leave_home.js
   - tritel_hr_leave/views/leave_home_portal.xml
-verified_commit: 5c65842fdc84ad076ab9c765615755de221683e8
+  - tritel_hr_leave/models/leave_uncovered.py
+  - tritel_hr_leave/static/src/uncovered/uncovered_dialog.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
-Your leave balance is how many days you can still ask for. **My Leave** and **My Team** show it with the three figures it comes from, all taken from Odoo's own Time Off figures, so they match the rest of the app.
+Your leave balance is how many days you can still ask for. **My Leave** and **My Team** show it with the figures it comes from, all taken from Odoo's own Time Off figures, so they match the rest of the app.
 
 | Label | Meaning |
 |---|---|
 | **Allocated** | Days you have been given for the year so far: leave that has built up on an accrual plan, plus anything carried over or granted. |
 | **Taken** | Approved time off this year, **including approved days still to come**. |
-| **Requested** | Time off waiting for approval. |
-| **Balance** | What can still be requested: **Allocated − Taken − Requested**. |
+| **Requested** | Only time off waiting for approval (**Waiting for approval** or **Waiting for HR**). |
+| **Not covered** | Approved days that no allocation covers. Shown only when there are some. See [below](#not-covered-by-an-allocation). |
+| **Balance** | What can still be requested: **Allocated − Taken − Requested − Not covered**. It is Odoo's own figure, so it matches the rest of the Time Off app. |
 
 <Illustration name="leave/calc-balance" caption="How a balance is worked out." />
+
+## Not covered by an allocation
+
+Odoo spreads every approved request over your allocations of that leave type whose dates it falls in, the one that runs out soonest first. If part of an approved request falls on dates that no allocation covers (for example, leave in January 2027 when your only allocation ends on 31 December 2026), or the allocations for those dates are already used up, those days are **not covered**. Odoo does not count them as **Taken**, but still takes them off your **Balance**, every year, until an allocation covers them or the request is refused.
+
+Where you see them:
+
+- **My Leave**: a red part on the balance bar and a link under it, for example *2 not covered by an allocation ›*. Its tooltip lists the dates: *Approved, but no allocation covers these dates, so they still come off the balance: …*. Click it to see the requests.
+- **My Team** and the portal's **My Team's Leave**: a **Not covered** column, only when someone in the list has some. On the portal, the figure opens that person's leave.
+- The portal's **My Leave**: a red line under the balance, *2 not covered by an allocation*, that opens to list the dates.
+- **Leave Coverage** (HR): *2 not covered* in the person's cell, and a **Not covered** line in the side panel.
+
+In the Time Off app, every **Not covered** figure opens the window **Not covered by an allocation**: the requests behind it (**Dates**, **On request**, **Not covered**) with **Open request**. HR can cover the days there in one click; everyone else sees *HR can add the missing allocation.* See [Cover leave that no allocation covers](/leave/how-to/hr/cover-leave-not-covered/).
+
+## When the balance is limited
+
+Odoo never offers more days than the working days left before the allocation ends. When that limit makes the balance smaller than Allocated − Taken − Requested − Not covered, the pages say so: *Limited to the working days left (2 fewer)* under the balance on My Leave, a **\*** next to the balance on My Team (*\* Limited to the working days left before the allocation ends.*), and on Leave Coverage *Left is limited to the working days before the allocation ends (2 fewer).*
 
 ## Leave that builds up each month
 
@@ -61,3 +81,4 @@ The **Taken each month** chart counts approved days of leave that needs an alloc
 - [Check my leave and request time off](/leave/how-to/everyone/my-leave/)
 - [Use My Team](/leave/how-to/line-managers/my-team/)
 - [Busy days, Low and Not taking leave](/leave/calculations/busy-days-and-flags/)
+- [Cover leave that no allocation covers](/leave/how-to/hr/cover-leave-not-covered/)

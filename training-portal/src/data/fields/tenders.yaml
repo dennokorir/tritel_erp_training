@@ -103,6 +103,42 @@ screens:
       - {label: "% Achievement", meaning: "The points earned for the role's stages.", where: Target Achievements}
       - {label: Achieved Value, meaning: "Gross Value × % Achievement ÷ 100.", where: Target Achievements}
 
+  - name: Tender form, Collections tab
+    where: "Tender form › Collections (Won and Prequalified tenders)"
+    fields:
+      - {label: "Collected (smart button)", meaning: "What has been paid on the tender's posted customer invoices, as a percentage of the Expected Revenue in KES (% Collected).", where: Smart buttons}
+      - {label: "Outstanding (smart button)", meaning: "What is still owed on the tender's posted customer invoices.", where: Smart buttons}
+      - {label: "To Invoice (smart button)", meaning: "Expected Revenue in KES minus everything invoiced on the tender, never below zero.", where: Smart buttons}
+      - {label: Pipeline Overview, meaning: "A bar of collected, outstanding and still to invoice against the Contract Value.", where: Collections tab}
+      - {label: Exclude from Collections Pipeline, meaning: "Ticked: the tender leaves the AR Collections pipeline totals (it stays under Excluded). Recorded in the chatter.", where: "Collections tab, Pipeline Settings"}
+      - {label: Exclusion Reason, meaning: "Why the tender is excluded. Required when the box is ticked.", where: "Collections tab, Pipeline Settings"}
+      - {label: "Invoice, Date, Due, Amount, Outstanding, Status", meaning: "The tender's posted customer invoices; overdue unpaid ones are highlighted, with totals of Amount and Outstanding.", where: Collections tab}
+
+  - name: AR Collections
+    where: "Accounting › Customers › AR Collections, or Tender Manager › AR Collections"
+    fields:
+      - {label: "All AMs / My Portfolio", meaning: "Everyone, or only the customers and tenders where you are the account manager. Only managers see the toggle.", where: Top}
+      - {label: "Total Receivable, Total Overdue, 90+ Days Exposure", meaning: "What is still owed in total, past its due date, and more than 90 days past it.", where: "By Account Manager, tiles"}
+      - {label: AMs Needing Follow-up, meaning: "Account managers whose customers have had no logged contact for more than 20 days.", where: "By Account Manager, tiles"}
+      - {label: "Current, 1–30 Days, 31–60 Days, 61–90 Days, 90+ Days", meaning: "What is still owed, by days past the due date.", where: "By Account Manager, table"}
+      - {label: Last Contact, meaning: "The latest message, note or email in the customer's chatter.", where: "By Account Manager, table"}
+      - {label: "Statement, Log contact", meaning: "The customer's outstanding invoices; a note posted on the customer.", where: "Customer rows"}
+      - {label: "Contract, Collected, Outstanding, To Invoice", meaning: "Per won tender: Expected Revenue in KES, paid, still owed, and left to invoice. Excluded tenders don't count in the tiles.", where: Tender Pipeline}
+      - {label: "Active, Excluded, All", meaning: "Which tenders the pipeline lists.", where: Tender Pipeline}
+      - {label: "Next: date · amount", meaning: "The next payment milestone still to invoice and what is left on it; red when late.", where: "Tender Pipeline, under To Invoice"}
+
+  - name: AR Snapshot Settings
+    where: "Accounting › Customers › AR Snapshot Settings"
+    fields:
+      - {label: Active, meaning: "Off stops the scheduled email.", where: Schedule}
+      - {label: Frequency, meaning: "Daily, Weekly, Fortnightly or Monthly.", where: Schedule}
+      - {label: Day, meaning: "Monday to Friday. Hidden for Daily.", where: Schedule}
+      - {label: "Send Hour (EAT, 0–23)", meaning: "Shown, but the email goes with the daily morning run whatever it says.", where: Schedule}
+      - {label: Recipients, meaning: "Each AM (own portfolio only), All AMs + Finance CC, or Finance only (all AMs).", where: Recipients}
+      - {label: Finance Email(s), meaning: "Comma-separated addresses for the all-account-managers email. Required unless Each AM.", where: Recipients}
+      - {label: Last Sent, meaning: "When the scheduled email was last due and sent.", where: Status}
+      - {label: Send Test Now, meaning: "Sends the email now to the configured recipients with [TEST] in the subject.", where: Header}
+
   - name: Prequalification
     where: Tender Manager › Tenders › Prequalifications (open one)
     fields:
@@ -265,6 +301,9 @@ screens:
       - {label: "Influence, Relationship, Covered by", meaning: "The plan's view of the person. Editable for people in the plan, by people who can edit the plan.", where: "Full screen, side panel"}
       - {label: Save, meaning: "Saves the side panel's changes (Saved).", where: "Full screen, side panel"}
       - {label: Recent activity, meaning: "The person's latest touches, with Log Activity, Edit Contact (Edit Role on an empty role) and Remove Role.", where: "Full screen, side panel"}
+      - {label: "− / + (zoom)", meaning: "Zooms the full-screen chart out and in, keeping the middle in view.", where: "Full screen, top"}
+      - {label: "− / + (under a card)", meaning: "Hides or shows the people under that role; a hidden team reads N hidden. Remembered per user in this browser.", where: "Full screen, chart"}
+      - {label: "Hide panel / Show panel", meaning: "Closes or opens the side panel. It opens when you click a card and closes when you click the selected card again.", where: "Full screen, top"}
 
   - name: Settings › Account Plans
     where: Settings › Tender Tracker › Account Plans

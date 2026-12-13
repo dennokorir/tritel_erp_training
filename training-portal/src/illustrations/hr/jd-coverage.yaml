@@ -1,0 +1,32 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:menu:menu_jd_coverage, tritel_hr:client_action:action_jd_coverage, tritel_hr:route:/tritel_hr/jd/coverage/xlsx, tritel_hr:selection:hr.employee.jd_status
+type: screen
+title: Job Description Coverage
+desc: The Job Description Coverage screen with the search box, the All departments and Any manager lists, the Remind everyone awaiting signature and Export buttons, the eight status tiles, and the table of people with their position, department, manager, job description status and the reason in the Why column, numbered 1 to 7.
+source: tritel_hr/static/src/jd_coverage/jd_coverage.xml, tritel_hr/static/src/jd_coverage/jd_coverage.js, tritel_hr/models/jd.py (coverage_load), tritel_hr/models/jd_hr.py (_jd_status)
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, Departments, {label: Job Descriptions, active: true}, Reporting, Configuration]
+  breadcrumb: [Job Description Coverage]
+blocks:
+  - search: {placeholder: "Find a person, position or manager", n: 3}
+  - buttons: [{label: All departments ▾, n: 2}, {label: Any manager ▾}, {label: Remind everyone awaiting signature, n: 6}, {label: Export, n: 7}]
+  - tiles:
+      - {label: staff, value: "40", n: 1}
+      - {label: no job description, value: "3", tone: bad}
+      - {label: draft or with the manager, value: "5", tone: warn}
+      - {label: waiting for HR approval, value: "2", tone: warn}
+  - tiles:
+      - {label: "approved, not yet sent", value: "4"}
+      - {label: awaiting signature, value: "6", tone: warn}
+      - {label: signed and current, value: "18", tone: good}
+      - {label: out of date, value: "2", tone: bad}
+  - table:
+      columns: [Person, Position, Department, Manager, Job description, Why]
+      widths: [1.1, 1.3, 1.2, 1.1, 1.2, 3]
+      n: 4
+      rows:
+        - [Employee B, Account Manager, Department A, Employee A, {text: Awaiting signature, badge: true, tone: warn}, "Sent 2.0 on 2026-12-01; waiting for Employee A (Manager)."]
+        - {cells: [Employee C, HR Officer, Department B, Employee D, {text: Out of date, badge: true, tone: bad}, "Signed 1.0 They now report to Employee D.; re-issue it."], n: 5}
+        - [Employee D, Analyst, Department A, Employee A, {text: No job description, badge: true, tone: bad}, "Analyst has no job description yet."]

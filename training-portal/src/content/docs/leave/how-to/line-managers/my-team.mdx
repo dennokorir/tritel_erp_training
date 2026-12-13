@@ -5,7 +5,7 @@ module: leave
 pageType: how-to
 roles: [line-manager, hr]
 tags: [time off, my team]
-keywords: [my team, team leave, leave balances, team balances, who is off, manager dashboard, leave planning, low balance, not taking leave, untaken leave, reportees]
+keywords: [my team, team leave, leave balances, not covered, team balances, who is off, manager dashboard, leave planning, low balance, not taking leave, untaken leave, reportees]
 where: [Time Off, Home]
 before:
   - Someone in Odoo reports to you (you are their manager on their employee form), or you are on the <strong>Company-wide Viewers</strong> list.
@@ -19,7 +19,9 @@ sources:
   - tritel_hr_leave/views/leave_home_portal.xml
   - tritel_hr_leave/controllers/leave_home.py
   - tritel_hr_leave/models/presence.py
-verified_commit: 83d4cd69791094ea2f3440c9ee07e2d7ff0e7a02
+  - tritel_hr_leave/models/leave_uncovered.py
+  - tritel_hr_leave/static/src/uncovered/uncovered_dialog.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -30,11 +32,11 @@ import Illustration from '../../../../../components/Illustration.astro';
 ## Steps
 
 1. Open the **Time Off** app. It opens on **Home**, which shows **My Team** if people report to you. Use **My Team** and **My Leave** at the top to switch between your team and your own leave.
-2. The line under the buttons shows your own balance, your sick days left and any of your requests still waiting. **My Leave →** opens your own page.
+2. The line under the buttons shows your own balance, your sick days left and any of your requests still waiting. **My Leave →** opens your own page. HR also sees **Leave Not Covered (N)** there when approved leave lacks an allocation; it opens the list (see [Cover leave that no allocation covers](/leave/how-to/hr/cover-leave-not-covered/)).
 3. **Who is in this week** shows your team for the current week, people with time off first. Each coloured code is a leave type (for example **AL**). A striped code is a request not yet approved, and **½** is a half day. Click a name to see that person's time off, or a code to open the request (when you're allowed to open it). **Month view** opens [Team Presence](/leave/how-to/everyone/team-presence/).
 4. **Waiting for you** lists the requests you can decide, with their step and how many working days they have waited. Click one to open it, or use **Approvals dashboard** to approve several. See [Approve, refuse or ask about time off](/leave/how-to/line-managers/approve-time-off/).
 5. Under **Team balances**, choose who to list: **Direct reports**, **Everyone below me** (your whole reporting line), or **Everyone in the company** if you are on the company-wide list. With more than your direct reports you can also pick a department. Type in **Search** to find a person.
-6. Read each person's main leave type: **Allocated**, **Taken**, **Requested** and **Balance** (Balance = Allocated − Taken − Requested), a **Used this year** bar, and **Sick left**. The last column is a flag: **OK**, **Low**, **Not taking leave** or **No allocation**. The totals above the table count each flag.
+6. Read each person's main leave type: **Allocated**, **Taken**, **Requested** and **Balance**, a **Used this year** bar, and **Sick left**. When someone in the list has approved days that no allocation covers, a **Not covered** column appears: click the figure to see the requests behind it. Balance = Allocated − Taken − Requested − Not covered (hover over it for the sum). A **\*** after a balance means it is limited to the working days left before the allocation ends. The last column is a flag: **OK**, **Low**, **Not taking leave** or **No allocation**. The totals above the table count each flag.
 7. Click a person to open their time off: their balances, their requests this year and the days they took each month.
 
 ## What happens next

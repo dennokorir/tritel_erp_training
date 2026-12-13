@@ -1,0 +1,140 @@
+---
+title: Payment milestone status
+description: Every status of a payment milestone from Planned to Paid or Closed short, the Draft and Confirmed states of the payment schedule, and the steps of a close-short request, with who acts at each step.
+module: projects
+pageType: workflow
+roles: [delivery-pm, head-delivery, delivery-finance, finance]
+tags: [payment milestones, workflows, invoicing]
+keywords: [milestone status, payment status, reached, partly invoiced, payment received, paid, closed short, close short requested, schedule confirmed, schedule draft, reopen schedule, write off the rest]
+related: [projects/finance/payments/payment-milestones, projects/finance/payments/build-a-payment-schedule, projects/finance/payments/confirm-a-payment-schedule, projects/finance/payments/mark-a-payment-milestone-reached, projects/finance/payments/close-the-rest-of-a-milestone, projects/finance/payments/confirm-a-close-short, projects/finance/payments/payment-milestone-figures]
+sidebar: { order: 2 }
+sources:
+  - tritel_project_delivery/models/payment_milestone.py
+  - tritel_project_delivery/models/payment_invoice.py
+  - tritel_project_delivery/models/payment_actions.py
+  - tritel_project_delivery/models/payment_to_invoice.py
+  - tritel_project_delivery/models/recurring_reach.py
+  - tritel_project_delivery/models/milestone_short_close.py
+  - tritel_project_delivery/models/milestone_context.py
+  - tritel_project_delivery/views/payment_milestone_views.xml
+  - tritel_project_delivery/views/milestone_short_close_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+A payment milestone's **Status** is worked out by the system from the milestone and its linked invoices: nobody sets it by hand. The project manager moves it on by marking it reached, finance by invoicing it, and the client by paying. Two smaller workflows sit beside it: the payment schedule's **Draft** and **Confirmed** states, and the close-short request.
+
+## Payment milestone status
+
+```mermaid
+stateDiagram-v2
+%% docs-sync: shows tritel_project_delivery:selection:project.milestone.payment_status, tritel_project_delivery:field:project.milestone.invoiced_amount, tritel_project_delivery:field:project.milestone.paid_amount, tritel_project_delivery:field:project.milestone.payment_closed_date, tritel_project_delivery:field:project.milestone.invoice_ids, tritel_project_delivery:field:project.milestone.invoices_label, tritel_project_delivery:field:project.milestone.auto_reach, tritel_project_delivery:cron:ir_cron_payment_milestone_flags
+  state "Planned" as planned
+  state "Reached" as reached
+  state "Partly invoiced" as partly
+  state "Invoiced" as invoiced
+  state "Payment received" as received
+  state "Paid" as paid
+  state "Closed short" as short
+  [*] --> planned: Milestone added (Delivery PM)
+  planned --> reached: Reached (Delivery PM, or overnight for recurring)
+  reached --> partly: Part invoiced (finance)
+  reached --> invoiced: Invoiced in full (finance)
+  partly --> invoiced: Rest invoiced (finance)
+  invoiced --> received: Payment registered (finance)
+  received --> paid: Matched to the bank (finance)
+  invoiced --> paid: Paid in full (finance)
+  paid --> invoiced: Invoice reversed or reset (system)
+  planned --> short: Close short confirmed (finance)
+  reached --> short: Close short confirmed (finance)
+  invoiced --> short: Invoiced part paid (system)
+```
+
+| Status | What it means | Moves to | Who moves it |
+|---|---|---|---|
+| **Planned** | Not reached yet and nothing invoiced. | **Reached** when ticked, or straight to **Partly invoiced** or **Invoiced** if an invoice is linked first | Delivery project manager; for recurring milestones the nightly job |
+| **Reached** | The work is done and nothing is invoiced yet. Finance has an *Invoice:* to-do and sees it in **Milestones to Invoice**. | **Partly invoiced** or **Invoiced** | Finance (invoicing users) |
+| **Partly invoiced** | Some of the amount is invoiced, not all. It stays in **Milestones to Invoice** for the rest. | **Invoiced** when the rest is invoiced | Finance |
+| **Invoiced** | Invoiced in full (within 0.5% or 1, whichever is larger) and not yet paid. | **Payment received**, **Paid**, or **Closed short** | Finance registers the payment; the client pays |
+| **Payment received** | Every linked invoice is paid or registered as paid, but at least one payment is not yet matched to the bank. | **Paid** when the bank is matched | Finance |
+| **Paid** | Invoiced in full and every linked invoice is paid. The milestone is marked reached, gets **Paid on**, and a note goes on the project for the project manager. | **Invoiced** (or earlier) if an invoice is reversed or reset to draft | The system |
+| **Closed short** | Part of it will never be delivered or invoiced, finance confirmed it, and what was invoiced is paid. | Back to its earlier status if finance reopens it | Finance |
+
+How "invoiced in full" and the other thresholds are worked out is in [Expected cash, flags and status](/projects/finance/payments/payment-milestone-figures/).
+
+The milestone form also has a status bar of five stages: **Planned**, **Due** (its payment due date has come), **Reached**, **Invoiced** (partly invoiced, invoiced or payment received) and **Paid** (paid or closed short). It is a simpler view of the same status.
+
+## The payment schedule: Draft and Confirmed
+
+```mermaid
+stateDiagram-v2
+%% docs-sync: shows tritel_project_delivery:selection:project.project.payment_schedule_state, tritel_project_delivery:view_ext:project.edit_project:button:confirm-schedule, tritel_project_delivery:view_ext:project.edit_project:button:reopen-schedule, tritel_project_delivery:wizard:project.payment.schedule.reopen, tritel_project_delivery:field:project.project.payment_schedule_confirmed_by, tritel_project_delivery:field:project.project.payment_schedule_confirmed_on
+  state "Draft" as draft
+  state "Confirmed" as confirmed
+  [*] --> draft: Project linked to a tender
+  draft --> confirmed: Confirm Schedule (finance)
+  confirmed --> draft: Reopen Schedule with a reason (finance)
+```
+
+| Payment schedule | What it means | Moves to | Who moves it |
+|---|---|---|---|
+| **Draft** | Being built. The project manager, the Head of Delivery, project administrators and finance can add, change and delete payment milestones. % amounts follow the contract sum. | **Confirmed** with **Confirm Schedule** | Delivery Finance or an Accounting manager |
+| **Confirmed** | Locked: **Payment**, **Amount as**, **% of contract**, **Amount**, **Order lines** and **Due days after handover** can't change, and payment milestones can't be added or deleted. Milestones can still be marked reached, invoiced and closed short. | **Draft** with **Reopen Schedule** and a **Reason** | Delivery Finance or an Accounting manager |
+
+## Close short
+
+```mermaid
+stateDiagram-v2
+%% docs-sync: shows tritel_project_delivery:selection:project.milestone.short_state, tritel_project_delivery:wizard:delivery.milestone.short, tritel_project_delivery:field:project.milestone.short_amount, tritel_project_delivery:field:project.milestone.short_reason, tritel_project_delivery:field:project.milestone.short_requested_by, tritel_project_delivery:field:project.milestone.short_confirmed_by, tritel_project_delivery:field:project.milestone.short_confirmed_on, tritel_project_delivery:field:project.project.payment_short_total
+  state "Not closed short" as none
+  state "Close short requested" as requested
+  state "Closed short" as confirmed
+  [*] --> none
+  none --> requested: Close the Rest (Delivery PM)
+  requested --> confirmed: Confirm Close Short (finance)
+  requested --> none: Return the Request (finance)
+  none --> confirmed: Close the Rest (finance)
+  confirmed --> none: Reopen (finance)
+```
+
+| Close short | What it means | Moves to | Who moves it |
+|---|---|---|---|
+| **Not closed short** | The whole amount is still expected. | **Close short requested** with **Close the Rest**; straight to **Closed short** when finance clicks it | Whoever can edit the schedule |
+| **Close short requested** | Waiting for finance. Delivery Finance users have a *Close short:* to-do and the item under **Close short to confirm** in **My Actions**. | **Closed short** with **Confirm Close Short**; **Not closed short** with **Return the Request** | Delivery Finance or an Accounting manager |
+| **Closed short** | The part not invoiced at that moment is closed short and no longer expected. | **Not closed short** with **Reopen** and a reason | Delivery Finance or an Accounting manager |
+
+## Who does what
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_project_delivery:view_ext:project.edit_project:page:payment-schedule, tritel_project_delivery:menu:menu_acc_milestones_to_invoice, tritel_project_delivery:menu:menu_acc_milestone_link_review, tritel_project_delivery:selection:project.milestone.payment_status
+  subgraph PM["Delivery project manager"]
+    P1["Build the payment schedule"]
+    P2["Mark the milestone reached, attach acceptance"]
+    P3["Close the Rest, with a reason"]
+  end
+  subgraph DF["Delivery Finance"]
+    F1["Confirm Schedule"]
+    F2["Confirm Close Short or return it"]
+  end
+  subgraph AR["Finance: invoicing users"]
+    A1["Create Invoice from Milestones to Invoice"]
+    A2["Post it; link other invoices"]
+    A3["Register the payment"]
+  end
+  P1 --> F1 --> P2
+  P2 -->|"Invoice: to-do"| A1 --> A2 --> A3
+  P3 -->|"Close short: to-do"| F2
+```
+
+## What the system does automatically
+
+- **When a milestone is reached:** every Delivery Finance user gets an *Invoice: P26-049 · Delivery* to-do with the amount (VAT included), the order lines and the acceptance document. It is removed once the milestone is invoiced or closed short.
+- **Recurring payments:** each night, a recurring milestone with **Mark reached on its date** ticked is marked reached once its date comes, if the schedule is confirmed and the project is open. Its reached date is its own date. Only milestones dated on or after **Mark recurring payments reached from** in Delivery Settings are reached this way. The project gets one note per night: *Reached automatically on its date (recurring payment, for finance to invoice):* followed by the list.
+- **On payment:** the project gets *Payment milestone P26-049 · Delivery closed: paid on 01 Mar 2027 (INV/2027/0012 (Paid)).* and the project manager is notified.
+- **On reversal:** if a linked invoice is reversed, reset to draft or cancelled, the milestone's status is worked out again. A paid milestone that is no longer covered gets the note *Payment milestone P26-049 · Delivery reopened: its invoices no longer cover a paid amount (now Invoiced; …).*
+- **Every night at 03:00** the flags (due soon, work late, not invoiced, payment overdue), the expected cash date and who the cash is waiting on are refreshed. See [Expected cash, flags and status](/projects/finance/payments/payment-milestone-figures/).
+
+:::note[Good to know]
+- A milestone can be invoiced before it is ticked **Reached**: its status then goes straight from **Planned** to **Partly invoiced** or **Invoiced**. It is marked reached when it is paid.
+- The *Invoice:* and *Close short:* to-dos go to Delivery Finance users only. Accounting managers can confirm schedules and close-shorts, but get no to-do.
+:::

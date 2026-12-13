@@ -1,0 +1,33 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:field:res.company.jd_hr_signer_id, tritel_hr:field:res.company.jd_board_signer_id, tritel_hr:field:res.config.settings.jd_hr_signer_id, tritel_hr:field:res.config.settings.jd_board_signer_id
+# docs-sync: shows tritel_hr:field:hr.contract.type.sign_signatory_id, tritel_hr:field:hr.contract.type.sign_box_default_by_id, tritel_hr:field:hr.contract.type.sign_box_default_on, tritel_hr:view_ext:hr.hr_contract_type_view_form:button:clear
+type: screen
+title: Signers for job descriptions and contracts
+desc: The Job Descriptions block of the Employees settings with the HR signer and the Board signer, then the Contract Texts list with who signs each contract type for the company, and a contract type's saved signature box positions with Clear, numbered 1 to 5.
+source: tritel_hr/views/jd_settings_views.xml (res_config_settings_view_form_jd), tritel_hr/views/contract_text_views.xml (contract_text_type_tree), tritel_hr/views/contract_sign_views.xml (hr_contract_type_form_contract_sign)
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, Departments, Job Descriptions, Reporting, {label: Configuration, active: true, n: 1}]
+  breadcrumb: [Settings]
+blocks:
+  - heading: Job Descriptions
+  - columns:
+      - panel: true
+        blocks:
+          - fields: [[{label: HR signer, value: Employee C, n: 2}]]
+          - text: "Signs every job description for HR, after the person and their manager. Empty: the HR responsible on each job description."
+      - panel: true
+        blocks:
+          - fields: [[{label: Board signer, value: Board member A, n: 3}]]
+          - text: "Signs for the Board, in the manager's place, the job description of anyone with no manager (the top of the organisation), and their employment contract in the company's place. A board portal user."
+  - divider: true
+  - heading: "Configuration › Contract Texts"
+  - table:
+      columns: [Name, Text status, Generating from, Signs for the company]
+      widths: [2, 2, 2, 2]
+      rows:
+        - cells: [Permanent, {text: Approved, badge: true, tone: good}, "Permanent, version 3", Employee B]
+          n: 4
+        - [Fixed-Term, {text: Draft (not approved), badge: true, tone: warn}, "Fixed-Term, version 2", Employee B]
+  - fields: [[{label: Signature box positions, value: "Saved by Employee B on 01/12/2026 10:00   Clear", n: 5}]]

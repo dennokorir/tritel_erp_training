@@ -1,0 +1,19 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:field:project.project.payment_contract_value, tritel_project_delivery:field:project.milestone.payment_percent, tritel_project_delivery:field:project.milestone.payment_amount
+# docs-sync: shows tritel_project_delivery:field:project.project.payment_scheduled_amount, tritel_project_delivery:field:project.project.payment_scheduled_pct, tritel_project_delivery:field:project.project.payment_schedule_warning
+type: calc
+title: Milestone amounts and schedule cover
+desc: Worked example of a project with a contract sum of 8,000,000 where a 20 percent milestone carries 1,600,000 and three milestones add up to 7,000,000, so the schedule covers 87.5 percent and shows a warning.
+source: tritel_project_delivery/models/payment_milestone.py (_percent_amount, _compute_payment_totals)
+heading: Payment schedule of P26-051 · Branch Wi-Fi Rollout
+inputs:
+  - {label: Contract sum (VAT incl.), value: "8,000,000"}
+  - {label: "Advance payment · 20% of contract", value: "20%"}
+  - {label: "Survey and design · Fixed amount", value: "2,400,000"}
+  - {label: "Installation · Fixed amount", value: "3,000,000"}
+steps:
+  - {label: "Advance = Contract sum × 20 ÷ 100", value: "1,600,000"}
+  - {label: "Scheduled = 1,600,000 + 2,400,000 + 3,000,000", value: "7,000,000"}
+  - {label: "Scheduled (%) = 7,000,000 ÷ 8,000,000 × 100", value: "87.5%"}
+result: {label: "More than 0.5 points from 100%: warning shown", value: "87.5%", tone: warn}
+note: "The schedule covers 87.5% of the contract value, not 100%. Finance can still confirm it."

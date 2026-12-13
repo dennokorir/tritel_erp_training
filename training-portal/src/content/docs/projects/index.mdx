@@ -5,8 +5,8 @@ module: projects
 pageType: overview
 roles: [delivery-pm, head-delivery, delivery-finance, md, finance, account-manager, everyone]
 tags: [start here, delivery budgets, budgets, close-out]
-keywords: [project delivery, delivery project, project budget, baseline, delivery baseline, LPO, variance, overrun, handover, project code, menus, Delivery projects button]
-related: [projects/concepts/delivery-projects, projects/concepts/baselines, projects/concepts/budget-tracking, projects/concepts/delivery-kpi, projects/workflows/baseline]
+keywords: [project delivery, delivery project, project budget, baseline, delivery baseline, LPO, variance, overrun, handover, project code, menus, Delivery projects button, schedule, completion date, payment milestones, gap closure]
+related: [projects/concepts/delivery-projects, projects/concepts/baselines, projects/concepts/project-schedule, projects/concepts/budget-tracking, projects/concepts/delivery-kpi, projects/workflows/baseline, finance]
 sidebar: { order: 1 }
 sources:
   - tritel_project_delivery/__manifest__.py
@@ -38,23 +38,31 @@ sources:
   - tritel_project_delivery/views/baseline_views.xml
   - tritel_project_delivery/views/tender_link_views.xml
   - tritel_project_delivery/models/tender_links.py
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/models/schedule_change.py
+  - tritel_project_delivery/views/schedule_change_views.xml
+  - tritel_project_delivery/models/tracking_refresh.py
+  - tritel_project_delivery/views/payment_board_views.xml
+  - tritel_project_delivery/views/gap_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
-**Project Delivery** is how Tritel plans, approves, tracks and closes the work it has won. When a tender is won, the delivery team opens a **delivery project** from it. The project manager lists everything the project will pay for and when, and sets a completion date and milestone dates. Together these make the project's **Delivery Budget** (once called the delivery baseline). Once it is approved, the project is tracked against it, and at the end it is handed over and closed. Closing freezes the result: was it on time, and was it on budget?
+**Project Delivery** is how Tritel plans, approves, tracks and closes the work it has won. When a tender is won, the delivery team opens a **delivery project** from it. The project manager sets the completion date on the project's **Schedule** tab with its first schedule, and lists everything the project will pay for and when. The costs make the project's **Delivery Budget** (once called the delivery baseline). Once it is approved, the project is tracked against it, and at the end it is handed over and closed. Closing freezes the result: was it on time, and was it on budget?
 
 Every project has a **project code**, such as *P26-049*, shown in front of its name: *P26-049 · Data Centre Upgrade*. Its cost account carries the same code, so orders, bills and budgets find the project by it. See [Project codes](/projects/concepts/project-codes/).
 
 ## Where things are
 
-Project Delivery lives in the **Project** app under **Project › Delivery**, and finance also has its own menu in **Accounting**. What you see depends on your role. Every menu, role by role, is listed in [Project Delivery menus](/projects/menus/).
+Project Delivery lives in the **Project** app under **Project › Delivery**, and finance also has its own menu in **Accounting** (**Accounting › Budgets**). Budgets, cost accounts, payment milestones and Gap Closure are explained together in [Finance and budgets](/finance/). What you see depends on your role. Every menu, role by role, is listed in [Project Delivery menus](/projects/menus/).
 
 | You are | Your menus |
 |---|---|
-| A delivery project manager | **Project › Delivery › Projects**: **My Delivery Projects**, **Delivery Budgets**, **Budget Commitments**, **My Submissions**, **Handovers** and **Client Delays**. |
-| The Head of Delivery | The same, plus **To approve › Waiting for Me**, **Projects › Delivery Projects** and **Projects › Projects Not in Delivery**, and **Setup** (**Delivery Settings**, **Cost Types**, **Budget Categories**, **Starter Items**, **Standard Milestones**, **Cost Accounts to Sort Out**, **Link Projects to Tenders**). |
-| In Delivery Finance | **Project › Delivery** (**To approve**, **Projects** and **Setup**), and **Accounting › Project Budgets**: **To approve › Budgets to Approve** and **Costs After Close**, and **Tracking › Budget vs Actual**, **Delivery Budgets**, **Budget Commitments**, **Cost Accounts to Sort Out** and **Link Projects to Tenders**. The set-up lists are also under **Accounting › Configuration › Project Budgets**. |
-| An accounting manager | **Accounting › Project Budgets › Tracking › Cost Accounts to Sort Out**. |
+| A delivery project manager | **Project › Delivery › Projects**: **My Delivery Projects**, **Payment Milestones**, **Budget Overview**, **Untagged Spend**, **Delivery Budgets**, **Budget Commitments**, **Schedule Changes**, **My Submissions**, **Handovers** and **Client Delays**. |
+| The Head of Delivery | The same, plus **To approve › Waiting for Me** and **Schedule Changes**, **Projects › Delivery Projects**, **Projects Not in Delivery** and **Payment Milestones (analysis)**, and **Setup** (**Delivery Settings**, **Cost Types**, **Budget Categories**, **Starter Items**, **Standard Milestones**, **Cost Accounts to Sort Out**, **Customer Mismatches**, **Link Projects to Tenders**). Also the **Budgets** app. |
+| In Delivery Finance | **Project › Delivery** (**To approve**, **Projects** and **Setup**), and **Accounting › Budgets**: **Cash Outlook**, **Gap Closure**, **To approve** (Delivery Budgets to Approve, Department Budgets to Approve, Costs After Close), **Overview** (Company Spend, Budget Overview), **Projects** (Delivery Budgets, Budget Commitments, Link Projects to Tenders), **Departments**, **Spend** and **Cost accounts**. The set-up lists are also under **Accounting › Configuration › Budgets**. |
+| An accounting manager | **Accounting › Budgets**: Cash Outlook, Gap Closure, Company Spend, Department Budgets, Untagged Spend and the Cost accounts lists. |
+| An invoicing user | **Accounting › Customers**: **Milestones to Invoice**, **Payment Milestones**, **Link Invoices to Milestones** and **Invoice Links Made**. |
+| A head of department or the MD | The **Budgets** app: **Department Budgets** (and for the MD **Company Spend**, **Cash Outlook** and **Gap Closure**). See [Budgets in Tritel](/projects/finance/budgets/budgets-in-tritel/). |
 
 **Project › My Actions** lists everything waiting for you. The same list appears in the Projects section of the portal page **/my/actions**.
 
@@ -66,7 +74,8 @@ On a purchase order, the **Budget status** badge under the order number says how
 flowchart TD
 %% docs-sync: shows tritel_project_delivery:field:project.project.client_delay_ids, tritel_project_delivery:field:project.project.tracking_html, tritel_project_delivery:menu:menu_delivery_client_delays, tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_root, tritel_project_delivery:model:project.delivery.baseline, tritel_project_delivery:selection:project.project.delivery_baseline_state, tritel_project_delivery:selection:project.project.handover_state, tritel_project_delivery:view_ext:analytic.view_account_analytic_account_form:button:delivery-project, tritel_project_delivery:view_ext:project.edit_project:button:cost-account, tritel_project_delivery:view_ext:project.edit_project:button:delivery-baseline, tritel_project_delivery:view_ext:project.edit_project:button:handover, tritel_project_delivery:view_ext:project.edit_project:button:purchase-orders, tritel_project_delivery:view_ext:project.edit_project:button:vendor-bills, tritel_project_delivery:view_ext:project.edit_project:button:won-tender, tritel_project_delivery:view_ext:project.edit_project:page:delivery, tritel_project_delivery:wizard:delivery.cost.account.card
   T["Won tender"] --> P["Delivery project"]
-  P --> B["Delivery Budget (costs, dates)"]
+  P --> S["First schedule (completion date)"]
+  S --> B["Delivery Budget (costs)"]
   B --> A["Approvals (Head, Finance, MD)"]
   A --> OB["Accounting budget on the cost account"]
   OB --> PO["Purchase orders and vendor bills"]
@@ -79,22 +88,25 @@ flowchart TD
 ```
 
 - **Delivery project:** a project linked to a won tender as a delivery project. Only these are measured; a project linked to its tender for reference only isn't. See [Delivery projects](/projects/concepts/delivery-projects/).
-- **Delivery Budget:** the list of costs, the months they are paid, the completion date and the milestone dates. Version 1 is the original; every change after approval is a new version, a revision. See [Delivery Budgets and revisions](/projects/concepts/baselines/).
-- **Approvals:** the Head of Delivery approves the dates, Delivery Finance approves the budget, and the MD also approves large revisions. See [Who approves what](/projects/concepts/approvals/).
+- **Project schedule:** the project's approved completion date and its milestone dates, on the project's **Schedule** tab. The first schedule sets the completion date; after that only an approved schedule change moves it. See [The project schedule](/projects/concepts/project-schedule/).
+- **Delivery Budget:** the list of costs and the months they are paid. It runs to the project's approved completion date, which is set by the first schedule and moved by schedule changes. Version 1 is the original; every change after approval is a new version, a revision. See [Delivery Budgets and revisions](/projects/concepts/baselines/).
+- **Approvals:** the Head of Delivery approves every budget and every schedule change, Delivery Finance approves the budget's costs, and the MD also approves large revisions and long schedule slips. See [Who approves what](/projects/concepts/approvals/).
 - **Accounting budget and cost account:** approval creates an accounting budget on the project's cost account. Orders and bills count against the project when they carry that cost account, and confirmed orders not yet billed show on the budget lines as **Committed**. See [The accounting budget and the cost account](/projects/concepts/odoo-budget-and-cost-account/).
-- **Budget tracking:** planned, committed, spent and left for each budget line, refreshed every night. See [Budget tracking](/projects/concepts/budget-tracking/).
+- **Budget tracking:** planned, committed, spent and left for each budget line, recounted as soon as a bill is posted or an order confirmed, and every night. See [Budget tracking](/projects/concepts/budget-tracking/).
 - **Handover, client delays and close-out:** the project manager records the handover and any delays the client caused; the Head of Delivery confirms them; finance closes the project with a final cost. See [Handover and close-out](/projects/concepts/handover-and-close-out/) and [Client delays](/projects/concepts/client-delays/).
 - **Delivery KPI:** the frozen result feeds the project manager's delivery targets in Accountability. See [The Delivery KPI](/projects/concepts/delivery-kpi/).
+- **Payments and cash** (in Finance and budgets): payment schedules, invoicing reached milestones, the Payment Milestones board and the Cash Outlook. Start with [Payment milestones and the payment schedule](/projects/finance/payments/payment-milestones/).
+- **Gap Closure** (in Finance and budgets): finance's board of records that need fixing, such as orders without a cost account or projects without a schedule. See [Gap Closure](/projects/finance/gap-closure/gap-closure/).
 
 ## Who uses it
 
 | Who | What they do |
 |---|---|
-| **Delivery project managers** | Open delivery projects from won tenders, build the Delivery Budget and submit it for approval, request revisions, record the handover and log client delays. |
-| **Head of Delivery** | Approves the dates of every Delivery Budget and revision, confirms or returns handovers, approves or rejects client delays, links older projects to their tenders (as delivery projects, or for reference from **Link Projects to Tenders**), chases overdue budgets and looks after the delivery settings. Can also do everything a project manager does. |
-| **Delivery Finance** | Approves the costs of every first Delivery Budget and of revisions that change costs, tags orders to their project, closes and reopens projects, reviews costs posted after close, sorts out cost accounts that belong to no project, and links older projects to their tenders for reference. |
-| **The MD** | Named in **Delivery Settings**. Also approves a revision that raises the budget or moves the completion date beyond the set limits. |
-| **Finance and accounts** | See the accounting budget, with what is committed and still available on each line, and the vendor bills and tagging rules behind each project. Accounting managers sort out cost accounts that belong to no project. |
+| **Delivery project managers** | Open delivery projects from won tenders, set the first schedule and request schedule changes, build the Delivery Budget and submit it for approval, request revisions, build the payment schedule and mark payment milestones reached, record the handover and log client delays. |
+| **Head of Delivery** | Approves every first schedule, schedule change, Delivery Budget and revision, confirms or returns handovers, approves or rejects client delays, links older projects to their tenders (as delivery projects, or for reference from **Link Projects to Tenders**), chases overdue budgets and looks after the delivery settings. Can also do everything a project manager does. |
+| **Delivery Finance** | Approves the costs of every first Delivery Budget and of revisions that change costs, tags orders to their project, closes and reopens projects, reviews costs posted after close, sorts out cost accounts that belong to no project, links older projects to their tenders for reference, confirms payment schedules and follows the Gap Closure board. |
+| **The MD** | Named in **Delivery Settings**. Also approves a revision that raises the budget beyond the set limit, and a schedule change that ends the project more than the set days after its first approved date. |
+| **Finance and accounts** | See the accounting budget, with what is committed and still available on each line, and the vendor bills and tagging rules behind each project. Invoicing users invoice reached payment milestones. Accounting managers sort out cost accounts that belong to no project. |
 | **Account managers** | See the **Projects**, **Delivery budgets** and **Margin left** buttons on their won tenders. Opening a project needs a delivery project manager. |
 | **Buyers** | See the **Budget status** of each purchase order and a warning when an order would take a project over its plan. They set the cost account on order lines with **Assign Cost Accounts**. |
 | **Every project user** | Uses **Project › My Actions** for overdue milestones and tasks, and can open a project's delivery figures from its smart buttons. |
@@ -115,9 +127,9 @@ flowchart TD
 ```
 
 1. **The tender is won.** A delivery project manager clicks **Open Delivery Project** on the tender. The system creates the project, its cost account, the standard stages and milestones, and a draft budget with the starter items.
-2. **The budget is drafted.** The project manager keys the cost items, the months they are paid, the completion date and the milestone dates. It is due 14 days after the award date by default.
-3. **It is submitted and approved.** **Submit for Approval** sends it to the approvers. When every approval needed is in, it is **Approved**: the completion date and exchange rates are fixed and the accounting budget is created.
-4. **The work is delivered.** Orders and bills on the cost account show as committed and spent. If the plan has to change, the project manager requests a revision, which goes through approval again.
+2. **The budget is drafted.** The project manager sets the first schedule (completion date) on the **Schedule** tab, and keys the cost items and the months they are paid. The budget is due 14 days after the award date by default.
+3. **It is submitted and approved.** **Submit for Approval** sends it to the approvers. When every approval needed is in, it is **Approved**: the exchange rates are fixed and the accounting budget is created.
+4. **The work is delivered.** Orders and bills on the cost account show as committed and spent. If the plan has to change, the project manager requests a revision, which goes through approval again; if the end date has to move, a schedule change.
 5. **The project is handed over.** The project manager records the handover date, and any period the client held the work up. The Head of Delivery confirms them.
 6. **Finance closes it.** Finance confirms the final cost. The result (on time, on budget, or both) is frozen and counts in the project manager's Delivery KPI.
 

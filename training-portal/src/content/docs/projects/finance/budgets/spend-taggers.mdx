@@ -1,0 +1,47 @@
+---
+title: Spend taggers and heads of department
+description: Who tags spend that has no cost account (finance, spend taggers, heads of department and project managers), what each may tag, and why untagged spend matters for every budget.
+module: projects
+pageType: concept
+roles: [spend-tagger, head-department, delivery-finance, head-delivery, system-admin]
+tags: [budgets, cost accounts]
+keywords: [spend tagger, tag spend, untagged spend, untagged bank spend, petty cash, no cost account, head of department tagging, who can tag, tagging rights, department spend]
+related: [projects/finance/cost-accounts/tag-untagged-spend, projects/finance/budgets/company-spend, projects/finance/budgets/department-budgets]
+sidebar: { order: 5 }
+sources:
+  - tritel_project_delivery/models/bank_spend.py
+  - tritel_project_delivery/views/spend_tagger_views.xml
+  - tritel_project_delivery/security/delivery_security.xml
+  - tritel_project_delivery/models/department_budget.py
+  - tritel_project_delivery/views/budget_menus.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+Spend that reaches the books with no cost account (a bank payment, petty cash, a bill or a journal entry) counts against no project and no department budget. **Company Spend** shows it as **Untagged**, and the board sees its share. Tagging it puts it back where it belongs, so the budgets show what was really spent.
+
+Tagging happens in **Untagged Spend**. How to tag, split and accept suggestions is on [Tag untagged spend](/projects/finance/cost-accounts/tag-untagged-spend/). This page is about **who** may tag what.
+
+## Who tags what
+
+| Who | Where | Sees | May tag to | Split by % | **Accept all Certain** |
+|---|---|---|---|---|---|
+| Delivery Finance, the Head of Delivery, accounting managers | **Accounting › Budgets › Spend › Untagged Spend**; the Head of Delivery uses **Budgets › Untagged Spend** or **Project › Delivery › Projects › Untagged Spend** | Every line | Any project or department | Yes | Yes |
+| **Spend tagger** | **Budgets › Untagged Spend** | Every line | Any project or department | Yes | Yes |
+| Heads of department | **Budgets › Untagged Spend** | Lines suggested for their own departments | Their own departments, one cost account per line | No | No |
+| Delivery project managers | **Project › Delivery › Projects › Untagged Spend** | Lines suggested for their own projects | Their own projects, one cost account per line | No | No |
+
+Only finance splits salaries and rebuilds what the suggestions have learned.
+
+Every tag leaves a note on the entry naming who tagged it, for example *Cost account set to Department A on 3 line(s) from Untagged Spend by Employee B.*
+
+## The spend tagger role
+
+**Spend tagger** is for staff who know where the money went but have no accounting rights, for example an office administrator who handles petty cash. They get the **Budgets** app with **Untagged Spend** only, and no approvals, settings or accounting screens. A system administrator gives the role on the user's form, under **Project Delivery**.
+
+## Heads of department
+
+Heads of department don't need a role: the **Department spend (heads of department)** access is kept in step with the department accounts' **Budget owner**. Change the owner in **Accounting › Configuration › Budgets › Department Accounts** and the access follows. The MD is not given it by default, so the MD sees department budgets but doesn't tag spend.
+
+:::note[Good to know]
+A head of department sees only lines the system suggests for their departments. A line with no suggestion for them stays with finance and the spend taggers.
+:::

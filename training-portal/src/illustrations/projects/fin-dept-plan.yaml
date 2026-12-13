@@ -1,0 +1,31 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:model:delivery.department.budget, tritel_project_delivery:model:delivery.department.budget.line, tritel_project_delivery:selection:delivery.department.budget.line.spread, tritel_project_delivery:menu:menu_budgets_department, tritel_project_delivery:menu:menu_budgets_root
+type: screen
+title: Planning a department budget
+desc: A draft department budget for Department A, FY 2027, in the Budgets app, with the Start from last year and Submit for approval buttons, the Department and Year fields, and the Budget by category tab with last year's actual, the budget, the change, the spread and the months, numbered 1 to 5.
+source: tritel_project_delivery/views/department_budget_views.xml (view_department_budget_form), models/department_budget.py (action_start_from_last_year, _spread_values, action_submit)
+frame:
+  grid: true
+  app: Budgets
+  menu: [Company Spend, {label: Department Budgets, active: true, n: 1}, Untagged Spend]
+  breadcrumb: [Department Budgets, "Department A · FY 2027 · v1"]
+blocks:
+  - buttons: [{label: Start from last year, n: 3}, {label: Submit for approval, primary: true, n: 5}, {label: Withdraw}]
+    status: {steps: [Draft, Waiting for approval, Approved], current: Draft}
+  - title: {text: "Department A · FY 2027 · v1"}
+  - fields:
+      - [{label: Department, value: Department A, n: 2}, {label: Last year actual, value: "KES 1,620,700"}]
+      - [{label: Year, value: "2027"}, {label: Budget, value: "KES 1,800,000"}]
+      - [{label: Owner, value: Employee A}, {label: Change (%), value: "11.1"}]
+  - tabs: {items: [Budget by category, Approval], active: Budget by category}
+  - table:
+      columns: [Category, Last year actual, Budget, Change %, Spread, Jan, Feb, Dec, Note]
+      widths: [2.2, 1.5, 1.3, 1, 1.4, 1, 1, 1, 1.4]
+      n: 4
+      rows:
+        - [Staff costs, "1,200,400", "1,320,000", "10.0", Even, "110,000", "110,000", "110,000", One new hire]
+        - [Travel and transport, "240,300", "240,000", "-0.1", Like last year, "12,000", "30,000", "18,000", ""]
+        - [IT and communication, "180,000", "180,000", "0.0", By month, "60,000", "0", "0", Licence renewal]
+        - [Training, "0", "60,000", "0.0", Even, "5,000", "5,000", "5,000", ""]
+        - [{text: Total, bold: true}, {text: "1,620,700", bold: true}, {text: "1,800,000", bold: true}, "", "", "", "", "", ""]
+  - text: "Spread: Even splits the amount over twelve months; Like last year follows last year's months; By month lets you type each month, and the amount is their total."

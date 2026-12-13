@@ -1,0 +1,59 @@
+---
+title: Compare two budget versions
+description: Open Compare Budgets to see two versions of a project's Delivery Budget side by side (totals, change against the original, categories, cost items added, removed or changed, and the reason and approvals) and export it to Excel.
+module: projects
+pageType: how-to
+roles: [delivery-pm, head-delivery, delivery-finance, md]
+tags: [delivery budgets, approvals, budgets]
+keywords: [compare budgets, compare versions, budget revision, what changed, review changes, side by side, diff, v1 vs v2, revision review, budget history]
+where: [Project, Delivery, Projects, Delivery Budgets]
+before:
+  - The project has at least two versions of its Delivery Budget.
+  - You are the project's manager, the Head of Delivery, in Delivery Finance or the MD.
+related: [projects/how-to/approvers/approve-budget, projects/how-to/approvers/approve-a-large-revision, projects/how-to/delivery-pm/request-a-revision, projects/concepts/baselines, projects/finance/budgets/budget-tracking-screen]
+sidebar: { order: 16 }
+sources:
+  - tritel_project_delivery/models/budget_compare.py
+  - tritel_project_delivery/views/budget_compare_views.xml
+  - tritel_project_delivery/static/src/budget_compare/budget_compare.xml
+  - tritel_project_delivery/static/src/budget_compare/budget_compare.js
+  - tritel_project_delivery/controllers/budget_compare.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**Compare Budgets** puts two versions of a project's Delivery Budget side by side. Approvers use it to see what a revision changes before they approve it; project managers use it to explain a revision. Since budgets carry money only, it compares money: dates are approved separately, as schedule changes on the project.
+
+<Illustration name="projects/fin-compare-budgets" caption="Budget v1 against the revision v2 waiting for approval. The numbers match the steps below." />
+
+## Steps
+
+1. Open it in one of these ways:
+   - on the project's **Delivery** tab, click **Compare Budgets** (shown once there are two versions);
+   - on a Delivery Budget, click **Compare**: a draft or waiting revision is compared with the approved version, any other version with the one before it;
+   - as an approver, on a revision waiting for you, click **Review Changes**;
+   - on a revision's **Changes** tab, click **Compare side by side**.
+
+   The two versions are in **Compare** and **With**. Pick others from the lists if you need to.
+2. Or click a quick pick: **Latest vs the one before**, **Original vs latest** or **Approved vs draft revision**. **⇄ Swap** swaps the two sides.
+3. Read the summary: **Total budget** (from one version to the other, with the change), **Against the original (v1)** as a percentage and an amount, and **What changed**, the number of cost items added, removed or changed. If the newer version is a revision above the MD limit, a flag reads, for example, *Budget is 12.0% above the original (v1): the MD approves this revision.*
+4. Use the tabs:
+   - **Categories**: each budget category in both versions and the change;
+   - **Cost items**: each item, marked **Added**, **Removed** or **Changed** (with what changed, such as quantity or unit cost); tick **Only changes** to hide the rest;
+   - **Reason and approvals**: each version's reason and return note, who approved it for finance, the Head of Delivery and the MD (or *waiting*, *needed when submitted*, *not given*), and a link to open it.
+5. Click **Export** for an Excel file with the sheets **Summary**, **Categories** and **Cost items**.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *This is the only version of the budget so far.* | You clicked **Compare** on a project's only version. | Nothing to compare yet. |
+| *Data Centre Upgrade has only one budget version so far.* | The same, from the project. | Nothing to compare yet. |
+| *Compare Budgets is open to the project manager, the Head of Delivery, Delivery Finance and the MD.* | You aren't one of them. | Ask the project manager. |
+
+If you pick the same version on both sides, the screen says *Pick two different versions to compare.*
+
+:::note[Good to know]
+- The hint on **Compare side by side** still mentions dates; the comparison itself shows money only.
+- Every version also has a **Budget Tracking** button showing **Left** (or how much **over**, in red) for the project. It opens [the Budget Tracking screen](/projects/finance/budgets/budget-tracking-screen/).
+:::

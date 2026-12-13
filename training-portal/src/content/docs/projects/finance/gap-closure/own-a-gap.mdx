@@ -1,0 +1,88 @@
+---
+title: "Own a gap: snapshot, pause, close and reset"
+description: As a gap's owner or in finance, set a gap's owner, rhythm and target, take a snapshot, work through its open records, pause, resume or close it, reset its starting point, and read the Monday summary.
+module: projects
+pageType: how-to
+roles: [delivery-finance, finance, head-delivery, md, gap-owner]
+tags: [gap closure, snapshots, my actions]
+keywords: [gap owner, take snapshot, snapshot now, pause gap, resume gap, close gap, reset starting point, reset baseline, rhythm, target date, Monday summary, weekly email]
+where: [Accounting, Budgets, Gap Closure]
+before:
+  - You own the gap (you are its <strong>Owner</strong>), or you are in Delivery Finance, the Head of Delivery, an accounting manager or the MD named in Delivery Settings.
+  - "No Accounting app? Use <strong>Budgets › Gap Closure</strong> instead."
+related: [projects/finance/gap-closure/gap-closure, projects/finance/gap-closure/gap-closure-board, projects/finance/gap-closure/gap-snapshots]
+sidebar: { order: 2 }
+sources:
+  - tritel_project_delivery/views/gap_views.xml
+  - tritel_project_delivery/models/gap_snapshot.py
+  - tritel_project_delivery/models/gap_board.py
+  - tritel_project_delivery/data/gap_data.xml
+  - tritel_project_delivery/data/gap_summary_cron.xml
+  - tritel_project_delivery/security/gap_security.xml
+  - tritel_project_delivery/security/ir.model.access.csv
+  - tritel_project_delivery/static/src/gap_board/gap_board.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Every gap has an **Owner** who answers for bringing it down. Owners, and the finance and delivery leads who see every gap, run the gap from its form: they set its rhythm and target, take a snapshot when they want a fresh count, open the records to fix them, and pause, close or reset the gap when it makes sense.
+
+<Illustration name="projects/fin-gap-form" caption="A gap's form. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Accounting › Budgets › Gap Closure** (or **Budgets › Gap Closure**). If you see every gap, pick **Me** under **Owner** to see yours. Click the gap's card.
+2. Under **Settings**, check how the gap runs and change what you need:
+   - **Owner**: the person who answers for the gap. Pick a colleague to hand it over.
+   - **Rhythm**: **Daily**, **Weekly** or **Monthly**. For weekly, choose the day in **On**; for monthly, the **Day of month**.
+   - **Target**: the date by which the gap should be at zero. The board shows it in red once it has passed with records still open.
+   **Next snapshot**, **Starting point on** and **Last snapshot on** fill in by themselves.
+3. Click **Take Snapshot Now** for a fresh count. The **Now** group updates: **At the start**, **Now**, **Closed since the start**, **New since the start**, **Amount now**, **Oldest open (days)** and **Trend**.
+4. Read the tabs:
+   - **Still open**: every record in the gap, oldest first, with **First seen**, **Days open** and **Amount**. Click **Open** on a row to go to the record.
+   - **Closed since the start** and **New since the start**: what has left and what has joined since the starting point.
+   - **Snapshots**: each count, with **Open**, **Closed**, **New** and **Amount**. The starting point is highlighted.
+5. Click **Open Where It Is Fixed** to go to the screen where the records are put right, for example **Cost Account Gaps** or **Milestones to Invoice**, and fix them there. The text under the groups says what counts and where it is fixed.
+6. To stop the snapshots for a while, click **Pause**. Click **Resume** to start them again. You can do the same with the **Snapshots on** switch on the gap's card.
+7. When the gap is no longer worth tracking, click **Close** and confirm *Close this gap? Its snapshots stop; the history stays and it can be resumed.*
+8. When the starting point no longer means much (for example after a big clean-up you want to measure from), click **Reset Starting Point** and confirm *Use the last snapshot as the new starting point?*
+
+## What happens next
+
+- **After a snapshot,** the records no longer found are closed and new ones are added. If the gap was due today or earlier, this counts as its scheduled snapshot and **Next snapshot** moves on.
+- **The nightly job** takes the next snapshot on the gap's rhythm, at about 05:00 East Africa time. A paused or closed gap is skipped.
+- **After four snapshots in a row at zero,** the gap pauses itself and you get *4 snapshots in a row at zero: snapshots are paused. Resume the gap if it comes back.*
+- **After Resume,** the next nightly run takes a snapshot, and the count of zeros starts again.
+- **After Close,** the gap leaves the **Active** board; its snapshots and records stay. Open it from **Closed** and click **Resume** to bring it back.
+- **After Reset Starting Point,** the chatter says *Starting point reset to the snapshot of 2027-02-08 02:00:00 (31 records).* At the start becomes 31, and closed and new are counted from that day.
+- **Changing the Owner** gives the new owner the gap at once. If you hand over your last gap and you are not in finance or delivery leadership, Gap Closure disappears from your menus.
+
+### The Monday summary
+
+Every Monday at about 05:30 East Africa time, each owner gets one message, *Gap Closure: your gaps this week*. Gaps with no owner go to every Delivery Finance user. It says *Your gaps this week. Green means fewer than a week ago, red means more.* and has a row per active gap with these columns:
+
+| Column | What it shows |
+|---|---|
+| **Gap** | The gap's name, with *target … passed* in red when the target date has passed with records open. |
+| **Now** | The latest count, green if lower than a week ago, red if higher. |
+| **A week ago** | The count in the last snapshot at least a week old (or at the start). |
+| **At the start** | The count in the starting point. |
+| **Closed / new this week** | Records closed, and records new since the start, in the last seven days. |
+| **Oldest open** | The three oldest open records, with their days open. |
+
+The message ends with **Open the Gap Closure board**. Paused gaps, closed gaps and gaps with no snapshot yet are left out.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Orders without a cost account, to bill is closed. Resume it first.* | Someone closed the gap while you had it open. | Click **Resume**, then take the snapshot. |
+| *Orders without a cost account, to bill has no snapshot yet.* | You tried to reset the starting point of a gap that has never been counted. | Take a snapshot first. The first one is the starting point anyway. |
+| *This gap no longer exists. Refresh the board.* | You clicked the switch on a card that is out of date. | Reload the board. |
+
+:::note[Good to know]
+- Owners can change their own gaps' settings, including the owner. Nobody can create or delete gaps.
+- **Bills from a tender order without the tender** has no **Open Where It Is Fixed** button: its records are fixed on each bill's **Tender** field. Open them from **Still open**.
+- The **People** gap's records are employee contracts. HR fixes them, and opening them needs access to employee contracts. See [Follow, remind or cancel a contract signature](/hr/how-to/hr/follow-a-contract-signature/).
+- The time in the *Starting point reset* message is in UTC, three hours behind East Africa time: a snapshot taken at 05:00 shows as 02:00:00.
+:::

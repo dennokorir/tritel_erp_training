@@ -1,0 +1,28 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:view_ext:project.edit_project:button:reopen-schedule, tritel_project_delivery:wizard:project.payment.schedule.reopen, tritel_project_delivery:selection:project.project.payment_schedule_state
+# docs-sync: shows tritel_project_delivery:field:project.project.payment_schedule_confirmed_by, tritel_project_delivery:field:project.project.payment_schedule_confirmed_on
+type: screen
+title: Reopening a confirmed payment schedule
+desc: A confirmed Payment Schedule tab showing Confirmed by and Confirmed on, the Reopen Schedule button and the Reopen Payment Schedule window with its Reason box, numbered 5 and 6.
+source: tritel_project_delivery/views/payment_milestone_views.xml (project_form_payment_schedule, payment_schedule_reopen_form)
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, My Actions, {label: Delivery, active: true}, Reporting, Configuration]
+  breadcrumb: [Delivery Projects, P26-051 · Branch Wi-Fi Rollout]
+blocks:
+  - tabs: {items: [Tasks, Delivery, Handover & close, Description, Payment Schedule], active: Payment Schedule}
+  - buttons: [{label: Reopen Schedule, n: 5}]
+  - fields:
+      - [{label: Contract sum, value: "8,000,000.00 KES"}, {label: Payment schedule, value: Confirmed, tone: good}]
+      - [{label: Scheduled (%), value: "100.0 %"}, {label: Confirmed by, value: Employee B}]
+      - [{label: "", value: ""}, {label: Confirmed on, value: "20/12/2026 10:15"}]
+  - dialog:
+      title: Reopen Payment Schedule
+      n: 6
+      blocks:
+        - fields:
+            - [{label: Project, value: P26-051 · Branch Wi-Fi Rollout}]
+            - [{label: Reason, value: "The client agreed a new split in the contract variation of 12 Nov"}]
+        - note: {text: "The project manager can then change the schedule; finance confirms it again.", tone: accent}
+        - buttons: [{label: Reopen, primary: true}, {label: Cancel}]

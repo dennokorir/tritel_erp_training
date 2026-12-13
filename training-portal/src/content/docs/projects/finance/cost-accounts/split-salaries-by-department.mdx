@@ -1,0 +1,56 @@
+---
+title: Split salaries by department
+description: Link each HR department to its cost account in Departments and cost accounts, then use Split by Department on a draft salary entry to share the salary lines across department cost accounts by the wages of the contracts running that month.
+module: projects
+pageType: how-to
+roles: [finance, delivery-finance, hr]
+tags: [cost accounts, finance]
+keywords: [payroll, salaries, wages, salary journal, department cost account, split payroll, allocate salaries, HR department, expense claims, Departments and cost accounts, Split by Department]
+where: [Accounting, Budgets, Cost accounts, Departments and cost accounts]
+before:
+  - You have the <strong>Delivery Finance</strong> role (HR managers can also set the departments' cost accounts), and you can post journal entries.
+  - The salary journal entry is still in <strong>Draft</strong>, and its salary lines have no cost account.
+related: [projects/finance/cost-accounts/cost-accounts, projects/finance/cost-accounts/cost-accounts-at-posting, projects/finance/cost-accounts/tag-untagged-spend]
+sidebar: { order: 13 }
+sources:
+  - tritel_project_delivery/models/cost_lock_salaries.py
+  - tritel_project_delivery/views/cost_lock_salaries_views.xml
+  - tritel_project_delivery/models/cost_lock.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Salaries are booked in one journal entry, but each department's payroll belongs on that department's cost account. Once every HR department points to a cost account, **Split by Department** shares the entry's salary lines across those accounts in proportion to the wages of the contracts running that month, so the entry can be posted with a cost account on every line.
+
+<Illustration name="projects/fin-ca-salary-split" caption="Linking departments, then splitting a month's salaries by department. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Accounting › Budgets › Cost accounts › Departments and cost accounts**. For each department, choose its **Cost account** (only department accounts are offered). A department left empty uses its parent department's account, shown under **Cost account used**. You can also set it on the department form in the Employees app.
+2. Open the draft salary entry and click **Split by Department** at the top. The button shows when the entry is in draft and has salary lines without a cost account.
+3. The **Split by Department** window explains which month's running contracts it uses, and how many salary lines and how much it will share.
+4. Check the table: each **Cost account**, the **Departments** that feed it, their **Contract wages**, the **Share (%)** and the **Amount**. If a red box says *Some departments have no cost account*, close the window, give those departments a cost account (step 1), and split again.
+5. Click **Apply split**. Then post the entry as usual.
+
+## What happens next
+
+- Every salary line without a cost account gets the same shares, for example Department A 76.92% and Department B 23.08%.
+- The entry's history says *Salaries split by department (November 2026, running contracts): Department A 76.92%, Department B 23.08%.*
+- The entry now passes the [cost account check at posting](/projects/finance/cost-accounts/cost-accounts-at-posting/). Until it is split, posting it adds *Salary lines: click Split by Department to share them by each department's payroll.* to the check's message.
+- Expense claims also start on the employee's department cost account from this list, so they rarely need one chosen by hand.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *These departments have running contracts but no cost account, on themselves or a parent department. Set one under Employees › Configuration › Departments, then split again: …* | Some departments with staff on contract lead to no cost account. | Set their **Cost account** in **Departments and cost accounts** (or on the department), then split again. |
+| *No running contracts in November 2026 to share the salaries by.* | No contract was running in the entry's month. | Check the entry's date and the contracts. |
+| *Only a draft entry can be split by department.* | The entry is already posted. | Use **Split salaries** in [Untagged Spend](/projects/finance/cost-accounts/tag-untagged-spend/#split-salaries) for posted salary lines. |
+| *This entry has no salary line without a cost account.* | The salary lines already have a cost account, or none of the entry's lines is on a salary account. | Check **Salary accounts** in **Delivery Settings › Cost accounts at posting**. |
+
+:::note[Good to know]
+- Which lines count as salary lines is set in **Delivery Settings** under **Salary accounts**.
+- The shares come from contract wages (running or closed contracts overlapping the entry's month), not from payslips. **Split salaries** in Untagged Spend uses that month's payslips when there are any.
+- The red box in the window points to *Accounting › Project Budgets › Cost accounts › Departments and cost accounts*; the menu is now **Accounting › Budgets › Cost accounts › Departments and cost accounts**.
+- **Departments and cost accounts** is given to HR managers, but they don't see it under **Accounting › Budgets**, which is for Delivery Finance and accounting managers. They set the **Cost account** on the department form instead.
+:::

@@ -5,8 +5,8 @@ module: projects
 pageType: concept
 roles: [delivery-pm, head-delivery, delivery-finance, finance]
 tags: [budgets, tracking]
-keywords: [budget tracking, budget vs actual, variance, overrun, overspend, committed, spent, Left in delivery plan, Budget Available, budget status, LPO, baseline]
-related: [projects/workflows/budget-status, projects/how-to/delivery-pm/track-the-budget, projects/calculations/tracking-figures, projects/reports/projects-over-budget, projects/concepts/odoo-budget-and-cost-account]
+keywords: [budget tracking, budget vs actual, budget overview, variance, overrun, overspend, committed, spent, Left in delivery plan, Budget Available, Project button, budget status, LPO, baseline]
+related: [projects/finance/budgets/budget-tracking-screen, projects/finance/budgets/budget-overview, projects/finance/budgets/budgets-in-tritel, projects/workflows/budget-status, projects/how-to/delivery-pm/track-the-budget, projects/calculations/tracking-figures, projects/reports/projects-over-budget, projects/concepts/odoo-budget-and-cost-account]
 sidebar: { order: 6 }
 sources:
   - tritel_project_delivery/models/tracking.py
@@ -25,13 +25,19 @@ sources:
   - tritel_project_delivery/models/purchase_budget.py
   - tritel_project_delivery/views/purchase_budget_views.xml
   - tritel_project_delivery/views/accounting_menus.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/tracking_refresh.py
+  - tritel_project_delivery/models/tracking_screen.py
+  - tritel_project_delivery/models/budget_overview.py
+  - tritel_project_delivery/models/bill_projects.py
+  - tritel_project_delivery/views/bill_projects_views.xml
+  - tritel_project_delivery/views/budget_overview_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
 Once a Delivery Budget is approved, the project's **Delivery** tab shows a **Budget tracking** table. It compares the approved plan with what has been ordered and what has been paid for, line by line, in the same words the budget was planned in. All amounts are before VAT and in KES.
 
-The figures are refreshed every night, and whenever someone clicks **Refresh** next to **Figures as of**. Before the budget is approved the table says *Tracking starts once the budget is approved.*
+The figures are recounted as soon as a bill on the project's cost account is posted, reset or cancelled, or an order is confirmed, cancelled or changed; and every night, and whenever someone clicks **Refresh** next to **Figures as of**. **Open Budget Tracking**, next to **Refresh**, opens the same figures on a full screen where each one opens the documents behind it: see [The Budget Tracking screen](/projects/finance/budgets/budget-tracking-screen/). Before the budget is approved the table says *Tracking starts once the budget is approved.*
 
 <Illustration name="projects/concept-budget-tracking" caption="Budget tracking on a project with one line over plan. The numbers match the list below." />
 
@@ -59,24 +65,25 @@ A row called **Not split yet** collects costs on accounts that are outside every
 
 - **Smart buttons on the project:** **Spent so far** (with *Spent 68%* of planned), **Committed**, and **Budget left**, which is green when on track, amber when fully committed and red when over plan. **Budget left** opens the same table in a window, with any confirmed tender orders whose lines are not tagged to the project.
 - **Delivery Projects list:** the **Committed**, **Spent**, **Left**, **Forecast at completion** and **Budget status** columns, with totals.
-- **Accounting › Project Budgets › Tracking › Budget vs Actual** (Delivery Finance): the same list of delivery projects, opening on the **Over plan** and **Fully committed** filters. **On track** and **No approved budget** are there too. See [Projects over their approved budget](/projects/reports/projects-over-budget/).
+- **Budget Overview** (**Accounting › Budgets › Overview › Budget Overview** for Delivery Finance; **Project › Delivery › Projects › Budget Overview** for project managers, the Head of Delivery and Delivery Finance): every delivery project's Budget, Committed, Actual and Left on one screen. It replaces **Budget vs Actual**. See [Budget Overview](/projects/finance/budgets/budget-overview/).
+- **Budget Tracking** button on each Delivery Budget version: **Left** (or how much **over**, in red); it opens the Budget Tracking screen.
 - **My Actions:** **Projects over their approved budget**, for the project manager (own projects) and the Head of Delivery (all projects).
 
 ## The warning on purchase orders
 
-A purchase order whose lines carry a delivery project's cost account shows a **Budget Available** smart button (it used to be called **Left in delivery plan**): what is left of the project's Delivery Budget, before VAT, from the last refresh. If the order would take a budget line over its plan, the figure turns red and the order shows a yellow banner: **Over the delivery plan.** *You can still confirm; the project manager will be told.* followed by, for example, *Data Centre Upgrade · Project travel and site: this order is 20,000; 8,000 was left in the plan (over by 12,000).*
+A purchase order whose lines carry a project's cost account shows a **Project** smart button (it replaced **Budget Available**, once called **Left in delivery plan**): the project's code, with **Left** and what is left of the project's approved Delivery Budget before VAT, or how much it is **over**. It turns red when the project is over its approved budget or the order would take a budget line over its plan. In that case the order also shows a yellow banner, *Over the delivery plan. You can still confirm; the project manager will be told.* (on a confirmed order, *This order's unbilled amount is over the delivery plan.*), followed by, for example, *Data Centre Upgrade · Project travel and site: this order adds 20,000; 8,000 was left in the plan (over by 12,000).*
 
 The warning does not block the order. When it is confirmed, the system notes *Over the delivery plan when confirmed* on the order and sends the project manager *Order over the delivery plan: P00123* on the Delivery Budget.
 
 ## The order's Budget status
 
-Every purchase order also has a **Budget status** badge under its number, a **Budget** badge on each line and a **Budget impact** tab. These compare the order with the **accounting budget** on the cost account, not with the Delivery Budget's categories: **Within budget**, **No cost account**, **No budget line**, **Budget planned at 0** or **Over budget**. The order shows the most serious status of its lines. See [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/).
+Every purchase order, and every vendor bill, also has a **Budget status** badge under its number, a **Budget** badge on each line and a **Budget impact** tab. These compare the document with the **accounting budget** on the cost account: **Within budget**, **No cost account**, **No budget line**, **Budget planned at 0** or **Over budget**. For a delivery project each category counts as a whole, all months together. The document shows the most serious status of its lines. See [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/) and [Check a bill against the budget](/projects/finance/budgets/check-a-bill-against-the-budget/).
 
 :::note[Good to know]
 - **Committed** for an order in another currency is converted at today's rate, so it can move a little from day to day until the bill is posted.
 - An order or bill counts only if its lines carry the project's cost account. Untagged tender order lines are left out until the Head of Delivery or finance tags them.
 - Which row a purchase order line falls in follows its product's category, mapped through the cost types. A product in an unexpected category can land in **Direct project costs**.
-- **Budget Available** and **Budget status** can disagree. **Budget Available** looks at the whole Delivery Budget by budget category; **Budget status** looks at one accounting budget line, which covers one budgetary position for one month. An order can be **Within budget** and still turn **Budget Available** red, or show **Over budget** or **Budget planned at 0** while **Budget Available** has room. Neither stops the order being confirmed.
+- The **Project** button and **Budget status** look at different amounts. The button shows what is left of the **whole** Delivery Budget; **Budget status** looks at the categories the order touches, each as a whole. An order can be **Over budget** on one category while the button still shows money left on the project. Neither stops the order being confirmed.
 :::
 
 ## Tasks that use this
@@ -84,6 +91,8 @@ Every purchase order also has a **Budget status** badge under its number, a **Bu
 - [Track the budget](/projects/how-to/delivery-pm/track-the-budget/)
 - [Planned, expected to date, committed, spent, left, forecast and status](/projects/calculations/tracking-figures/)
 - [Projects over their approved budget](/projects/reports/projects-over-budget/)
+- [Budget Overview](/projects/finance/budgets/budget-overview/)
+- [The Budget Tracking screen](/projects/finance/budgets/budget-tracking-screen/)
 - [Tag orders to their project](/projects/how-to/approvers/tag-orders-to-a-project/)
 - [Check a purchase order against the budget](/projects/how-to/approvers/check-an-order-against-the-budget/)
 - [Request a revision](/projects/how-to/delivery-pm/request-a-revision/)

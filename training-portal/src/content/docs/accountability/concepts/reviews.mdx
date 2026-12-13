@@ -26,7 +26,10 @@ sources:
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/wizard/review_concern_wizards.py
   - tritel_accountability_framework/wizard/review_pack_ack_wizard.py
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_accountability_framework/models/accountability_review_reopen.py
+  - tritel_accountability_framework/models/accountability_review_metric_lines.py
+  - tritel_accountability_framework/models/accountability_review_stages.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 A **review** records one result for one target over one window, such as *Invoiced revenue, Q3 2026: KES 9,000,000*. When a review is signed off, its result is written to the target and the scores are worked out again. Reviews are the only way a result enters a score.
@@ -54,7 +57,7 @@ A **review session** belongs to one manager (the **Reviewer**). It has a **Revie
 
 A session's **Status** is **Draft**, **In Progress** or **Done**. **Populate & Start** loads everyone's targets. The manager then fills in each pack. Once every pack is submitted, the session moves to **Done** by itself.
 
-A **review pack** (shown as **My Review** to the employee and **Employee Review** to the manager) holds one line per target. Each line has an **Actual** and a **Score (%)**, and its **Status** is **Pending**, **Done**, **Not Applicable** or **Skipped**. The manager can type the actual, click **Fetch** for a metric target, or **Skip** a line. A pack can't be submitted while any line is still **Pending**. When the manager clicks **Submit Review**, each line's weight is locked and the employee is asked to respond.
+A **review pack** (shown as **My Review** to the employee and **Employee Review** to the manager) holds one line per target. Each line has an **Actual** and a **Score (%)**, and its **Status** is **Pending**, **Done**, **Not Applicable** or **Skipped**. The manager can type the actual, **Fetch** a metric target's figure (or **Override…** it with a reason the employee sees), confirm a milestone target's waiting stages with **Stages**, or **Skip** a line. A metric target's figure can't be typed. A pack can't be submitted while any line is still **Pending**, a metric figure hasn't been fetched, or a stage is still awaiting confirmation. Managers can work in a split, cards or table layout, or in focus mode. When the manager clicks **Submit Review**, each line's weight is locked and the employee is asked to respond.
 
 ## What the employee does
 
@@ -62,6 +65,8 @@ The employee opens the pack under **My Performance › My Reviews**, or on the p
 
 - click **Acknowledge** — the pack is closed and its reviews are signed off; or
 - click **Raise a Concern** about specific lines — the manager answers by revising or keeping the scores. If the scores are kept, the employee can acknowledge, or **Escalate** to the manager's own manager (or the escalation contacts, or HR).
+
+Until the employee acknowledges, the manager can also **Reopen Targets** with a reason: the pack goes back to **Being Revised** and is resubmitted with a new deadline.
 
 A reminder goes out 2 days before the deadline. If the employee does nothing, the pack is **Signed Off Automatically**. While a concern or escalation is open, nothing is signed off. The step-by-step path is in the [review pack workflow](/accountability/workflows/review-pack/) and the [review concern workflow](/accountability/workflows/review-concern/).
 

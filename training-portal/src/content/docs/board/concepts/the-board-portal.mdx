@@ -5,8 +5,8 @@ module: board
 pageType: concept
 roles: [board, md, accountability-admin, system-admin, finance]
 tags: [portal, reports]
-keywords: [board pack, board dashboard, e-board, directors, governance, revenue, receivables, payables, payroll, gross profit, post-dated cheques, organisation score]
-related: [board/index, board/concepts/as-at-figures, board/concepts/md-quarterly-review, board/how-to/read-performance, board/how-to/financial-position, board/how-to/payroll, board/how-to/profitability, board/how-to/sign-cheques]
+keywords: [board pack, board dashboard, e-board, directors, governance, revenue, receivables, payables, payroll, gross profit, post-dated cheques, organisation score, spend against budget, department budgets]
+related: [board/index, board/concepts/as-at-figures, board/concepts/md-quarterly-review, board/how-to/read-performance, board/how-to/financial-position, board/how-to/payroll, board/how-to/profitability, board/how-to/sign-cheques, projects/finance/budgets/company-spend]
 sidebar: { order: 1 }
 sources:
   - e_board/controllers/e_board_controller.py
@@ -24,11 +24,13 @@ sources:
   - e_board/models/accountability_board_review.py
   - e_board/models/accountability_extensions.py
   - e_board/security/security.xml
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_accountability_framework/models/accountability_target_setting.py
+  - tritel_project_delivery/models/spend_coverage.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
-The Board portal reads the same invoices, orders, tenders, payslips, cheques and accountability targets that staff work with in Odoo. Nothing is typed in separately for the board. Most figures are worked out each time a page opens, so they are always current. The pages show totals and lists for the company; on the **Performance** tab, accountability figures are organisation totals only, with no names, individual scores or department figures.
+The Board portal reads the same invoices, orders, tenders, payslips, cheques and accountability targets that staff work with in Odoo. Nothing is typed in separately for the board. Most figures are worked out each time a page opens, so they are always current. The pages show totals and lists for the company; on the **Performance** tab, accountability figures are organisation totals with no names or individual scores. The one exception is the target-setting card, which shows the share of staff with agreed targets for each department.
 
 Every visit to a board page, and every action such as signing a cheque, is recorded in the **Access Log**, which System administrators can read.
 
@@ -36,7 +38,9 @@ Every visit to a board page, and every action such as signing a cheque, is recor
 
 ## The tabs
 
-**Performance.** Pick a year, or a quarter of it, with the buttons at the top. The five tiles show **Revenue** (posted customer invoices dated in that range), **Total Spend** (posted vendor bills), **Net Position** (*Revenue minus spend*), **Won Tenders** and **Win Rate** (won tenders out of those won, lost or dropped). Below them, the accountability block shows the **Organisation Score**, **Objectives Meeting Expectations**, **Targets Reviewed** and **Staff with Targets**, with one row per strategic objective. You can see these figures today or **As at** a past month end. Further down are **Commercial Performance — Tenders & Pipeline**, **Revenue — Sales Invoices**, **Procurement — Purchase Invoices** and **Expenses by Account**. See [Read the Performance tab](/board/how-to/read-performance/).
+**Performance.** Pick a year, or a quarter of it, with the buttons at the top. The five tiles show **Revenue** (posted customer invoices dated in that range), **Total Spend** (posted vendor bills), **Net Position** (*Revenue minus spend*), **Won Tenders** and **Win Rate** (won tenders out of those won, lost or dropped). Below them, the accountability block shows the **Organisation Score**, **Objectives Meeting Expectations**, **Targets Reviewed** and **Staff with Targets**, with one row per strategic objective. You can see these figures today or **As at** a past month end. While target setting for a new period is under way, a card such as **FY 2027 target setting** shows the share of staff whose targets are agreed, with one chip per department. Further down are **Commercial Performance — Tenders & Pipeline**, **Revenue — Sales Invoices**, **Procurement — Purchase Invoices** and **Expenses by Account**. See [Read the Performance tab](/board/how-to/read-performance/).
+
+On the same tab, the **Spend against budget** card splits the period's spend into **Projects**, **Departments**, **Other cost accounts** and **Untagged**, and sums up the year's department budgets (spent, budget, expected by today, and any department over). It comes from Project Delivery's [Company Spend](/projects/finance/budgets/company-spend/). See [Read the Performance tab](/board/how-to/read-performance/#the-spend-against-budget-card).
 
 **Financial Position.** A snapshot, on today's date, of **Receivables — Owed to Us** against **Payables — We Owe**. Receivables are unpaid customer invoices plus confirmed sales orders not yet fully invoiced; payables are the same for vendor bills and purchase orders. The page shows the **Net Position** (favourable or adverse), aging, and the top customers and vendors by exposure. The year and quarter buttons do not apply here. Finance staff can keep an order out of the totals or off the page; see ["As at" figures and what's left out](/board/concepts/as-at-figures/). See [Read the Financial Position](/board/how-to/financial-position/).
 

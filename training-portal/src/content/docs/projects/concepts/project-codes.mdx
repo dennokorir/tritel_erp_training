@@ -5,7 +5,7 @@ module: projects
 pageType: concept
 roles: [everyone, delivery-pm, head-delivery, delivery-finance, finance]
 tags: [delivery projects, cost accounts]
-keywords: [project code, project number, job number, job code, P26, project reference, project ID, analytic account code, find a project, search project, Delivery projects button]
+keywords: [project code, project number, job number, job code, P26, project reference, project ID, analytic account code, find a project, search project, Delivery projects button, bill project, Project button]
 related: [projects/how-to/approvers/correct-a-project-code, projects/how-to/approvers/sort-out-cost-accounts, projects/concepts/odoo-budget-and-cost-account, projects/concepts/delivery-projects, projects/how-to/delivery-pm/open-a-delivery-project, projects/reports/budget-commitments]
 sidebar: { order: 11 }
 sources:
@@ -19,7 +19,11 @@ sources:
   - tritel_project_delivery/models/baseline.py
   - tritel_project_delivery/models/tender_links.py
   - tritel_project_delivery/views/tender_link_views.xml
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+  - tritel_project_delivery/models/bill_projects.py
+  - tritel_project_delivery/views/bill_projects_views.xml
+  - tritel_project_delivery/models/cost_account_unlink.py
+  - tritel_project_delivery/models/cost_account_cleanup.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -35,13 +39,16 @@ Everywhere Odoo names a project, it shows the code first: **P26-049 · Data Cent
 
 - Delivery Budgets: **P26-049 · Data Centre Upgrade · budget v2**;
 - the tender's **Projects** button (once called **Delivery projects**) shows the codes of the projects linked to it, instead of a count, and the tender list has a **Projects** column with the same codes;
-- the **Budget Commitments** report has a **Project code** column.
+- the **Budget Commitments** report has a **Project code** column;
+- vendor bills and purchase orders have a **Project** button showing the code of the project they are for, and the bill list a **Projects** column (see [Find a bill's project](/projects/concepts/odoo-budget-and-cost-account/#find-a-bills-project)).
 
 <Illustration name="projects/concept-project-codes" caption="Searching the Project list by code. The code also sits above the name on the project form." />
 
 ## Finding a project by its code
 
 Type the code, or part of it, wherever you pick or search for a project. In the project search bar you can search by name or code, or choose **Project code** to search by code only. Part of a code works too: **26-04** finds P26-040 to P26-049.
+
+To find a project's bills, type the code in the vendor bill search and choose **Search Project for: …**.
 
 To find a project's tender from the code, search the tenders: in **Tender Manager › Tenders › All Tenders**, type the code and choose **Search Project (code or name) for: …**. See [Find a tender's projects and a project's tender](/projects/concepts/delivery-projects/#find-a-tenders-projects-and-a-projects-tender).
 
@@ -52,7 +59,9 @@ A project's **cost account** (Odoo's analytic account) gets the same code as its
 - When a project is renamed, its cost account is renamed with it.
 - The code on a project's cost account can't be changed on the account. The **Reference** field says *For a project's cost account this is the project code. It changes through the project.*
 - A cost account can belong to one project only. Linking a project to an account that already belongs to another project, or that carries another project's code, is refused, for example *Data Centre Upgrade is already the cost account of P26-047 · Office Wi-Fi Refresh. Choose another cost account for Data Centre Upgrade.*
-- Cost accounts that belong to no project are listed in **Cost Accounts to Sort Out**. See [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/).
+- When a project stops using a cost account (it is unlinked or replaced), the code comes off that account, unless another project still uses it. See [Unlink a cost account from a project](/projects/finance/cost-accounts/unlink-a-cost-account/).
+- Cost accounts that belong to no project are listed in **Cost Accounts to Sort Out**. **Create Project** there gives an old job's account a link-only project, so the account gets a code too. See [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/).
+- Department accounts get no code. See [Cost accounts: where every expense belongs](/projects/finance/cost-accounts/cost-accounts/).
 
 ## Projects that existed before codes
 

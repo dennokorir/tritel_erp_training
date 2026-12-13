@@ -1,31 +1,34 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:wizard:delivery.cost.account.sort, tritel_project_delivery:field:account.analytic.account.delivery_line_count, tritel_project_delivery:field:account.analytic.account.delivery_line_total
 # docs-sync: shows tritel_project_delivery:field:account.analytic.account.delivery_last_used, tritel_project_delivery:menu:menu_acc_pb_cost_accounts_to_sort, tritel_project_delivery:menu:menu_delivery_cost_accounts_to_sort
+# docs-sync: shows tritel_project_delivery:field:account.analytic.account.delivery_sort_spend_year, tritel_project_delivery:field:account.analytic.account.delivery_sort_spend_total, tritel_project_delivery:field:account.analytic.account.delivery_sort_tender_id
+# docs-sync: shows tritel_project_delivery:field:account.analytic.account.delivery_sort_project_id, tritel_project_delivery:field:account.analytic.account.delivery_sort_note
 type: screen
 title: Cost Accounts to Sort Out
-desc: The Cost Accounts to Sort Out list in Accounting › Project Budgets with the Has costs filter, the Cost lines, Total and Last used columns, the Link to Project, Department Account and Archive buttons on each row, and the Link to Project window, numbered 1 to 5.
-source: tritel_project_delivery/views/cost_account_sort_views.xml (cost_account_sort_tree, cost_account_sort_search, cost_account_sort_form), wizards/cost_account_sort.py
+desc: The Cost Accounts to Sort Out list in Accounting › Budgets › Cost accounts with its filters, the Spent this year, Last used, Suggested tender, Suggested project and Why columns, the Create Project, Link to Project, Department Account and Archive buttons, and the Create Project window, numbered 1 to 5.
+source: tritel_project_delivery/views/cost_account_sort_views.xml (cost_account_sort_tree, cost_account_sort_search, cost_account_sort_form), wizards/cost_account_sort.py, models/cost_account_cleanup.py
 frame:
   grid: true
   app: Accounting
-  menu: [Dashboard, Customers, Vendors, Accounting, {label: Project Budgets, active: true, n: 1}, Reporting, Configuration]
+  menu: [Dashboard, Customers, Vendors, Accounting, {label: Budgets, active: true, n: 1}, Reporting, Configuration]
   breadcrumb: [Cost Accounts to Sort Out]
 blocks:
-  - search: {facets: [Has costs], placeholder: "Search…", filters: [Filters], n: 2}
+  - search: {facets: [Spent this year], placeholder: "Search…", filters: [Filters], n: 2}
   - table:
-      columns: [Analytic Account, Customer, Cost lines, Total, Last used, ""]
-      widths: [2.4, 1.6, 1, 1.3, 1.3, 4]
+      columns: [Analytic Account, Customer, Spent this year, Last used, Suggested tender, Suggested project, Why, ""]
+      widths: [1.8, 1.1, 1.1, 1.1, 1.4, 1.5, 2.4, 3.2]
       rows:
-        - {cells: [Data Centre Upgrade (old), Customer A, "14", "-480,000", 2026-03-31, "Link to Project · Department Account · Archive"], highlight: true, n: 3}
-        - [Finance department, "", "52", "-1,200,000", 2026-11-10, "Link to Project · Department Account · Archive"]
-        - [{text: Test account, tone: muted}, "", {text: "0", tone: muted}, {text: "0", tone: muted}, "", "Link to Project · Department Account · Archive"]
+        - {cells: [Data Centre Upgrade (old), Customer A, "480,000", 2026-10-31, TND-2026-003, "", "Tender number TND-2026-003 is in the cost account name", "Create Project · Link to Project · Department Account · Archive"], highlight: true, n: 3}
+        - [Wi-Fi site works, Customer B, "120,000", 2026-09-12, "", "P26-051 · Branch Wi-Fi Rollout", "Project with the same customer and a similar name", "Link to Project · Department Account · Archive"]
+        - [{text: Test account, tone: muted}, "", {text: "0", tone: muted}, "", "", "", "", "Create Project · Link to Project · Department Account · Archive"]
   - dialog:
-      title: Link to Project
+      title: Create Project
       blocks:
         - fields:
-            - [{label: Cost account, value: Data Centre Upgrade (old)}]
-            - [{label: Cost lines, value: "14"}, {label: Total, value: "-480,000"}]
-            - [{label: Last used, value: 2026-03-31}]
-            - [{label: Project, value: "P26-049 · Data Centre Upgrade", n: 4}]
-        - note: {text: "The cost account takes the project's code, and its costs count towards that project.", tone: accent}
-        - buttons: [{label: Link to Project, primary: true, n: 5}, {label: Cancel}]
+            - [{label: Cost account, value: Data Centre Upgrade (old)}, {label: Cost lines, value: "14"}]
+            - [{label: Total, value: "-480,000"}, {label: Last used, value: 2026-10-31}]
+            - [{label: Project name, value: Data Centre Upgrade (old), n: 4}, {label: Customer, value: Customer A}]
+            - [{label: Tender, value: TND-2026-003}, {label: Suggestion, value: "Tender number TND-2026-003 is in the cost account name"}]
+            - [{label: Project manager, value: Employee A}]
+        - note: {text: "Creates a link-only project for this old job: it gets a project code and this cost account, and its costs count as project spend. It stays out of delivery tracking (no stages, budget or delivery KPIs).", tone: accent}
+        - buttons: [{label: Create Project, primary: true, n: 5}, {label: Cancel}]

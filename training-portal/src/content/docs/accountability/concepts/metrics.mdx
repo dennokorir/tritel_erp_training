@@ -35,7 +35,10 @@ sources:
   - tritel_accountability_framework/wizard/metric_test_wizard.py
   - tritel_project_delivery/models/closeout.py
   - tritel_accountability_framework/tests/test_menus_by_role.py
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+  - tritel_accountability_framework/models/metric_hook_target_setting.py
+  - tritel_accountability_framework/models/accountability_metric_lock.py
+  - tritel_accountability_framework/models/accountability_review_metric_lines.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -51,7 +54,7 @@ Accountability administrators define metrics under **Accountability › Configur
 2. **Reference Target** — for ratio metrics only, the target the figure is divided by. For example, *Qualified pipeline coverage* divides your qualified pipeline by your revenue target for the same window.
 3. **Measure Over** — **Cadence window — each review measures its own month / quarter**, or **Period to date — each review measures from the period start**. Running totals such as revenue use *period to date*; levels such as coverage use the window.
 4. **Automatic Reviews** — what happens after each review window ends:
-   - **Off — fetch manually when reviewing**: the manager clicks **Fetch** (or **Fetch value**) in the review.
+   - **Off — fetch manually when reviewing**: the figure is fetched when the manager loads the review session's targets, or when they click **Fetch**, **Fetch all** (or **Fetch value**) in the review.
    - **Create a draft review for the reviewer to confirm** (the usual choice): the system creates the review and gives the manager a *Confirm Metric Review* to-do.
    - **Create and submit the review automatically**: goes straight to the employee. Only administrators can choose this.
 5. **Provisional** — the **Current value** for the window so far, what it **would score**, and when it was worked out. It refreshes every night, and when you click **Refresh** (at most every 5 minutes). It is *Not part of the score until a review records it.*
@@ -59,6 +62,9 @@ Accountability administrators define metrics under **Accountability › Configur
 The **How it's calculated** tab, and **Open worksheet →** on My Targets, list the records behind the figure, with any rows that need checking flagged.
 
 A few rules worth knowing:
+
+- **The figure is locked.** On a metric target nobody types the actual: not on the target form (*Calculated by its metric: the actual comes from the signed-off reviews.*), not in a review, and not on the portal (there is no **Update Actual** box). In a review the manager fetches the figure, or uses **Override…** (or **Use a different figure** in **Conduct Review**) with a reason. The employee sees that reason next to the figure, for example *Entered by your manager instead of the calculated 90:* and the reason.
+- **No double reviews.** When a review session already has an open line for a metric target's window, the nightly automatic review skips that window.
 
 - The system waits a few days after a window ends before creating the review, so late updates can be logged. Some metrics wait longer (14, 19 or 30 days). **Account plans reviewed** waits 19 days, so quarterly reviews approved late but within their grace days still count.
 - When there is nothing to measure in a window (for example no bids were due), the review is recorded as **Not Applicable** and leaves the score alone.
@@ -154,6 +160,7 @@ How these two count, with examples: [Account manager KPI](/accountability/calcul
 | **Review acknowledgment rate** | Review packs acknowledged ÷ review packs closed (rather than signed off automatically or after escalation). | Accountability | Everyone, or managers for their team |
 | **Review acknowledgment turnaround** | Average days from a review being submitted to it being closed. Lower is better. | Accountability | Everyone |
 | **Review concern response time** | Average days a manager takes to answer concerns about reviews. | Accountability | Line managers |
+| **Target-setting compliance (direct reports)** | Direct reports whose targets for the period were agreed by their due date ÷ direct reports due × 100. Agreed means at least the period's **Minimum Agreed Targets**, Active or later. Exempt staff are left out. | Accountability | Line managers (an SLA target in the new period, floor 100) |
 
 :::note[Good to know]
 - The bid desk metrics are not set up automatically. An administrator creates each one before it can be used, so the name in the **Metric** field may differ slightly from the list above.

@@ -1,0 +1,25 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_tender_tracker:group:group_ar_user, tritel_tender_tracker:group:group_ar_manager
+# docs-sync: shows tritel_tender_tracker:group:account.group_account_user, tritel_tender_tracker:group:account.group_account_manager
+# docs-sync: shows tritel_tender_tracker:group:tritel_tender_tracker.group_account_manager, tritel_tender_tracker:group:tritel_tender_tracker.group_channel_manager
+# docs-sync: shows tritel_tender_tracker:group:tritel_tender_tracker.group_hod_commercial, tritel_tender_tracker:group:tritel_tender_tracker.group_administrator
+type: matrix
+title: Who can do what in AR Collections
+desc: Permission grid for opening AR Collections, seeing your own portfolio or every account manager, filtering the pipeline by account manager, logging contact, changing the AR Snapshot Settings and sending a test, and excluding a tender from the pipeline, for Account Managers, the Head of Channel, accountants, the Head of Commercial, Tender administrators, accounting administrators and any other internal user.
+source: tritel_tender_tracker/security/ar_collections_groups.xml, security/ir.model.access.csv, views/ar_collections_menus.xml, views/ar_tender_collection_views.xml, models/ar_collections.py, models/ar_snapshot_config.py
+columns: [Account Manager, Head of Channel, Accountant, Head of Commercial, Tender administrator, Accounting administrator, Any internal user]
+labelWidth: 250
+rows:
+  - {group: AR Collections screen}
+  - {action: Open AR Collections, cells: [y, y, y, y, y, y, n]}
+  - {action: See my own portfolio, cells: [y, y, p, y, y, y, n]}
+  - {action: See every account manager (All AMs), cells: [n, n, n, y, y, y, n]}
+  - {action: Filter the pipeline by account manager, cells: [n, n, n, y, y, y, n]}
+  - {action: Statement and Log contact, cells: [y, y, p, y, y, y, n]}
+  - {group: Snapshot email}
+  - {action: Change AR Snapshot Settings and Send Test Now, cells: [n, n, n, y, y, y, n]}
+  - {action: Receive the snapshot email, cells: [p, p, p, p, p, p, p]}
+  - {group: The tender}
+  - {action: "See the Collections tab and Collected, Outstanding, To Invoice", cells: [y, y, y, y, y, y, y]}
+  - {action: Exclude a tender from the pipeline, cells: [y, y, y, y, y, y, y]}
+legend: {p: "Partly: see the notes under the picture"}

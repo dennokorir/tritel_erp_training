@@ -1,0 +1,25 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:model:project.schedule.change, tritel_project_delivery:selection:project.schedule.change.kind, tritel_project_delivery:selection:project.schedule.change.state
+type: screen
+title: A first schedule in draft
+desc: A first schedule in Draft, with the Submit for Approval and Withdraw buttons, the status bar, the project, Kind First schedule, the New completion date and the optional Reason, numbered 2 to 5.
+source: tritel_project_delivery/views/schedule_change_views.xml (schedule_change_form)
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, My Actions, {label: Delivery, active: true}, Reporting]
+  breadcrumb: [P26-051 · Branch Wi-Fi Rollout, "P26-051 · Branch Wi-Fi Rollout · first schedule"]
+blocks:
+  - buttons: [{label: Submit for Approval, primary: true, n: 5}, {label: Withdraw}]
+    status: {steps: [Draft, Waiting for approval, Approved], current: Draft}
+  - title: {text: "P26-051 · Branch Wi-Fi Rollout · first schedule", n: 2}
+  - columns:
+      - panel: false
+        blocks:
+          - heading: Dates
+          - fields: [[{label: Project, value: P26-051 · Branch Wi-Fi Rollout}], [{label: Customer, value: Customer B}], [{label: Kind, value: First schedule}], [{label: New completion date, value: 30/06/2027, n: 3}]]
+      - panel: false
+        blocks:
+          - heading: Approvals
+          - fields: [[{label: Submitted by, value: ""}], [{label: Head of Delivery approval, value: ""}], [{label: Approved On, value: ""}]]
+  - fields: [[{label: Reason, value: "Contract completion date: 30 June 2027 (clause 4.2).", n: 4}]]

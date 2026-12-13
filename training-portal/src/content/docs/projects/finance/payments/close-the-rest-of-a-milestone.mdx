@@ -1,0 +1,58 @@
+---
+title: Close the rest of a payment milestone
+description: As project manager, ask finance to close a payment milestone short when part of it will never be delivered or invoiced, so it stops counting as late work and as cash to come.
+module: projects
+pageType: how-to
+roles: [delivery-pm, head-delivery]
+tags: [payment milestones, approvals]
+keywords: [close short, close the rest, write off, descope, scope reduction, site withdrawn, cancel part of milestone, will not be invoiced, partial delivery, short close]
+where: [Project, Delivery, Projects, Payment Milestones]
+before:
+  - The milestone is a payment milestone with something left that is not yet invoiced, and it is not paid.
+  - You are the project's <strong>Project Manager</strong>, a Head of Delivery or a project administrator.
+  - You know why the rest will not be delivered, ideally with the client's letter or email.
+related: [projects/finance/payments/confirm-a-close-short, projects/finance/payments/payment-milestone, projects/finance/payments/payment-milestone-figures, projects/finance/payments/payment-milestones]
+sidebar: { order: 9 }
+sources:
+  - tritel_project_delivery/models/milestone_short_close.py
+  - tritel_project_delivery/models/payment_milestone.py
+  - tritel_project_delivery/models/payment_actions.py
+  - tritel_project_delivery/views/milestone_short_close_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Sometimes part of a payment milestone will never happen: the client withdraws a site, or a deliverable is dropped. Left as it is, the milestone stays open for ever, flagged as late and counted as cash coming in. **Close the Rest** asks finance to close the part not yet invoiced. What was already invoiced still has to be paid.
+
+<Illustration name="projects/fin-pay-close-rest" caption="Asking to close the 600,000 not yet invoiced on a 1,000,000 milestone. The numbers match the steps below." />
+
+## Steps
+
+1. Open the payment milestone: on **Project › Delivery › Projects › Payment Milestones**, click its row. You can also use the scissors icon (**Close the Rest**) on its line on the project's **Payment Schedule** tab.
+2. Click **Close the Rest**. The button shows only while something is left that is not yet invoiced and no request is waiting.
+3. In the window that opens, check **Amount**, **Invoiced** and **To close short**: the part that will be closed.
+4. Type why the rest will not be delivered, for example *Site 3 withdrawn by the client (letter of 2 Dec)*.
+5. Click **Close the Rest**.
+
+## What happens next
+
+- The milestone shows a yellow banner: *Close short requested by Employee A: 600,000.00 not yet invoiced would be closed. Site 3 withdrawn by the client (letter of 2 Dec) Waiting for finance.* The project's chatter records the request.
+- Every Delivery Finance user gets a *Close short: P26-051 · Installation* to-do, and the request appears under **Close short to confirm** in their **My Actions**.
+- Finance confirms it, or returns it with a note that comes back to you. See [Confirm, return or reopen a close-short](/projects/finance/payments/confirm-a-close-short/).
+- **Once confirmed:** the part not yet invoiced is **Closed short**. The milestone keeps its amount, so the schedule still adds up to the contract sum. With nothing invoiced, the status becomes **Closed short** at once; with part invoiced, it shows **Invoiced** (or **Payment received**) until that invoice is paid, then becomes **Closed short**.
+- The milestone leaves the open lists: the **Work late** and **Not invoiced** flags, your **Overdue milestones**, **Milestones to Invoice**, the Cash Outlook and invoice suggestions. The total closed short shows beside the **Contract sum** on the **Payment Schedule** tab, and on the Payment Milestones board.
+
+If finance asks for it themselves, it is closed short straight away.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Say why the rest of this milestone will not be delivered.* | The reason box is empty. | Type the reason. |
+| *Installation has nothing left to close short.* | It is already invoiced in full, paid, closed short, or a request is already waiting. | Check the milestone's status and invoices. |
+| *Only the project manager or finance can change the payment schedule of P26-051 · Branch Wi-Fi Rollout.* | You are not the project's manager, a Head of Delivery or in finance. | Ask the project manager. |
+
+:::note[Good to know]
+- Closing short doesn't change the sales order. Finance gets a separate to-do listing the order lines to lower.
+- On the Payment Milestones board, the **Closed short** chip also shows milestones with a request still waiting for finance.
+:::

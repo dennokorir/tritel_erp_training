@@ -1,0 +1,46 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:client_action:action_structure_editor, tritel_hr:menu:menu_structure_editor_employees, tritel_hr:menu:menu_structure_editor
+# docs-sync: shows tritel_hr:view_ext:hr.view_hr_job_form:button:action-open-structure-editor, tritel_hr:view_ext:hr.view_employee_form:button:action-open-structure-editor
+# docs-sync: shows tritel_hr:model:hr.structure.draft, tritel_hr:model:hr.structure.draft.position, tritel_hr:model:hr.structure.draft.person
+type: screen
+title: The Structure Editor
+desc: The Structure Editor in Employees, with the search box, the Positions, People and Departments switch, the draft strip with Discard Draft and Review Changes, the chart of position cards, the side panel for one position, and the No position yet group, numbered 1 to 10.
+source: tritel_hr/static/src/structure_editor/structure_editor.xml (tritel_hr.StructureEditor)
+frame:
+  grid: true
+  app: Employees
+  menu: [{label: Employees, active: true, n: 1}, Departments, Job Descriptions, Reporting, Configuration]
+  breadcrumb: [Structure Editor]
+blocks:
+  - search: {placeholder: "Find a person, position or department", n: 2}
+  - buttons: [{label: Positions, primary: true}, {label: People}, {label: Departments}, {label: "Whole organisation ▾"}, {label: "☐ Dotted lines"}]
+  - buttons: [{label: "1 without a position", n: 6}, {label: "+ Add Position", n: 5}, {label: Undo, n: 9}, {label: Hide panel}]
+  - note: {text: "Draft: 1 position moved, 1 new position. Nothing is live until you apply it in the Organisation Clean-up.", tone: warn}
+  - buttons: [{label: Discard Draft, n: 9}, {label: Review Changes, primary: true, n: 10}]
+  - note: {text: "1 person has left since this draft started: Employee E (Account Manager)   [Remove from draft]", tone: muted, n: 8}
+  - columns:
+      - panel: true
+        blocks:
+          - text: "Drop here: reports to nobody"
+          - kanban:
+              - title: Top
+                cards: [{title: Head of Sales, lines: [Department A, Employee B], tag: Head of dept, n: 3}]
+              - title: Team
+                cards:
+                  - {title: Account Manager, lines: [Department A, Employee C], tag: Changed, tagTone: warn, n: 7}
+                  - {title: Coordinator, lines: [Department A, Vacant], tag: New, tagTone: warn}
+          - heading: No position yet (1)
+          - tiles: [{label: Department A, value: Employee D, tone: warn, n: 6}]
+      - panel: true
+        blocks:
+          - heading: Position
+            n: 4
+          - fields:
+              - {label: Title, value: Account Manager}
+              - {label: Department, value: Department A}
+              - {label: Heads its department, value: "☐"}
+              - {label: Reports to, value: Head of Sales}
+              - {label: Held by, value: Employee C, readonly: true}
+              - {label: Place someone here, value: "Choose a person…"}
+          - buttons: [{label: "+ Add position under this", n: 5}]
+          - buttons: [{label: Remove position}]

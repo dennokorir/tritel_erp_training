@@ -1,0 +1,67 @@
+---
+title: Split a tender across its projects
+description: When one tender is delivered as several projects, assign each sales order (or line) to its project and set each project's planned share in Split across Projects, so every project gets its own contract sum.
+module: projects
+pageType: how-to
+roles: [delivery-finance, head-delivery, finance]
+tags: [delivery projects, tenders, finance]
+keywords: [contract sum, contract value, framework tender, several projects, split contract, sales order project, planned share, percentage of tender, Tender value, Orders Not Assigned to a Project, payment schedule base]
+where: [Tender Manager, Tenders, All Tenders]
+before:
+  - You have the <strong>Delivery Finance</strong> or <strong>Head of Delivery</strong> role, or are an <strong>accounting manager</strong>. Delivery project managers can open the window but only read it.
+  - The tender has more than one project, and its sales orders are confirmed (or you know each project's planned share).
+related: [projects/concepts/delivery-projects, projects/finance/cost-accounts/cost-accounts, projects/how-to/delivery-pm/open-a-delivery-project]
+sidebar: { order: 16 }
+sources:
+  - tritel_project_delivery/wizards/tender_split.py
+  - tritel_project_delivery/models/contract_split.py
+  - tritel_project_delivery/views/contract_split_views.xml
+  - tritel_project_delivery/views/contract_sum_list_views.xml
+  - tritel_project_delivery/models/payment_milestone.py
+  - tritel_project_delivery/data/gap_data.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+A project's **Contract sum** is what its payment schedule is based on: the VAT-included total of the confirmed sales orders assigned to it. A tender with one project gives it every confirmed order. When a tender, such as a framework, is delivered as **several** projects, finance says which sales order (or line) goes to which project, and how big each project's share is until its orders arrive. **Split across Projects** does both on one screen and shows each project's contract sum before you apply it.
+
+<Illustration name="projects/fin-ca-tender-split" caption="Assigning a framework tender's second order to the second project. The numbers match the steps below." />
+
+## Steps
+
+1. Open the tender in **Tender Manager › Tenders › All Tenders** and click **Split across Projects** at the top. (On a project, the **Payment Schedule** tab has the same link next to the contract sum.)
+2. Open the **Orders** tab. It lists the tender's confirmed sales orders with their **Date** and **Amount (VAT incl.)**.
+3. Choose the **Project** for each order. Only the tender's own projects are offered.
+   - If one order covers two projects, open **Split out lines** and choose a **Different project** for each line that goes elsewhere. Leave it empty for lines that go with their order.
+4. Open **Planned shares**. For each project that has no orders yet, choose **Planned share as** (**% of tender** or **Amount**) and enter the **Planned %** or **Planned amount**. **Tender's expected revenue** is shown for reference. Planned shares must add up to 100%.
+5. Check the summary at the top: each **Project**, its **Contract sum now**, what it will be **After Apply**, and where it comes **From** (assigned orders, planned share or not set). A yellow line warns about orders not assigned to any project, or planned shares that don't add up to 100%.
+6. Click **Apply**. **Close** leaves without changing anything.
+
+## What happens next
+
+- Each sales order (and split-out line) now carries its **Delivery project**, and every project of the tender is recalculated. Each project's history lists the new contract sums and what changed, for example *S00114 → P26-051 · Branch Wi-Fi Rollout*.
+- On the project, **Contract sum** shows the new figure next to **Tender value** (the tender's expected revenue), and the **Payment Schedule** tab says where it comes from, for example *From 1 order(s) · 40% of the tender's orders* or *Planned share: 40% of the tender's expected revenue; no order assigned yet*.
+- From now on the sums follow by themselves when an order is confirmed, cancelled or reassigned, or a project is added or archived.
+- If a project's payment schedule is already confirmed, its milestone amounts stay as they were. The project is flagged and finance reopens the schedule to apply the new sum.
+
+## Other ways to assign an order
+
+- On the sales order, **Delivery project** (under the tender) sets the order's project, and the optional **Delivery project (line)** column sets a line's. Only Delivery Finance, the Head of Delivery and accounting managers can change them.
+- **Gap Closure** lists confirmed orders of such tenders that no project takes (*Orders not assigned to a project*) and contract sums still *Kept from before the split*.
+- Project lists have a **Contract sum** column, the filters **Has a contract sum**, **Contract sum not set** and **Contract sum changed on a confirmed schedule**, and **Group By › Contract sum from**.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *The planned shares of the projects add up to 90.0%. Make them 100%, or clear them.* | The planned shares don't total 100%. | Change them so they do, or clear them. |
+| *The tender has no expected revenue, so a % share has nothing to apply to. Use amounts.* | A **% of tender** share was entered but the tender has no expected revenue. | Choose **Planned share as › Amount**. |
+| *Only finance or the Head of Delivery split a tender across its projects.* | You can read the window but not apply it. | Ask Delivery Finance. |
+| *Only finance or the Head of Delivery assign sales orders to delivery projects.* | You changed **Delivery project** on a sales order without the role. | Ask Delivery Finance. |
+| *The contract sum comes from the orders assigned to the project and its planned share: change those on the tender (Split across Projects).* | Someone tried to type a contract sum on the project. | Use **Split across Projects**. |
+
+:::note[Good to know]
+- Projects that share the tender are its active delivery projects (or, if it has none, its active projects). Projects linked for reference only, or archived, get only what is assigned to them; the summary marks them *(linked only)* or *(archived)*.
+- Contract sums set by hand before this change were kept as they were until finance splits the tender. They show *Kept from before the split: finance splits the tender to replace it*.
+- Amounts in the window are in company currency at the order date's rate.
+:::

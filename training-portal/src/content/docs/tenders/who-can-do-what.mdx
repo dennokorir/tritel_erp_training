@@ -1,11 +1,11 @@
 ---
 title: Who can do what
-description: Who can see, assign, move, reopen and score tenders, run the bid desk, request and approve project summaries, manage customers and coverage, and work in the Channel app, by Tender Tracker role and Channel role.
+description: Who can see, assign, move, reopen and score tenders, run the bid desk, request and approve project summaries, manage customers and coverage, use AR Collections, and work in the Channel app, by Tender Tracker role and Channel role.
 module: tenders
 pageType: reference
-roles: [account-manager, bid-liaison, presales, head-commercial, head-channel, tender-admin, channel-user, everyone, system-admin]
+roles: [account-manager, bid-liaison, presales, head-commercial, head-channel, tender-admin, channel-user, finance, everyone, system-admin]
 tags: [permissions, access]
-keywords: [access rights, permissions, roles, who can approve, who can reopen, can't see tender, portal visibility, Tender administrator, Channel Manager, security, can't see account plan, attribution rights]
+keywords: [access rights, permissions, roles, who can approve, who can reopen, can't see tender, portal visibility, Tender administrator, Channel Manager, security, can't see account plan, attribution rights, AR Collections access, can't see receivables]
 related: [tenders/faq, tenders/index, tenders/concepts/account-plan-privacy, tenders/concepts/roles-on-a-tender, tenders/concepts/the-portal, tenders/channel/index]
 sidebar: { order: 2 }
 sources:
@@ -58,7 +58,13 @@ sources:
   - tritel_tender_tracker/models/account_plan_tracking.py
   - tritel_tender_tracker/models/account_portfolio.py
   - tritel_tender_tracker/models/customer_roles.py
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+  - tritel_tender_tracker/security/ar_collections_groups.xml
+  - tritel_tender_tracker/views/ar_collections_menus.xml
+  - tritel_tender_tracker/views/ar_tender_collection_views.xml
+  - tritel_tender_tracker/models/ar_collections.py
+  - tritel_tender_tracker/models/ar_snapshot_config.py
+  - tritel_tender_tracker/models/ar_tender_collection.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../components/Illustration.astro';
 
@@ -72,6 +78,7 @@ The Tender Manager app has six roles of its own. The Channel app has three more.
 | **Tender administrator** | The **Administrator** role under **Tender Tracker**. It doesn't include the other roles, but most checks let a Tender administrator through. |
 | **Project Summary Library** | A separate tick for people outside the tender team (marketing, for example) who only read approved summaries. |
 | **Channel user**, **Channel Manager**, **Channel administrator** | The **User**, **Manager** or **Administrator** role under **Channel**. Each includes the one before. |
+| **AR Collections** (user or manager) | Never ticked by hand: it comes with other roles. See [AR Collections](#ar-collections) below. |
 | **Any internal user** | Anyone who can log in to the back end. |
 
 Holding a role and being named on a tender are different. The **Bid Liaison** column below means "the person named as Bid Liaison on that tender", who normally also holds the role.
@@ -127,6 +134,18 @@ Notes on the "partly" marks:
   - **Change a plan's due date**: the Head of Commercial only: *Only the Head of Commercial can change a plan's due date.*
   - **My Portfolio** and **Plan Review Board**: the Head of Commercial sees every account manager, a manager sees the account managers below them, and an account manager sees themselves. The menus are open to everyone, so anyone else opens an empty screen.
 - **Tender attribution** (achievement lines on won tenders): you can read the lines that credit you or anyone below you in the Employees app. The Head of Commercial, the Head of Channel and Tender administrators read and change every line. Before November 2026 every internal user could read and change them.
+
+## AR Collections
+
+AR Collections access comes with other roles. Account Managers, the Head of Channel and accountants get the user level: their own portfolio. The Head of Commercial, Tender administrators and accounting administrators get the manager level: every account manager and the snapshot settings. See [AR Collections](/tenders/collections/ar-collections/).
+
+<Illustration name="tenders/ar-matrix" caption="Who can open AR Collections, see whose portfolio, change the snapshot email and exclude a tender from the pipeline." />
+
+Notes on the "partly" marks:
+
+- **See my own portfolio** and **Statement and Log contact** (accountants): you see only customers whose **Account Manager** is you, and only if your user is linked to that employee. For most accountants that is nobody.
+- **Receive the snapshot email**: each account manager with money owed and a work email gets their own customers, if the **Recipients** setting includes account managers. The addresses in **Finance Email(s)** get every account manager. Holding a role doesn't add you to either.
+- **Exclude a tender from the pipeline**: anyone who can edit the tender can tick **Exclude from Collections Pipeline**, as with the rest of the tender form.
 
 ## Channel
 

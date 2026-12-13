@@ -5,8 +5,8 @@ module: leave
 pageType: reference
 roles: [everyone, line-manager, hr, system-admin]
 tags: [time off, access]
-keywords: [time off menu, where is, menu missing, My Time Off, Overview, Approvals, Allocations, by Employee, by Type, Time Off Types, Accrual Plans, Stress Days, renamed menu]
-related: [leave/who-can-do-what, leave/how-to/hr/leave-coverage, leave/concepts/allocations, leave/how-to/everyone/my-leave, leave/how-to/line-managers/approve-time-off, leave/concepts/approval-steps, leave/index]
+keywords: [time off menu, where is, menu missing, My Time Off, Overview, Approvals, Allocations, by Employee, by Type, Time Off Types, Accrual Plans, Stress Days, renamed menu, leave not covered]
+related: [leave/who-can-do-what, leave/how-to/hr/leave-coverage, leave/how-to/hr/cover-leave-not-covered, leave/concepts/allocations, leave/how-to/everyone/my-leave, leave/how-to/line-managers/approve-time-off, leave/concepts/approval-steps, leave/index]
 sidebar: { order: 3 }
 sources:
   - tritel_hr_leave/views/menus_by_role.xml
@@ -16,7 +16,8 @@ sources:
   - tritel_hr_leave/views/presence_views.xml
   - tritel_hr_leave/views/leave_coverage_views.xml
   - tritel_hr_leave/views/leave_approval_views.xml
-verified_commit: 83d4cd69791094ea2f3440c9ee07e2d7ff0e7a02
+  - tritel_hr_leave/views/leave_uncovered_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../components/Illustration.astro';
 
@@ -80,6 +81,7 @@ Time Off officers and administrators see this menu.
 |---|---|
 | **Leave Taken** | Leave requests by employee, as a chart, a pivot table or a calendar. |
 | **Balances** | Each allocation as days added and each request as days taken off, per person and leave type, so the totals are balances. See [Balances: allocated, taken, requested](/leave/concepts/balances/). |
+| **Leave Not Covered** | Approved leave that no allocation covers, rebuilt each time you open it, with **Cover it** to add the missing allocation. See [Cover leave that no allocation covers](/leave/how-to/hr/cover-leave-not-covered/). |
 
 ## Configuration
 

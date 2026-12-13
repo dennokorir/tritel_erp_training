@@ -1,0 +1,41 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:menu:menu_contract_texts, tritel_hr:model:tritel.contract.text.version, tritel_hr:selection:hr.contract.type.contract_text_state
+# docs-sync: shows tritel_hr:field:hr.contract.type.contract_text, tritel_hr:field:hr.contract.type.contract_text_fields, tritel_hr:field:hr.contract.type.contract_text_note
+# docs-sync: shows tritel_hr:field:hr.contract.type.contract_text_version_id, tritel_hr:field:hr.contract.type.contract_text_version_ids
+type: screen
+title: A contract text
+desc: The Contract Texts form for a contract type in Draft (not approved), with the banner saying contracts are still generated from version 1, the wording with fields to insert, the list of fields you can insert, Preview with Sample Values, Approve Text and the Approved Versions tab, numbered 1 to 6.
+source: tritel_hr/views/contract_text_views.xml (contract_text_type_form), tritel_hr/models/contract_text.py (HrContractTypeText)
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, Departments, Job Descriptions, Reporting, {label: Configuration, active: true, n: 1}]
+  breadcrumb: [Contract Texts, Permanent]
+blocks:
+  - buttons: [{label: Approve Text, primary: true, n: 5}, {label: Preview with Sample Values, n: 4}]
+    status: {steps: [Draft (not approved), Approved], current: Draft (not approved)}
+  - note: {text: "These changes are not approved yet: contracts are still generated from Permanent, version 1.", tone: accent}
+  - title: {text: Permanent}
+  - fields: [[{label: Signs for the company, value: Employee B}, {label: Generating from, value: "Permanent, version 1"}]]
+  - tabs: {items: [Contract Text, Approved Versions], active: Contract Text, n: 6}
+  - columns:
+      - panel: true
+        blocks:
+          - heading: "[Your wording, heading]"
+          - text: "[Your wording] {{employee_name}} … {{position}} in {{department}} … from {{start_date}} …"
+          - text: "[Your wording] KES {{salary}} ({{salary_words}}) … reporting to {{manager_name}}, {{manager_position}} …"
+          - note: {text: "Wording, typed or loaded with Load Starting Text", tone: muted, n: 2}
+      - panel: true
+        blocks:
+          - text: "Fields you can insert (type them as shown):"
+          - table:
+              columns: [Field, What it is]
+              widths: [2, 3]
+              rows:
+                - ["{{employee_name}}", Employee name]
+                - ["{{id_number}}", Employee ID number]
+                - ["{{position}}", Position]
+                - ["{{start_date}}", Start date]
+                - ["{{salary}}", Monthly gross salary (figures)]
+                - ["{{salary_words}}", Monthly gross salary (words)]
+              n: 3

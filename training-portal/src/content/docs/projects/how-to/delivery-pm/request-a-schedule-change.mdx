@@ -1,0 +1,65 @@
+---
+title: Request a schedule change
+description: Move a delivery project's approved completion date by proposing a new date with a reason on its Schedule tab; the Head of Delivery approves it, and the MD too when the project slips past the set number of days.
+module: projects
+pageType: how-to
+roles: [delivery-pm, head-delivery]
+tags: [schedule changes, approvals, milestones]
+keywords: [schedule change, extension of time, EOT, new completion date, move completion date, delay, slip, programme change, re-baseline dates, change dates, MD approval, revise dates]
+where: [Project, Delivery, Projects, My Delivery Projects]
+before:
+  - The project's first schedule is approved, and no other schedule change is in draft or waiting.
+  - You are a Delivery Project Manager or the Head of Delivery.
+related: [projects/concepts/project-schedule, projects/workflows/schedule-change, projects/how-to/approvers/approve-a-schedule-change, projects/how-to/delivery-pm/request-a-revision, projects/concepts/client-delays]
+sidebar: { order: 10 }
+sources:
+  - tritel_project_delivery/views/schedule_change_views.xml
+  - tritel_project_delivery/models/schedule_change.py
+  - tritel_project_delivery/views/baseline_views.xml
+  - tritel_project_delivery/models/baseline.py
+  - tritel_project_delivery/models/my_actions.py
+  - tritel_project_delivery/models/delivery_settings.py
+  - tritel_project_delivery/models/project.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Once a project's completion date is approved, it moves only through a **schedule change**: you propose the new date and say why, and the approvers agree. Delivery Budgets no longer carry dates, so a budget revision can't move the completion date.
+
+<Illustration name="projects/schedule-change-form" caption="A schedule change being prepared. The numbers match the steps below." />
+
+## Steps
+
+1. Open the project from **Project › Delivery › Projects › My Delivery Projects**, click the **Schedule** tab and click **Request Schedule Change**. (On a draft budget, **Request Schedule Change** next to **Runs to** does the same.) The change opens in **Draft**, named for example *P26-049 · Data Centre Upgrade · schedule change 3*, with **Kind** **Change**.
+2. Set the **New completion date**. **Approved completion now** shows the date in force, and **Shift (days)** how far you are moving it.
+3. Check **Days after the first approved date**: how far the new date is from the project's **First approved completion**. When it is more than the limit in Delivery Settings (30 days by default), a blue banner says *More than the set number of days after the first approved completion date: the MD approves this change too.*
+4. Write the **Reason**: why the completion date has to move, and what caused it.
+5. Click **Submit for Approval**.
+
+## What happens next
+
+- Every Head of Delivery gets an *Approve schedule change* to-do; the MD gets *Approve schedule change (MD)* when needed. The change is listed under **Schedule changes to approve** (and **(MD)**) on their **Project › My Actions**, and under **Waiting on others** on yours.
+- When the last approval is in, the change is **Approved** and the project's **Approved completion date** moves. The project's end date, the **Runs to** of any budget in draft or waiting, and the end of the accounting budget follow. The project's chatter says *Schedule change approved / Completion: 15/04/2027 → 10/05/2027 (+25 days) / +40 days after the first approved date / Reason: …*, and you get a message.
+- You can then move milestones on the **Schedule** tab up to the new date.
+- If an approver returns it, it goes back to **Draft** with a yellow **Returned:** banner and a *Schedule change returned* to-do. It is listed under **Schedule changes sent back to you** in **My Actions**. Fix it and submit it again; every approval is needed again.
+- To drop it, click **Withdraw** and confirm *Withdraw this schedule change?* A draft change also has **Withdraw** in **My Actions** under **Schedule changes in progress**.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Set the new completion date.* | **New completion date** is empty. | Set it. |
+| *The new completion date is the same as the approved one (15/04/2027).* | Nothing would move. | Pick a different date, or withdraw the change. |
+| *Explain the reason for the change.* | **Reason** is empty. | Write the reason. |
+| *These milestones are after the completion date (31/03/2027): • Handover: 15/04/2027 (15 days after) Pick 15/04/2027 or later, or move these milestones on or before 31/03/2027 on the project's Schedule tab.* | You are bringing the date forward and open milestones fall after it. A yellow banner on the draft lists them too. | Move the milestones on the **Schedule** tab first, or pick a later date. |
+| *This change needs the MD, but no MD is set in Delivery Settings.* | The change is past the MD limit and nobody is named as MD. | Ask the Head of Delivery or finance to name the MD in [Delivery Settings](/projects/how-to/approvers/delivery-settings/). |
+| *P26-049 · Data Centre Upgrade · schedule change 2 is already waiting for approval. Withdraw it or wait for it first.* | Another change on the project is waiting. | Wait for it, or withdraw it. |
+| *Data Centre Upgrade has no approved completion date yet. Set its first schedule first.* | The first schedule isn't approved. | [Set the first schedule](/projects/how-to/delivery-pm/set-the-first-schedule/). |
+| *This schedule change is waiting for approval; it can no longer be edited.* | You tried to change a submitted change. | Ask an approver to return it, or withdraw it and start again. |
+| *Handover (15/05/2027) is after the approved completion date of Data Centre Upgrade (15/04/2027). Pick a date on or before it, or request a schedule change on the project first.* | You tried to date a milestone after the approved completion date on the **Schedule** tab. | Request the schedule change first; move the milestone once it is approved. |
+
+:::note[Good to know]
+- The MD limit is measured from the **first** approved completion date, so several small changes add up. Bringing the date forward never needs the MD.
+- A [client delay](/projects/concepts/client-delays/) and a schedule change do different things: an approved client delay adds days to the deadline for the on-time KPI without moving the completion date; a schedule change moves the completion date itself.
+- **Project › Delivery › Projects › Schedule Changes** lists every change; it opens on the **Changes** filter.
+:::

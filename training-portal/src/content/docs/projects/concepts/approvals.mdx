@@ -1,12 +1,12 @@
 ---
 title: Who approves what
-description: Which approvals a Delivery Budget or revision needs (Head of Delivery for dates, Delivery Finance for the costs, the MD for large revisions), the thresholds, and who confirms handovers, client delays and close-out.
+description: Which approvals a Delivery Budget, revision or schedule change needs (the Head of Delivery always, Delivery Finance for the costs, the MD past the limits), the thresholds, and who confirms handovers, client delays and close-out.
 module: projects
 pageType: concept
 roles: [delivery-pm, head-delivery, delivery-finance, md]
 tags: [approvals, delivery budgets]
-keywords: [approval, sign-off, authorisation, approver, MD approval, finance approval, head of delivery, threshold, budget increase, extension of time, return, MD Approve]
-related: [projects/workflows/baseline, projects/how-to/approvers/approve-dates, projects/how-to/approvers/approve-budget, projects/how-to/approvers/approve-a-large-revision, projects/calculations/revisions-and-approvals, projects/who-can-do-what]
+keywords: [approval, sign-off, authorisation, approver, MD approval, finance approval, head of delivery, threshold, budget increase, extension of time, schedule change, return, Approve Dates]
+related: [projects/workflows/baseline, projects/workflows/schedule-change, projects/how-to/approvers/approve-a-schedule-change, projects/how-to/approvers/approve-budget, projects/how-to/approvers/approve-a-large-revision, projects/calculations/revisions-and-approvals, projects/who-can-do-what]
 sidebar: { order: 7 }
 sources:
   - tritel_project_delivery/models/baseline.py
@@ -22,53 +22,68 @@ sources:
   - tritel_project_delivery/views/project_views.xml
   - tritel_project_delivery/views/tender_views.xml
   - tritel_project_delivery/views/accounting_menus.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/models/schedule_change.py
+  - tritel_project_delivery/views/schedule_change_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
-A Delivery Budget is approved in parts. Each approver signs off the part they are responsible for, in any order. When every approval the budget needs is in, it becomes **Approved** by itself.
+A Delivery Budget is approved in parts. Each approver signs off the part they are responsible for, in any order. When every approval the budget needs is in, it becomes **Approved** by itself. Budgets carry money only: the project's completion date is approved separately, as a [schedule change](/projects/concepts/project-schedule/) on the project.
+
+## Delivery Budgets
 
 | Approval | Button | Who | When it is needed |
 |---|---|---|---|
-| **Dates** | **Approve Dates** | Head of Delivery | Always: the original and every revision. Covers the completion date and the milestone dates. |
-| **Budget** | **Approve Budget** | Delivery Finance | The original, and any revision that changes the costs: a category total, or any cost item's name, type, quantity, price, currency, VAT or contingency %. |
-| **MD** | **Approve as MD** | The user named as **MD** in **Delivery Settings** | A revision whose **Budget vs original (%)** is above 10%, or whose **Days vs original** is above 30 days. |
+| **Head of Delivery** | **Approve (Head of Delivery)** | Head of Delivery | Always: the original and every revision. |
+| **Budget** | **Approve Budget** | Delivery Finance | The original, and any revision that changes the costs: a category total, or any cost item's name, type, quantity, price, currency, VAT or contingency %. A revision must change the costs to be submitted at all, so in practice finance approves every version. |
+| **MD** | **Approve as MD** | The user named as **MD** in **Delivery Settings** | A revision whose **Budget vs original (%)** is above **MD approval above budget increase (%)** (10% by default). |
 
-Everyone with the Head of Delivery role, and everyone with the Delivery Finance role, gets the to-do. The first one to act gives the approval for their role. A revision that only moves dates needs the Head of Delivery alone; one that only moves money needs the Head of Delivery and Delivery Finance.
+Everyone with the Head of Delivery role, and everyone with the Delivery Finance role, gets the to-do. The first one to act gives the approval for their role. The approvals note on the budget's **Approvals** tab says the same: *Head of Delivery approves every budget. Finance approves the original budget and any budget change. The MD also approves a revision whose budget is above the original by more than the set share. Dates are approved separately, as schedule changes on the project.*
 
-## The MD thresholds
+### The MD threshold on revisions
 
-The MD limits are measured **against version 1**, not against the previous version, so a large change can't be split into small revisions. Only increases count, and the change must be strictly more than the limit. Both limits are set in **Delivery Settings** under **MD approval of revisions**: **MD approval above budget increase (%)** (10 by default) and **MD approval above date extension (days)** (30 by default).
+The MD limit is measured **against version 1**, not against the previous version, so a large change can't be split into small revisions. Only increases count, and the change must be strictly more than the limit.
 
-| Revision | Budget vs original (%) | Days vs original | MD needed? |
+| Revision | Budget vs original (%) | MD needed? |
+|---|---|---|
+| v2 | 10.0 | No: exactly 10% is not above 10% |
+| v3 | 14.3 | Yes: the limit is passed |
+| v4 | -5.0 | No: a lower budget never needs the MD |
+
+## Schedule changes
+
+| Approval | Button | Who | When it is needed |
 |---|---|---|---|
-| v2 | 10.0 | 15 | No: exactly 10% is not above 10% |
-| v3 | 14.3 | 40 | Yes: both limits passed |
-| v4 | -5.0 | 31 | Yes: the date limit is passed |
+| **Head of Delivery** | **Approve (Head of Delivery)** | Head of Delivery | Every first schedule and every change. |
+| **MD** | **Approve (MD)** | The user named as **MD** in **Delivery Settings** | A change whose **Days after the first approved date** is above **MD approval above date extension (days)** (30 by default). |
+
+Both limits sit in **Delivery Settings** under **MD approval of revisions**. See [Approve a schedule change](/projects/how-to/approvers/approve-a-schedule-change/).
 
 ## Who can do what
 
 <Illustration name="projects/concept-approvals-matrix" caption="Who approves what in Project Delivery." />
 
-- **Return for Changes** sends a waiting budget back to the project manager with a **Note for the project manager**. It clears every approval already given, so all the needed approvals start again when it is submitted again.
+- **Return for Changes** sends a waiting budget back to the project manager with a **Note for the project manager**; **Return** does the same for a schedule change. It clears every approval already given, so all the needed approvals start again when it is submitted again.
 - **Handovers** and **client delays** are confirmed or approved by the Head of Delivery alone. See [Handover and close-out](/projects/concepts/handover-and-close-out/) and [Client delays](/projects/concepts/client-delays/).
 - **Closing** a project and fixing its final cost is for Delivery Finance alone.
 
 ## Where approvers find their work
 
-- A to-do: **Approve delivery budget: dates**, **Approve delivery budget: budget** or **Approve delivery budget revision (MD)**. If the costs are over the tender's expected revenue, the to-do says so.
-- **Project › Delivery › To approve › Waiting for Me** (Head of Delivery and Delivery Finance), which opens on the **Waiting for me** filter. Delivery Finance also has **Accounting › Project Budgets › To approve › Budgets to Approve**, which opens on the same filter; when nothing is waiting it says *No budget is waiting for your approval.*
-- **Project › My Actions**: **Budgets to approve: dates**, **Budgets to approve: budget** and **Revisions to approve (MD)**, each with an approve button and **Return**.
+- A to-do: **Approve delivery budget: Head of Delivery**, **Approve delivery budget: budget** or **Approve delivery budget revision (MD)** for budgets; **Approve schedule change** or **Approve schedule change (MD)** for schedule changes. If a budget's costs are over the tender's expected revenue, the to-do says so.
+- **Project › Delivery › To approve › Waiting for Me** (Head of Delivery and Delivery Finance) for budgets, which opens on the **Waiting for me** filter, and **Project › Delivery › To approve › Schedule Changes** (Head of Delivery). Delivery Finance also has **Accounting › Budgets › To approve › Delivery Budgets to Approve**, which opens on the same filter; when nothing is waiting it says *No budget is waiting for your approval.*
+- **Project › My Actions**: **Budgets to approve: Head of Delivery**, **Budgets to approve: budget**, **Revisions to approve (MD)**, **Schedule changes to approve** and **Schedule changes to approve (MD)**, each with an approve button and **Return**.
 
 :::note[Good to know]
 - The **Return for Changes** button shows only to approvers whose approval is still pending. Once you have approved your part, you no longer see it.
-- The MD is a single user named in the settings, not a role. The **Delivery** menu shows only to delivery project managers and Delivery Finance, so an MD who is neither works from the to-do and **Project › My Actions**. If a revision needs the MD and nobody is named, confirming stops with *This revision needs the MD, but no MD is set in Delivery Settings.*
+- The MD is a single user named in the settings, not a role. The **Delivery** menu shows only to delivery project managers and Delivery Finance, so an MD who is neither works from the to-do and **Project › My Actions**. If a revision or schedule change needs the MD and nobody is named, submitting stops with *This revision needs the MD, but no MD is set in Delivery Settings.* (or *This change needs the MD, but no MD is set in Delivery Settings.*).
 - Approving the budget fixes the exchange rates on foreign-currency items at once, even if the other approvals are still to come.
+- When the Head of Delivery approves a budget, its chatter still says *Dates approved*, although budgets no longer carry dates.
 :::
 
 ## Tasks that use this
 
-- [Approve a Delivery Budget's dates](/projects/how-to/approvers/approve-dates/)
+- [Approve a schedule change](/projects/how-to/approvers/approve-a-schedule-change/)
 - [Approve a Delivery Budget's costs](/projects/how-to/approvers/approve-budget/)
 - [Approve a large revision](/projects/how-to/approvers/approve-a-large-revision/)
 - [Fix a Delivery Budget that was sent back](/projects/how-to/delivery-pm/fix-a-returned-baseline/)

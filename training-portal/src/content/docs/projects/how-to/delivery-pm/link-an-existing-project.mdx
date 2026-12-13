@@ -5,7 +5,7 @@ module: projects
 pageType: how-to
 roles: [delivery-pm, head-delivery]
 tags: [delivery projects, tenders]
-keywords: [link tender, connect project, old project, existing project, unlinked project, projects to link, projects not in delivery, won tender, KPI, cost account, project code, link only, for reference, Make It a Delivery Project]
+keywords: [link tender, connect project, old project, existing project, unlinked project, projects to link, projects not in delivery, won tender, KPI, cost account, project code, link only, for reference, Make It a Delivery Project, All customers, other customer]
 where: [Project, Delivery, Projects, Projects Not in Delivery]
 before:
   - The project already exists in the Project app and its tender's status is <strong>Won</strong>.
@@ -31,7 +31,9 @@ sources:
   - tritel_project_delivery/views/tender_views.xml
   - tritel_project_delivery/models/tender_links.py
   - tritel_project_delivery/views/tender_link_views.xml
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+  - tritel_project_delivery/models/customer_links.py
+  - tritel_project_delivery/views/contract_split_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -46,16 +48,16 @@ Some projects are created in Odoo before the tender is won, or outside the deliv
    - Project managers: open **Project › Projects**, open **Filters** and choose **Not linked to a tender**. It shows projects with no tender at all. On the project's card, click **Open project**.
 2. On the project, open the **Delivery** tab. The blue notice says *This project is not linked to a won tender, so it is not measured by the delivery KPIs.* Click **Link to Won Tender**.
 3. In the **Link to Won Tender** window, **Existing project** is already filled in. Leave **Link as** on **Delivery project**.
-4. Choose the **Won tender**. Only won tenders are listed. Check **Client** and **Award Date**.
+4. Choose the **Won tender**. Only won tenders are listed: the project's customer's first (a branch or contact of the customer counts as the customer), then tenders with no customer, marked *(no customer)*. If the tender is recorded under another customer, for example a subsidiary, tick **All customers** to list every won tender. Check **Client** and **Award Date**.
 5. Check the **Project manager** and **Start date**. They are taken from the project.
 6. Check **Cost account**.
    - If the project already has one, it is kept: the line underneath says *The project already has this cost account; it is kept.*
-   - If not, choose finance's existing account for the job, or leave it empty to create a new one. The account you choose must not belong to another project.
+   - If not, choose finance's existing account for the job, or leave it empty to create a new one. The list shows the customer's cost accounts first, then accounts with no customer, marked *(no customer)*; accounts already used by another project come last, marked for example *(used by P26-047)*, and must not be chosen. Other customers' accounts appear only with **All customers** ticked.
 7. Click **Open Delivery Project**.
 
 ## What happens next
 
-- The project becomes a delivery project linked to the tender. The **Delivery** tab now shows the **Tender** details (**Tender**, **Award date**, **Contract value**, **Budget due**) and, under **Approved budget**, the **Budget status**.
+- The project becomes a delivery project linked to the tender. The **Delivery** tab now shows the **Tender** details (**Tender**, **Award date**, **Tender value**, **Contract sum**, **Budget due**) and, under **Approved budget**, the **Budget status**.
 - The project keeps its [project code](/projects/concepts/project-codes/) (every project has one, for example **P26-049**). Its cost account takes that code, so orders, bills and budgets find the project by code.
 - The client is filled in if the project had none. Missing delivery stages and standard milestones are added. Stages and milestones the project already had are kept.
 - If the project has no Delivery Budget yet, **Budget v1** is started in **Draft** with the starter items. Milestones the project already had are copied into it with their deadlines, and the project's end date becomes the budget's **Completion date**.
@@ -93,6 +95,8 @@ The project then becomes a delivery project exactly as described in [What happen
 | *This project is already linked to tender CCTV Works.* | The project is linked to a different tender. | Check you have the right project and tender. A project belongs to one tender. |
 | *P26-051 · Branch Wi-Fi Rollout is already linked to tender CCTV Works.* | You chose **Link only** for a project that is already linked to another tender. | Check you have the right project and tender. A link can't be moved to another tender. |
 | *Only a won tender can be linked.* | You chose **Link only** with a tender that isn't **Won**. | Choose the won tender. |
+| *P26-051 · Branch Wi-Fi Rollout is for Customer B, not Customer A. Tick All customers to link it anyway.* | The project's customer differs from the tender's. | Check you have the right tender. If it is right (for example the contract is under a subsidiary), tick **All customers**. |
+| *Cost account Data Centre Upgrade is for Customer B, not Customer A. Tick All customers to use it anyway.* | The cost account you chose names another customer. | Choose the customer's own account, or tick **All customers** if this account is right. |
 | *Link only needs an existing project.* | **Existing project** is empty while **Link only** is chosen. | Choose the **Existing project**, or switch **Link as** back to **Delivery project**. |
 | *Only the Head of Delivery, Delivery Finance or a delivery project manager can link projects to tenders.* | You don't have one of those roles. | Ask the Head of Delivery. |
 | *Cost account Data Centre Upgrade is already used by project CCTV Installation.* | The account you chose belongs to another project. | Choose the right account with finance, or leave it empty. |

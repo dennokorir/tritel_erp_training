@@ -1,0 +1,17 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:field:hr.contract.type.sign_box_default_by_id, tritel_hr:field:hr.contract.type.sign_box_default_on, tritel_hr:field:hr.contract.type.sign_box_default
+type: calc
+title: Where the signature boxes go
+desc: Worked example for a Fixed-Term contract whose boxes were not moved by hand, whose contract type has saved positions and whose signature page could be measured, so the type's saved positions are placed on the measured lines.
+source: tritel_hr/models/contract_sign_boxes.py (resolve_layout, layout_note), tritel_hr/models/jd_sign_boxes.py (resolve_layout)
+heading: Contract for Employee A, Fixed-Term
+inputs:
+  - {label: Boxes moved by hand in this window, value: "No"}
+  - {label: Positions saved for Fixed-Term, value: "Yes, by Employee B on 01/12/2026"}
+  - {label: Signature page lines found, value: "Yes, 2 rows"}
+steps:
+  - {label: "1. Moved by hand for this send?", value: "No → next"}
+  - {label: "2. Saved for the contract type?", value: "Yes → use them"}
+  - {label: "Put each box on its own row's line", value: "Measured lines"}
+result: {label: Signature boxes, value: "Contract type's saved positions, on the measured lines", tone: good}
+note: Had the page not been measured, the saved positions would sit on the standard lines instead. Moving a box in the window always wins, for that send only.

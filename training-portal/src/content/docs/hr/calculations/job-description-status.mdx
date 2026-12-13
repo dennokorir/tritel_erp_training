@@ -1,0 +1,81 @@
+---
+title: Job description status and "out of date"
+description: How each employee's job description status is worked out for Coverage, the employee form and the Employee Documents register, the reasons shown in the Why column, and the rules that make a copy out of date.
+module: hr
+pageType: calculation
+roles: [hr, line-manager]
+tags: [job descriptions, calculations]
+keywords: [out of date, outdated JD, job description status, coverage, why, missing job description, being prepared, re-issue, manager change, new version]
+related: [hr/how-to/hr/job-description-coverage, hr/how-to/hr/reissue-a-job-description, hr/workflows/job-description, hr/concepts/job-descriptions, hr/how-to/hr/employee-documents-register]
+sidebar: { order: 2 }
+sources:
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/models/jd_hr.py
+  - tritel_hr/models/jd.py
+  - tritel_hr/models/employee_document_register.py
+  - tritel_hr/static/src/jd_coverage/jd_coverage.js
+  - tritel_hr/views/jd_hr_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+Each employee has one **current** job description: their most recent personal copy that is not **Cancelled** or **Superseded**. Its status, and whether it still matches, drive three places: the **Coverage** screen (tile, **Job description** and **Why**), the **Job description** button on the employee form (for example *Signed 2.0*), and the **Job description** column of the Employee Documents register.
+
+## When a copy is out of date
+
+Only copies that are **Approved**, **Awaiting signature** or **Signed** are checked. The rules are tried in this order; the first that applies is the reason shown (in **Out of date because**, the red banner and **Why**):
+
+| # | Rule | Reason shown |
+|---|---|---|
+| 1 | The position has a newer approved version than the one the copy was made from. | *The position is now on version 2.* |
+| 2 | The person now holds another position, or none. | *They now hold Account Manager.* / *They now hold no position.* |
+| 3 | The person now reports to someone else, or to nobody. | *They now report to Employee D.* / *They now report to nobody.* |
+| 4 | The person is now in another department (checked only when the employee has a department). | *They are now in Department B.* |
+| 5 | The person's dotted line (Coach) is now to someone else, or to nobody. A Coach who is also the manager counts as no dotted line. | *Their dotted line is now to Employee C.* / *Their dotted line is now to nobody.* |
+
+The copy keeps the reporting lines it was made with, so a copy still in **Draft**, **With manager** or **To approve** is never flagged: re-issue it from the list if the person has moved.
+
+<Illustration name="hr/jd-status" caption="Worked example: a signed copy goes out of date after a manager change." />
+
+## Status and reason on Coverage
+
+The first line that applies wins:
+
+| # | When | Job description | Tile | Why (example) |
+|---|---|---|---|---|
+| 1 | The employee has no position. | **No position** | no job description | *No position yet: place them in the Structure Editor first.* |
+| 2 | The current copy is **Awaiting signature** or **Signed** and out of date. | **Out of date** | out of date | *Signed 1.0 They now report to Employee D.; re-issue it.* (or *Sent 1.0 …*) |
+| 3 | The current copy is for a position they no longer hold. | **No job description** | no job description | *Their job description is for Analyst; they now hold Account Manager.* |
+| 4 | No copy, and the position has no approved job description. | **No job description** | no job description | *Account Manager has a draft job description (v1) waiting for HR approval.* or *Account Manager has no job description yet.* |
+| 5 | No copy, but the position has an approved job description. | **No job description** | no job description | *Account Manager has an approved job description (v2); none created for them yet.* |
+| 6 | Otherwise, by the copy's status: | | | |
+| | **Draft** | **Draft** | draft or with the manager | *Draft 2.0 since 2026-12-01.* |
+| | **With manager** | **With manager** | draft or with the manager | *With Employee A since 2026-12-01.* |
+| | **To approve** | **To approve** | waiting for HR approval | *Waiting for HR approval since 2026-12-01.* |
+| | **Approved** | **Approved** | approved, not yet sent | *Approved 2.0 on 2026-12-01; not sent for signature yet.* If it is out of date: *Approved 2.0 but out of date: They now report to Employee D. Re-issue it.* |
+| | **Awaiting signature** | **Awaiting signature** | awaiting signature | *Sent 2.0 on 2026-12-01; waiting for Employee A (Manager).* |
+| | **Signed** | **Signed** | signed and current | *Signed 2.0 on 2026-12-01.* |
+
+"Since" is the date the copy was last changed. The **staff** tile counts everyone.
+
+## Employee Documents register
+
+The register's **Job description** column uses the same status, grouped more coarsely:
+
+| Register shows | Coverage status |
+|---|---|
+| **Signed** | **Signed** |
+| **Awaiting signature** | **Awaiting signature** |
+| **Out of date** | **Out of date** (a sent or signed copy) |
+| **Being prepared** | **Draft**, **With manager**, **To approve**, **Approved** (including an approved copy that is out of date) |
+| **Missing** | **No job description** (any of rows 3 to 5) |
+| **No position** | **No position** |
+
+The register's **Missing only** filter lists everyone whose job description is anything but **Signed** (or whose contract is not signed). See [Check who is missing a signed contract or job description](/hr/how-to/hr/employee-documents-register/).
+
+## Edge cases
+
+- **Approved but out of date** counts as **approved, not yet sent** on Coverage and **Being prepared** in the register, not as out of date. **Send for signature** is hidden on it until it is re-issued.
+- **Cancelling the current copy** makes the next most recent copy (not cancelled or superseded) the current one; if there is none, the person shows **No job description**.
+- **A new hire** placed in a position with an approved job description shows row 5 until HR clicks **Create for everyone in this position**.
+- **Archived employees** are not on Coverage.

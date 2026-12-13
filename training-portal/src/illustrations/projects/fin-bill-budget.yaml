@@ -1,0 +1,36 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:view_ext:account.view_move_form:button:use-the-order-s, tritel_project_delivery:view_ext:account.view_move_form:button:update-the-order, tritel_project_delivery:view_ext:account.view_move_form:field:budget, tritel_project_delivery:view_ext:account.view_move_form:field:order-vs-bill
+# docs-sync: shows tritel_project_delivery:view_ext:account.view_move_form:page:budget-impact, tritel_project_delivery:view_ext:account.view_move_form:button:assign-cost-accounts, tritel_project_delivery:field:account.move.budget_impact_html, tritel_project_delivery:selection:account.move.budget_status, tritel_project_delivery:selection:account.move.order_account_check
+# docs-sync: shows tritel_project_delivery:selection:account.move.line.budget_flag, tritel_project_delivery:selection:account.move.line.order_match
+type: screen
+title: A vendor bill against the budget
+desc: A vendor bill from Vendor A with the cost-account banner and its Use the Order's button, the Over budget badge under the title, the Order vs bill and Budget columns on the invoice lines, the Budget impact tab, and the Assign Cost Accounts button, numbered 1 to 5.
+source: tritel_project_delivery/views/bill_budget_views.xml (account_move_form_bill_budget), models/bill_budget.py (_budget_impact, _budget_impact_render), models/purchase_budget.py (render_budget_impact)
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, {label: Vendors, active: true}, Accounting, Budgets, Reporting, Configuration]
+  breadcrumb: [Bills, BILL/2027/02/0012]
+blocks:
+  - buttons: [{label: Confirm, primary: true}, {label: Assign Cost Accounts, n: 5}, {label: Cancel}]
+    status: {steps: [Draft, Posted], current: Draft}
+  - note: {text: "No cost account (order has one) on at least one line: this cost would miss the project's budget.   [Use the Order's]", tone: warn, n: 2}
+  - title: {text: Draft Vendor Bill}
+  - note: {text: "Over budget", tone: bad, n: 1}
+  - fields: [[{label: Vendor, value: Vendor A}, {label: Bill Date, value: "2027-02-14"}]]
+  - tabs: {items: [Invoice Lines, Budget impact, Journal Items, Other Info], active: Invoice Lines}
+  - table:
+      columns: [Product, Analytic, Price, Order vs bill, Budget]
+      widths: [2, 2.6, 1.1, 2.4, 1.5]
+      n: 3
+      rows:
+        - [Rack servers, "[P26-049] Data Centre Upgrade", "150,000", {text: Same as the order, badge: true, tone: good}, {text: Over budget, badge: true, tone: bad}]
+        - [Installation, "", "20,000", {text: "No cost account (order has one)", badge: true, tone: warn}, {text: No cost account, badge: true, tone: warn}]
+  - tabs: {items: [Invoice Lines, Budget impact, Journal Items, Other Info], active: Budget impact, n: 4}
+  - table:
+      columns: [Budget line, Planned, "Billed (other bills)", "Committed (open orders)", This bill, Left after, ""]
+      widths: [2.8, 1, 1.5, 1.8, 1, 1.1, 1.4]
+      rows:
+        - {cells: ["[P26-049] Data Centre Upgrade · Direct project costs", "800,000", "380,000", "300,000", "150,000", {text: "-30,000", bold: true}, {text: Over budget, badge: true, tone: bad}], highlight: true}
+        - [No cost account, "", "", "", "20,000", not budgeted, {text: No cost account, badge: true, tone: warn}]
+  - text: "Data Centre Upgrade · delivery budget v1 · whole budget, all months. \"Left after\" = planned − posted on other bills − not yet billed on confirmed orders − this bill. Over budget is a flag only: the bill can still be posted."

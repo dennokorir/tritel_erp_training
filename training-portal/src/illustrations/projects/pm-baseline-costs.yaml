@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_projects, tritel_project_delivery:menu:menu_delivery_root
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_starter_items, tritel_project_delivery:model:delivery.starter.item, tritel_project_delivery:model:project.delivery.baseline
 # docs-sync: shows tritel_project_delivery:model:project.delivery.baseline.line, tritel_project_delivery:selection:project.delivery.baseline.state, tritel_project_delivery:selection:project.delivery.client.delay.state
@@ -18,10 +18,10 @@ blocks:
   - smart: [{label: Project, value: ""}, {label: Tender, value: ""}, {label: Margin left, value: "450,000", tone: good}]
   - title: {text: P26-049 · Data Centre Upgrade, sub: "Budget v1 · Original", n: 1}
   - fields:
-      - [{label: Completion date, value: 30/06/2026}, {label: Expected revenue, value: "KES 1,500,000"}]
+      - [{label: Runs to, value: 30/06/2026}, {label: Expected revenue, value: "KES 1,500,000"}]
       - [{label: Budget total, value: "KES 1,050,000", bold: true, n: 5}, {label: Margin left, value: "KES 450,000", tone: good}]
       - [{label: Contingency, value: "KES 50,000"}, {label: Margin left (%), value: "30.0"}]
-  - tabs: {items: [Costs, Summary by category, Milestones, Approvals], active: Costs, n: 6}
+  - tabs: {items: [Costs, Summary by category, Approvals], active: Costs, n: 6}
   - table:
       columns: [What, Type, Qty, Unit cost, Incl. VAT, Pay from, Basis, Total (before VAT)]
       widths: [3, 2.6, 0.8, 1.4, 1, 1.4, 1.3, 1.8]

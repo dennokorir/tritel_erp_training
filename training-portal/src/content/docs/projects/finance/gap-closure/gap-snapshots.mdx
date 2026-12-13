@@ -1,0 +1,66 @@
+---
+title: How gap snapshots count
+description: How Gap Closure works out Now, Closed and New since the start, the oldest open record and the trend; when snapshots are taken on each rhythm; and when a gap pauses itself.
+module: projects
+pageType: calculation
+roles: [delivery-finance, finance, head-delivery, md]
+tags: [gap closure, snapshots]
+keywords: [gap snapshot, starting point, baseline, closed since the start, new since the start, trend, rising, dropping, oldest open, rhythm, auto-pause, nightly job]
+related: [projects/finance/gap-closure/gap-closure, projects/finance/gap-closure/gap-closure-board, projects/finance/gap-closure/own-a-gap]
+sidebar: { order: 4 }
+sources:
+  - tritel_project_delivery/models/gap_snapshot.py
+  - tritel_project_delivery/models/gap_board.py
+  - tritel_project_delivery/data/gap_data.xml
+  - tritel_project_delivery/data/gap_summary_cron.xml
+  - tritel_project_delivery/views/gap_views.xml
+  - tritel_project_delivery/static/src/gap_board/gap_board.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Each snapshot runs the gap's rule and compares what it finds with what the gap held before. A record found for the first time is **open**; a record no longer found is **closed** on that day. The gap keeps one line per record (**First seen**, **Last seen**, **Closed on**, **Came back**, **Days open**), so its figures are exact, not estimates.
+
+## The figures
+
+- **Now** = the number of records in the latest snapshot. **Amount now** is their total in KES.
+- **At the start** = the number in the **Starting point**, the gap's first snapshot (or the one chosen with **Reset Starting Point**).
+- **Closed since the start** = records closed on or after the day of the starting point, including records that joined later and were fixed.
+- **New since the start** = records open now that were not in the starting point.
+- **Oldest open (days)** = days since the oldest open record was first seen.
+- Each snapshot also stores **Closed** and **New** since the snapshot before. The first snapshot shows 0 for both.
+
+<Illustration name="projects/fin-gap-snapshots" caption="A weekly gap that started at 40 records and stands at 28 now." />
+
+## The trend
+
+- **On the gap's form**, **Trend** compares Now with At the start: **Falling** (fewer), **Flat** (the same, or no starting point yet) or **Growing** (more).
+- **On the board**, the badge compares Now with the reference chosen under **Compared with**: **Last snapshot** (the snapshot before the latest one; the default) or **Since the start**. It reads **Rising +3**, **Dropping −2** or **Constant**, and **Not measured yet** before the first snapshot. With only one snapshot, **Last snapshot** shows **Constant**.
+
+## When snapshots are taken
+
+The nightly job, *Gap Closure: take due snapshots*, runs at about 05:00 East Africa time. It snapshots every **Active** gap whose **Next snapshot** date is today or earlier, then sets the next date:
+
+| Rhythm | Next snapshot |
+|---|---|
+| **Daily** | Tomorrow. |
+| **Weekly** | The next day chosen in **On** (Monday unless changed). |
+| **Monthly** | The **Day of month** in the next month. A day past the month's end becomes its last day (31 becomes 28 February). |
+
+- **Take Snapshot Now** (on the form) or **Snapshot now** (on the board) takes one at once. When the gap was due today or earlier, it counts as the scheduled one and the next date moves on; a gap due later keeps its date.
+- Changing **Rhythm**, **On** or **Day of month** on an active gap that already has a snapshot works out the next date again, counting from yesterday. A daily gap, or a weekly gap set to today's day, is then taken at the next nightly run.
+- **Resume** sets the next snapshot to today, so the next nightly run takes it.
+- **Paused** and **Closed** gaps are skipped.
+
+## Edge cases
+
+- **Four zeros in a row pause the gap.** After 4 snapshots in a row at zero, the gap moves to **Paused** and posts *4 snapshots in a row at zero: snapshots are paused. Resume the gap if it comes back.* to its owner (every Delivery Finance user when it has no owner). Several snapshots at zero on the same day count once, so snapshots taken by hand can't pause a gap. **Snapshots at zero in a row** shows on the form while the run is building.
+- **A record that comes back** (closed, then found again) is open again from the day it came back: **Came back** goes up by one and its days open start again. It counts as new only if it was not in the starting point.
+- **Reset Starting Point** makes the latest snapshot the start. At the start becomes its count, and Closed and New since the start are measured from its day.
+- **Daily gaps** keep each snapshot's records for 90 days; after that only the counts stay (**Counts only**). The starting point always keeps its records, and the gap's own record lines are never trimmed.
+- **Amounts** are in KES, converted at today's rate. **Payments and receipts not matched to the bank** counts payments as plus and receipts as minus, as the Cash Outlook does, so its amount can be small or negative even with many records open. The People gap has no amounts.
+- **The Monday summary** (about 05:30 East Africa time every Monday) compares Now with **A week ago**: the last snapshot taken by the end of the day seven days earlier, or the starting point if there is none. Its **Closed / new this week** counts records closed, or first seen and not in the starting point, in the last seven days.
+
+:::note[Good to know]
+The figures follow the gap's rule as it is in the system today. If a fix on the screen behind a gap does not take the record out of the rule (for example, an order given a cost account on only some of its lines), the record stays open in the gap.
+:::

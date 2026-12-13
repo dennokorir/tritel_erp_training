@@ -10,7 +10,7 @@ where: [Project, Delivery, Projects, My Delivery Projects]
 before:
   - The project is a delivery project and you are its project manager.
   - "You have the costs at hand: the BOQ, supplier quotes and your own estimates."
-related: [projects/concepts/baselines, projects/concepts/cost-items-and-categories, projects/concepts/contingency, projects/calculations/cost-items, projects/calculations/margin, projects/how-to/delivery-pm/phase-the-spend, projects/how-to/delivery-pm/set-dates-and-milestones, projects/how-to/delivery-pm/send-for-approval]
+related: [projects/concepts/baselines, projects/concepts/cost-items-and-categories, projects/concepts/contingency, projects/calculations/cost-items, projects/calculations/margin, projects/how-to/delivery-pm/phase-the-spend, projects/how-to/delivery-pm/set-the-first-schedule, projects/how-to/delivery-pm/send-for-approval]
 sidebar: { order: 3 }
 sources:
   - tritel_project_delivery/views/baseline_views.xml
@@ -30,11 +30,12 @@ sources:
   - tritel_project_delivery/views/menus.xml
   - tritel_project_delivery/views/project_views.xml
   - tritel_project_delivery/views/tender_views.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/schedule_change.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
-The **Delivery Budget** is the plan the project is measured against: what it will cost, when the money goes out, and when it will be finished. You build the cost part on the **Costs** tab, one **cost item** per thing the project pays for. The system works out the totals by budget category, so you never pick ledger accounts yourself.
+The **Delivery Budget** is the money plan the project is measured against: what it will cost and when the money goes out. It **Runs to** the project's approved completion date, which is set on the project's **Schedule** tab, not on the budget. You build the cost part on the **Costs** tab, one **cost item** per thing the project pays for. The system works out the totals by budget category, so you never pick ledger accounts yourself.
 
 <Illustration name="projects/pm-baseline-costs" caption="A draft Delivery Budget with the starter items and two new cost items. The numbers match the steps below." />
 
@@ -53,7 +54,7 @@ The **Delivery Budget** is the plan the project is measured against: what it wil
    - **Reference**: the quote or order number. Attach the quote in **Quote file** if you have it.
 4. Check **Total (before VAT)** on each line and the total under the table. The line under the table shows **Quoted** (the share of costs backed by a quote) and **Foreign currency**.
 5. Check the figures at the top: **Budget total** (contingency included), **Contingency**, and under **Expected revenue**, **Margin left** and **Margin left (%)**.
-6. Open **Summary by category** to see the totals per budget category and the spend plan by month. Then set the dates on the **Milestones** tab and submit the budget for approval.
+6. Open **Summary by category** to see the totals per budget category and the spend plan by month. If the blue banner says the project has no approved completion date yet, click **Set First Schedule** in it and have the first schedule approved before you submit.
 
 Your changes are saved as you go when you click **Save** (the cloud icon). The budget stays in **Draft** until you submit it.
 
@@ -62,7 +63,7 @@ Your changes are saved as you go when you click **Save** (the cloud icon). The b
 - The **Summary by category** tab is rebuilt every time you change an item. This is what finance approves and what the accounting budget is made from.
 - Foreign-currency items are converted at today's rate. The line under the table says *Foreign-currency amounts use today's rate until finance approves the budget.* The rate is fixed when the budget is approved.
 - If the costs are above the tender's expected revenue, a red banner says *Costs are over the expected revenue. You can still confirm; the approvers will see this.*
-- Nobody else is notified while you work. When the budget is ready, set the [completion date and milestones](/projects/how-to/delivery-pm/set-dates-and-milestones/) and [submit it for approval](/projects/how-to/delivery-pm/send-for-approval/).
+- Nobody else is notified while you work. When the budget is ready and the project's [first schedule](/projects/how-to/delivery-pm/set-the-first-schedule/) is approved, [submit it for approval](/projects/how-to/delivery-pm/send-for-approval/).
 
 ## Common mistakes
 
@@ -77,7 +78,7 @@ Most of these appear when you click **Submit for Approval**.
 | *List the costs: what the project will pay for.* | The **Costs** tab is empty. | Add the cost items. |
 | *The budget total must be above zero.* | Every item adds up to 0. | Check quantities and unit costs. |
 | *Quantities, costs and percentages cannot be negative (48-port PoE switches).* | A negative number was typed. | Enter positive figures. To show a saving, lower the cost instead. |
-| *Budget v1 is Waiting for approval; its budget and milestones can no longer be edited.* | The budget has already been submitted. | Ask an approver to return it, or wait and request a revision once it is approved. |
+| *Budget v1 is Waiting for approval; it can no longer be edited.* | The budget has already been submitted. | Ask an approver to return it, or wait and request a revision once it is approved. |
 
 :::note[Good to know]
 - All amounts are before VAT and in the company currency (KES), whatever the item's currency.

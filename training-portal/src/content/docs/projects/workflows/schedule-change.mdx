@@ -1,0 +1,79 @@
+---
+title: Schedule change workflow
+description: Every status of a project schedule change, from Draft through Waiting for approval to Approved or Withdrawn, who acts at each step, and what the system does on submit, approval, return and withdrawal.
+module: projects
+pageType: workflow
+roles: [delivery-pm, head-delivery, md]
+tags: [schedule changes, approvals, workflows]
+keywords: [schedule change, first schedule, completion date change, extension of time, EOT, approval workflow, return, withdraw, MD approval, slip]
+related: [projects/concepts/project-schedule, projects/how-to/delivery-pm/set-the-first-schedule, projects/how-to/delivery-pm/request-a-schedule-change, projects/how-to/approvers/approve-a-schedule-change, projects/workflows/baseline]
+sidebar: { order: 2 }
+sources:
+  - tritel_project_delivery/models/schedule_change.py
+  - tritel_project_delivery/views/schedule_change_views.xml
+  - tritel_project_delivery/models/my_actions.py
+  - tritel_project_delivery/models/delivery_settings.py
+  - tritel_project_delivery/security/ir.model.access.csv
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+
+A **schedule change** sets or moves a delivery project's approved completion date. The first one on a project is its **First schedule**; every later one is a **Change**. The project manager prepares it and submits it, the Head of Delivery approves it, and the MD approves it too when the project would end more than the set number of days after its first approved date. Only one schedule change can be in draft or waiting on a project at a time.
+
+```mermaid
+stateDiagram-v2
+%% docs-sync: shows tritel_project_delivery:selection:project.schedule.change.state, tritel_project_delivery:selection:project.schedule.change.kind, tritel_project_delivery:model:project.schedule.change, tritel_project_delivery:menu:menu_delivery_schedule_changes, tritel_project_delivery:menu:menu_delivery_schedule_changes_mine
+  state "Draft" as draft
+  state "Waiting for approval" as waiting
+  state "Approved" as approved
+  state "Withdrawn" as withdrawn
+  [*] --> draft: Set First Schedule / Request Schedule Change (PM)
+  draft --> waiting: Submit for Approval (PM)
+  waiting --> approved: All approvals given
+  waiting --> draft: Return (approver)
+  draft --> withdrawn: Withdraw (PM)
+  waiting --> withdrawn: Withdraw (PM or Head)
+  note right of waiting
+    Head of Delivery: Approve (Head of Delivery)
+    MD, past the days limit: Approve (MD)
+  end note
+```
+
+| Status | What it means | Moves to | Who moves it |
+|---|---|---|---|
+| **Draft** | Being prepared: the **New completion date** and, for a change, the **Reason**. Only a draft can be edited, and only a draft or withdrawn change can be deleted. | **Waiting for approval** with **Submit for Approval**; **Withdrawn** with **Withdraw** | Delivery project managers, the project's manager, the Head of Delivery |
+| **Waiting for approval** | Locked and with the approvers. | **Approved** when the last needed approval is given; **Draft** with **Return**; **Withdrawn** with **Withdraw** | Head of Delivery, the MD; the system; whoever submitted it or the Head of Delivery |
+| **Approved** | In force. The project's approved completion date is the latest approved change's date. | — | — |
+| **Withdrawn** | Abandoned. It stays on record and can be deleted. | — | — |
+
+## What the system does automatically
+
+- **Numbering.** Changes are numbered per project: the first is *first schedule*, then *schedule change 2*, *schedule change 3* and so on.
+- **On submit:** the dates are refreshed from the project (**Approved completion now**, **First approved completion**), the checks run (see [Request a schedule change](/projects/how-to/delivery-pm/request-a-schedule-change/#common-mistakes)), and each approver gets a to-do: **Approve schedule change** (every Head of Delivery) and **Approve schedule change (MD)** (the MD named in Delivery Settings, when needed). The to-do reads, for example, *Data Centre Upgrade: completion 15/04/2027 → 10/05/2027. Customer A moved the site handover.*
+- **On each approval:** that approver's to-do is removed and the chatter says *Approved by the Head of Delivery* or *MD approval given*.
+- **On the last approval:** the change becomes **Approved**; the project's end date, the **Runs to** of its open budgets and the end of its accounting budget move; the project's chatter gets the summary; the project manager is told.
+- **On Return:** a **Note for the project manager** is required. Approvals already given are cleared, the to-dos are removed, and the project manager gets a **Schedule change returned** to-do with the note, which also shows as a yellow **Returned:** banner on the draft.
+- **On Withdraw:** the approvers' to-dos are removed and the chatter says *Withdrawn.*
+
+## Who does what
+
+| Step | Delivery project manager | Head of Delivery | MD | Delivery Finance |
+|---|---|---|---|---|
+| Start a first schedule or change | Yes | Yes | No | No |
+| Submit for approval | Yes | Yes | No | No |
+| Approve | No | Yes | Only past the days limit | No |
+| Return | No | Yes, while waiting | While their approval is pending | No |
+| Withdraw | Yes (a waiting one: if they submitted it) | Yes | No | No |
+| See schedule changes | Yes | Yes | Through My Actions and the to-do | Read only |
+
+:::note[Good to know]
+- Any delivery project manager can start and submit a schedule change, not only the project's own manager.
+- The MD limit is read live from Delivery Settings. If it changes while a change is waiting, the change may start or stop needing the MD.
+- The MD has no **To approve** menu in Project Delivery; they approve from **Project › My Actions** or the to-do.
+:::
+
+## Related tasks
+
+- [Set the project's first schedule](/projects/how-to/delivery-pm/set-the-first-schedule/)
+- [Request a schedule change](/projects/how-to/delivery-pm/request-a-schedule-change/)
+- [Approve a schedule change](/projects/how-to/approvers/approve-a-schedule-change/)
+- [The project schedule](/projects/concepts/project-schedule/)

@@ -1,0 +1,63 @@
+---
+title: Check who is missing a signed contract or job description
+description: Use the Employee Documents register to see each employee's contract and job description status, payslips filed, shares and last activity, filter to the people still missing a signed copy, and open their documents or timeline.
+module: hr
+pageType: how-to
+roles: [hr]
+tags: [documents, reports]
+keywords: [employee documents, missing contract, unsigned contract, unsigned job description, document register, personnel files audit, compliance, payslips filed, HR file check, leavers]
+where: [Employees, Employees, Employee Documents]
+before:
+  - You are an <strong>HR officer</strong> (Employees › Officer).
+related: [hr/concepts/employee-documents, hr/how-to/hr/document-timeline, hr/how-to/hr/an-employees-documents, hr/how-to/hr/follow-a-contract-signature, hr/how-to/hr/job-description-coverage, hr/calculations/job-description-status]
+sidebar: { order: 40 }
+sources:
+  - tritel_hr/views/employee_document_register_views.xml
+  - tritel_hr/models/employee_document_register.py
+  - tritel_hr/models/jd_hr.py
+  - tritel_hr/models/employee_document_events.py
+  - tritel_hr/models/employee_document_sources.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+The **Employee Documents** register has one row per employee: whether their running contract is signed, where their job description stands, how many months of payslips are filed, how often their files were shared and the last thing that happened. Use it to chase missing signatures and check that everyone's file is complete.
+
+<Illustration name="hr/documents-register" caption="The Employee Documents register, grouped by department, with Missing only on. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Employees › Employees › Employee Documents**. The list opens grouped by **Department**.
+2. Narrow the list with **Filters**:
+   - **Missing only**: people whose contract is not **Signed** or **Signed on paper**, or whose job description is not **Signed**;
+   - **Contract not signed**: contract **Awaiting signature**, **Not sent** or **No running contract**;
+   - **Job description not signed**: any job description status other than **Signed**;
+   - **Leavers**: archived employees only (shown greyed).
+
+   Under **Group By**, choose **Department** or **Manager**. You can also search by **Employee**, **Department** or **Manager**.
+3. Read each row. Rows in red still miss a signature.
+   - **Contract**: the signature status of the employee's running contract: **Signed**, **Signed on paper**, **Awaiting signature**, **Not sent**, or **No running contract** when they have no contract in the Running status.
+   - **Job description**: **Signed**, **Awaiting signature**, **Being prepared** (draft, with the manager, waiting for HR approval, or approved and not sent yet), **Out of date** (sent or signed, but it no longer matches their position or reporting line), **Missing** (no copy for their current position), or **No position**.
+   - **Payslips (12 months)**: how many of the last 12 months have a payslip in the employee's **Payslips** folder.
+   - **Shared**: how many times their documents were included in a Documents share link.
+   - **Last activity** and **Last**: the date and the last event, for example *Filed · Payslip November*.
+   - **Documents**: how many documents are linked to the employee.
+4. To work on one person, click **Documents** on their row. Documents opens on their folder only. See [Open and file an employee's documents](/hr/how-to/hr/an-employees-documents/).
+5. Click **Timeline** on a row to see everything that happened to that person's documents, newest first. See [See what happened to an employee's documents](/hr/how-to/hr/document-timeline/).
+
+## What happens next
+
+The register only reads. To fix what it shows:
+
+- **Contract** **Not sent** or **Awaiting signature**: open the contract and use **Send for Signature**, **Remind Now** or **Upload Signed Copy**. See [Follow, remind or cancel a contract signature](/hr/how-to/hr/follow-a-contract-signature/).
+- **Job description** **Missing**, **Being prepared** or **Out of date**: work it through **Job Descriptions › Coverage**. See [Track job descriptions with Coverage](/hr/how-to/hr/job-description-coverage/).
+- **No position**: place the person in the Structure Editor first.
+
+The figures are worked out each time the list opens, so they are always current.
+
+:::note[Good to know]
+- The **Job description** column follows the same rules as **Coverage**, grouped into fewer statuses. See [Job description status and "out of date"](/hr/calculations/job-description-status/).
+- Only a contract in the **Running** status counts. A person whose contract is still a draft, or has expired, shows **No running contract**.
+- Service accounts ticked **No employee folder** are not listed. See [Keep service accounts out of employee folders](/hr/how-to/hr/service-accounts/).
+- The **Leavers** filter replaces the list with archived employees. Clear it to see current staff again.
+:::

@@ -1,0 +1,81 @@
+---
+title: How the proposed manager is worked out
+description: The rule the Organisation Clean-up uses to propose each person's manager from the structure - the holder of the position theirs reports to, the next filled position up when it is vacant (acting) - and what happens with several holders, the top, no position, personal lines and kept exceptions.
+module: hr
+pageType: calculation
+roles: [hr-admin, line-manager]
+tags: [org structure, reporting lines]
+keywords: [proposed manager, who is my manager, line manager rule, acting manager, vacant position, reporting line, manager changed, why did my manager change, org chart rule, top of the organisation]
+related: [hr/concepts/positions-and-reporting-lines, hr/how-to/hr/organisation-clean-up, hr/how-to/hr/structure-editor, hr/workflows/structure-change, hr/how-to/hr/dotted-lines]
+sidebar: { order: 1 }
+sources:
+  - tritel_hr/models/structure.py
+  - tritel_hr/static/src/structure_cleanup/structure_cleanup.xml
+  - tritel_hr/static/src/structure_editor/structure_editor.js
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+**Your manager is the person who holds the position your position reports to.** If nobody holds it, the system looks one position further up, and so on, until it finds a position held by one person. That person is your proposed manager, flagged **Acting** if a vacant position was skipped on the way.
+
+The Organisation Clean-up works this out for every employee, against the Structure Editor's open draft (or the live structure when no draft is open), and lists everyone whose **Manager** today is different. HR administrators then apply each change or keep the current manager.
+
+<Illustration name="hr/proposed-manager" caption="Employee D's position reports to a vacant position, so the next filled position up gives the proposed manager." />
+
+## The rule, step by step
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_hr:field:hr.job.reports_to_id, tritel_hr:field:hr.job.holder_names, tritel_hr:selection:hr.structure.draft.person.manager_kind, tritel_hr:field:hr.employee.structure_exception
+  P{"Does the person hold a position?"}
+  P -- No --> NP["Needs a decision: No position in the structure"]
+  P -- Yes --> UP["Go to the position it reports to"]
+  UP --> H{"How many hold it, not counting the person?"}
+  H -- One --> M["Proposed manager: that person (Acting if a vacant position was skipped)"]
+  H -- Several --> C["Needs a decision: choose the manager"]
+  H -- Nobody --> NEXT{"Is there a position above?"}
+  NEXT -- Yes --> UP
+  NEXT -- No --> T{"Does their own position head a top-level department?"}
+  T -- Yes --> TOP["Proposed: nobody (top)"]
+  T -- No --> NR["Needs a decision: set Reports to in the Structure Editor"]
+```
+
+Then, before anything is listed:
+
+1. **Personal line.** If a personal line was set for the person in the Structure Editor, it replaces the rule: the proposed manager is that person, shown with **Personal line · applied as an exception**.
+2. **Picked holder.** If the position above has several holders and a holder was picked for the person in the Structure Editor, that pick is the proposed manager.
+3. **Kept exception.** If the employee has **Reporting line kept as an exception** ticked (and isn't already under **Needs a decision**), they are listed under **Exceptions** (*Keeps Employee A; the structure says Employee B*) and their manager is never changed.
+4. **Already right.** If the proposed manager is the person's **Manager** today, they are not listed.
+
+Everyone else is listed under **Changes**, with the reason in words:
+
+| Case | Reason shown |
+|---|---|
+| Found a holder directly above | *Account Manager reports to Head of Sales, held by Employee B.* |
+| Found a holder after a vacant position | the same, followed by *Acting: the position in between is vacant.* |
+| Top of the structure | *Director is at the top of the structure: no manager.* |
+| Personal line | *Personal reporting line set in the Structure Editor (keeps Account Manager).* |
+
+## Worked example
+
+Using the structure on [Positions, reporting lines and dotted lines](/hr/concepts/positions-and-reporting-lines/):
+
+| Person | Position | Reports to | Holder found | Proposed manager |
+|---|---|---|---|---|
+| Employee A | Director | nothing; heads Head Office, a top-level department | — | nobody (top) |
+| Employee B | Head of Sales | Director | Employee A | Employee A |
+| Employee C | Account Manager | Head of Sales | Employee B | Employee B |
+| Employee D | Sales Coordinator | Sales Lead (vacant) → Head of Sales | Employee B | Employee B, **Acting** |
+
+If a second person were placed in Head of Sales, Employee C and Employee D would move to **Needs a decision**, with *Head of Sales is held by more than one person: choose the manager*.
+
+## Edge cases
+
+- **People who have left** (archived) are not part of the structure and get no proposal.
+- **Someone holding the position above their own** is not counted as their own manager; the search goes on up.
+- **The dotted line follows the manager.** When the person's **Coach** is their current manager (that is, no dotted line), **Coach follows the new manager** is ticked, so Coach changes with the manager. See [Set or remove a dotted line](/hr/how-to/hr/dotted-lines/).
+- **What moves with the change**: the Clean-up lists, per person, leave requests and allocations waiting for approval, open performance reviews, account plans whose management chain changes, and direct reports who move with them in the chart.
+
+:::note[Good to know]
+A person whose position has a vacant position above it all the way to the top also lands in **Needs a decision** with *… doesn't report to any position yet: set Reports to in the Structure Editor*, although their position does report to one. Place someone in one of the positions above and the proposal follows.
+:::

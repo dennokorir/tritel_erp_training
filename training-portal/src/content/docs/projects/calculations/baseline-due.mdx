@@ -23,7 +23,8 @@ sources:
   - tritel_project_delivery/views/tender_views.xml
   - tritel_project_delivery/views/baseline_views.xml
   - tritel_project_delivery/models/delivery_settings.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/schedule_change.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -60,6 +61,7 @@ Withdrawn and superseded versions are ignored. In the **My Delivery Projects** a
 ## Edge cases
 
 - **Waiting counts as on its way.** A project whose budget is waiting for approval is not flagged, even after the due date.
+- **The first schedule comes first.** A first budget can't be submitted until the project's [first schedule](/projects/how-to/delivery-pm/set-the-first-schedule/) is approved, so a project waiting for its first schedule stays flagged once the due date passes. Set the first schedule early.
 - **Changing the setting** moves the due date of every project straight away, because it is worked out each time.
 
 :::note[Good to know]

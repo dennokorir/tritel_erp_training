@@ -1,0 +1,72 @@
+---
+title: Ageing buckets and collection figures
+description: How AR Collections ages each open invoice, works out Total Receivable, Total Overdue, 90+ Days Exposure and AMs Needing Follow-up, and how a tender's Collected, Outstanding, To Invoice and Collected percentage are calculated.
+module: tenders
+pageType: calculation
+roles: [account-manager, finance, head-commercial, head-channel, tender-admin]
+tags: [collections, finance, invoices]
+keywords: [ageing buckets, aging, days overdue, 90 days, total receivable, overdue, exposure, collected percentage, to invoice, outstanding, last contact, 20 days, follow-up]
+related: [tenders/collections/ar-collections, tenders/collections/chase-overdue-invoices, tenders/collections/the-collections-pipeline, tenders/collections/schedule-ar-snapshots]
+sidebar: { order: 5 }
+sources:
+  - tritel_tender_tracker/models/ar_collections.py
+  - tritel_tender_tracker/models/ar_tender_collection.py
+  - tritel_tender_tracker/static/src/ar_collections/dashboard/tritel_ar_dashboard.js
+  - tritel_tender_tracker/static/src/ar_collections/widgets/tender_pipeline_bar.js
+  - tritel_project_delivery/models/payment_ar.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+AR Collections works from posted customer invoices that are not yet fully paid (**Not Paid**, **Partially Paid** or **In Payment**). For each one it uses only what is still owed, not the invoice total.
+
+## Ageing buckets
+
+Each invoice goes into one bucket by how many days today is past its due date:
+
+| Bucket | Days past the due date |
+|---|---|
+| **Current** | Not yet due, due today, or no due date |
+| **1–30 Days** | 1 to 30 |
+| **31–60 Days** | 31 to 60 |
+| **61–90 Days** | 61 to 90 |
+| **90+ Days** | 91 or more |
+
+An account manager's row adds up their customers' invoices in each bucket; **Total Outstanding** is the sum of the five. A customer's **Status** badge is the oldest bucket they owe anything in.
+
+- **Total Receivable** = all buckets for everyone on screen (your portfolio, or every account manager including **Unassigned**).
+- **Total Overdue** = **1–30** + **31–60** + **61–90** + **90+**. Its *% of portfolio* is Total Overdue ÷ Total Receivable × 100, rounded to a whole number.
+- **90+ Days Exposure** = the **90+** bucket.
+
+<Illustration name="tenders/ar-calc-ageing" caption="Customer A's three open invoices on 31 March 2027." />
+
+## Last contact and AMs Needing Follow-up
+
+- A customer's **Last Contact** is the date of the latest message, note or email in the customer's chatter. **Log contact** adds such a note.
+- An account manager's **Last Contact** is the latest among their customers who owe money.
+- **AMs Needing Follow-up** counts account managers (not **Unassigned**) whose **Last Contact** is more than 20 days ago, or who have none.
+
+For example, on 31 March 2027 an account manager whose customers were last contacted on 3 March (28 days ago) and never counts as needing follow-up; one last contact on 12 March (19 days ago) does not.
+
+## A tender's collection figures
+
+On the tender (smart buttons and **Collections** tab) and on the **Tender Pipeline** tab, a tender's figures come from the posted customer invoices that name it in their **Tender** field:
+
+- **Contract** = the tender's **Expected Revenue** in KES.
+- **Collected** = what has been paid on those invoices (each invoice's amount minus what is still owed).
+- **Outstanding** = what is still owed on those invoices.
+- **To Invoice** = **Contract** − the total of those invoices, never below zero.
+- **Collected %** = **Collected** ÷ **Contract** × 100, one decimal. Zero when there is no contract value.
+
+<Illustration name="tenders/ar-calc-collection" caption="TND-2026-001: a KES 2,000,000 contract with KES 1,500,000 invoiced and KES 650,000 paid." />
+
+The **Tender Pipeline** tiles add up these figures for the tenders listed, leaving out excluded tenders. Each tile's percentage is its total ÷ the **Contract** total × 100. On screen, amounts are shown in millions (*KES 0.65M*).
+
+## Edge cases
+
+- **Period chosen on the Tender Pipeline tab:** **Outstanding** counts only the invoices due in the period. **Contract**, **Collected** and **To Invoice** stay whole-tender figures.
+- **Over-invoiced tender:** invoices above the contract give **To Invoice** zero, and **Collected %** can go above 100.
+- **Tender in another currency:** **Contract** uses the KES value. The **Linked Tender** window, opened from a customer's statement, uses the **Expected Revenue** in the tender's own currency for **Contract Value** and **To Invoice**.
+- **Credit notes and draft invoices** are not counted anywhere.
+- **Closed short:** a payment milestone closed short doesn't lower **To Invoice**. The *Next* line under **To Invoice** uses only what is still to invoice on open milestones (amount − closed short − already invoiced).
+- **The pipeline bar** on the tender rounds each part to a whole percentage.

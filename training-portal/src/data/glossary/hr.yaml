@@ -1,0 +1,172 @@
+# HR terms (tritel_hr). One or two plain sentences each.
+# Generic words are given specific names so they don't link on other modules' pages: "Job position" (not "Position",
+# which would link every "financial position" or "budgetary position"), "Initials on every page" (not "Initials"),
+# and the Board signer has no "for the Board" alias (the Board pages use that phrase in another sense).
+# Not defined here on purpose (defined elsewhere): Organogram (tenders), Line manager (accountability),
+# Board member (board), Portal (general).
+
+# ── Structure ──────────────────────────────────────────────────────────
+- term: Structure Editor
+  definition: "The Employees screen where HR administrators change the organisation on a chart: positions, who holds them, departments and dotted lines. Changes are kept in a draft until they are applied in the Organisation Clean-up."
+  module: hr
+  see: [hr/how-to/hr/structure-editor, hr/workflows/structure-change]
+- term: Organisation Clean-up
+  definition: "The Employees screen where HR administrators review each reporting-line change the draft structure would make, decide it (accept, or keep as an exception) and apply the draft so it goes live."
+  module: hr
+  see: [hr/how-to/hr/organisation-clean-up, hr/workflows/structure-change]
+- term: Structure draft
+  aliases: [draft structure]
+  definition: "The open set of changes made in the Structure Editor, one per company. Nothing in it is live until it is applied in the Organisation Clean-up; it can be undone step by step or discarded."
+  module: hr
+  see: [hr/workflows/structure-change]
+- term: Job position
+  aliases: [job positions]
+  definition: "A post in the organisation, such as Head of Sales, in a department. Positions report to positions, and an employee's manager follows from the position they hold."
+  module: hr
+  see: [hr/concepts/positions-and-reporting-lines]
+- term: Reports to (position)
+  definition: "The position a position reports to, shown as Reports to on the position form. The holder of that position becomes the manager of the people below."
+  module: hr
+  see: [hr/concepts/positions-and-reporting-lines, hr/calculations/proposed-manager]
+- term: Head position
+  aliases: [Heads its department]
+  definition: "The one position that heads its department (Heads its department on the position form). Its holder becomes the department's manager."
+  module: hr
+  see: [hr/concepts/positions-and-reporting-lines, hr/how-to/hr/structure-departments]
+- term: Acting manager
+  definition: "When the position someone reports to is vacant, the holder of the next filled position up becomes their manager, flagged Acting in the Organisation Clean-up."
+  module: hr
+  see: [hr/calculations/proposed-manager]
+- term: Personal line
+  definition: "A reporting line set for one person in the Structure Editor, to a named colleague rather than through their position. It overrides the usual rule and is applied as an exception."
+  module: hr
+  see: [hr/how-to/hr/structure-editor, hr/calculations/proposed-manager]
+- term: Kept exception
+  aliases: [Reporting line kept as an exception]
+  definition: "An employee whose manager HR chose to keep, although the structure proposes another, ticked Reporting line kept as an exception on their record, with Why the exception."
+  module: hr
+  see: [hr/how-to/hr/organisation-clean-up, hr/concepts/positions-and-reporting-lines]
+- term: Dotted line
+  aliases: [dotted lines, Coach, Dotted line to]
+  definition: "A secondary reporting line to someone other than the manager, kept in Odoo's Coach field. It shows on the chart only and does not change who approves anything."
+  module: hr
+  see: [hr/how-to/hr/dotted-lines, hr/concepts/positions-and-reporting-lines]
+- term: Parked position
+  definition: "A position dragged onto empty space in the Structure Editor, so it sits apart from the chart while you work. Back to layout puts it back in place."
+  module: hr
+  see: [hr/how-to/hr/structure-editor]
+- term: Structure checks
+  definition: "The list of problems the Organisation Clean-up flags in the structure, such as a position nobody holds, a department with no head or the same title twice in a department."
+  module: hr
+  see: [hr/how-to/hr/structure-checks]
+
+# ── Job descriptions ───────────────────────────────────────────────────
+- term: Position job description
+  aliases: [Position Job Descriptions]
+  definition: "The job description of a position, written by HR under fixed headings and approved as a numbered version. Each holder's personal copy starts from it."
+  module: hr
+  see: [hr/concepts/job-descriptions, hr/how-to/hr/position-job-description]
+- term: Personal job description
+  aliases: [Personal Job Descriptions, personal copy]
+  definition: "One person's copy of their position's job description, which their manager may amend, HR approves and the person, their manager and HR sign."
+  module: hr
+  see: [hr/concepts/job-descriptions, hr/workflows/job-description]
+- term: Job description heading
+  aliases: [job description headings]
+  definition: "One of the fixed sections every job description is written under, such as Purpose of the role or Key responsibilities. HR manages them under Employees › Configuration › Headings."
+  module: hr
+  see: [hr/how-to/hr/position-job-description]
+- term: Amended (job description)
+  aliases: [amended job description]
+  definition: "A personal job description with at least one section that differs from the position's text. The manager must say why (Why it was amended) before sending it to HR."
+  module: hr
+  see: [hr/how-to/line-managers/amend-a-job-description]
+- term: Out of date (job description)
+  aliases: [out-of-date job description]
+  definition: "An approved, sent or signed job description that no longer matches the person: a newer position version, or a new position, manager, department or dotted line. HR re-issues it."
+  module: hr
+  see: [hr/calculations/job-description-status, hr/how-to/hr/reissue-a-job-description]
+- term: Re-issue
+  definition: "HR's button on an out-of-date job description: it makes a new draft copy from the current approved position text, carrying earlier amendments over where the position is the same, and marks the old copy Superseded."
+  module: hr
+  see: [hr/how-to/hr/reissue-a-job-description]
+- term: Job description coverage
+  definition: "The Coverage screen under Employees › Job Descriptions: where every employee's job description stands, with counts, filters and the reason for each person."
+  module: hr
+  see: [hr/how-to/hr/job-description-coverage, hr/calculations/job-description-status]
+- term: HR signer
+  aliases: [HR signer for job descriptions]
+  definition: "The user who signs every job description for HR, last, after the person and their manager. Set in the Employees settings; when empty, each copy's HR responsible signs."
+  module: hr
+  see: [hr/how-to/hr/signers]
+- term: Board signer
+  aliases: [signs for the Board, signing for the Board]
+  definition: "The board member, set in the Employees settings, who signs for the Board the job description and contract of anyone with no manager, usually the Managing Director. A Board portal user, not an employee."
+  module: hr
+  see: [hr/how-to/hr/signers, hr/how-to/board/sign-for-the-board]
+
+# ── Contracts ──────────────────────────────────────────────────────────
+- term: Company signatory
+  aliases: [Signs for the company]
+  definition: "The internal user who signs employment contracts for the company, set per contract type as Signs for the company (otherwise the contract's HR responsible). Never on their own contract."
+  module: hr
+  see: [hr/how-to/hr/signers, hr/concepts/contracts-through-sign]
+- term: Witness
+  definition: "An optional third signer on an employment contract, chosen in the Send for Signature window. Signs last."
+  module: hr
+  see: [hr/how-to/hr/send-contract-for-signature]
+- term: Signature page
+  definition: "The page added at the end of a contract or job description sent for signature, with a signature and date box for each signer."
+  module: hr
+  see: [hr/concepts/contracts-through-sign, hr/calculations/signature-boxes]
+- term: Initials on every page
+  definition: "A Send for Signature option, on by default: the employee and the company signatory also initial the foot of every page of the contract."
+  module: hr
+  see: [hr/how-to/hr/send-contract-for-signature]
+- term: Contract text
+  aliases: [Contract Texts]
+  definition: "The wording of a contract type, with fill-in fields such as the employee's name and salary, from which contracts are generated once it is approved."
+  module: hr
+  see: [hr/how-to/hr/contract-texts, hr/calculations/contract-fields]
+- term: Approved version (contract text)
+  aliases: [Approved Versions]
+  definition: "A numbered, frozen copy of a contract text made each time it is approved. New contracts are generated from the latest one, even while newer edits wait for approval."
+  module: hr
+  see: [hr/how-to/hr/contract-texts]
+- term: Generate Contract
+  definition: "The contract form button that fills the contract type's approved text with the contract's and employee's details and makes the contract PDF."
+  module: hr
+  see: [hr/how-to/hr/generate-a-contract]
+- term: Signed on paper
+  definition: "The signature status of a contract signed by hand and filed with Upload Signed Copy, instead of through Sign."
+  module: hr
+  see: [hr/how-to/hr/upload-a-paper-contract, hr/workflows/contract-signature]
+
+# ── Employee documents ─────────────────────────────────────────────────
+- term: Employee folder
+  aliases: [employee folders]
+  definition: "Each employee's folder in Documents (HR › Employees › the employee), with five sub-folders: Contracts, Job Descriptions, Payslips, Leave & Medical and Personal. HR officers only."
+  module: hr
+  see: [hr/concepts/employee-documents]
+- term: Leavers folder
+  aliases: [Leavers]
+  definition: "The folder under HR › Employees that archived employees' folders move to. A restored employee's folder moves back."
+  module: hr
+  see: [hr/concepts/employee-documents]
+- term: Employee Documents register
+  aliases: [Employee Documents]
+  definition: "HR's list of every employee with their contract and job description signature status, payslips filed, shares and last document activity."
+  module: hr
+  see: [hr/how-to/hr/employee-documents-register]
+- term: Document timeline
+  definition: "HR's log of what happened to employees' documents: filed, sent for signature, signed, shared, viewed or downloaded by the employee."
+  module: hr
+  see: [hr/how-to/hr/document-timeline]
+- term: My Documents
+  definition: "The portal page (/my/documents) where employees read and download their own contracts, job descriptions, payslips and personal files. Every view and download is logged for HR."
+  module: hr
+  see: [hr/how-to/everyone/my-documents]
+- term: No employee folder
+  definition: "A box on an employee record (HR Settings tab) for service accounts such as a shared mailbox: no folder in Documents, and left out of the Employee Documents register."
+  module: hr
+  see: [hr/how-to/hr/service-accounts]

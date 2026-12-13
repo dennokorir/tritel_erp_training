@@ -1,0 +1,19 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:field:crossovered.budget.delivery_baseline_ids
+type: calc
+title: A delivery budget counts per category as a whole
+desc: Worked example of an order dated in a month with no planned spend, checked against the whole Direct project costs category of a delivery budget, all months together, so it is Within budget with 40,000 left after.
+source: tritel_project_delivery/models/purchase_budget.py (_budget_match, _budget_group, _budget_group_planned_actual, _budget_impact)
+heading: "P00061, dated December 2027, on [P26-049] Data Centre Upgrade · Direct project costs"
+inputs:
+  - {label: "Planned, October line", value: "300,000"}
+  - {label: "Planned, November line", value: "200,000"}
+  - {label: "Planned, December onwards (no spend planned)", value: "0"}
+  - {label: "Actual, posted in any month", value: "200,000"}
+  - {label: "Committed (other orders), any date", value: "160,000"}
+  - {label: "This order", value: "100,000"}
+steps:
+  - {label: "Planned for the whole category = 300,000 + 200,000 + 0", value: "500,000"}
+  - {label: "Left after = 500,000 − 200,000 − 160,000 − 100,000", value: "40,000"}
+result: {label: Budget status, value: Within budget, tone: good}
+note: "The order's date does not pick a month: every month of the category counts together. Budget planned at 0 shows only when the whole category plans nothing."

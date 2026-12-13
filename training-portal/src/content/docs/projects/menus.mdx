@@ -1,37 +1,59 @@
 ---
 title: Project Delivery menus
-description: Every Project Delivery menu under Project › Delivery, Accounting › Project Budgets and Purchase › Reporting, who sees each one, how the Delivery Project Manager role is given automatically, and the old names each menu replaced.
+description: Every Project Delivery menu under Project › Delivery, Accounting › Budgets, Accounting › Customers, the Budgets app and Purchase › Reporting, who sees each one, how the Delivery Project Manager role is given automatically, and the old names each menu replaced.
 module: projects
 pageType: reference
-roles: [delivery-pm, head-delivery, delivery-finance, finance]
+roles: [delivery-pm, head-delivery, delivery-finance, finance, purchasing, head-department]
 tags: [access, delivery projects]
-keywords: [delivery menu, where is, menu missing, can't see delivery, Waiting for My Approval, All Baselines, Projects to Link, project budgets, accounting menu, cost accounts to sort out, link projects to tenders, renamed menu]
-related: [projects/who-can-do-what, projects/how-to/approvers/cost-types-and-categories, projects/index, projects/reports/budget-commitments, projects/how-to/approvers/sort-out-cost-accounts, projects/how-to/approvers/link-projects-to-tenders, projects/how-to/approvers/approve-budget, projects/how-to/approvers/review-costs-after-close, projects/how-to/approvers/delivery-settings, projects/how-to/delivery-pm/open-a-delivery-project, projects/faq]
+keywords: [delivery menu, where is, menu missing, can't see delivery, Waiting for My Approval, All Baselines, Projects to Link, project budgets, accounting budgets, Budgets app, accounting menu, cost accounts to sort out, link projects to tenders, renamed menu, payment milestones, cash outlook, milestones to invoice, schedule changes, gap closure, untagged spend]
+related: [projects/who-can-do-what, projects/finance/budgets/budget-menus, projects/how-to/approvers/cost-types-and-categories, projects/index, projects/reports/budget-commitments, projects/how-to/approvers/sort-out-cost-accounts, projects/how-to/approvers/link-projects-to-tenders, projects/how-to/approvers/approve-budget, projects/how-to/approvers/review-costs-after-close, projects/how-to/approvers/delivery-settings, projects/how-to/delivery-pm/open-a-delivery-project, projects/faq]
 sidebar: { order: 3 }
 sources:
   - tritel_project_delivery/views/menus.xml
   - tritel_project_delivery/views/accounting_menus.xml
+  - tritel_project_delivery/views/budget_menus.xml
   - tritel_project_delivery/views/purchase_budget_views.xml
   - tritel_project_delivery/views/cost_account_sort_views.xml
+  - tritel_project_delivery/views/cost_account_gaps_views.xml
+  - tritel_project_delivery/views/cost_gaps_screen_views.xml
+  - tritel_project_delivery/views/cost_lock_views.xml
+  - tritel_project_delivery/views/cost_lock_salaries_views.xml
+  - tritel_project_delivery/views/customer_mismatch_views.xml
+  - tritel_project_delivery/views/bank_spend_views.xml
+  - tritel_project_delivery/views/spend_tagger_views.xml
+  - tritel_project_delivery/views/spend_coverage_views.xml
+  - tritel_project_delivery/views/department_budget_views.xml
+  - tritel_project_delivery/views/budget_overview_views.xml
+  - tritel_project_delivery/views/bill_budget_views.xml
+  - tritel_project_delivery/views/payment_board_views.xml
+  - tritel_project_delivery/views/payment_to_invoice_views.xml
+  - tritel_project_delivery/views/milestone_links_review_views.xml
+  - tritel_project_delivery/views/cash_outlook_views.xml
+  - tritel_project_delivery/security/cash_outlook_security.xml
+  - tritel_project_delivery/views/schedule_change_views.xml
+  - tritel_project_delivery/views/gap_views.xml
   - tritel_project_delivery/models/delivery_access.py
   - tritel_project_delivery/data/delivery_access_data.xml
   - tritel_project_delivery/security/delivery_security.xml
   - tritel_project_delivery/wizards/open_project_wizard.py
   - tritel_project_delivery/tests/test_delivery_menus.py
   - tritel_project_delivery/views/tender_link_views.xml
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../components/Illustration.astro';
 
-Project Delivery has menus in three apps. Delivery project managers and Heads of Delivery work in **Project › Delivery**. Delivery Finance works mostly in **Accounting › Project Budgets**, which holds the same screens where finance already works. Purchase managers find the **Budget Commitments** report under **Purchase › Reporting**. What you see depends on your Project Delivery role.
+Project Delivery has menus in four apps and one app of its own. Delivery project managers and Heads of Delivery work in **Project › Delivery**. Delivery Finance works mostly in **Accounting › Budgets** (called **Accounting › Project Budgets** until December 2026), which holds the same screens where finance already works; invoicing users find the payment-milestone screens under **Accounting › Customers**. Purchase managers find their reports under **Purchase › Reporting**. Heads of department, the MD, spend taggers and gap owners have their own **Budgets** app; see [Budget menus by role](/projects/finance/budgets/budget-menus/). What you see depends on your role.
 
 | Role | How they get it |
 |---|---|
 | **Delivery Project Manager** | Automatic: anyone who is the **Project Manager** on an active delivery project has it (see below). |
 | **Delivery Finance** | Given by hand, in the user's access rights under **Project Delivery**. |
 | **Head of Delivery** | Given by hand, in the user's access rights under **Project Delivery**. A Head of Delivery also has everything a Delivery Project Manager has. |
-| **Accounting manager** | The Accounting app's own administrator right. Accounting managers see one Project Budgets screen: **Cost Accounts to Sort Out**. |
+| **Accounting manager** | The Accounting app's own administrator right. Accounting managers see **Accounting › Budgets › Overview › Company Spend**, **Departments › Department Budgets**, **Spend › Untagged Spend**, the **Cost accounts** lists (not **Orders vs Bills**), **Cash Outlook** and **Gap Closure**, but not the approval screens. |
+| **Billing user** | The Accounting app's **Billing** right. Billing users tag bills with **Assign Cost Accounts**, use the bill tiles of **Cost Account Gaps** and work the **Accounting › Customers** items for payment milestones. |
 | **Purchase manager** | The Purchase app's own administrator right. |
+| **Spend tagger** | Given by hand, in the user's access rights under **Project Delivery** (**Spend tagger**). Tags untagged spend to any project or department in **Budgets › Untagged Spend**; no accounting rights. |
+| **Post without a cost account** | A hidden right, given by a system administrator (nobody has it until then; meant for the head of finance). Lets finance post a document without a cost account, with a reason. |
 
 <Illustration name="projects/matrix-menus" caption="Which Project Delivery menus each role sees." />
 
@@ -54,6 +76,7 @@ Delivery Finance and Heads of Delivery see this section.
 | Item | What it opens |
 |---|---|
 | **Waiting for Me** | Delivery budgets waiting for your approval, on the **Waiting for me** filter. See [Approve a budget](/projects/how-to/approvers/approve-budget/). |
+| **Schedule Changes** | Heads of Delivery only. Schedule changes waiting for your approval, on the **Waiting for Me** filter. When there are none: *Nothing waiting for you*. See [Approve a schedule change](/projects/how-to/approvers/approve-a-schedule-change/). |
 
 ### Projects
 
@@ -62,8 +85,13 @@ Delivery Finance and Heads of Delivery see this section.
 | **My Delivery Projects** | Delivery Project Managers, Heads of Delivery | Delivery projects, on the **My Projects** filter. Clear the filter to see all of them. |
 | **Delivery Projects** | Delivery Finance, Heads of Delivery | Every delivery project. |
 | **Projects Not in Delivery** | Heads of Delivery | Projects that aren't delivery projects, to link to a won tender. Projects linked to a tender for reference only, and projects marked **No tender**, are listed too. |
+| **Payment Milestones** | Delivery Project Managers, Heads of Delivery, Delivery Finance | The [Payment Milestones](/projects/finance/payments/payment-milestones-board/) board: every payment milestone, its expected cash and who it is waiting on. |
+| **Payment Milestones (analysis)** | Heads of Delivery, Delivery Finance | The same milestones as a list, pivot and graph, on the **Open** filter. |
+| **Budget Overview** | Delivery Project Managers (own projects), Heads of Delivery, Delivery Finance | [Budget Overview](/projects/finance/budgets/budget-overview/): every delivery project with an approved budget, with Budget, Committed, Actual and Left. It replaced **Budget vs Actual**. |
+| **Untagged Spend** | Delivery Project Managers, Heads of Delivery, Delivery Finance | Posted expense lines with no cost account. Project managers see only lines suggested for their own projects. See [Tag untagged spend](/projects/finance/cost-accounts/tag-untagged-spend/). It was called **Untagged Bank Spend**. |
 | **Delivery Budgets** | Everyone with a delivery role | Delivery budgets, on the **Waiting for approval** filter. |
 | **Budget Commitments** | Everyone with a delivery role | Open purchase orders against accounting budgets, for the whole company. See [Budget Commitments](/projects/reports/budget-commitments/). |
+| **Schedule Changes** | Everyone with a delivery role | Every project's schedule changes, on the **Changes** filter (first schedules are hidden until you remove it). Other filters: **Waiting for Me**, **My Projects**, **Open**, **Waiting for Approval**, **Approved**. When there are none: *No schedule changes yet*. See [The project schedule](/projects/concepts/project-schedule/). |
 | **My Submissions** | Delivery Project Managers, Heads of Delivery | The budgets you submitted that are still waiting, on the **My submissions, waiting** filter. |
 | **Handovers** | Everyone with a delivery role | Handovers, on the **Waiting for confirmation** filter. |
 | **Client Delays** | Everyone with a delivery role | Client delays, on the **Waiting for approval** filter. |
@@ -74,39 +102,90 @@ Delivery Finance and Heads of Delivery see this section.
 
 | Item | Who sees it | What it opens |
 |---|---|---|
-| **Delivery Settings** | Delivery Finance, Heads of Delivery | KPI rules, the MD and the MD approval limits, cost accounts, the VAT rate and the accounting budget mapping. See [Change the Delivery settings](/projects/how-to/approvers/delivery-settings/). |
+| **Delivery Settings** | Delivery Finance, Heads of Delivery | KPI rules, cost accounts at posting, the MD and the MD approval limits, payment milestone settings, department budget thresholds, the VAT rate, the accounting budget mapping and Untagged Spend. See [Change the Delivery settings](/projects/how-to/approvers/delivery-settings/). |
 | **Cost Types** | Heads of Delivery | The plain-language types project managers pick for each cost. See [Maintain cost types, categories, starter items and standard milestones](/projects/how-to/approvers/cost-types-and-categories/). |
 | **Budget Categories** | Delivery Finance, Heads of Delivery | The categories every delivery budget is split into. |
 | **Starter Items** | Delivery Finance, Heads of Delivery | Costs added to every new draft budget. |
 | **Standard Milestones** | Heads of Delivery | The milestones every new delivery project starts with. |
-| **Cost Accounts to Sort Out** | Delivery Finance, Heads of Delivery | Cost accounts that belong to no project. See [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/). |
+| **Cost Accounts to Sort Out** | Delivery Finance, Heads of Delivery | Cost accounts that belong to no project or department, sorted by this year's spend, with a suggested tender and project. See [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/). |
+| **Customer Mismatches** | Delivery Finance, Heads of Delivery | Projects whose cost account names another customer, or none. When there are none: *Every project's cost account names the project's customer*. See [Fix customer mismatches](/projects/finance/cost-accounts/fix-customer-mismatches/). |
 | **Link Projects to Tenders** | Delivery Finance, Heads of Delivery | Active projects with no tender that aren't marked **No tender**, each with a suggested won tender. When there are none: *Every active project is linked to a tender or marked No tender.* See [Link projects to their tenders](/projects/how-to/approvers/link-projects-to-tenders/). |
 
-## Accounting › Project Budgets
+## Accounting › Budgets
 
-Delivery Finance sees all of this menu. Accounting managers see only **Tracking › Cost Accounts to Sort Out**.
+Called **Accounting › Project Budgets** until December 2026; its **Tracking** section is now **Projects**. Delivery Finance sees all of it; accounting managers see **Overview › Company Spend**, **Departments**, **Spend**, the **Cost accounts** lists, **Cash Outlook** and **Gap Closure**. Gap owners see only **Gap Closure**. Every budget menu by role: [Budget menus by role](/projects/finance/budgets/budget-menus/).
 
 | Item | What it opens |
 |---|---|
-| **To approve › Budgets to Approve** | Delivery budgets, on the **Waiting for me** filter. When there are none: *No budget is waiting for your approval.* |
+| **Cash Outlook** | Cash expected in and out by month from today's bank balance. Delivery Finance, Heads of Delivery, accounting managers and the MD named in Delivery Settings. See [Cash Outlook](/projects/finance/payments/cash-outlook/). |
+| **Gap Closure** | The [Gap Closure board](/projects/finance/gap-closure/gap-closure-board/). Delivery Finance, the Head of Delivery, accounting managers and the MD named in Delivery Settings see every gap; gap owners see their own. |
+| **To approve › Delivery Budgets to Approve** | Delivery budgets, on the **Waiting for me** filter. When there are none: *No budget is waiting for your approval.* |
+| **To approve › Department Budgets to Approve** | Department budgets waiting for you, on **Waiting for me**. When there are none: *No department budget is waiting for your approval.* See [Approve a department budget](/projects/finance/budgets/approve-a-department-budget/). |
 | **To approve › Costs After Close** | Closed delivery projects, on the **Costs after close to review** filter. When there are none: *No closed project has costs after close waiting for review.* See [Review costs after close](/projects/how-to/approvers/review-costs-after-close/). |
-| **Tracking › Budget vs Actual** | Delivery projects with their tracking figures, on the **Over plan** and **Fully committed** filters. **On track** and **No approved budget** are in **Filters** too. |
-| **Tracking › Delivery Budgets** | The same list as **Project › Delivery › Projects › Delivery Budgets**. |
-| **Tracking › Budget Commitments** | The [Budget Commitments](/projects/reports/budget-commitments/) report. |
-| **Tracking › Cost Accounts to Sort Out** | See [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/). |
-| **Tracking › Link Projects to Tenders** | The same list as **Project › Delivery › Setup › Link Projects to Tenders**. Delivery Finance only. See [Link projects to their tenders](/projects/how-to/approvers/link-projects-to-tenders/). |
+| **Overview › Company Spend** | [Company Spend](/projects/finance/budgets/company-spend/). Delivery Finance and accounting managers. |
+| **Overview › Budget Overview** | [Budget Overview](/projects/finance/budgets/budget-overview/), which replaced **Budget vs Actual**. Delivery Finance. |
+| **Projects › Delivery Budgets** | The same list as **Project › Delivery › Projects › Delivery Budgets**. |
+| **Projects › Budget Commitments** | The [Budget Commitments](/projects/reports/budget-commitments/) report. |
+| **Projects › Link Projects to Tenders** | The same list as **Project › Delivery › Setup › Link Projects to Tenders**. Delivery Finance only. See [Link projects to their tenders](/projects/how-to/approvers/link-projects-to-tenders/). |
+| **Departments › Department Budgets** | Every department budget. See [Department budgets](/projects/finance/budgets/department-budgets/). |
+| **Spend › Untagged Spend** | Posted bank, petty-cash, bill and journal lines with no cost account, with suggestions. See [Tag untagged spend](/projects/finance/cost-accounts/tag-untagged-spend/). |
 
-**Accounting › Configuration › Project Budgets** holds **Delivery Settings**, **Budget Categories** and **Starter Items** for Delivery Finance: the same screens as **Project › Delivery › Setup**.
+### Cost accounts
+
+Everything about lines and accounts without a home, for Delivery Finance and accounting managers. See [Cost accounts: where every expense belongs](/projects/finance/cost-accounts/cost-accounts/).
+
+| Item | What it opens |
+|---|---|
+| **Cost Account Gaps** | Orders and bills with lines without a cost account, in six tiles, with a suggestion for each. See [Find and tag orders and bills without a cost account](/projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account/). |
+| **Orders without a cost account** | Purchase orders with a line without a cost account, on the **To bill** filter. |
+| **Bills without a cost account** | Vendor bills with expense or fixed asset lines without a cost account, on **Expense lines** and **Posted**. |
+| **Orders vs Bills** | Delivery Finance only. Bill lines beside the order lines they come from, with the **Project** behind each. See [Orders vs Bills](/projects/finance/budgets/orders-vs-bills/). |
+| **Cost Accounts to Sort Out** | See [Sort out cost accounts with no project](/projects/how-to/approvers/sort-out-cost-accounts/). |
+| **Customer Mismatches** | See [Fix customer mismatches](/projects/finance/cost-accounts/fix-customer-mismatches/). |
+| **Posted without a cost account** | Documents posted without a cost account, with the reason. When there are none: *Nothing posted without a cost account.* See [Post without a cost account](/projects/finance/cost-accounts/post-without-a-cost-account/). |
+| **Depreciation waiting for a cost account** | Draft depreciation entries the nightly run couldn't post. When there are none: *No depreciation entry is waiting.* |
+| **Departments and cost accounts** | Each HR department and the cost account its salaries and expense claims go to (editable in the list). See [Split salaries by department](/projects/finance/cost-accounts/split-salaries-by-department/). |
+
+**Accounting › Configuration › Budgets** (once **Project Budgets**) holds **Delivery Settings**, **Budget Categories**, **Starter Items**, **Department Accounts** (each department account's **Budget owner** and **HR departments**) and **Operating Categories** for Delivery Finance.
 
 :::note[Good to know]
-The Accounting app shows only to people with an accounting right, and its **Configuration** menu only to accounting managers. A Delivery Finance user without those rights doesn't see **Accounting › Project Budgets** at all; they use **Project › Delivery**, which has the same lists.
+The Accounting app shows only to people with an accounting right, and its **Configuration** menu only to accounting managers. A Delivery Finance user without those rights doesn't see **Accounting › Budgets** at all; they use **Project › Delivery**, which has the project lists. The Cash Outlook is then out of their reach too, because the **Budgets** app isn't for Delivery Finance.
 :::
+
+## Accounting › Customers
+
+Invoicing users (anyone who can create customer invoices) see these items in the Accounting app's **Customers** menu.
+
+| Item | What it opens |
+|---|---|
+| **Milestones to Invoice** | Payment milestones reached but not fully invoiced, oldest first, with **Create Invoice**. See [Invoice a reached payment milestone](/projects/finance/payments/invoice-a-payment-milestone/). |
+| **Payment Milestones** | The same [Payment Milestones](/projects/finance/payments/payment-milestones-board/) board as under **Project › Delivery**. |
+| **Link Invoices to Milestones** | Customer invoices with a suggested payment milestone, or only partly placed on milestones. See [Link invoices to payment milestones](/projects/finance/payments/link-invoices-to-milestones/). |
+| **Invoice Links Made** | Links Odoo made automatically and decisions taken on suggestions, on **Linked automatically** and **Last 7 days**. |
+
+**AR Collections** and **AR Snapshot Settings** sit in the same menu; see [AR Collections](/tenders/collections/ar-collections/).
+
+## The Budgets app
+
+For heads of department, the MD, the Head of Delivery, spend taggers and gap owners (not Delivery Finance's role).
+
+| Item | Who sees it |
+|---|---|
+| **Company Spend** | The MD (Company Spend viewer) and the Head of Delivery. See [Company Spend](/projects/finance/budgets/company-spend/). |
+| **Cash Outlook** | The Head of Delivery and the MD named in Delivery Settings. See [Cash Outlook](/projects/finance/payments/cash-outlook/). |
+| **Gap Closure** | The MD and the Head of Delivery (every gap), and gap owners (their own gaps). See [Read the Gap Closure board](/projects/finance/gap-closure/gap-closure-board/). |
+| **Department Budgets** | Heads of department (own departments), the MD, the Head of Delivery. See [Department budgets](/projects/finance/budgets/department-budgets/). |
+| **Untagged Spend** | Spend taggers, heads of department (lines suggested for their departments), the Head of Delivery. See [Tag untagged spend](/projects/finance/cost-accounts/tag-untagged-spend/). |
 
 ## Purchase › Reporting
 
 | Item | Who sees it | What it opens |
 |---|---|---|
 | **Budget Commitments** | Purchase managers | The [Budget Commitments](/projects/reports/budget-commitments/) report. |
+| **Cost Account Gaps** | Purchase managers | The orders tiles of Cost Account Gaps. See [Find and tag orders and bills without a cost account](/projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account/). |
+| **Orders vs Bills** | Purchase managers | [Orders vs Bills](/projects/finance/budgets/orders-vs-bills/). |
+| **Orders without a cost account** | Purchase managers | Orders with lines without a cost account. Was **Open Orders Without a Cost Account**. |
+| **Bills without a cost account** | Billing users who can see **Purchase › Reporting** | Bills with lines without a cost account. |
 
 ## Renamed menus
 
@@ -120,3 +199,14 @@ If you knew the earlier Delivery menus, this is where each item went.
 | **Project › Delivery › Projects to Link** | **Project › Delivery › Projects › Projects Not in Delivery** |
 | **Project › Delivery › Handovers**, **Client Delays** | **Project › Delivery › Projects › Handovers**, **Client Delays** |
 | **Project › Configuration › Delivery** | **Project › Delivery › Setup**, which Delivery Finance can open too |
+| **Accounting › Project Budgets** | **Accounting › Budgets** |
+| **Accounting › Project Budgets › Tracking** | **Accounting › Budgets › Projects** |
+| **Accounting › Project Budgets › To approve › Budgets to Approve** | **Accounting › Budgets › To approve › Delivery Budgets to Approve** |
+| **Accounting › Project Budgets › Tracking › Budget vs Actual** | **Accounting › Budgets › Overview › Budget Overview** (a new screen) |
+| **Accounting › Project Budgets › Tracking › Link Projects to Tenders** | **Accounting › Budgets › Projects › Link Projects to Tenders** |
+| **Accounting › Project Budgets › Tracking › Cost Accounts to Sort Out** | **Accounting › Budgets › Cost accounts › Cost Accounts to Sort Out** |
+| **Accounting › Project Budgets › Tracking › Customer Mismatches**, **Orders vs Bills** | **Accounting › Budgets › Cost accounts › Customer Mismatches**, **Orders vs Bills** |
+| **Open Orders Without a Cost Account** (Accounting and Purchase › Reporting) | **Orders without a cost account** (**Accounting › Budgets › Cost accounts**, **Purchase › Reporting**) |
+| **Untagged Bank Spend** (Project › Delivery › Projects; Accounting › Project Budgets › Tracking) | **Untagged Spend** (**Project › Delivery › Projects**; **Accounting › Budgets › Spend**; **Budgets**) |
+| **Accounting › Configuration › Project Budgets** | **Accounting › Configuration › Budgets** |
+| **Budgets › Setup** (Department Accounts, Operating Categories) | **Accounting › Configuration › Budgets** |

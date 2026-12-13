@@ -1,0 +1,70 @@
+---
+title: How invoices are suggested and shared across milestones
+description: How Odoo links customer invoices to payment milestones automatically, how it scores Certain, Likely and Possible suggestions, how one invoice's amount is shared between milestones, and how Create Invoice works out the line price.
+module: projects
+pageType: calculation
+roles: [finance, delivery-finance]
+tags: [payment milestones, invoicing]
+keywords: [invoice suggestion, confidence, certain, likely, possible, match invoice to milestone, combined milestones, allocation, from this invoice, still to place, over-invoiced, VAT taken out, unit price]
+related: [projects/finance/payments/link-invoices-to-milestones, projects/finance/payments/share-an-invoice-across-milestones, projects/finance/payments/invoice-a-payment-milestone, projects/finance/payments/payment-milestone-figures]
+sidebar: { order: 14 }
+sources:
+  - tritel_project_delivery/models/milestone_nomination.py
+  - tritel_project_delivery/models/milestone_links_review.py
+  - tritel_project_delivery/models/milestone_allocation.py
+  - tritel_project_delivery/models/payment_invoice.py
+  - tritel_project_delivery/models/payment_to_invoice.py
+  - tritel_project_delivery/views/milestone_nomination_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+## Automatic links
+
+When a customer invoice is posted, it is linked to a payment milestone straight away if one of its lines bills an order line that belongs to that milestone only. The same happens to invoices already posted when a milestone is given its order lines. An order line shared by several milestones, such as a lump-sum line split into milestones, is not linked to all of them: the invoice is suggested to the best match instead.
+
+## Suggestions and their confidence
+
+Odoo looks at every posted customer invoice of a delivery project's customer, dated on or after the project started, that isn't marked *Not a milestone payment*. It compares the invoice with each open milestone (planned, reached or partly invoiced) of that customer's delivery projects. Suggestions are worked out when an invoice is posted, when a milestone's amount, order lines, date, type or name changes, and every night at 01:30.
+
+| Confidence | When | What happens |
+|---|---|---|
+| **Certain** | The invoice bills an order line that belongs to this milestone only; or it is a down payment on the project's own order and the project has exactly one open **Advance** milestone. | Linked automatically, with a note on the invoice and the project. |
+| **Likely** | The invoice belongs to the same project (it bills the project's own order lines, or is for its tender when the tender has one project), and also: it bills an order line this milestone shares with others, or its amount is within 2% of the milestone's amount (less any part closed short), or this is the next milestone without an invoice. | Waits for a person. **Link suggestions** can link it in bulk. |
+| **Possible** | The same customer only, for example an invoice typed by hand. At most two per invoice. | Waits for a person. Never linked in bulk. |
+
+**Why** lists the reasons that counted, in the system's words: *bills its order line*, *bills an order line it shares with other milestones*, *down payment on SO-2026-001*, *order SO-2026-001 is P26-049's*, *tender TND-2026-001 is P26-049's*, *amount matches 40%*, *next milestone without an invoice*, *wording matches* (a word of the milestone's name, or its percentage, appears on the invoice lines), *dated near its due date* (within 60 days), *same customer*. When a tender has several projects, an order assigned to another project counts against (*order SO-2026-002 is P26-051's*), and an unassigned order or a tender with several projects is noted.
+
+**Combined suggestions:** when an invoice pays two to four milestones of the same project that fall due one after another, and what they still need adds up to the invoice within 2%, Odoo suggests them together, for example *P26-051 · Site batch 1 + Site batch 2*, with *amount matches 2 milestones together (15%)*. These are always **Likely**.
+
+A suggestion you reject is never made again. Once a milestone is invoiced in full, its other suggestions are withdrawn.
+
+## Sharing an invoice between milestones
+
+Each link between an invoice and a milestone carries an amount, **From this invoice**:
+
+1. Invoice lines that bill a milestone's own order lines go to that milestone.
+2. An order line shared by several linked milestones, and the rest of an invoice linked by hand, fill the milestones in schedule order, earliest due first. Each takes up to what it still needs: its amount, less any part closed short, less what earlier invoices already pay.
+3. Any surplus is left **Still to place**, except on an order line whose milestones are all linked to this invoice: then the last of them takes it and shows as over-invoiced.
+4. An amount finance types is kept; the other milestones fill around it.
+
+<Illustration name="projects/fin-pay-calc-allocation" caption="An invoice of 1,000,000 linked to two milestones of 580,000 each." />
+
+The invoice stays on **Link Invoices to Milestones** as **Partly allocated** until the shares add up to the invoice within 1 or 0.5%, whichever is larger, or the rest is marked as not a milestone payment.
+
+## The line Create Invoice makes
+
+For a milestone that names no order lines, **Create Invoice** makes one line for what is left to invoice (amount − closed short − invoiced). The amount includes VAT, so VAT is taken out:
+
+- The tax is the one used most on the confirmed sales orders of the project's tender, or the company's default sales tax when there is none.
+- **Unit price** = left to invoice ÷ (1 + tax rate). When the tax's price already includes VAT, the unit price is the amount left as it is.
+
+<Illustration name="projects/fin-pay-calc-invoice-amount" caption="1,160,000 left at 16% VAT gives a unit price of 1,000,000." />
+
+For a milestone that names order lines, the draft is made through each sales order for the quantity of those lines not yet invoiced, so the order's prices and taxes apply.
+
+## Edge cases
+
+- **An invoice already linked in full** gets no new suggestions. An invoice with some of it still to place keeps getting suggestions, matched against the amount still to place.
+- **Reversed, reset or cancelled invoices** stop counting, and the shares of the milestones' other invoices are worked out again.
+- **Picking by hand** (**Other** or **Another milestone…**) offers the open milestones of the customer's delivery projects that aren't already linked to the invoice.

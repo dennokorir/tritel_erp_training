@@ -1,0 +1,54 @@
+---
+title: File a contract signed on paper
+description: Upload the scan of a contract that was signed on paper, with the date it was signed, so the contract shows Signed on paper and the copy is filed for the employee.
+module: hr
+pageType: how-to
+roles: [hr-admin]
+tags: [contracts, signing]
+keywords: [paper contract, scanned contract, upload signed contract, wet signature, hard copy, signed on paper, file contract, attach signed copy]
+where: [Employees, Employees, Contracts]
+before:
+  - You are a contract manager (<strong>Contracts › Administrator</strong> in your access rights).
+  - The contract's <strong>Signature</strong> is <strong>Not sent</strong> or <strong>Signed on paper</strong>. If a request is out in Sign, cancel it first.
+  - "You have a scan of the signed contract (a PDF is best: it can be viewed on the portal)."
+related: [hr/workflows/contract-signature, hr/how-to/hr/follow-a-contract-signature, hr/concepts/contracts-through-sign, hr/concepts/employee-documents, hr/how-to/everyone/my-documents]
+sidebar: { order: 34 }
+sources:
+  - tritel_hr/models/contract_sign.py
+  - tritel_hr/views/contract_sign_views.xml
+  - tritel_hr/models/employee_folders.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Some contracts are signed on paper, for example older contracts or ones signed in person. Upload the scan to the contract so it counts as signed, and so the employee and HR find it in the same places as contracts signed through Sign.
+
+<Illustration name="hr/contract-paper" caption="Uploading a paper contract, then the signed copy on the Signature tab. The numbers match the steps below." />
+
+## Steps
+
+1. Open the contract (**Employees › Employees › Contracts**, the employee, then the contract) and click **Upload Signed Copy**.
+2. In **Signed contract (scan)**, upload the scanned file.
+3. Set **Signed on** to the date the contract was signed. It starts on today's date.
+4. Click **Upload**.
+5. Check the **Signature** tab: **Signature** reads **Signed on paper**, **Signed on** shows your date, and **Signed copy** lists the file with **File**, **Filed on** and **Download**.
+
+## What happens next
+
+- A green banner on the contract reads *Signed on paper on 02/03/2026 · the signed copy is on this contract, on the employee and in Documents › HR › Contracts*.
+- The scan is attached to the contract and the employee, and filed in the employee's folder **HR › Employees › Employee A › Contracts**. The employee sees it under **My Documents › Contracts** on the portal.
+- The chatter says *Signed on paper on 02/03/2026; scanned copy filed.* Any earlier note about a refused or expired request is cleared.
+- The contract leaves the **Running without a signed copy** filter and the Gap Closure **People** gap.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *This contract is awaiting signature in Sign. Cancel the request first.* | A signature request is still out for this contract. | Click **Cancel Request** on the contract, then upload the paper copy (see [Follow, remind or cancel a contract signature](/hr/how-to/hr/follow-a-contract-signature/)). |
+| *Only contract managers can send contracts for signature or file signed copies.* | You don't have contract manager rights. | Ask a contract manager, or your administrator for the right. |
+
+:::note[Good to know]
+- The banner and the window say the copy goes to *Documents › HR › Contracts*. It is filed in the employee's own **Contracts** folder.
+- On a **Signed on paper** contract **Upload Signed Copy** stays available: a new scan replaces the one listed on the contract, and is filed as a new document. **Send for Signature** is not offered once a paper copy is filed.
+- Any file type is accepted, but only PDFs and images can be viewed in the browser on My Documents. Other files have to be downloaded.
+:::

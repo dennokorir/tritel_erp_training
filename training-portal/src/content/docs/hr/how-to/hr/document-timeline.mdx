@@ -1,0 +1,59 @@
+---
+title: See what happened to an employee's documents
+description: Use the Document Timeline to see when each employee document was filed, sent for signature, signed, shared, viewed or downloaded by the employee, and by whom, then open the document.
+module: hr
+pageType: how-to
+roles: [hr]
+tags: [documents, reports]
+keywords: [document history, audit trail, who downloaded, who shared, payslip viewed, document log, timeline, access log, shared link, document events]
+where: [Employees, Employees, Document Timeline]
+before:
+  - You are an <strong>HR officer</strong> (Employees › Officer).
+related: [hr/how-to/hr/employee-documents-register, hr/concepts/employee-documents, hr/how-to/everyone/my-documents, hr/how-to/hr/an-employees-documents]
+sidebar: { order: 41 }
+sources:
+  - tritel_hr/views/employee_document_register_views.xml
+  - tritel_hr/models/employee_document_events.py
+  - tritel_hr/models/employee_document_register.py
+  - tritel_hr/controllers/employee_documents_portal.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+The **Document Timeline** lists what happened to employees' documents, newest first: files filed, sent for signature, signed, shared, and opened or downloaded by the employee on My Documents. Use it to answer "did they get it?", "who shared this?" or "has she seen her payslip?".
+
+<Illustration name="hr/document-timeline" caption="The Document Timeline for one employee. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Employees › Employees › Document Timeline** for everyone's events. For one person, click **Timeline** on their row in **Employee Documents** instead: the list opens as *Employee B: document timeline*.
+2. Search by **Employee** or **Document name**, or use **Filters**: **Shared**, **Signed**, **Downloaded by the employee**, **Viewed by the employee**. Under **Group By**, choose **Employee**, **Event** or **Department**.
+3. Read the rows:
+
+   | Column | What it shows |
+   |---|---|
+   | **When** | Date and time of the event. For a file filed long after it arrived, the date it first arrived. |
+   | **Employee** | Whose document it is. |
+   | **Event** | **Filed**, **Sent for signature**, **Signed**, **Shared**, **Downloaded by the employee** or **Viewed by the employee**. |
+   | **Document** | The file's name, kept even if the file is later deleted. |
+   | **By** | Who did it: who uploaded the file, sent the request or made the share link, or the employee who viewed or downloaded it. |
+   | **With** | Who a share link was made for, when it was made for a contact. |
+   | **Note** | Extra detail, for example the share link's name, or *Linked to the employee* when someone set the file's **Employee** by hand. |
+
+4. Click **Open** on a row to open the document in Documents. Rows without a document (a request sent for signature, or a file since deleted) have no **Open** button. Click the row itself to see the event with its **Signature request** or **Share link**.
+
+## What happens next
+
+Nothing changes: the timeline is a record only. Nobody can add, edit or delete its rows; the system writes them.
+
+- **Filed**: a file became the employee's, whether filed automatically, uploaded, or linked to them by hand.
+- **Sent for signature**: a contract or job description went out through Sign.
+- **Signed**: everyone signed it and the signed copy was filed.
+- **Shared**: a Documents share link included the file.
+- **Viewed by the employee**: the employee opened it in the viewer on **My Documents**. Logged at most once an hour per person and document, so paging or coming back doesn't flood the list.
+- **Downloaded by the employee**: the employee clicked **Download** on **My Documents**. Every download is logged.
+
+:::note[Good to know]
+- The register's **Shared** and **Last** columns come from these rows. See [Check who is missing a signed contract or job description](/hr/how-to/hr/employee-documents-register/).
+- Only HR officers can read the timeline. It shows colleagues' activity, so treat it like any personnel record.
+:::

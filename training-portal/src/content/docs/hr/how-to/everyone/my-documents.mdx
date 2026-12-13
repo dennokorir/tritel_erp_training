@@ -1,0 +1,54 @@
+---
+title: View and download My Documents
+description: Open My Documents on the portal to read your own contracts, job descriptions, payslips and personal files in the browser, page between them, and download a copy.
+module: hr
+pageType: how-to
+roles: [everyone]
+tags: [documents, portal]
+keywords: [my documents, payslip, download payslip, my contract, signed contract copy, job description copy, personal file, /my/documents, documents on phone, HR documents]
+where: [Portal, My Documents]
+before:
+  - Your user is linked to your employee record. The <strong>My Documents</strong> tile doesn't appear otherwise.
+related: [hr/concepts/employee-documents, hr/how-to/everyone/sign-my-contract, hr/how-to/everyone/sign-my-job-description, hr/faq, getting-started/logging-in]
+sidebar: { order: 30 }
+sources:
+  - tritel_hr/controllers/employee_documents_portal.py
+  - tritel_hr/views/employee_documents_portal.xml
+  - tritel_hr/models/employee_document_register.py
+  - tritel_hr/models/employee_document_events.py
+  - tritel_hr/models/employee_folders.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**My Documents** on the portal shows the files HR keeps for you: your contracts, job descriptions, payslips and personal files. You read them in the browser, on a computer or a phone, and download a copy when you need one.
+
+<Illustration name="hr/my-documents-portal" caption="The My Documents tile on the portal home, and the My Documents page with a payslip open. The numbers match the steps below." />
+
+## Steps
+
+1. On the portal home (**/my**), click the **My Documents** tile (*Contracts, payslips and job description*) in the **Me** group. You can also choose **My Documents** in the menu under your name, top right. See [The portal home](/getting-started/logging-in/#the-portal-home).
+2. Pick a tab: **Contracts**, **Job Descriptions**, **Payslips** or **Personal**. Each shows how many files it holds. The page opens on the first tab that has something in it.
+3. Click a file in the list. Files are listed newest first, with the date each reached your file.
+4. The file opens in the viewer beside the list (full screen on a phone; use the back arrow to return to the list). Use **‹ Newer** and **Older ›** to move through the files on the same tab, for example from one payslip to the next.
+5. To keep a copy, click **Download**.
+6. Word, Excel and zip files can't be shown in the browser. The viewer says *This file can't be shown in the browser*: click **Download** to open it on your computer, or ask HR for a PDF copy.
+
+## What happens next
+
+- HR can see when you opened or downloaded a file: each download, and each view (at most once an hour per file), appears on HR's [Document Timeline](/hr/how-to/hr/document-timeline/).
+- Nothing you do here changes the file. If something is missing or wrong, contact HR, as the page says: *These are your files kept by HR. Something missing or wrong? Contact HR.*
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Your user isn't linked to an employee. Ask HR to link it.* | Your login isn't set as the user of your employee record. | Ask HR to link your user to your employee record. |
+| *Nothing here yet.* | That tab has no files for you, for example no payslips filed yet. | Try another tab, or ask HR. |
+| *Pick a document to view it here.* | No file is selected yet. | Click a file in the list. |
+
+:::note[Good to know]
+- Files on your time off requests, such as sick notes and medical certificates, are kept by HR in **Leave & Medical** and are not shown here.
+- Use **Download** to keep a copy. The viewer's own print and download buttons are hidden, and the file isn't saved in your browser while you read it.
+- Your signed contract and job description appear here once everyone has signed. Until then, use the link in the Sign email. See [Sign my employment contract](/hr/how-to/everyone/sign-my-contract/) and [Read and sign my job description](/hr/how-to/everyone/sign-my-job-description/).
+:::

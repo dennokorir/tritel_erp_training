@@ -1,0 +1,58 @@
+---
+title: What each contract field is filled with
+description: The 17 fields a contract text can use, where each one's value comes from on the contract or employee, how the length in months and the salary in words are worked out, and which empty fields stop Generate.
+module: hr
+pageType: calculation
+roles: [hr-admin]
+tags: [contracts, contract texts]
+keywords: [contract placeholders, merge fields, contract fields, salary in words, term in months, contract length, missing fields, generate contract error, the board, board of directors, personal email, personal mobile]
+related: [hr/how-to/hr/contract-texts, hr/how-to/hr/generate-a-contract, hr/how-to/hr/send-contract-for-signature]
+sidebar: { order: 4 }
+sources:
+  - tritel_hr/models/contract_text.py
+  - tritel_hr/views/contract_text_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+A contract text marks where each contract's own details go with a field in double braces, such as `{{employee_name}}`. When a contract is generated, Odoo replaces each field with a value from the contract or the employee, as below. If the text uses a field that comes out empty for this contract, Generate stops and lists what is missing, by the names in the second column. Fields the text doesn't use are never checked.
+
+## The fields
+
+| Field | Shown in the list as | Filled with | Empty (stops Generate) when |
+|---|---|---|---|
+| `{{employee_name}}` | Employee name | The employee's name | — |
+| `{{id_number}}` | Employee ID number | The employee's **Identification No** (**Private Information** tab) | It is not filled in |
+| `{{employee_email}}` | Employee personal email | The employee's **Private Email**; if empty, the personal email on their payroll details (where your setup has one) | Neither is filled in |
+| `{{employee_phone}}` | Employee personal mobile | The employee's **Private Phone**; if empty, the mobile on their private contact | Neither is filled in |
+| `{{contract_number}}` | Contract number | The contract's **Contract Reference** | It is empty or just "/" |
+| `{{contract_date}}` | Date of the contract (when generated) | The day the contract is generated | Never |
+| `{{position}}` | Position | The contract's **Job Position**; else the employee's **Job Position**; else their **Job Title** | None of them is set |
+| `{{department}}` | Department | The contract's **Department**; else the employee's | Neither is set |
+| `{{manager_name}}` | Line manager's name | The employee's **Manager**. With no manager (the top of the organisation): *The Board* | — |
+| `{{manager_position}}` | Line manager's position | The manager's **Job Position**, else their **Job Title**. With no manager: *Board of Directors* | The manager has neither |
+| `{{start_date}}` | Start date | **Contract Start Date** | — (always set on a contract) |
+| `{{end_date}}` | End date | **Contract End Date** | There is no end date |
+| `{{term_months}}` | Length in months (start to end date) | Whole months from the start date to the day after the end date (below) | No end date, the end is before the start, or less than one whole month |
+| `{{salary}}` | Monthly gross salary (figures) | The **Wage** (**Salary Information** tab), rounded to whole shillings with thousands separators: *150,000* | The wage is 0 |
+| `{{salary_words}}` | Monthly gross salary (words) | The wage in words, each word capitalised except "and": *One Hundred and Fifty Thousand* | The wage is 0 |
+| `{{company_name}}` | Company name | The contract's company name | — |
+| `{{company_address}}` | Company address | The second line of the company's address and its city; if there is no second line, the first line and the city | The company has no address |
+
+Dates are written day/month/year, for example *01/01/2027*. The list beside the text on **Contract Texts** (**Fields you can insert**) shows the same 17 fields; any other field name is refused when you save the text.
+
+## Length in months and salary in words
+
+<Illustration name="hr/contract-fields" caption="A fixed-term contract: its length in months and its salary in words." />
+
+**Length in months** counts whole months from the **Contract Start Date** to the day after the **Contract End Date**, so a contract from 01/01/2027 to 31/12/2027 is 12 months. Left-over days are dropped: 15/01/2027 to 31/07/2027 is 6 months and 17 days, so *6*.
+
+**Salary in words** spells out the monthly wage, rounded to whole shillings, without the currency: 150,000 gives *One Hundred and Fifty Thousand*, 100,000 gives *One Hundred Thousand*. The text supplies "KES" or "shillings" around it.
+
+## Edge cases
+
+- **The top of the organisation.** An employee with no **Manager** reports to the Board: `{{manager_name}}` is *The Board* and `{{manager_position}}` is *Board of Directors*. Their contract is also signed for the Board (see [Sign for the Board](/hr/how-to/board/sign-for-the-board/)).
+- **A permanent contract** has no end date. A permanent contract text should not use `{{end_date}}` or `{{term_months}}`, or every permanent contract will be stopped with *Missing: End date, Length in months (start to end date)*.
+- **No approved text.** Generate is not offered, and the **Send for Signature** window lists *approved text for the contract type Fixed-Term* as missing if you choose to generate.
+- **What stops Generate**: *The contract for Employee A cannot be generated yet. Missing: Employee ID number, Employee personal mobile.* Fill in the details named and generate again, or attach a PDF instead.
+- **Sample values.** **Preview with Sample Values** on a contract text fills every field with made-up values, except the company name and address, which are your company's own.

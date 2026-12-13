@@ -9,6 +9,11 @@ screens:
       - {label: End Date, meaning: "Last day of the period.", where: Form}
       - {label: Target-Setting Deadline, meaning: "Targets created after this date are flagged Late Set, and changes to a live scorecard after it need approval. Leave blank for no deadline.", where: Form}
       - {label: Status, meaning: "Draft, Active or Closed. Only one period per company can be Active. Closing a period freezes objective figures and cancels open change requests.", where: Status bar}
+      - {label: Minimum Agreed Targets, meaning: "A person is covered once at least this many of their targets are agreed (Active or later). Drafts don't count. Default 3.", where: Target setting}
+      - {label: Joiners Due After (days), meaning: "Someone who starts after the period opens is due this many days after their start date, or on the deadline if later. Default 30.", where: Target setting}
+      - {label: Remind Managers (days before), meaning: "Days before each person's due date when their manager gets a digest of who is not covered, for example 14, 7, 1. HR is sent a summary on the last one.", where: Target setting}
+      - {label: Chase Target Setting, meaning: "Send the reminders and show the My Actions items for this period. Needs a target-setting deadline. Switch off once target setting is over.", where: Target setting}
+      - {label: Escalate to the Next Manager Up, meaning: "The day after the due date, and weekly after that, the manager's manager gets the team's status.", where: Target setting}
 
   - name: Objective
     where: Accountability › Organisation › Objectives (open an objective)
@@ -62,7 +67,7 @@ screens:
       - {label: Scoring Mode, meaning: "Weighted milestones (partial credit), Binary — done / not done, or Supervisor assessment (0–100).", where: Milestone / Task Target}
       - {label: Start, meaning: "Start date of a milestone target. Must fall inside the period.", where: Milestone / Task Target}
       - {label: End, meaning: "End date of a milestone target. Must fall inside the period.", where: Milestone / Task Target}
-      - {label: Supervisor Score (0–100), meaning: "The manager's score in Supervisor assessment mode.", where: Milestone / Task Target}
+      - {label: Supervisor Score (0–100), meaning: "The score in Supervisor assessment mode. The manager enters it on the target's review line; sign-off copies it here. Only accountability administrators can change it on the form.", where: Milestone / Task Target}
       - {label: Actual Value, meaning: "The latest result, written when a review is signed off.", where: Progress}
       - {label: Latest Actual, meaning: "On SLA targets: the result of the most recent signed-off review. Can't be typed.", where: Progress}
       - {label: Score (%), meaning: "The target's score, 0 to 100. See How a target's score is calculated.", where: Progress}
@@ -91,7 +96,10 @@ screens:
       - {label: Stage, meaning: "The name of the stage.", where: Stage list}
       - {label: Start, meaning: "When work on the stage starts.", where: Stage list}
       - {label: Due, meaning: "When the stage is due. Required on live targets.", where: Stage list}
-      - {label: Weight (%), meaning: "How much the stage adds to the score when confirmed. Must total 100 on weighted targets. Locked once live.", where: Stage list}
+      - {label: Weight (%), meaning: "The most the stage can add to the score. Must total 100 on weighted targets. Locked once live.", where: Stage list}
+      - {label: Score, meaning: "Weighted targets: the manager's score for the stage, out of 100, given when confirming it.", where: Stage list}
+      - {label: Points, meaning: "What the confirmed stage earns: Weight × Score ÷ 100.", where: Stage list}
+      - {label: Score Reason, meaning: "Why the stage scored below 100.", where: Stage list (hidden column)}
       - {label: Status, meaning: "Open, Awaiting Confirmation or Confirmed. Only Confirmed stages score.", where: Stage list}
       - {label: Completed On, meaning: "The date given when the stage was marked done.", where: Stage list}
       - {label: Timing, meaning: "For example Due in 3 day(s), Overdue by 2 day(s) or Completed 4 day(s) late.", where: Stage list}
@@ -117,6 +125,8 @@ screens:
       - {label: Questioned, meaning: "You raised a concern about this line.", where: Targets tab}
       - {label: Status, meaning: "Pending, Done, Not Applicable or Skipped.", where: Targets tab}
       - {label: How the average is reached, meaning: "The average worked out step by step.", where: Tab}
+      - {label: Stages at review, meaning: "A milestone target's stages, scores and points as they stood when the review was submitted.", where: Targets tab}
+      - {label: Note from your manager, meaning: "Your manager's note on one target.", where: Targets tab}
 
   - name: Employee Review (manager)
     where: Accountability › My Team › Review › Review Sessions › a session › Review
@@ -129,7 +139,20 @@ screens:
       - {label: Target (yours), meaning: "The part of the target the employee is measured on, as a short label.", where: Target lines}
       - {label: Full Target, meaning: "The target's full value before any cascade.", where: Target lines}
       - {label: From / To, meaning: "The target's own window reviewed by this line, for example September for a monthly target in a Q3 session.", where: Target lines}
-      - {label: Actual, meaning: "The result for the window, typed or fetched. Entering it moves a pending line to Done.", where: Target lines}
+      - {label: Actual, meaning: "The result for the window, typed or fetched. Entering it moves a pending line to Done. Locked on metric targets (Fetch or Override…) and milestone targets (Stages).", where: Target lines}
+      - {label: Stages, meaning: "On milestone targets, for example 2/3 confirmed · 1 awaiting. The Stages button confirms, sends back or rescores stages.", where: Target lines}
+      - {label: Measured against, meaning: "What the target is measured against, in words, for example 120 or more scores 100%.", where: Split and cards layouts}
+      - {label: Note for the employee, meaning: "Your note on one target, shown to the employee.", where: Split and cards layouts}
+      - {label: Next review, meaning: "When this target is next reviewed.", where: Split and cards layouts}
+
+  - name: Override (metric target)
+    where: Employee Review › a metric target › Override…
+    fields:
+      - {label: Now, meaning: "The metric target's current status, for example Fetched 3 Oct 2026.", where: Window}
+      - {label: Fetched figure, meaning: "The figure the metric gave.", where: Window}
+      - {label: Figure to use, meaning: "The figure that replaces it for this review.", where: Window}
+      - {label: Unit, meaning: "The target's unit.", where: Window}
+      - {label: Why, meaning: "The reason, shown to the employee next to the figure.", where: Window}
 
   - name: Review Session
     where: "Accountability › My Team › Review › Review Sessions (HR: People › Review Sessions)"

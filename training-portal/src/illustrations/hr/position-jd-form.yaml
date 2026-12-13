@@ -1,0 +1,34 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:model:tritel.jd.position, tritel_hr:selection:tritel.jd.position.state, tritel_hr:model:tritel.jd.section, tritel_hr:model:tritel.jd.heading
+# docs-sync: shows tritel_hr:menu:menu_jd_root, tritel_hr:menu:menu_jd_positions, tritel_hr:view_ext:hr.view_hr_job_form:button:action-open-position-jd
+type: screen
+title: A position job description in draft
+desc: The position job description form for Head of Sales version 2 in Draft, with the Approve and Preview PDF buttons, the Personal copies button, the Position, Department, Version and People in the position fields, the section cards under each heading, and the Create for everyone in this position and New version buttons that appear once it is approved, numbered 1 to 6.
+source: tritel_hr/views/jd_position_views.xml (view_jd_position_form, view_jd_section_kanban), tritel_hr/views/jd_position_preview_views.xml (view_jd_position_form_preview), tritel_hr/views/jd_menus.xml
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, Departments, {label: Job Descriptions, active: true, n: 1}, Reporting, Configuration]
+  breadcrumb: [Position Job Descriptions, Head of Sales v2]
+blocks:
+  - buttons: [{label: Approve, primary: true, n: 4}, {label: Preview PDF, n: 3}]
+    status: {steps: [Draft, Approved], current: Draft}
+  - smart: [{label: Personal copies, value: "0"}]
+  - title: {text: Head of Sales v2}
+  - fields:
+      - [{label: Position, value: Head of Sales}, {label: Version, value: "2"}]
+      - [{label: Department, value: Department A, readonly: true}, {label: People in the position, value: "2", readonly: true}]
+  - table:
+      columns: [Heading, Text]
+      widths: [1.3, 3]
+      n: 2
+      rows:
+        - [Purpose of the role, "Leads the sales team to grow revenue in the region."]
+        - [Key responsibilities, "• Set quarterly sales targets • Coach account managers"]
+        - [How success is measured, "• Revenue against target • Qualified pipeline"]
+        - [Requirements, "• Degree in a business field • 8 years in sales"]
+        - [{text: "Working relationships · from the structure", tone: muted}, "Reports to the Managing Director. Part of Department A."]
+  - divider: true
+  - text: "Once approved, the header shows:"
+  - buttons: [{label: Create for everyone in this position, primary: true, n: 5}, {label: New version, n: 6}, {label: Preview PDF}]
+    status: {steps: [Draft, Approved], current: Approved}

@@ -1,0 +1,21 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:field:account.move.milestone_suggestion_text, tritel_project_delivery:selection:account.move.milestone_suggestion_level, tritel_project_delivery:field:account.move.milestone_suggestion_reasons
+# docs-sync: shows tritel_project_delivery:field:account.move.payment_milestone_ids, tritel_project_delivery:wizard:delivery.milestone.pick
+type: screen
+title: A milestone suggestion on a customer invoice
+desc: A posted customer invoice with the blue banner "Looks like the payment for" a payment milestone, its Likely badge, the reasons, and the Link, Another milestone and Not a milestone payment buttons, numbered 7 to 9.
+source: tritel_project_delivery/views/milestone_nomination_views.xml (account_move_form_milestone_suggestion, milestone_pick_form)
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, {label: Customers, active: true}, Vendors, Accounting, Budgets, Reporting, Configuration]
+  breadcrumb: [Invoices, INV/2027/0012]
+blocks:
+  - note: {text: "Looks like the payment for P26-049 · Delivery (4,640,000)  [Likely]  ·  Because: order SO-2026-001 is P26-049's, amount matches 40%, next milestone without an invoice", tone: accent}
+  - buttons: [{label: Link, primary: true, n: 7}, {label: Another milestone…, n: 8}, {label: Not a milestone payment, n: 9}]
+  - status: {steps: [Draft, Posted], current: Posted}
+    buttons: []
+  - title: {text: INV/2027/0012, sub: Customer Invoice}
+  - fields:
+      - [{label: Customer, value: Customer A}, {label: Invoice Date, value: 05/05/2027}]
+      - [{label: "", value: ""}, {label: Payment milestones, value: "", tone: muted}]

@@ -1,0 +1,36 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:field:documents.document.employee_id
+type: screen
+title: An employee's documents
+desc: "The Documents smart button on an employee's form, then Documents opened for that employee: the strip Showing Employee B's documents only above their folder tree (Contracts, Job Descriptions, Payslips, Leave & Medical, Personal), the Upload button, a file's Workspace and Employee fields, and the Expand button on the preview, numbered 1 to 6."
+source: tritel_hr/static/src/documents_scope/documents_scope.xml (DocumentsSearchPanelScope, AttachmentViewerExpand), tritel_hr/models/employee_document_sources.py (action_open_documents), tritel_hr/models/employee_document_scope.py, tritel_hr/views/employee_documents_views.xml
+frame:
+  grid: true
+  app: Documents
+  breadcrumb: [Employees, Employee B, "Employee B: Documents"]
+blocks:
+  - heading: "On the employee's form"
+  - smart: [{label: Job description, value: Signed 1.1}, {label: Documents, value: "16", tone: accent, n: 1}]
+  - divider: true
+  - buttons: [{label: Upload, primary: true, n: 3}]
+  - columns:
+      - panel: true
+        blocks:
+          - note: {text: "Showing Employee B's documents only. New files go into their folders. Open the full Documents app", tone: accent, n: 2}
+          - text: "▾ Employee B"
+          - text: "    Contracts · Job Descriptions · Payslips"
+          - text: "    Leave & Medical · Personal"
+      - panel: true
+        blocks:
+          - table:
+              columns: [Name, Employee]
+              widths: [3, 2]
+              rows:
+                - [Contract - Employee B.pdf, Employee B]
+                - [Job description - Employee B - 1.1.pdf, Employee B]
+                - {cells: [Certificate of good conduct.pdf, Employee B], highlight: true}
+          - fields:
+              - [{label: Workspace, value: "Personal", n: 4}]
+              - [{label: Employee, value: Employee B, n: 6}]
+  - buttons: [{label: Download}, {label: "⤢ Expand", n: 5}, {label: "✕"}]
+  - text: "The preview of a file, with Expand (Shrink when it fills the window; Esc shrinks it)."

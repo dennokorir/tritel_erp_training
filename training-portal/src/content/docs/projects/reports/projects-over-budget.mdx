@@ -1,13 +1,13 @@
 ---
 title: Projects over their approved budget
-description: The My Actions list and Delivery Finance's Budget vs Actual list of delivery projects over plan on at least one budget line, who sees which projects, and how to read the budget tracking window behind the Budget left button.
+description: The My Actions list of delivery projects over plan on at least one budget line, who sees which projects, how Budget Overview shows them, and how to read the budget tracking window behind the Budget left button.
 module: projects
 pageType: report
 roles: [delivery-pm, head-delivery, delivery-finance]
 tags: [tracking, my actions]
-keywords: [over budget, overrun, cost overrun, budget variance, over plan, fully committed, budget vs actual, tracking popup, my actions, request revision, costs after close]
+keywords: [over budget, overrun, cost overrun, budget variance, over plan, fully committed, budget vs actual, budget overview, tracking popup, my actions, request revision, costs after close]
 where: [Project, My Actions]
-related: [projects/calculations/tracking-figures, projects/workflows/budget-status, projects/how-to/delivery-pm/my-actions, projects/how-to/delivery-pm/request-a-revision, projects/how-to/delivery-pm/track-the-budget]
+related: [projects/finance/budgets/budget-overview, projects/finance/budgets/budget-tracking-screen, projects/calculations/tracking-figures, projects/workflows/budget-status, projects/how-to/delivery-pm/my-actions, projects/how-to/delivery-pm/request-a-revision, projects/how-to/delivery-pm/track-the-budget]
 sidebar: { order: 2 }
 sources:
   - tritel_project_delivery/models/my_actions.py
@@ -26,7 +26,11 @@ sources:
   - tritel_project_delivery/views/tender_views.xml
   - tritel_project_delivery/views/tracking_views.xml
   - tritel_project_delivery/views/accounting_menus.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/budget_overview.py
+  - tritel_project_delivery/views/budget_overview_views.xml
+  - tritel_project_delivery/views/budget_menus.xml
+  - tritel_project_delivery/models/tracking_refresh.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -44,20 +48,13 @@ import Illustration from '../../../../components/Illustration.astro';
 
 A project leaves the list when its status is no longer **Over plan** at the next refresh, when it closes, or as soon as a revision is started. A project with a revision in draft or waiting is listed under **Revisions in progress** instead, marked *over its approved budget*.
 
-## Budget vs Actual (Delivery Finance)
+## In Budget Overview
 
-Delivery Finance has the same picture as a list, under **Accounting › Project Budgets › Tracking › Budget vs Actual**. It lists delivery projects with their **Approved delivery budget**, **Committed**, **Spent**, **Left** and **Budget status**, and opens on two filters that show what needs attention:
+Delivery Finance, the Head of Delivery and project managers also see every delivery project's figures on one screen, **Budget Overview** (**Accounting › Budgets › Overview › Budget Overview**, or **Project › Delivery › Projects › Budget Overview**). It replaced the **Budget vs Actual** list. Its **Over budget only** filter lists projects whose **whole** budget is over; a project over plan on one budget line shows there with the line marked **Over** when you open its row. See [Budget Overview](/projects/finance/budgets/budget-overview/).
 
-| Filter | Shows projects whose Budget status is |
-|---|---|
-| **Over plan** | **Over plan**: at least one budget line used beyond its plan. On when the list opens. |
-| **Fully committed** | **Fully committed**: every line used up to its plan. On when the list opens. |
-| **On track** | **On track**. |
-| **No approved budget** | **No approved budget**: nothing approved to track against yet. |
+The status filters **Over plan**, **Fully committed**, **On track** and **No approved budget** are in the search of **Project › Delivery › Projects › Delivery Projects**.
 
-With both opening filters on, the list shows projects that are over plan or fully committed. If none is, it says *No delivery project is over plan or fully committed. Clear the filters to see them all.* The same filters are in the search of **Project › Delivery › Projects › Delivery Projects**.
-
-Next to it, **Accounting › Project Budgets › To approve › Costs After Close** lists closed delivery projects, opening on the filter **Costs after close to review**. When nothing is waiting it says *No closed project has costs after close waiting for review.* See [Review costs posted after close](/projects/how-to/approvers/review-costs-after-close/).
+**Accounting › Budgets › To approve › Costs After Close** lists closed delivery projects, opening on the filter **Costs after close to review**. When nothing is waiting it says *No closed project has costs after close waiting for review.* See [Review costs posted after close](/projects/how-to/approvers/review-costs-after-close/).
 
 ## The budget tracking window
 
@@ -83,5 +80,5 @@ How each figure is worked out is on [Planned, expected, committed, spent, left a
 :::note[Good to know]
 A project can be in this list while its whole-budget figures look fine, for example *planned 850,000 · committed and spent 762,000*. One line over its plan is enough; money left on other lines, including contingency, does not offset it.
 
-The list reads the stored **Budget status**, which is refreshed every night and when someone clicks **Refresh**. A cost posted this morning may not show here until tomorrow.
+The list reads the stored **Budget status**. It follows bills and orders straight away, and is also refreshed every night and when someone clicks **Refresh**.
 :::

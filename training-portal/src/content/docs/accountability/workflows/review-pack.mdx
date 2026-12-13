@@ -31,14 +31,17 @@ sources:
   - tritel_accountability_framework/views/accountability_scorecard_request_views.xml
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/wizard/cascade_line_mixin.py
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_accountability_framework/models/accountability_review_reopen.py
+  - tritel_accountability_framework/models/accountability_review_metric_lines.py
+  - tritel_accountability_framework/models/accountability_review_stages.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 A **review pack** (shown on screen as a **review**) is one employee's results in one review session: every target, its actual, score and rating, and the manager's comment. The manager scores and submits it; the employee acknowledges it or raises a concern. If they still disagree after the manager answers, they can escalate it for a decision. The deadline is always the **Acknowledge By** date on the review.
 
 ```mermaid
 stateDiagram-v2
-%% docs-sync: shows tritel_accountability_framework:selection:accountability.objective.state, tritel_accountability_framework:selection:accountability.period.state, tritel_accountability_framework:selection:accountability.review.concern.outcome, tritel_accountability_framework:selection:accountability.review.concern.state, tritel_accountability_framework:selection:accountability.review.session.employee.closed_by, tritel_accountability_framework:selection:accountability.review.session.employee.state, tritel_accountability_framework:selection:accountability.review.state, tritel_accountability_framework:selection:accountability.target.state, tritel_accountability_framework:selection:accountability.target.weight.change.priority_state, tritel_accountability_framework:wizard:accountability.review.concern.answer.wizard, tritel_accountability_framework:wizard:accountability.review.concern.escalate.wizard, tritel_accountability_framework:wizard:accountability.review.concern.raise.wizard, tritel_accountability_framework:wizard:accountability.review.pack.ack.wizard
+%% docs-sync: shows tritel_accountability_framework:selection:accountability.objective.state, tritel_accountability_framework:selection:accountability.period.state, tritel_accountability_framework:selection:accountability.review.concern.outcome, tritel_accountability_framework:selection:accountability.review.concern.state, tritel_accountability_framework:selection:accountability.review.session.employee.closed_by, tritel_accountability_framework:selection:accountability.review.session.employee.state, tritel_accountability_framework:selection:accountability.review.state, tritel_accountability_framework:selection:accountability.target.state, tritel_accountability_framework:selection:accountability.target.weight.change.priority_state, tritel_accountability_framework:wizard:accountability.review.concern.answer.wizard, tritel_accountability_framework:wizard:accountability.review.concern.escalate.wizard, tritel_accountability_framework:wizard:accountability.review.concern.raise.wizard, tritel_accountability_framework:wizard:accountability.review.pack.ack.wizard, tritel_accountability_framework:wizard:accountability.review.reopen.wizard
   state "Draft" as draft
   state "Awaiting Acknowledgment" as submitted
   state "Concern Raised" as concern
@@ -57,6 +60,8 @@ stateDiagram-v2
   concern --> revising: Answer the Concern, Revise the scores (Line manager)
   concern --> upheld: Answer the Concern, Keep the scores (Line manager)
   revising --> submitted: Resubmit Review (Line manager)
+  submitted --> revising: Reopen Targets (reviewer)
+  upheld --> revising: Reopen Targets (reviewer)
   upheld --> acknowledged: Acknowledge (employee)
   upheld --> escalated: Escalate (employee)
   upheld --> auto: Acknowledge By passed (the system)
@@ -67,10 +72,10 @@ stateDiagram-v2
 | Status | What it means | Moves to | Who moves it |
 |---|---|---|---|
 | **Draft** | The manager is scoring the targets. The employee can't see it yet. | **Awaiting Acknowledgment** with **Submit Review** (or the session's **Submit All Reviews**); **Signed Off Automatically** if every target is not applicable | Line manager (the session's reviewer); the system |
-| **Awaiting Acknowledgment** | Submitted. The employee has until **Acknowledge By** to respond. | **Acknowledged** with **Acknowledge**; **Concern Raised** with **Raise a Concern**; **Signed Off Automatically** after the deadline | Employee; the system |
+| **Awaiting Acknowledgment** | Submitted. The employee has until **Acknowledge By** to respond. | **Acknowledged** with **Acknowledge**; **Concern Raised** with **Raise a Concern**; **Signed Off Automatically** after the deadline; **Being Revised** with **Reopen Targets** | Employee; the system; line manager (the reviewer) or accountability administrator |
 | **Concern Raised** | The employee questioned some targets. The deadline is paused. | **Being Revised** or **Scores Kept** with **Answer the Concern** | Line manager (the reviewer) or accountability administrator |
-| **Being Revised** | The manager is re-scoring the questioned targets. Only those lines can be edited. | **Awaiting Acknowledgment** with **Resubmit Review** | Line manager (the reviewer) |
-| **Scores Kept** | The manager kept the scores and replied. A new **Acknowledge By** date is set. | **Acknowledged** with **Acknowledge**; **Escalated** with **Escalate**; **Signed Off Automatically** after the deadline | Employee; the system |
+| **Being Revised** | The manager is re-scoring the questioned or reopened targets. Only those lines can be edited; **Reopen to revise** adds another target. | **Awaiting Acknowledgment** with **Resubmit Review** | Line manager (the reviewer) |
+| **Scores Kept** | The manager kept the scores and replied. A new **Acknowledge By** date is set. | **Acknowledged** with **Acknowledge**; **Escalated** with **Escalate**; **Signed Off Automatically** after the deadline; **Being Revised** with **Reopen Targets** | Employee; the system; line manager (the reviewer) or accountability administrator |
 | **Escalated** | The employee asked for a decision. The deadline is paused. | **Closed after Escalation** (uphold) or **Being Revised** (send back) with **Decide the Escalation** | The people it was escalated to, HR, or an accountability administrator |
 | **Acknowledged** | Closed by the employee. | — | — |
 | **Signed Off Automatically** | Closed by the system because the deadline passed, or because there was nothing to acknowledge. | — | — |
@@ -89,6 +94,7 @@ flowchart TD
     M1["Score targets, Submit Review"]
     M2["Answer the Concern"]
     M3["Re-score, Resubmit Review"]
+    M4["Reopen Targets, with a reason"]
   end
   subgraph Employee
     E1["Read the review"]
@@ -111,6 +117,8 @@ flowchart TD
   E3 --> M2
   M2 -->|"Revise the scores"| M3
   M3 --> S1
+  E1 -.->|"before they respond"| M4
+  M4 --> M3
   M2 -->|"Keep the scores"| E2
   M2 -->|"Keep, still disagrees"| E4
   E4 --> X1
@@ -123,13 +131,15 @@ flowchart TD
 
 ## What the system does automatically
 
+- **Submit Review** also refuses while a metric target hasn't been fetched or overridden, or a milestone target still has stages awaiting confirmation (see [Conduct a review](/accountability/how-to/line-managers/conduct-a-review/#common-mistakes)).
 - **Submit Review** refuses while any target line is still **Pending**: *Employee A: 1 target(s) are still pending. Enter a value (or press Done to accept 0), skip them or mark them not applicable before submitting:* followed by the list of targets. On submit, each target's weight is locked as **Weight as Submitted**, so later weight changes don't move the review.
 - **On submit:** the employee gets a message with a portal link (*Your review is ready: …*) and an **Acknowledge your review** to-do due on the **Acknowledge By** date. That date is today plus the **Acknowledgment Window (days)** setting, 5 days by default.
 - **Reminder:** 2 days before **Acknowledge By**, the daily job reminds the employee once. Managers can send one any time with **Send Reminder** on the review, or **Remind** on the **Team Reviews** board. The 2 days are fixed.
 - **Automatic sign-off:** the day after **Acknowledge By**, the daily job signs the review off (**Signed Off Automatically**). This applies in **Awaiting Acknowledgment** and **Scores Kept** only. While a concern or escalation is open there is no deadline.
 - **Concern raised:** the reviewer gets an **Answer review concern** to-do, due in 3 days.
 - **Scores kept:** a new **Acknowledge By** date (today plus the window) and a **Respond to kept scores** to-do for the employee.
-- **Revised and resubmitted:** the employee gets *Your review was revised…*, a new window and a new to-do.
+- **Reopened by the reviewer:** the chosen targets' unsigned reviews are removed and they go back to **Pending**. The employee's to-do is closed, and they get *Your review is being revised: …* with the targets and the reason.
+- **Revised and resubmitted:** the employee gets *Your review was revised…* (*by your manager* or *after your concern*), a new window and a new to-do.
 - **Escalated:** it goes to the reviewer's own manager. If there is none, it goes to the **Review Escalation Contacts** in the settings, and if there are none, to HR. The employee and the reviewer are never the deciders. Each decider gets a **Decide escalated review** to-do, due in 3 days.
 - **Sent back after escalation:** the reviewer gets a **Revise escalated review** to-do.
 - **Closed:** the reviewer is told when the employee acknowledges or the system signs off.
@@ -140,13 +150,14 @@ Each target in a review has its own line status while the manager scores:
 
 | Line status | What it means | Moves to | Who moves it |
 |---|---|---|---|
-| **Pending** | Not scored yet. If submitted like this it would count as 0%, so submitting is blocked. | **Done** by entering an **Actual**, by **Fetch** or by the tick (to accept 0); **Not Applicable** when **Fetch** finds nothing to measure; **Skipped** with **Skip** | Line manager (the reviewer) |
-| **Done** | Scored. Counts in the review average. | **Pending** with **Reopen** (while the review is a draft), or when a concern reopens it | Line manager; the system |
+| **Pending** | Not scored yet. If submitted like this it would count as 0%, so submitting is blocked. | **Done** by entering an **Actual**, by **Fetch** or **Override…** (metric targets), by answering every waiting stage in **Stages**, or by **Done** (to accept the figure, even 0); **Not Applicable** when **Fetch** finds nothing to measure; **Skipped** with **Skip** | Line manager (the reviewer) |
+| **Done** | Scored. Counts in the review average. | **Pending** with **Reopen** (while the review is a draft), with **Reopen…** or **Reopen to revise** after submitting, or when a concern reopens it | Line manager; the system |
 | **Not Applicable** | Nothing to measure in this window. Left out of every average. | **Pending** with **Reopen** | Line manager |
 | **Skipped** | Left out of this review on purpose. Left out of the average. | **Pending** with **Reopen** | Line manager |
 
 :::note[Good to know]
 - Only one concern can be open at a time, and **Escalate** appears only after the manager has kept the scores.
+- **Reopen Targets** is open to the session's reviewer and to any accountability administrator. From **Scores Kept** it leaves the concern that was answered as it was.
 - HR and accountability administrators can decide any escalation, even when they weren't the person it was sent to.
 - The pack shows **Waiting On** (**Reviewer's Move**, **Employee's Move**, **With Escalation** or **Closed**) and an **Age** band: **Fresh** under 3 days in a step, **Ageing** from 3 days, **Stale** from 6 days. These bands are fixed.
 :::

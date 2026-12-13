@@ -1,0 +1,37 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_tender_tracker:client_action:action_tritel_ar_dashboard, tritel_tender_tracker:wizard:tritel.ar.collections
+# docs-sync: shows tritel_tender_tracker:menu:menu_ar_collections_accounting, tritel_tender_tracker:menu:menu_ar_collections_tenders
+# docs-sync: shows tritel_tender_tracker:group:group_ar_user, tritel_tender_tracker:group:group_ar_manager
+type: screen
+title: AR Collections by account manager
+desc: The AR Collections screen on the By Account Manager tab, with the All AMs and My Portfolio toggle, the Total Receivable, Total Overdue, 90+ Days Exposure and AMs Needing Follow-up tiles, the account managers' ageing table with Account manager A opened to show Customer A and Customer B, each with a Status badge, Last Contact and the Statement and Log contact buttons, numbered 1 to 6 and 9.
+source: tritel_tender_tracker/static/src/ar_collections/dashboard/tritel_ar_dashboard.xml (ArDashboard); models/ar_collections.py (get_dashboard_data); views/ar_collections_menus.xml
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, {label: Customers, active: true, n: 1}, Vendors, Accounting, Reporting, Configuration]
+  breadcrumb: [AR Collections]
+blocks:
+  - title: {text: AR Collections, sub: "Receivables & Ageing by Account Manager · 2027-03-31 08:00 EAT"}
+  - buttons: [{label: All AMs, primary: true, n: 2}, {label: My Portfolio}]
+  - tabs: {items: [By Account Manager, Tender Pipeline], active: By Account Manager}
+  - tiles:
+      - {label: Total Receivable, value: KES 2.40M, n: 3}
+      - {label: Total Overdue, value: KES 0.90M, tone: warn}
+      - {label: 90+ Days Exposure, value: KES 0.30M, tone: bad}
+      - {label: AMs Needing Follow-up, value: "1", tone: warn}
+  - table:
+      columns: [Account Manager, Current, 1–30 Days, 90+ Days, Total Outstanding, Last Contact]
+      widths: [3, 1.5, 1.5, 1.5, 2, 1.6]
+      rows:
+        - {cells: ["▶ Account manager A · 2 customers", KES 0.45M, KES 0.30M, KES 0.15M, KES 0.90M, {text: 03 Mar, tone: bad}], highlight: true, n: 4}
+        - ["▶ Account manager B · 3 customers", KES 0.85M, KES 0.20M, KES 0.15M, KES 1.30M, {text: 28 Mar, tone: good}]
+        - ["▶ Unassigned", KES 0.20M, —, —, KES 0.20M, —]
+  - heading: "Account manager A's customers"
+  - table:
+      columns: [Customer, Current, 1–30d, 90+d, Total, Status, Last Contact]
+      widths: [2.4, 1.3, 1.3, 1.3, 1.4, 1.2, 1.3]
+      rows:
+        - {cells: ["Customer A · 1 tender", KES 0.40M, KES 0.30M, KES 0.15M, KES 0.85M, {text: 90+d, badge: true, tone: bad}, {text: 03 Mar, tone: bad}], n: 5}
+        - ["Customer B", KES 0.05M, —, —, KES 0.05M, {text: Current, badge: true, tone: good}, —]
+  - buttons: [{label: Statement, n: 6}, {label: Log contact, n: 9}]

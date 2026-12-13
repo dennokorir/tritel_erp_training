@@ -1,0 +1,59 @@
+---
+title: Set the HR signer, board signer and company signatory
+description: Choose who signs job descriptions for HR, which board member signs for the Board at the top of the organisation, and who signs each type of contract for the company, and clear saved signature box positions.
+module: hr
+pageType: how-to
+roles: [hr-admin, system-admin]
+tags: [signing, settings]
+keywords: [hr signer, board signer, company signatory, signs for the company, who signs contracts, authorised signatory, sign for the board, signature settings, employees settings, signature box positions]
+where: [Employees, Configuration, Settings]
+before:
+  - The Employees settings (HR signer, Board signer) need administrator rights to the settings.
+  - Who signs each contract type is set by contract managers (<strong>Contracts › Administrator</strong>).
+  - The board signer must already have a board portal login (see <a href="/board/how-to/invite-board-members/">Invite a board member</a>).
+related: [hr/concepts/contracts-through-sign, hr/how-to/board/sign-for-the-board, hr/how-to/hr/send-contract-for-signature, hr/calculations/signature-boxes, hr/how-to/hr/send-job-description-for-signature, board/how-to/invite-board-members]
+sidebar: { order: 35 }
+sources:
+  - tritel_hr/models/jd_sign.py
+  - tritel_hr/views/jd_settings_views.xml
+  - tritel_hr/models/contract_sign.py
+  - tritel_hr/views/contract_sign_views.xml
+  - tritel_hr/views/contract_text_views.xml
+  - tritel_hr/migrations/16.0.1.17.0/post-migrate.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+Three settings decide who signs besides the employee: the **HR signer** (last on every job description), the **Board signer** (for anyone with no manager, usually the MD) and, per contract type, who **Signs for the company** on contracts. Set them once; they are filled in for you when sending.
+
+<Illustration name="hr/signer-settings" caption="The signer settings and who signs each contract type. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Employees › Configuration › Settings** and scroll to the **Job Descriptions** block.
+2. **HR signer**: pick the user who signs every job description for HR, after the person and their manager. Leave it empty to have each job description signed by its own **HR responsible** (by default, whoever made the copy).
+3. **Board signer**: pick the board member who signs for the Board, in the manager's place, the job description of anyone with no manager (the top of the organisation), and their employment contract in the company's place. Only board portal users who are not employees can be picked. Click **Save**.
+4. For contracts, open **Employees › Configuration › Contract Texts**, click a contract type, and set **Signs for the company**, the internal user who signs contracts of that type. Save. (It is also a column in **Employees › Configuration › Recruitment › Employment Types**.) When it is empty, the contract's **HR Responsible** is offered instead.
+5. To clear signature box positions saved for a contract type, use **Clear the contract type's positions** in the **Send for Signature** window, or **Clear** next to **Signature box positions** (*Saved by … on …*) on the contract type form (open it from the **Contract Type** on a contract).
+
+## What happens next
+
+- The **Send for signature** window for job descriptions lists the HR signer third (or the HR responsible when no HR signer is set).
+- The **Send for Signature** window for contracts fills **2. For the company** from the contract type, or **2. For the Board** with the board signer when the employee has no manager. HR can change either when sending: for the Board, only to another board member.
+- Changing a signer later doesn't touch requests already sent or copies already signed.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Board member A cannot sign job descriptions for the Board: the board signer must be a board portal user who is not an employee.* | The user picked is an internal user, an employee, or not a board portal user. | Pick a board member with a board portal login and no employee record. |
+| *This job description cannot be sent for signature yet: Employee A has no manager, so a board member signs for the Board, and no board signer is set (Employees settings › Job Descriptions › Board signer).* | No **Board signer** is set and the person has no manager. | Set the **Board signer** (step 3). |
+| *This contract cannot be sent for signature yet: no company signatory is set.* | The contract type has no **Signs for the company** and the contract has no **HR Responsible**. | Set **Signs for the company** on the contract type (step 4), or pick a signer when sending. |
+| *This contract cannot be sent for signature yet: Employee B can't sign for the company on their own contract.* | The contract type's signatory is the employee on this contract. | Pick someone else in **2. For the company** when sending. |
+| *Only contract managers can save signature box positions.* | **Clear** clicked without contract manager rights. | Ask a contract manager. |
+
+:::note[Good to know]
+- The **Board signer** was filled in once from the Accountability settings' **Board Reviewer** when this feature arrived (see [Name the Board Reviewer and backup](/board/how-to/name-the-board-reviewer/)). The two are separate settings from then on.
+- The **HR signer** is for job descriptions only. Contracts are signed for the company by the contract type's signatory.
+- The contract type form with **Clear** has no menu of its own: open it from a contract's **Contract Type** field.
+:::

@@ -1,0 +1,45 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:client_action:action_cost_gaps, tritel_project_delivery:menu:menu_acc_pb_cost_gaps, tritel_project_delivery:menu:menu_purchase_cost_gaps
+type: screen
+title: Cost Account Gaps
+desc: The Cost Account Gaps screen in Accounting › Budgets › Cost accounts with the six tiles, the suggestion filter, Mine and the search box, an order with its Certain suggestion, and the side panel with the reasons, the lines, the Tag picker, Split by % and Accept all Certain, numbered 1 to 7.
+source: tritel_project_delivery/static/src/cost_gaps/cost_gaps.xml, static/src/cost_gaps/cost_gaps.js; models/cost_gaps_screen.py; views/cost_gaps_screen_views.xml
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, Accounting, {label: Budgets, active: true, n: 1}, Reporting, Configuration]
+  breadcrumb: [Cost Account Gaps]
+blocks:
+  - buttons: [{label: "Accept all Certain (4)", n: 7}]
+  - tiles:
+      - {label: "Orders · to bill", value: "6", tone: warn, n: 2}
+      - {label: "Orders · fully billed", value: "3"}
+      - {label: RFQs, value: "2"}
+      - {label: "Bills · from an order", value: "5"}
+      - {label: "Bills · no order", value: "9"}
+      - {label: "Bills · fixed assets", value: "1"}
+  - search: {facets: [Any, Mine], placeholder: "Document, vendor or reference", filters: [Certain, Likely, Possible, No suggestion], n: 3}
+  - columns:
+      - panel: false
+        blocks:
+          - table:
+              columns: [Document, Tender, Lines, Without a cost account, Suggestion]
+              widths: [2.6, 1.4, 0.8, 1.8, 2.8]
+              rows:
+                - {cells: ["P00052 · Vendor A", TND-2026-001, "2", "240,000 KES", {text: "Certain · P26-049 · Data Centre Upgrade", badge: true, tone: good}], highlight: true, n: 4}
+                - ["P00058 · Vendor A", "", "1", "35,000 KES", {text: "Dept · Department A", badge: true, tone: accent}]
+                - ["P00061 · Vendor B", "", "3", "90,000 KES", {text: "No suggestion: pick on the right", tone: muted}]
+      - panel: true
+        blocks:
+          - heading: "Order · P00052 · Vendor A"
+          - text: "Certain · P26-049 · Data Centre Upgrade: Tender TND-2026-001 has one delivery project"
+          - table:
+              columns: [Line, Amount]
+              widths: [3, 1]
+              rows:
+                - ["☐ Core switch · No cost account", "200,000"]
+                - ["☐ Installation · No cost account", "40,000"]
+          - fields:
+              - [{label: Tag this document to, value: "P26-049 · Data Centre Upgrade", n: 5}]
+          - buttons: [{label: Tag, primary: true}, {label: "Split by %", n: 6}, {label: Open order}]
+          - note: {text: "Tagging an order also fills the bill lines already posted from it that have no cost account.", tone: muted}

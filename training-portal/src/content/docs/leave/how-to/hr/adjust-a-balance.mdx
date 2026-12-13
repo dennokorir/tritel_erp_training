@@ -17,7 +17,8 @@ sources:
   - tritel_hr_leave/static/src/coverage/leave_coverage.xml
   - tritel_hr_leave/static/src/coverage/leave_coverage.js
   - tritel_hr_leave/views/leave_coverage_views.xml
-verified_commit: 83d4cd69791094ea2f3440c9ee07e2d7ff0e7a02
+  - tritel_hr_leave/models/leave_uncovered.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -28,7 +29,7 @@ Sometimes a balance needs correcting: days given back for working on a public ho
 ## Steps
 
 1. Open **Time Off › Manage › Leave Coverage** and, if needed, choose the year with **‹** and **›**.
-2. Click the person's cell for the leave type. The panel on the right shows **Allocated**, **Taken**, **Requested** and **Left**, the lines that make up the allocation, and the **Adjust Annual Leave** form (named after the leave type).
+2. Click the person's cell for the leave type. The panel on the right shows **Allocated**, **Taken**, **Requested**, **Not covered** (only when there is some) and **Left**, the lines that make up the allocation, and the **Adjust Annual Leave** form (named after the leave type).
 
    If you clicked the person's name instead, the panel lists every leave type: click **Adjust balance** under the one to change.
 3. In **Days (negative to take off)**, enter the days to add, for example *1*, or a negative number to take days off, for example *-2*. Half days are fine (*0.5*).
@@ -63,4 +64,5 @@ An adjustment changes one allocation: the person's approved allocation of that l
 - The check on days already taken counts approved leave only. Requests still waiting for approval aren't counted.
 - The adjustment count in the summary goes by the date the adjustment was made, not the year of the allocation.
 - **Adjust balance** only shows when there is an approved allocation to change.
+- For approved leave that no allocation covers (a **Not covered** line in the panel), an adjustment only helps if the allocation it changes runs over the leave's dates. **Cover it** dates and sizes the allocation for you. See [Cover leave that no allocation covers](/leave/how-to/hr/cover-leave-not-covered/).
 :::

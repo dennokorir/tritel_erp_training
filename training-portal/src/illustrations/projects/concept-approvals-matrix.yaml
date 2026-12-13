@@ -1,4 +1,5 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:model:project.schedule.change, tritel_project_delivery:selection:project.schedule.change.kind
 # docs-sync: shows tritel_project_delivery:cron:ir_cron_costs_after_close, tritel_project_delivery:field:project.project.after_close_amount, tritel_project_delivery:field:project.project.client_delay_ids
 # docs-sync: shows tritel_project_delivery:group:group_delivery_finance, tritel_project_delivery:group:group_delivery_head, tritel_project_delivery:menu:menu_delivery_client_delays
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_handovers, tritel_project_delivery:menu:menu_delivery_root
@@ -7,19 +8,24 @@
 # docs-sync: shows tritel_project_delivery:wizard:delivery.tag.orders.wizard, tritel_project_delivery:group:group_delivery_pm
 type: matrix
 title: Who approves what in Project Delivery
-desc: Permission grid showing what delivery project managers (anyone managing an active delivery project), the Head of Delivery, Delivery Finance and the MD can do with delivery budgets, handovers, client delays, close-out and cost accounts to sort out.
-source: tritel_project_delivery/security/delivery_security.xml, security/ir.model.access.csv, models/baseline.py, models/closeout.py, models/tracking.py, models/delivery_access.py, wizards/cost_account_sort.py, views/baseline_views.xml, views/closeout_views.xml
+desc: Permission grid showing what delivery project managers (anyone managing an active delivery project), the Head of Delivery, Delivery Finance and the MD can do with delivery budgets, schedule changes, handovers, client delays, close-out and cost accounts to sort out.
+source: tritel_project_delivery/security/delivery_security.xml, security/ir.model.access.csv, models/baseline.py, models/schedule_change.py, models/closeout.py, models/tracking.py, models/delivery_access.py, wizards/cost_account_sort.py, views/baseline_views.xml, views/closeout_views.xml
 columns: [Delivery PM (automatic), Head of Delivery, Delivery Finance, MD]
 labelWidth: 300
 rows:
   - {group: Delivery budgets}
   - {action: "Open a delivery project, draft a budget", cells: [y, y, n, n]}
   - {action: Submit for Approval, cells: [y, y, n, n]}
-  - {action: Approve Dates (every version), cells: [n, y, n, n]}
+  - {action: Approve (Head of Delivery) (every version), cells: [n, y, n, n]}
   - {action: Approve Budget (original and budget changes), cells: [n, n, y, n]}
-  - {action: Approve as MD (large revisions), cells: [n, n, n, y]}
+  - {action: Approve as MD (revisions past the budget limit), cells: [n, n, n, y]}
   - {action: Return for Changes, cells: [n, p, p, p]}
   - {action: Withdraw a draft or waiting budget, cells: [y, y, n, n]}
+  - {group: Schedule changes}
+  - {action: Set the first schedule or request a change, cells: [y, y, n, n]}
+  - {action: Approve (Head of Delivery) (every schedule change), cells: [n, y, n, n]}
+  - {action: Approve (MD) (changes past the days limit), cells: [n, n, n, y]}
+  - {action: Return a schedule change, cells: [n, p, n, p]}
   - {group: Handover and client delays}
   - {action: Record and submit a handover, cells: [y, y, n, n]}
   - {action: Confirm or return a handover, cells: [n, y, n, n]}

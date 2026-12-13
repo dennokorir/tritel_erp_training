@@ -1,0 +1,28 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:wizard:delivery.milestone.short, tritel_project_delivery:field:project.milestone.short_left, tritel_project_delivery:field:project.milestone.short_reason
+# docs-sync: shows tritel_project_delivery:selection:project.milestone.short_state, tritel_project_delivery:field:project.milestone.invoiced_amount, tritel_project_delivery:selection:project.milestone.payment_status
+type: screen
+title: Asking to close the rest of a milestone
+desc: A partly invoiced payment milestone with the Close the Rest button, and the Close the Rest window showing the amount, what is invoiced, what would be closed short and the reason box, numbered 1 to 5.
+source: tritel_project_delivery/views/milestone_short_close_views.xml (project_milestone_form_short_close, milestone_short_wizard_form)
+frame:
+  grid: true
+  app: Project
+  menu: [Projects, My Tasks, My Actions, {label: Delivery, active: true}, Reporting, Configuration]
+  breadcrumb: [P26-051 · Branch Wi-Fi Rollout, P26-051 · Installation]
+blocks:
+  - buttons: [{label: Close the Rest, n: 2}]
+    status: {steps: [Planned, Due, Reached, Invoiced, Paid], current: Invoiced}
+  - fields:
+      - [{label: Name, value: Installation, n: 1}, {label: Status, value: Partly invoiced}]
+      - [{label: Amount, value: "1,000,000.00 KES"}, {label: Invoiced, value: "400,000.00 KES"}]
+  - dialog:
+      title: Close the Rest · P26-051 · Installation
+      blocks:
+        - fields:
+            - [{label: Amount, value: "1,000,000.00"}]
+            - [{label: Invoiced, value: "400,000.00"}]
+            - [{label: To close short, value: "600,000.00", bold: true, n: 3}]
+        - text: "The part not yet invoiced will no longer be expected or invoiced. What was invoiced still has to be paid. Finance confirms it."
+        - note: {text: "Why: Site 3 withdrawn by the client (letter of 2 Dec)", tone: muted, n: 4}
+        - buttons: [{label: Close the Rest, primary: true, n: 5}, {label: Cancel}]

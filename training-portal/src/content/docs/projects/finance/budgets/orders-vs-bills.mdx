@@ -1,0 +1,55 @@
+---
+title: Orders vs Bills
+description: Every vendor bill line next to its purchase order line's cost account, opening on the lines that need attention, with buttons to make the bill follow the order or the order follow the bill.
+module: projects
+pageType: report
+roles: [delivery-finance, finance, purchasing]
+tags: [cost accounts, budgets, reports]
+keywords: [orders vs bills, bill order match, cost account mismatch, analytic mismatch, three-way match, bill differs from order, wrong project on bill, use the order's, update the order]
+where: [Accounting, Budgets, Cost accounts, Orders vs Bills]
+related: [projects/finance/budgets/check-a-bill-against-the-budget, projects/how-to/approvers/assign-cost-accounts, projects/finance/budgets/budget-tracking-screen]
+sidebar: { order: 23 }
+sources:
+  - tritel_project_delivery/views/bill_budget_views.xml
+  - tritel_project_delivery/models/bill_budget.py
+  - tritel_project_delivery/views/cost_account_gaps_views.xml
+  - tritel_project_delivery/models/bill_projects.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+The order is the commitment and the bill is the actual: they should carry the same cost account. When they don't, the cost lands on the wrong project or department, or on none. **Orders vs Bills** lists every vendor bill and refund line next to its order line's cost account, so finance can find and fix the ones that don't follow.
+
+## Where to open it
+
+| Menu | Who sees it |
+|---|---|
+| **Accounting › Budgets › Cost accounts › Orders vs Bills** | Delivery Finance |
+| **Purchase › Reporting › Orders vs Bills** | Purchase managers |
+
+<Illustration name="projects/fin-orders-vs-bills" caption="Orders vs Bills on Needs attention, grouped by Order vs bill. The numbers match the list below." />
+
+## Reading the list
+
+1. **It opens on Needs attention**, grouped by **Order vs bill**: lines that differ from the order, have no cost account although the order has one, or have no cost account anywhere. Clear it to see every line. **Filters** also has one filter per match (**Same as the order**, **On the bill only**, **Order has one, bill none**, **Differs**, **No cost account**, **No order**), **Posted**, **Draft** and **Date**; **Group By** has **Order vs bill**, **Vendor**, **Bill** and **Month**. Search by **Bill**, **Vendor**, **Order**, product or **Cost account**.
+2. **The columns**: **Bill**, date, **Vendor**, **Order**, product, **Status** (draft or posted), **Amount (before tax)**, **Bill cost account**, **Order cost account** and **Order vs bill**.
+3. **No cost account (order has one)**: the bill lost the order's cost account. **Use the Order's** gives the bill line the order's.
+4. **Differs from the order**: the bill carries another cost account. **Use the Order's** makes the bill follow the order; **Update the Order** makes the order follow the bill. Pick the one that is right.
+
+The **Pivot** view totals the amounts by match and year. Cancelled bills are left out. When every line follows its order it says *Every bill line follows its order's cost account.*
+
+## What the matches mean
+
+| **Order vs bill** | Meaning |
+|---|---|
+| **Same as the order** | The bill line and its order line carry the same cost accounts and shares. |
+| **On the bill only** | The bill line has a cost account; its order line has none. |
+| **No cost account (order has one)** | The order line has one; the bill line has none. |
+| **Differs from the order** | Both have one, but not the same. |
+| **No cost account** | Neither has one. |
+| **No order** | The bill line doesn't come from an order. |
+
+:::note[Good to know]
+- **Use the Order's** and **Update the Order** are for users who can create invoices in Accounting.
+- When a bill line gets a cost account and its order line has none, the order line gets it automatically, so **On the bill only** is rare on open orders.
+:::

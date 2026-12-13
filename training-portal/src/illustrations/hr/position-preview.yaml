@@ -1,0 +1,51 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_hr:wizard:tritel.jd.position.preview, tritel_hr:wizard:tritel.jd.position.preview.signer, tritel_hr:report:action_report_position_jd
+type: screen
+title: Preview of a position's job description for one person
+desc: The Preview window for the Head of Sales job description shown for Employee A, with the PDF on the left, the Show for and Any employee choices, the Show for this person button, the Their job description status, the Would be signed, in order table with a problem row and its Fix link, the signature page box editor with Save positions and Reset to measured, and the Close buttons, numbered 1 to 6.
+source: tritel_hr/views/jd_position_preview_views.xml (jd_position_preview_form), tritel_hr/models/jd_position_preview.py (JdPositionPreview, JdPositionPreviewSigner)
+frame:
+  grid: true
+  app: Employees
+  menu: [Employees, Departments, {label: Job Descriptions, active: true}, Reporting, Configuration]
+  breadcrumb: [Position Job Descriptions, Head of Sales v2]
+blocks:
+  - buttons: [{label: Approve, primary: true}, {label: Preview PDF, n: 1}]
+    status: {steps: [Draft, Approved], current: Draft}
+  - dialog:
+      title: "Preview · Head of Sales job description for Employee A"
+      blocks:
+        - columns:
+            - panel: true
+              blocks:
+                - heading: Job description
+                - text: "Name: Employee A · Version 2.0 · Reports to: Employee B, Managing Director"
+                - text: "PURPOSE OF THE ROLE · KEY RESPONSIBILITIES · …"
+                - text: "Last page: Signatures, with dashed box outlines"
+                  n: 2
+            - panel: true
+              blocks:
+                - fields:
+                    - [{label: Show for, value: Employee A, n: 3}]
+                    - [{label: Any employee, value: "○ off"}]
+                - buttons: [{label: Show for this person, primary: true}, {label: Back to the template}]
+                - fields:
+                    - [{label: Version state, value: Draft, readonly: true}]
+                    - [{label: Their job description, value: "Has 1.0 · Signed · out of date", readonly: true, n: 4}]
+        - note: {text: "Something here would stop this person's copy being sent. Fix it from the signer row.", tone: warn}
+        - table:
+            columns: ["#", Role, Signer, Email, Problem, ""]
+            widths: [0.3, 1.2, 1.3, 1.6, 1.4, 0.5]
+            rows:
+              - ["1", The person, Employee A, a@example.com, "", ""]
+              - ["2", Line manager, Employee B, b@example.com, "", ""]
+              - {cells: ["3", HR signer, Employee C, "", {text: no work email, tone: bad}, {text: Fix, tone: accent}], n: 4}
+        - heading: "Signature page: drag the boxes to adjust them"
+          n: 5
+        - table:
+            columns: [Status, ""]
+            widths: [1, 2]
+            rows:
+              - [{text: Unsaved changes, badge: true, tone: warn}, "Save positions · Reset to measured"]
+        - text: "A box dropped near a signature or date line snaps onto it."
+        - buttons: [{label: Save positions and close, primary: true, n: 6}, {label: Close without saving}]

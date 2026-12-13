@@ -363,3 +363,27 @@
   definition: "The screen under Tender Manager › Tender Customers › My Portfolio that shows an account manager's customers, plans reviewed this quarter and awarded value growth, with a Team tab for their managers."
   module: tenders
   see: [tenders/how-to/account-plans/my-portfolio]
+- term: AR Collections
+  aliases: [accounts receivable]
+  definition: "The screen under Accounting › Customers and Tender Manager that shows what customers still owe on posted invoices, aged by due date and grouped by account manager, and what each won tender has collected and still has to invoice."
+  module: tenders
+  see: [tenders/collections/ar-collections]
+- term: Ageing bucket
+  aliases: [ageing buckets, aging bucket]
+  definition: "How far past its due date an open invoice is in AR Collections: Current (not yet due), 1–30, 31–60, 61–90 or 90+ days."
+  module: tenders
+  see: [tenders/collections/ageing-and-collection-figures]
+- term: Tender Pipeline
+  aliases: [collections pipeline]
+  definition: "The AR Collections tab that lists won tenders with their contract value, what has been collected, what is invoiced but still owed and what is left to invoice."
+  module: tenders
+  see: [tenders/collections/the-collections-pipeline]
+- term: To Invoice (won tender)
+  definition: "On a won tender (the To Invoice button and the Tender Pipeline column), its Expected Revenue in KES minus everything invoiced on it so far, never below zero."
+  module: tenders
+  see: [tenders/collections/ageing-and-collection-figures]
+- term: AR snapshot email
+  aliases: [AR Collections Snapshot]
+  definition: "A scheduled email of the AR Collections ageing table: each account manager gets their own customers, and finance gets every account manager."
+  module: tenders
+  see: [tenders/collections/schedule-ar-snapshots]

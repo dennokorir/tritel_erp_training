@@ -6,21 +6,21 @@
   workflow: "Delivery Budget"
   link: "/projects/workflows/baseline/"
   state: "Draft"
-  meaning: "The version is being written: cost items, pay months, completion date, milestones and, for a revision, the reason. Only a draft can be edited or deleted."
+  meaning: "The version is being written: cost items, pay months and, for a revision, the reason. It runs to the project's approved completion date. Only a draft can be edited or deleted."
   next: "Waiting for approval (Submit for Approval); Withdrawn (Withdraw)"
   who: "Delivery project manager"
 - module: projects
   workflow: "Delivery Budget"
   link: "/projects/workflows/baseline/"
   state: "Waiting for approval"
-  meaning: "Locked and with the approvers. The Head of Delivery approves the dates, Delivery Finance the budget (when needed) and the MD large revisions, in any order."
+  meaning: "Locked and with the approvers. The Head of Delivery approves every version, Delivery Finance the budget (when needed) and the MD revisions past the budget limit, in any order."
   next: "Approved (when the last needed approval is given); Draft (Return for Changes); Withdrawn (Withdraw)"
   who: "Head of Delivery, Delivery Finance, MD; the system; Delivery project manager"
 - module: projects
   workflow: "Delivery Budget"
   link: "/projects/workflows/baseline/"
   state: "Approved"
-  meaning: "In force. The project's completion date, milestones, accounting budget and budget tracking follow it. Exchange rates are fixed."
+  meaning: "In force. The accounting budget and budget tracking follow it. Exchange rates are fixed."
   next: "Superseded (when a later version is approved)"
   who: "The system"
 - module: projects
@@ -335,3 +335,236 @@
   meaning: "Internal or support work with no tender. It stays off Link Projects to Tenders; find it with the Marked No tender filter. There is no button to clear the mark."
   next: "Linked for reference or Delivery project (Link to Won Tender on its Delivery tab)"
   who: "Head of Delivery, Delivery Finance"
+
+# ── Schedule change ───────────────────────────────────────────────────
+- module: projects
+  workflow: "Schedule change"
+  link: "/projects/workflows/schedule-change/"
+  state: "Draft"
+  meaning: "Being prepared: the new completion date and, for a change, the reason. Only a draft can be edited."
+  next: "Waiting for approval (Submit for Approval); Withdrawn (Withdraw)"
+  who: "Delivery project manager or Head of Delivery"
+- module: projects
+  workflow: "Schedule change"
+  link: "/projects/workflows/schedule-change/"
+  state: "Waiting for approval"
+  meaning: "With the Head of Delivery, and the MD when the new date is more than the set days after the first approved date."
+  next: "Approved (all approvals given); Draft (Return); Withdrawn (Withdraw)"
+  who: "Head of Delivery, MD; whoever submitted it"
+- module: projects
+  workflow: "Schedule change"
+  link: "/projects/workflows/schedule-change/"
+  state: "Approved"
+  meaning: "In force: the project's approved completion date, end date, open budgets and accounting budget end date follow it."
+  next: "—"
+  who: "The system"
+- module: projects
+  workflow: "Schedule change"
+  link: "/projects/workflows/schedule-change/"
+  state: "Withdrawn"
+  meaning: "Abandoned. Kept on record; can be deleted."
+  next: "—"
+  who: "—"
+
+# ── Department budget ─────────────────────────────────────────────────
+- module: projects
+  workflow: "Department budget"
+  link: "/projects/finance/budgets/department-budget-approval/"
+  state: "Draft"
+  meaning: "Being planned by the owner. Only a draft can be changed."
+  next: "Waiting for approval (Submit for approval); Withdrawn (Withdraw)"
+  who: "Budget owner, Delivery Finance, Head of Delivery"
+- module: projects
+  workflow: "Department budget"
+  link: "/projects/finance/budgets/department-budget-approval/"
+  state: "Waiting for approval"
+  meaning: "Locked and with Delivery Finance, then the MD when the total is at least the MD threshold (0 = always)."
+  next: "Approved (last approval); Draft (Return); Withdrawn (Withdraw)"
+  who: "Delivery Finance, MD; Head of Delivery can return; submitter, finance or Head can withdraw"
+- module: projects
+  workflow: "Department budget"
+  link: "/projects/finance/budgets/department-budget-approval/"
+  state: "Approved"
+  meaning: "In force for the year; its accounting budget is running and spend on the department account is measured against it."
+  next: "Superseded (when a revision is approved)"
+  who: "The system"
+- module: projects
+  workflow: "Department budget"
+  link: "/projects/finance/budgets/department-budget-approval/"
+  state: "Superseded"
+  meaning: "Replaced by a later approved version; its accounting budget is cancelled."
+  next: "—"
+  who: "—"
+- module: projects
+  workflow: "Department budget"
+  link: "/projects/finance/budgets/department-budget-approval/"
+  state: "Withdrawn"
+  meaning: "Abandoned before approval; the next budget for the department and year takes the next version number."
+  next: "—"
+  who: "—"
+
+# ── Payment milestone ─────────────────────────────────────────────────
+- module: projects
+  workflow: "Payment milestone"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Planned"
+  meaning: "Not reached and nothing invoiced."
+  next: "Reached (Reached ticked); Partly invoiced or Invoiced (invoice linked)"
+  who: "Delivery project manager; the nightly job for recurring milestones"
+- module: projects
+  workflow: "Payment milestone"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Reached"
+  meaning: "Work done, nothing invoiced. Finance has an Invoice: to-do and sees it in Milestones to Invoice."
+  next: "Partly invoiced; Invoiced"
+  who: "Finance (invoicing users)"
+- module: projects
+  workflow: "Payment milestone"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Partly invoiced"
+  meaning: "Some of the amount invoiced, not all."
+  next: "Invoiced (rest invoiced)"
+  who: "Finance"
+- module: projects
+  workflow: "Payment milestone"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Invoiced"
+  meaning: "Invoiced in full (within 0.5% or 1) and not paid."
+  next: "Payment received; Paid; Closed short"
+  who: "Finance; the client"
+- module: projects
+  workflow: "Payment milestone"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Payment received"
+  meaning: "Every invoice paid or registered as paid, at least one payment not yet matched to the bank."
+  next: "Paid (bank matched)"
+  who: "Finance"
+- module: projects
+  workflow: "Payment milestone"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Paid"
+  meaning: "Invoiced in full and every invoice paid. Marked reached, Paid on set, project manager notified."
+  next: "Invoiced or earlier (invoice reversed or reset)"
+  who: "The system"
+- module: projects
+  workflow: "Payment milestone"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Closed short"
+  meaning: "Part will never be delivered; finance confirmed it and what was invoiced is paid."
+  next: "Its earlier status (Reopen)"
+  who: "Delivery Finance, Accounting manager"
+
+# ── Payment schedule ──────────────────────────────────────────────────
+- module: projects
+  workflow: "Payment schedule"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Draft"
+  meaning: "Being built; payment milestones can be added, changed and deleted; % amounts follow the contract sum."
+  next: "Confirmed (Confirm Schedule)"
+  who: "Delivery Finance, Accounting manager"
+- module: projects
+  workflow: "Payment schedule"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Confirmed"
+  meaning: "Types, amounts, percentages, order lines and retention days locked."
+  next: "Draft (Reopen Schedule, with a reason)"
+  who: "Delivery Finance, Accounting manager"
+
+# ── Close short ───────────────────────────────────────────────────────
+- module: projects
+  workflow: "Close short"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Not closed short"
+  meaning: "The whole amount is still expected."
+  next: "Close short requested (Close the Rest); Closed short (Close the Rest by finance)"
+  who: "Project manager, Head of Delivery, project administrators, finance"
+- module: projects
+  workflow: "Close short"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Close short requested"
+  meaning: "Waiting for finance; Close short: to-do and My Actions item."
+  next: "Closed short (Confirm Close Short); Not closed short (Return the Request)"
+  who: "Delivery Finance, Accounting manager"
+- module: projects
+  workflow: "Close short"
+  link: "/projects/finance/payments/payment-milestone/"
+  state: "Closed short"
+  meaning: "The part not invoiced at confirmation is closed short and no longer expected."
+  next: "Not closed short (Reopen, with a reason)"
+  who: "Delivery Finance, Accounting manager"
+
+# ── Invoice suggestion ────────────────────────────────────────────────
+- module: projects
+  workflow: "Invoice suggestion"
+  link: "/projects/finance/payments/link-invoices-to-milestones/"
+  state: "Suggested"
+  meaning: "Waiting for finance (Likely or Possible)."
+  next: "Linked (Link); Rejected (Reject, Skip, Not a milestone payment)"
+  who: "Invoicing users"
+- module: projects
+  workflow: "Invoice suggestion"
+  link: "/projects/finance/payments/link-invoices-to-milestones/"
+  state: "Linked automatically"
+  meaning: "A Certain suggestion Odoo linked itself."
+  next: "—"
+  who: "The system"
+- module: projects
+  workflow: "Invoice suggestion"
+  link: "/projects/finance/payments/link-invoices-to-milestones/"
+  state: "Linked"
+  meaning: "Linked by a person."
+  next: "—"
+  who: "Invoicing users"
+- module: projects
+  workflow: "Invoice suggestion"
+  link: "/projects/finance/payments/link-invoices-to-milestones/"
+  state: "Rejected"
+  meaning: "Never suggested again (undone with Undo when it came from Not a milestone payment)."
+  next: "—"
+  who: "Invoicing users"
+
+# ── Gap (Gap Closure) ─────────────────────────────────────────────────
+- module: projects
+  workflow: "Gap"
+  link: "/projects/finance/gap-closure/own-a-gap/"
+  state: "Active"
+  meaning: "Snapshots are taken on the gap's rhythm."
+  next: "Paused (Pause, or 4 snapshots in a row at zero); Closed (Close)"
+  who: "Gap owner, finance"
+- module: projects
+  workflow: "Gap"
+  link: "/projects/finance/gap-closure/own-a-gap/"
+  state: "Paused"
+  meaning: "No snapshots until resumed."
+  next: "Active (Resume); Closed (Close)"
+  who: "Gap owner, finance"
+- module: projects
+  workflow: "Gap"
+  link: "/projects/finance/gap-closure/own-a-gap/"
+  state: "Closed"
+  meaning: "No longer tracked; history kept."
+  next: "Active (Resume)"
+  who: "Gap owner, finance"
+
+# ── Cost account check at posting ─────────────────────────────────────
+- module: projects
+  workflow: "Cost accounts at posting"
+  link: "/projects/finance/cost-accounts/cost-accounts-at-posting/"
+  state: "Off"
+  meaning: "No check: documents post without a cost account."
+  next: "Warning only (Warn from reached); Blocking (Block from reached, or switched on with no dates)"
+  who: "Delivery Finance, in Delivery Settings"
+- module: projects
+  workflow: "Cost accounts at posting"
+  link: "/projects/finance/cost-accounts/cost-accounts-at-posting/"
+  state: "Warning only"
+  meaning: "Documents with expense lines on no project or department go through; the person gets a Cost account missing pop-up and a note goes on the document."
+  next: "Blocking (Block from reached)"
+  who: "Delivery Finance, in Delivery Settings"
+- module: projects
+  workflow: "Cost accounts at posting"
+  link: "/projects/finance/cost-accounts/cost-accounts-at-posting/"
+  state: "Blocking"
+  meaning: "Such documents are stopped until their lines have a cost account, unless a holder of Post without a cost account posts them with a reason."
+  next: "Off (check switched off)"
+  who: "Delivery Finance, in Delivery Settings"

@@ -1,0 +1,49 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:client_action:action_budget_overview, tritel_project_delivery:menu:menu_delivery_budget_overview, tritel_project_delivery:menu:menu_acc_pb_budget_vs_actual, tritel_project_delivery:route:/tritel_project_delivery/budget_overview/xlsx
+type: screen
+title: Budget Overview
+desc: The Budget Overview screen with the Projects, Departments and All switch, the Projects, Budgetary position, Project manager and Search filters, the Budget, Committed, Actual and Left totals, two projects with one opened into its budgetary positions, and the side panel for a clicked figure, numbered 1 to 6.
+source: tritel_project_delivery/static/src/budget_overview/budget_overview.xml, static/src/budget_overview/budget_overview.js, models/budget_overview.py, models/department_tracking.py (get_budget_overview), controllers/budget_overview.py
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, Accounting, {label: Budgets, active: true}, Reporting, Configuration]
+  breadcrumb: [Budget Overview]
+blocks:
+  - buttons: [{label: "↻ Refresh"}, {label: Export, n: 6}]
+    status: {steps: ["Figures as of 2027-03-12 08:10 · KES before VAT"], current: "Figures as of 2027-03-12 08:10 · KES before VAT"}
+  - fields:
+      - [{label: Show, value: "[Projects]  Departments  All", n: 1}, {label: Projects, value: In delivery, n: 2}]
+      - [{label: Budgetary position, value: All positions}, {label: Project manager, value: Everyone}]
+      - [{label: Search, value: Code or name}]
+  - tiles:
+      - {label: "Budget · 2 project(s)", value: "1,300,000", n: 3}
+      - {label: "Committed · orders not billed yet", value: "350,000"}
+      - {label: "Actual · posted costs", value: "732,000"}
+      - {label: "Left · none over", value: "218,000", tone: good}
+  - columns:
+      - blocks:
+          - table:
+              columns: [Project, Budget, Committed, Actual, Left, Status]
+              widths: [3, 1.1, 1.2, 1.1, 1.1, 1.3]
+              n: 4
+              rows:
+                - [{text: "▾ P26-049  Data Centre Upgrade · Employee A", bold: true}, "900,000", "200,000", "512,000", "188,000", {text: On track, badge: true, tone: good}]
+                - ["      Direct project costs", "800,000", "200,000", "450,000", "150,000", {text: On track, badge: true, tone: good}]
+                - {cells: ["      Project travel and site", "50,000", "-", {text: "62,000", bold: true, tone: accent}, {text: "-12,000", tone: bad}, {text: Over, badge: true, tone: bad}], highlight: true}
+                - ["      Project contingency", "50,000", "-", "-", "50,000", {text: On track, badge: true, tone: good}]
+                - [{text: "▸ P26-051  Branch Wi-Fi Rollout · Employee B", bold: true}, "400,000", "150,000", "220,000", "30,000", {text: Nearly used, badge: true, tone: warn}]
+                - [{text: All projects, bold: true}, {text: "1,300,000", bold: true}, {text: "350,000", bold: true}, {text: "732,000", bold: true}, {text: "218,000", bold: true}, ""]
+          - text: "Left = Budget − Committed − Actual. The same figures as each project's Delivery tab and Budget Tracking."
+      - panel: true
+        blocks:
+          - heading: "P26-049 · Project travel and site · Actual"
+            n: 5
+          - table:
+              columns: [Document, Amount]
+              widths: [3, 1.2]
+              rows:
+                - ["BILL/2027/02/0009 · Vendor B · 2 lines   Open", "40,000"]
+                - ["MISC/2027/03/0004 · cost line · 1 line", "22,000"]
+                - [{text: Total, bold: true}, {text: "62,000", bold: true}]
+          - text: "Open P26-049 Budget Tracking"

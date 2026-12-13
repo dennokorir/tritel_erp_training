@@ -5,8 +5,8 @@ module: projects
 pageType: workflow
 roles: [delivery-pm, head-delivery, delivery-finance, md]
 tags: [delivery budgets, approvals, workflows]
-keywords: [baseline, delivery baseline, baseline status, approval workflow, submit, return for changes, send back, withdraw, superseded, revision, MD approval, Confirm for Approval]
-related: [projects/concepts/baselines, projects/concepts/approvals, projects/how-to/delivery-pm/send-for-approval, projects/how-to/delivery-pm/fix-a-returned-baseline, projects/how-to/approvers/approve-dates, projects/how-to/approvers/approve-budget, projects/how-to/approvers/approve-a-large-revision]
+keywords: [baseline, delivery baseline, baseline status, approval workflow, submit, return for changes, send back, withdraw, superseded, revision, MD approval, Confirm for Approval, Approve Dates]
+related: [projects/concepts/baselines, projects/concepts/approvals, projects/workflows/schedule-change, projects/how-to/delivery-pm/send-for-approval, projects/how-to/delivery-pm/fix-a-returned-baseline, projects/how-to/approvers/approve-budget, projects/how-to/approvers/approve-a-large-revision]
 sidebar: { order: 1 }
 sources:
   - tritel_project_delivery/models/baseline.py
@@ -27,7 +27,8 @@ sources:
   - tritel_project_delivery/views/tender_views.xml
   - tritel_project_delivery/views/tracking_views.xml
   - tritel_project_delivery/models/delivery_settings.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_project_delivery/models/schedule_change.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 
 A **Delivery Budget** is drafted by the project manager, submitted for approval, and approved in parts by the Head of Delivery, Delivery Finance and, for large revisions, the MD. The status shows on the budget's status bar. Each version (v1, v2 and so on) goes through these statuses on its own.
@@ -48,7 +49,7 @@ stateDiagram-v2
   waiting --> withdrawn: Withdraw (PM)
   approved --> superseded: Next version approved
   note right of waiting
-    Head of Delivery: Approve Dates
+    Head of Delivery: Approve (Head of Delivery)
     Delivery Finance: Approve Budget
     MD (large revisions): Approve as MD
   end note
@@ -56,9 +57,9 @@ stateDiagram-v2
 
 | Status | What it means | Moves to | Who moves it |
 |---|---|---|---|
-| **Draft** | Being written: cost items, pay months, completion date, milestones and, for a revision, the reason. Only a draft can be edited or deleted. | **Waiting for approval** with **Submit for Approval**; **Withdrawn** with **Withdraw** | Delivery project manager (or Head of Delivery) |
-| **Waiting for approval** | Locked and with the approvers. Each gives their part with **Approve Dates**, **Approve Budget** or **Approve as MD**. | **Approved** when the last needed approval is given; **Draft** with **Return for Changes**; **Withdrawn** with **Withdraw** | Head of Delivery, Delivery Finance, the MD; the system; Delivery project manager |
-| **Approved** | In force. The project's completion date, milestones, accounting budget and tracking follow it. Only one version is approved at a time. | **Superseded** when a later version is approved | The system |
+| **Draft** | Being written: cost items, pay months and, for a revision, the reason. **Runs to** follows the project's approved completion date. Only a draft can be edited or deleted. | **Waiting for approval** with **Submit for Approval**; **Withdrawn** with **Withdraw** | Delivery project manager (or Head of Delivery) |
+| **Waiting for approval** | Locked and with the approvers. Each gives their part with **Approve (Head of Delivery)**, **Approve Budget** or **Approve as MD**. | **Approved** when the last needed approval is given; **Draft** with **Return for Changes**; **Withdrawn** with **Withdraw** | Head of Delivery, Delivery Finance, the MD; the system; Delivery project manager |
+| **Approved** | In force. The accounting budget and tracking follow it. Only one version is approved at a time. | **Superseded** when a later version is approved | The system |
 | **Superseded** | Replaced by a later approved version. Kept for history; its accounting budget is cancelled. | — | — |
 | **Withdrawn** | Abandoned before approval. It stays on record but no longer counts, and can be deleted. | — | — |
 
@@ -80,12 +81,12 @@ The project's **Budget status** field, in the **Approved budget** group of the *
 flowchart TD
 %% docs-sync: shows tritel_project_delivery:group:group_delivery_finance, tritel_project_delivery:group:group_delivery_head, tritel_project_delivery:group:group_delivery_pm, tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_root, tritel_project_delivery:selection:project.delivery.baseline.state, tritel_project_delivery:selection:project.delivery.client.delay.state, tritel_project_delivery:view_ext:analytic.view_account_analytic_account_form:button:delivery-project
   subgraph PM["Delivery project manager"]
-    P1["Key costs, pay months, dates"]
+    P1["Key costs and pay months"]
     P2["Submit for Approval"]
     P3["Fix and confirm again"]
   end
   subgraph Head["Head of Delivery"]
-    H1["Approve Dates"]
+    H1["Approve (Head of Delivery)"]
   end
   subgraph Fin["Delivery Finance"]
     F1["Approve Budget"]
@@ -95,7 +96,7 @@ flowchart TD
   end
   subgraph Sys["System"]
     S1["To-dos to approvers"]
-    S2["Approved: dates, rates, accounting budget"]
+    S2["Approved: rates, accounting budget"]
   end
   P1 --> P2 --> S1
   S1 --> H1 --> S2
@@ -112,14 +113,14 @@ The approvals can come in any order. The budget is approved as soon as the last 
 ## What the system does automatically
 
 - **Opening a project** creates budget v1 as a draft with the starter items, and writes *Draft started with 4 starter items. Price them, delete what does not apply, and add the rest of the costs.*
-- **Checks at Submit for Approval.** Submitting stops if any of these is missing: *Set the completion date.*; *List the costs: what the project will pay for.*; an item without a quantity and unit cost or without a pay month; *The budget total must be above zero.*; *Give every milestone a date: Installation complete.*; *Milestones cannot fall after the completion date: Handover.*; contingency above the cap; a cost paid more than 180 days after the completion date; for a revision, no reason or no change.
-- **On submit:** each approver gets a to-do: **Approve delivery budget: dates** (every Head of Delivery), **Approve delivery budget: budget** (every Delivery Finance user, when needed) and **Approve delivery budget revision (MD)** (when needed). If costs are over the tender's expected revenue, the to-do says *Costs are over the expected revenue by KES 50,000.* Costs paid before the project start are noted in the chatter.
-- **On each approval:** that approver's to-do is removed and the chatter says *Dates approved*, *Budget approved* or *MD approval given*. Approving the budget fixes the exchange rates.
-- **On the last approval:** the budget becomes **Approved**; the previous approved version becomes **Superseded** and its accounting budget is cancelled; the project's end date and milestones follow the budget; the new accounting budget is created and validated; tracking is refreshed; the project manager gets a message, not a to-do.
+- **Checks at Submit for Approval.** Submitting stops if any of these is missing: an approved first schedule on the project (*Data Centre Upgrade has no approved completion date yet. Set its first schedule (Request Schedule Change on the budget or the project's Schedule tab) and have it approved, then submit the budget.*); *List the costs: what the project will pay for.*; an item without a quantity and unit cost or without a pay month; *The budget total must be above zero.*; contingency above the cap; a cost paid more than 180 days after **Runs to**; for a revision, no reason or no change to the costs.
+- **On submit:** each approver gets a to-do: **Approve delivery budget: Head of Delivery** (every Head of Delivery), **Approve delivery budget: budget** (every Delivery Finance user, when needed) and **Approve delivery budget revision (MD)** (when needed). If costs are over the tender's expected revenue, the to-do says *Costs are over the expected revenue by KES 50,000.* Costs paid before the project start are noted in the chatter.
+- **On each approval:** that approver's to-do is removed and the chatter says *Dates approved* (the Head of Delivery's approval, though budgets no longer carry dates), *Budget approved* or *MD approval given*. Approving the budget fixes the exchange rates.
+- **On the last approval:** the budget becomes **Approved**; the previous approved version becomes **Superseded** and its accounting budget is cancelled; the new accounting budget is created and validated, running to the project's approved completion date plus **Budget runs past completion (days)**; tracking is refreshed; the project manager gets a message, not a to-do.
 - **On Return for Changes:** a **Note for the project manager** is required. Every approval given so far is cleared, the approvers' to-dos are removed, and the project manager gets a **Delivery Budget returned** to-do. It is marked done when the budget is submitted again or withdrawn. The note shows on the draft as a yellow **Returned:** banner.
 - **On Withdraw:** the approvers' to-dos are removed.
 - **Overdue budgets:** each night, a delivery project with no budget or only a draft, past its **Budget due** date, gets one **Delivery Budget overdue** to-do for the project manager and every Head of Delivery. It is sent once per project, and marked done when a budget is submitted.
-- **My Actions:** project managers see **Budgets to draft**, **Budgets sent back to you** and **Revisions in progress**. Approvers see **Budgets to approve: dates**, **Budgets to approve: budget** and **Revisions to approve (MD)**. The Head of Delivery sees **Budgets overdue on your team**, with **Remind**.
+- **My Actions:** project managers see **Budgets to draft**, **Budgets sent back to you** and **Revisions in progress**. Approvers see **Budgets to approve: Head of Delivery**, **Budgets to approve: budget** and **Revisions to approve (MD)**. The Head of Delivery sees **Budgets overdue on your team**, with **Remind**.
 
 :::note[Good to know]
 - **Withdraw** is shown to delivery project managers and the Head of Delivery. Withdrawing a revision leaves the approved version in force.
@@ -133,7 +134,8 @@ The approvals can come in any order. The budget is approved as soon as the last 
 - [Send a Delivery Budget for approval](/projects/how-to/delivery-pm/send-for-approval/)
 - [Fix a Delivery Budget that was sent back](/projects/how-to/delivery-pm/fix-a-returned-baseline/)
 - [Request a revision](/projects/how-to/delivery-pm/request-a-revision/)
-- [Approve a Delivery Budget's dates](/projects/how-to/approvers/approve-dates/)
+- [Set the project's first schedule](/projects/how-to/delivery-pm/set-the-first-schedule/)
+- [Schedule change workflow](/projects/workflows/schedule-change/)
 - [Approve a Delivery Budget's costs](/projects/how-to/approvers/approve-budget/)
 - [Approve a large revision](/projects/how-to/approvers/approve-a-large-revision/)
 - [Chase overdue Delivery Budgets](/projects/how-to/approvers/remind-overdue-baselines/)

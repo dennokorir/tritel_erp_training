@@ -1,16 +1,18 @@
-# docs-sync: verified_commit eec18b485b6c
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_accountability_framework:group:group_accountability_supervisor, tritel_accountability_framework:model:accountability.milestone, tritel_accountability_framework:model:accountability.target
 type: calc
 title: Milestone target score
-desc: Worked example of a milestone target scored on weighted milestones, with stages weighted 30, 30 and 40 where the first two are confirmed, giving 60%.
-source: tritel_accountability_framework/models/accountability_target.py (_score_milestone)
+desc: Worked example of a milestone target scored on weighted milestones, with stages weighted 30, 30 and 40; stage 1 confirmed at 100, stage 2 confirmed at 80 and stage 3 open past its due date, giving 54%.
+source: tritel_accountability_framework/models/accountability_target.py (_score_milestone), models/accountability_milestone.py (earned)
 heading: Milestone target, Weighted milestones (partial credit)
 inputs:
-  - {label: "Stage 1 · 30%", value: "Confirmed"}
-  - {label: "Stage 2 · 30%", value: "Confirmed"}
-  - {label: "Stage 3 · 40%", value: "Awaiting"}
+  - {label: "Stage 1 · 30%", value: "Confirmed · 100/100"}
+  - {label: "Stage 2 · 30%", value: "Confirmed · 80/100"}
+  - {label: "Stage 3 · 40%", value: "Open · past due"}
 steps:
-  - {label: "Add the Weight (%) of every Confirmed stage", value: "30 + 30"}
-  - {label: "Stage 3 is marked done but not yet confirmed by the manager", value: "+ 0"}
-result: {label: Score (%), value: "60%", tone: warn}
-note: "Binary - done / not done gives 0% until all three stages are confirmed, then 100%. Supervisor assessment uses the Supervisor Score (0–100) as typed."
+  - {label: "Stage 1: Weight × Score ÷ 100", value: "30 × 100 ÷ 100 = 30"}
+  - {label: "Stage 2: Weight × Score ÷ 100", value: "30 × 80 ÷ 100 = 24"}
+  - {label: "Stage 3 is not confirmed, so it earns nothing yet", value: "0"}
+  - {label: "Add the points of the confirmed stages", value: "30 + 24 + 0"}
+result: {label: Score (%), value: "54%", tone: warn}
+note: "The target counts from the day after its first stage was due, so the open stage counts at 0. Binary - done / not done gives 0% until all three stages are confirmed, then 100%. Supervisor assessment uses the Supervisor Score (0–100) from the review."

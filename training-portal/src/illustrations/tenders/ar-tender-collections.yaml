@@ -1,0 +1,31 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_tender_tracker:model:tender.initial
+type: screen
+title: A tender's Collections tab
+desc: A won tender, TND-2026-014 for Customer B, with the Collected, Outstanding and To Invoice smart buttons and its Collections tab showing the pipeline bar, the Exclude from Collections Pipeline box with its Exclusion Reason, and the tender's posted invoices, numbered 11 to 13.
+source: tritel_tender_tracker/views/ar_tender_collection_views.xml (view_tender_form_collection_inherit); models/ar_tender_collection.py; static/src/ar_collections/widgets/tender_pipeline_bar.js
+frame:
+  grid: true
+  app: Tender Manager
+  menu: [My Actions, {label: Tenders, active: true}, Tender Customers, AR Collections, Reporting]
+  breadcrumb: [Tenders, Campus Network Refresh]
+blocks:
+  - smart: [{label: Collected, value: "90.9%", tone: good}, {label: Outstanding, value: "KES 100,000", tone: warn}, {label: To Invoice, value: "KES 0", tone: accent}]
+  - title: {text: Campus Network Refresh, sub: "Ref TND-2026-014 · Customer B · Won"}
+  - tabs: {items: [Tender Info, Documents, Collections], active: Collections, n: 11}
+  - heading: Pipeline Overview
+  - tiles:
+      - {label: Collected (91%), value: KES 1.00M, tone: good}
+      - {label: Outstanding, value: KES 0.10M, tone: warn}
+      - {label: To Invoice, value: KES 0.00M, tone: accent}
+      - {label: Contract Value, value: KES 1.10M}
+  - heading: Pipeline Settings
+  - fields:
+      - [{label: Exclude from Collections Pipeline, value: "☑", n: 12}]
+      - [{label: Exclusion Reason, value: "Retention held to 2028", n: 13}]
+  - table:
+      columns: [Invoice, Date, Due, Amount, Outstanding, Status]
+      widths: [2, 1.5, 1.5, 1.4, 1.4, 1.2]
+      rows:
+        - [INV/2026/0050, 2026-03-31, 2026-04-30, "1,000,000", "0", {text: Paid, badge: true, tone: good}]
+        - [INV/2026/0077, 2026-05-31, 2026-06-30, "100,000", "100,000", {text: Not Paid, badge: true, tone: warn}]

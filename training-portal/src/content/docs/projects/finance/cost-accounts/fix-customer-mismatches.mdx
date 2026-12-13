@@ -1,0 +1,50 @@
+---
+title: Fix customer mismatches
+description: Work through Customer Mismatches, the projects whose cost account names another customer or none, and put the project's customer on the account, or sort out accounts several projects share.
+module: projects
+pageType: how-to
+roles: [delivery-finance, head-delivery, finance]
+tags: [cost accounts, delivery projects]
+keywords: [customer mismatch, wrong customer, analytic account partner, cost account customer, shared cost account, subsidiary, branch, clean up, Use project's customer]
+where: [Accounting, Budgets, Cost accounts, Customer Mismatches]
+before:
+  - You have the <strong>Delivery Finance</strong> role or are an <strong>accounting manager</strong>. The Head of Delivery opens the same list from <strong>Project › Delivery › Setup › Customer Mismatches</strong>.
+related: [projects/finance/cost-accounts/cost-accounts, projects/how-to/approvers/sort-out-cost-accounts, projects/how-to/approvers/link-projects-to-tenders, projects/concepts/project-codes]
+sidebar: { order: 14 }
+sources:
+  - tritel_project_delivery/models/customer_links.py
+  - tritel_project_delivery/views/customer_mismatch_views.xml
+  - tritel_project_delivery/views/cost_account_gaps_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+A project's cost account should name the same customer as the project, so that lists and suggestions that follow the customer (linking projects to tenders, choosing a cost account, Untagged Spend) find the right account. The system keeps them in step from now on, but older accounts may still have no customer or another one. **Customer Mismatches** lists every active project whose cost account disagrees with it.
+
+<Illustration name="projects/fin-ca-customer-mismatches" caption="Giving a project's cost account the project's customer. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Accounting › Budgets › Cost accounts › Customer Mismatches** (Head of Delivery: **Project › Delivery › Setup › Customer Mismatches**).
+2. Use the filters: **Account has no customer**, **Different customer** or **Shared accounts**. You can group by **Mismatch** or **Project's customer**. Each row shows the project's **Code**, **Project**, **Project's customer**, **Cost account**, **Cost account's customer**, the **Mismatch** and how many **Projects on this account**.
+3. On a row whose account only this project uses, click **Use project's customer**.
+4. A message confirms *1 cost account(s) now carry the project's customer.* and the row leaves the list.
+
+For a **Different customer** row, first check which is right. If the project's customer is wrong, click **Project** and correct it there; the account follows. Click **Account** to open the cost account itself.
+
+## Accounts shared by several projects
+
+When **Projects on this account** is more than 1, the account can't take one project's customer, so **Use project's customer** is hidden on the row. Decide which project the account belongs to, change the customer on the account itself with **Account**, and give the other project its own account (see [Unlink a cost account from a project](/projects/finance/cost-accounts/unlink-a-cost-account/)).
+
+## What happens next
+
+- From now on a project's cost account takes the project's customer whenever the project's customer or its cost account changes. The account's history says *Customer set to Customer A to match project P26-049 · Data Centre Upgrade.*
+- Linking a project to a tender, and choosing a cost account in **Open Delivery Project** or **Link to Won Tender**, list the customer's accounts first. See [Open a delivery project from a won tender](/projects/how-to/delivery-pm/open-a-delivery-project/).
+
+When the list is empty it says *Every project's cost account names the project's customer*.
+
+:::note[Good to know]
+- Customers match on the company: a branch or contact of Customer A counts as Customer A.
+- Projects without a customer are not listed. Give the project its customer first.
+- An account is left alone when the project's customer belongs to another company in Odoo. Such a row stays on the list after **Use project's customer**, and the message counts only the accounts that changed.
+:::

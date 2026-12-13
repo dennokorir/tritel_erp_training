@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:client_action:action_project_my_actions, tritel_project_delivery:group:group_delivery_finance, tritel_project_delivery:menu:menu_delivery_baselines_mine
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_root, tritel_project_delivery:menu:menu_project_my_actions
 # docs-sync: shows tritel_project_delivery:model:project.delivery.baseline, tritel_project_delivery:model:project.delivery.baseline.line, tritel_project_delivery:selection:project.delivery.baseline.state
@@ -20,7 +20,7 @@ blocks:
   - fields:
       - [{label: Budget total, value: "1,050,000.00", bold: true, n: 2}, {label: Expected revenue, value: "1,500,000.00"}]
       - [{label: Contingency, value: "50,000.00"}, {label: Margin left, value: "450,000.00", tone: good}]
-  - tabs: {items: [Costs, Summary by category, Milestones, Approvals], active: Costs, n: 3}
+  - tabs: {items: [Costs, Summary by category, Approvals], active: Costs, n: 3}
   - table:
       columns: [What, Type, Qty, Unit cost, Pay from, Basis, Total (before VAT)]
       widths: [3.5, 3, 1, 2, 2, 1.6, 2.4]

@@ -19,10 +19,12 @@ screens:
       - {label: Objectives Meeting Expectations, meaning: "Objectives rated Meets Expectations or better, N of M, with how many are not yet measured.", where: Accountability}
       - {label: Targets Reviewed, meaning: "Counted targets with at least one signed review, as a share of all counted targets.", where: Accountability}
       - {label: Staff with Targets, meaning: "Staff taking part in the period who own a counted target, as a share of all staff taking part.", where: Accountability}
+      - {label: "<Period> target setting", meaning: "While target setting for a new period is being chased: the share of staff with at least the period's minimum number of agreed targets, the days to the deadline, and one chip per department. It ignores the year, quarter and As at choices.", where: Accountability}
       - {label: Strategic Objectives, meaning: "One row per top-level objective: Objective, Score, %, Reviewed (x of y) and Status, weakest first.", where: Accountability}
       - {label: "Commercial Performance — Tenders & Pipeline", meaning: "Win rate, pipeline value of opportunities with a deadline in the period, and tenders by stage (Bidding, Evaluation, Won, Prequalified, Lost / Closed).", where: Commercial}
       - {label: "Revenue — Sales Invoices", meaning: "Total Invoiced, Collected and Outstanding on invoices dated in the period, and the top five customers.", where: Commercial}
       - {label: "Procurement — Purchase Invoices", meaning: "Total Invoiced, Paid and Outstanding on bills dated in the period, and the top five vendors.", where: Commercial}
+      - {label: Spend against budget, meaning: "Spend in the selected year or quarter split into Projects, Departments, Other cost accounts and Untagged, with department budgets spent against what was expected by today. Shown only where Project Delivery is installed.", where: Commercial}
       - {label: Expenses by Account, meaning: "The eight largest expense accounts on posted vendor bills dated in the period.", where: Commercial}
 
   - name: Financial Position

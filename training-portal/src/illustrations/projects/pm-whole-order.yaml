@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_projects, tritel_project_delivery:menu:menu_delivery_root
 # docs-sync: shows tritel_project_delivery:selection:project.delivery.baseline.state, tritel_project_delivery:selection:project.delivery.client.delay.state, tritel_project_delivery:selection:project.project.delivery_baseline_state
 # docs-sync: shows tritel_project_delivery:selection:project.project.handover_state, tritel_project_delivery:view_ext:project.edit_project:button:draft-budget
@@ -15,7 +15,7 @@ blocks:
   - buttons: [{label: Submit for Approval, primary: true}, {label: Withdraw}]
     status: {steps: [Draft, Waiting for approval, Approved], current: Draft}
   - title: {text: P26-049 · Data Centre Upgrade, sub: "Budget v1 · Original"}
-  - tabs: {items: [Costs, Summary by category, Milestones, Approvals], active: Costs, n: 1}
+  - tabs: {items: [Costs, Summary by category, Approvals], active: Costs, n: 1}
   - table:
       columns: [What, Type, Qty, Unit, Currency, Unit cost, Pay from, Basis, Reference, Total (before VAT)]
       widths: [2.8, 2.2, 0.7, 0.8, 1.1, 1.2, 1.2, 1.1, 1.6, 1.6]

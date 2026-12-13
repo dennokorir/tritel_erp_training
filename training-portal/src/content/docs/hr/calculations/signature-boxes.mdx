@@ -1,0 +1,70 @@
+---
+title: Where the signature boxes go
+description: How Odoo decides where the signature and date boxes sit on the signature page of a job description or contract, in order of precedence, and what measured, standard and saved positions mean.
+module: hr
+pageType: calculation
+roles: [hr, hr-admin]
+tags: [signing, signature boxes]
+keywords: [signature box position, signature box misplaced, box not on line, move signature box, save positions, reset to measured, standard positions, pdftotext, signature page layout, drag boxes]
+related: [hr/how-to/hr/send-contract-for-signature, hr/how-to/hr/send-job-description-for-signature, hr/how-to/hr/preview-a-position, hr/how-to/hr/signers]
+sidebar: { order: 5 }
+sources:
+  - tritel_hr/models/jd_sign_boxes.py
+  - tritel_hr/models/contract_sign_boxes.py
+  - tritel_hr/models/contract_sign_preview.py
+  - tritel_hr/models/jd_sign_preview.py
+  - tritel_hr/models/jd_position_preview.py
+  - tritel_hr/static/src/jd_box_editor/jd_box_editor.js
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+A job description or contract sent through Sign ends with a signature page: one row per signer, each with a **Signature** line and a **Date** line. Sign needs a box on each line for the signer to click. Odoo works out where each box goes, shows it as a dashed outline in the send window, and uses exactly that position. Each send window has a line saying which rule it used.
+
+## Order of precedence
+
+The first rule that applies wins.
+
+**Contracts** (the **Send for Signature** window on a contract):
+
+| # | Rule | The window says |
+|---|---|---|
+| 1 | Boxes moved by hand in this window. Used for this send only. | *Signature boxes moved by hand for this contract.* |
+| 2 | The positions saved for the contract type (**Save as default for this contract type**), each box placed against its own row's line, on the measured lines, else the standard lines. | *The contract type's saved signature box positions (saved by Employee B on 2026-12-01), placed on the lines measured on the signature page.* |
+| 3 | Measured from the lines on the signature page. | *Signature boxes placed from the lines measured on the signature page.* |
+| 4 | The standard positions. | *Standard signature box positions: …* with the reason |
+
+**Job descriptions** (the **Send for signature** window, and **Preview PDF** on a position job description):
+
+| # | Rule | The window says |
+|---|---|---|
+| 1 | Boxes moved by hand in the send window. Used for this send. | *Adjusted by hand for this document.* |
+| 2 | Positions saved on that person's job description (**Save positions** in the send window, one job description at a time). | *Saved on this job description (saved by …).* |
+| 3 | The position's saved positions (**Save positions** in **Preview PDF** on the position job description). New versions of the position start with them. | *This position's saved positions (set by …).* |
+| 4 | Measured from the lines on the signature page. | *Boxes placed from the lines measured on this page.* |
+| 5 | The standard positions. | *Standard box positions (…).* with the reason |
+
+<Illustration name="hr/signature-boxes" caption="Which rule a contract's boxes follow: here, the contract type's saved positions on the measured lines." />
+
+## Measured and standard
+
+**Measured**: Odoo reads the signature page and finds each **Signature** and **Date** label, which sit just under their lines. Each box starts where its line starts and sits just above it. This follows the page when, for example, a long name makes the opening sentence of a contract's signature page wrap and every row moves down.
+
+Odoo only trusts the measurement when the page looks right: one row per signer (three on a job description), both labels of each row on one line, each line starting near its usual place, and the rows the usual distance apart. Otherwise it uses the **standard** positions, worked out once for the usual page, and gives the reason.
+
+## Saved positions
+
+- **Per contract type**: **Save as default for this contract type** keeps each box against its own row's line (how far along, how far above), so the boxes follow the rows on every later contract of the type, wherever they fall. **Clear the contract type's positions** (in the window) or **Clear** (on the contract type form) forgets them.
+- **Per position**: in **Preview PDF** on a position job description, **Save positions** keeps the boxes for every copy of that position; **Reset to measured** puts the boxes back on the measured positions, and **Save positions** then makes that stick.
+- **Per job description**: **Save positions** in the send window keeps the boxes on that one job description until it is sent.
+- **Reset** in a send window goes back to the positions found on the page, dropping your moves.
+
+## Moving boxes by hand
+
+In the box editor, drag a box to move it, drag its corner to resize it, or click it and use the arrow keys to nudge it. A box dropped within about 10 points of a line snaps onto it, and its left edge snaps to the line's start when it is close. On a contract the badge **Moved by hand** shows when any box differs from where Odoo put it.
+
+## Edge cases
+
+- **The page could not be read.** When the server can't read PDFs, every window says *Standard box positions (pdftotext (poppler-utils) is not installed on the server).* (job descriptions) or *Standard signature box positions: pdftotext (poppler-utils) is not installed on the server.* (contracts). The standard positions fit the usual page; check the outlines, move any box that is off its line, and tell your system administrator.
+- **Initials** on a contract are always at the foot of each contract page, the employee's on the right and the company's (or the Board's) to its left. They can't be moved. When they would cover text, the window warns *Initials would cover text on page 3. Check those pages, or untick "Initials on every page".*
+- **A witness** adds a third row to a contract's signature page. Saved contract-type positions apply to the rows they were saved for; a row without saved positions gets standard-size boxes on its line.

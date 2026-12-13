@@ -1,0 +1,22 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:menu:menu_acc_milestones_to_invoice, tritel_project_delivery:field:project.milestone.invoice_left, tritel_project_delivery:field:project.milestone.reached_days
+# docs-sync: shows tritel_project_delivery:field:project.milestone.customer_id, tritel_project_delivery:field:project.milestone.acceptance_attachment_ids, tritel_project_delivery:field:project.milestone.invoiced_amount
+# docs-sync: shows tritel_project_delivery:field:project.milestone.sale_lines_label, tritel_project_delivery:selection:project.milestone.payment_status
+type: screen
+title: Milestones to Invoice
+desc: The Milestones to Invoice list in Accounting with the Waiting too long filter, three reached payment milestones oldest first showing days since reached, amount including VAT, what is left to invoice and the acceptance document, and the Create Invoice and Open Draft buttons, numbered 1 to 4.
+source: tritel_project_delivery/views/payment_to_invoice_views.xml (milestone_to_invoice_tree, milestone_to_invoice_search, menu_acc_milestones_to_invoice)
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, {label: Customers, active: true, n: 1}, Vendors, Accounting, Budgets, Reporting, Configuration]
+  breadcrumb: [Milestones to Invoice]
+blocks:
+  - search: {facets: [Waiting too long], placeholder: "Search…", filters: [Filters, Group By], n: 2}
+  - table:
+      columns: [Reached, Days, Project, Milestone, Amount (VAT incl.), Left to invoice, Acceptance, Status, ""]
+      widths: [1.1, 0.6, 2.4, 1.6, 1.5, 1.5, 1.6, 1.2, 1.3]
+      rows:
+        - {cells: [02/12/2026, {text: "11", tone: bad}, P26-049 · Data Centre Upgrade, Advance payment, "2,320,000.00", "2,320,000.00", advance-guarantee.pdf, {text: Reached, badge: true, tone: warn}, {text: Create Invoice, bold: true}], n: 3}
+        - {cells: [06/12/2026, {text: "7", tone: bad}, P26-051 · Branch Wi-Fi Rollout, Survey and design, "2,400,000.00", "1,200,000.00", survey-signoff.pdf, {text: Partly invoiced, badge: true, tone: accent}, {text: Open Draft, bold: true}], n: 4}
+        - [11/12/2026, "2", P26-051 · Branch Wi-Fi Rollout, Maintenance (1/4), "580,000.00", "580,000.00", "", {text: Reached, badge: true, tone: warn}, {text: Create Invoice, bold: true}]

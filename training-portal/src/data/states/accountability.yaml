@@ -247,8 +247,8 @@
   link: "/accountability/workflows/review-pack/"
   state: "Awaiting Acknowledgment"
   meaning: "Submitted. The employee has until Acknowledge By (5 days by default) to respond."
-  next: "Acknowledged (Acknowledge); Concern Raised (Raise a Concern); Signed Off Automatically (deadline passed)"
-  who: "Employee; the system"
+  next: "Acknowledged (Acknowledge); Concern Raised (Raise a Concern); Signed Off Automatically (deadline passed); Being Revised (Reopen Targets)"
+  who: "Employee; the system; the reviewer or accountability administrator (Reopen Targets)"
 - module: accountability
   workflow: "Review pack"
   link: "/accountability/workflows/review-pack/"
@@ -260,7 +260,7 @@
   workflow: "Review pack"
   link: "/accountability/workflows/review-pack/"
   state: "Being Revised"
-  meaning: "The manager is re-scoring the questioned targets."
+  meaning: "The manager is re-scoring the questioned or reopened targets."
   next: "Awaiting Acknowledgment (Resubmit Review)"
   who: "Line manager (the reviewer)"
 - module: accountability
@@ -268,8 +268,8 @@
   link: "/accountability/workflows/review-pack/"
   state: "Scores Kept"
   meaning: "The manager kept the scores and replied. A new Acknowledge By date is set."
-  next: "Acknowledged (Acknowledge); Escalated (Escalate); Signed Off Automatically (deadline passed)"
-  who: "Employee; the system"
+  next: "Acknowledged (Acknowledge); Escalated (Escalate); Signed Off Automatically (deadline passed); Being Revised (Reopen Targets)"
+  who: "Employee; the system; the reviewer or accountability administrator (Reopen Targets)"
 - module: accountability
   workflow: "Review pack"
   link: "/accountability/workflows/review-pack/"
@@ -305,14 +305,14 @@
   link: "/accountability/workflows/review-pack/"
   state: "Pending"
   meaning: "Not scored yet. A review can't be submitted while any line is pending."
-  next: "Done (enter an Actual, Fetch, or the tick to accept 0); Not Applicable (Fetch finds nothing); Skipped (Skip)"
+  next: "Done (enter an Actual, Fetch or Override a metric figure, answer the stages, or Done to accept the figure); Not Applicable (Fetch finds nothing); Skipped (Skip)"
   who: "Line manager (the reviewer)"
 - module: accountability
   workflow: "Review line"
   link: "/accountability/workflows/review-pack/"
   state: "Done"
   meaning: "Scored. Counts in the review average."
-  next: "Pending (Reopen while the review is a draft, or when a concern reopens it)"
+  next: "Pending (Reopen while the review is a draft; Reopen… or Reopen to revise after submitting; or when a concern reopens it)"
   who: "Line manager; the system"
 - module: accountability
   workflow: "Review line"

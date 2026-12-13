@@ -24,7 +24,8 @@ sources:
   - tritel_accountability_framework/views/hr_employee_views.xml
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/wizard/cascade_line_mixin.py
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+  - tritel_accountability_framework/models/accountability_target_milestones.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -79,7 +80,7 @@ For **At or below ceiling**, there is no field called "ceiling". Type the upper 
 
 ## Edge cases
 
-- **Nothing entered yet.** A target with no actual and no signed-off review has no result. It shows a score of 0, but it is **not counted** in your own score until a result comes in. See [Own, Team and Overall score](/accountability/calculations/own-team-overall/).
+- **Nothing entered yet.** A target with no actual and no signed-off review has no result. It shows a score of 0, but it is **not counted** in your own score until a result comes in. The exception is a weighted milestone target: it counts from the day after its first stage was due, at 0 for any stage not yet confirmed (see [milestone scores](/accountability/calculations/milestone-scores/#when-the-target-starts-to-count)). See [Own, Team and Overall score](/accountability/calculations/own-team-overall/).
 - **A blank actual is not the same as a 0.** On a **Lower is Better** target, an actual of 0 that was entered (for example, no incidents) scores 100%. A blank actual scores 0%.
 - **Target Value of 0.** A number target with a target of 0 always scores 0%, whatever the actual. Use a real target value, or an SLA target instead.
 - **Fully cascaded.** When your team has adopted the whole target, your own score on it is 0 and it stops counting in your own score from the day it became fully cascaded. The badge *Fully cascaded — measured through your team* appears. Your team's results reach you through your team score.

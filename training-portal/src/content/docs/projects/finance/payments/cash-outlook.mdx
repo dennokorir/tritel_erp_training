@@ -1,0 +1,64 @@
+---
+title: Cash Outlook
+description: The Cash Outlook shows the cash expected in and out month by month for the next 3, 6 or 12 months, starting from today's bank and cash balance, with the documents behind each month and which projects fund themselves.
+module: projects
+pageType: report
+roles: [delivery-finance, finance, head-delivery, md]
+tags: [cash, reports, budgets]
+keywords: [cash flow, cashflow forecast, cash forecast, liquidity, bank balance, cash in, cash out, month-end cash, lowest cash, self-funding, funding ahead, withholding VAT, export to Excel]
+related: [projects/finance/payments/cash-outlook-figures, projects/finance/payments/payment-milestones-board, projects/finance/payments/payment-milestones, projects/how-to/delivery-pm/phase-the-spend, projects/finance/payments/payment-milestone-figures]
+sidebar: { order: 12 }
+sources:
+  - tritel_project_delivery/models/cash_outlook.py
+  - tritel_project_delivery/controllers/cash_outlook.py
+  - tritel_project_delivery/static/src/cash_outlook/cash_outlook.xml
+  - tritel_project_delivery/static/src/cash_outlook/cash_outlook.js
+  - tritel_project_delivery/views/cash_outlook_views.xml
+  - tritel_project_delivery/security/cash_outlook_security.xml
+  - tritel_project_delivery/views/delivery_settings_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+The **Cash Outlook** answers one question: will there be enough cash at the end of each month? It starts from today's bank and cash balance, adds the cash expected in from customer invoices and payment milestones, takes off the cash expected out for bills, open purchase orders and planned spend, and shows the result month by month.
+
+**Where:** **Accounting › Budgets › Cash Outlook**, or **Budgets › Cash Outlook** in the Budgets app for those without accounting rights.
+
+**Who sees it:** Delivery Finance, Heads of Delivery, Accounting managers, and the MD named in Delivery Settings. Anyone else gets *Only finance, the Head of Delivery and the MD can open the Cash Outlook.*
+
+<Illustration name="projects/fin-pay-cash-outlook" caption="The Cash Outlook for the next six months. The numbers match the list below." />
+
+## What the screen shows
+
+1. **3 months**, **6 months** or **12 months**: how far ahead to look. Six months is the default.
+2. **Tiles:**
+   - **Cash today**: the posted balance of the bank and cash accounts, with the date the bank was last reconciled to.
+   - **Expected in**: from invoices and payment milestones over the period.
+   - **Expected out**: bills, open orders and planned spend over the period.
+   - **Lowest month-end cash**: the lowest cash at the end of any month, which month, and the months where out exceeds in.
+3. **In and out by month:** a bar for each month with the cash in by source (**Invoiced, due**, **Reached, to invoice**, **Planned milestones**) and out by source (**Bills due**, **Open orders**, **Planned project spend**, **Planned department spend**), the month's net and its coverage (in as a share of out). Below it, **Cash at month end**. Anything dated before this month counts in this month. Click a month to list its documents: the **In** and **Out** panels show the largest 80 of each, and you can open those you have access to.
+4. **Projects**, **Departments** and **Not linked**: who the cash belongs to. Bills, orders and invoices go to the project or department whose cost account their lines carry; anything else is *Not linked to a project or department*.
+5. **Each project's row** shows its project manager, **Spent**, **Collected** (paid on its payment milestones), **Position** (collected less spent), **In**, **Out**, **Net** and a **Status**: **Self-funding** when the position is zero or more, **Funding ahead** when it is below zero. Flags point at what to fix: **No payment schedule**, **Schedule not confirmed**, *2 late* (milestones whose work is late) and **Dates moved (30 days)**. Click a project's row to open it.
+6. **Export** downloads an Excel workbook, *Cash outlook 2027-01-04 (6 months).xlsx*, with three sheets: **Months**, **Projects and departments**, and **Documents** (every document in the period).
+
+## Notes above the chart
+
+- **Not yet matched to the bank:** payments and receipts registered but not yet matched to a bank statement line are shown beside cash today, not in it. Reconcile the bank to bring cash today up to date.
+- **Open orders past their expected date** are counted in this month; close those that were billed without linking the bill, or will not be delivered, so they stop counting.
+- **Orders expected more than a year ago** are left out and listed by number, for finance to close.
+
+## What is counted
+
+| In | Out |
+|---|---|
+| Open customer invoices, by due date (credit notes reduce it). | Open vendor bills, by due date (refunds reduce it). |
+| Payment milestones not yet fully invoiced: what is left to invoice, by expected cash date. Milestones closed short count only what is still expected. | Confirmed purchase orders: the part not yet billed, VAT included, by expected date. |
+| Customers who withhold VAT count net of the withholding. | Each open delivery project's approved Delivery Budget spend plan, VAT added, scaled to what is left after spend and open orders. |
+| | Each approved department budget's months, scaled to what is left of the year. |
+
+How each figure is worked out, with examples, is in [How the Cash Outlook is worked out](/projects/finance/payments/cash-outlook-figures/). The project spend plan comes from the months the project manager set in [Plan when the money goes out](/projects/how-to/delivery-pm/phase-the-spend/).
+
+:::note[Good to know]
+- The MD gets access when they are named as **MD** in Delivery Settings. Naming a different MD later adds the new one but doesn't take access away from the one before; ask a system administrator to do that.
+- Delivery Finance users reach the Cash Outlook through **Accounting › Budgets**. The Budgets app is for heads of department, the MD and the Head of Delivery, so a Delivery Finance user without access to Accounting doesn't see it there.
+:::

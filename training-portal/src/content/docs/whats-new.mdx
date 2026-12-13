@@ -7,8 +7,68 @@ roles: [everyone]
 tags: [updates]
 keywords: [what's new, release notes, changelog, updates, recent changes, new pages, guide updates]
 sources: []
-verified_commit: 1a4b0b473850cf3909b218fde28ee53c9e08d29b
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
+
+## 13 December 2026: Finance and budgets, schedules, collections and the portal home
+
+The guides have a new **[Finance and budgets](/finance/)** section that brings together budgets, cost accounts, payment milestones, Gap Closure and AR Collections.
+
+There is also a new **[HR](/hr/)** section for what Tritel adds to the Employees app: the organisation structure and reporting lines ([Change who reports to whom in the Structure Editor](/hr/how-to/hr/structure-editor/)), job descriptions and how they are signed ([Read and sign my job description](/hr/how-to/everyone/sign-my-job-description/)), employment contracts sent through Sign ([Send a contract for signature](/hr/how-to/hr/send-contract-for-signature/)), and each employee's documents, which staff can read on the portal under **My Documents** ([View and download My Documents](/hr/how-to/everyone/my-documents/)).
+
+### Finance and budgets
+
+**Budgets:**
+- Departments now have a yearly **department budget**: heads of department plan it in the new **Budgets** app (start from last year's actuals), Delivery Finance and then the MD approve it, and its **Tracking** tab shows Expected to date, Committed, Actual and Left. See [Department budgets](/projects/finance/budgets/department-budgets/).
+- An order that takes a department category more than 10% over needs the MD's **Approve over budget** before it can be confirmed. See [Approve an order over a department budget](/projects/finance/budgets/approve-an-order-over-a-department-budget/).
+- **Accounting › Project Budgets** is now **Accounting › Budgets** (**Tracking** is now **Projects**), and **Budget vs Actual** is replaced by [Budget Overview](/projects/finance/budgets/budget-overview/). Every menu: [Budget menus by role](/projects/finance/budgets/budget-menus/).
+- Delivery budgets count **per category as a whole**, whatever the order or bill date: [A delivery budget counts per category as a whole](/projects/finance/budgets/delivery-budget-as-a-whole/). The purchase order's **Budget Available** button is now the **Project** button.
+- Vendor bills get a **Budget status**, a **Budget impact** tab and an **Order vs bill** check: [Check a bill against the budget](/projects/finance/budgets/check-a-bill-against-the-budget/), [Orders vs Bills](/projects/finance/budgets/orders-vs-bills/).
+- New screens: [The Budget Tracking screen](/projects/finance/budgets/budget-tracking-screen/), [Compare two budget versions](/projects/finance/budgets/compare-budget-versions/) and [Company Spend](/projects/finance/budgets/company-spend/), also shown on the board's **Spend against budget** card.
+
+**Cost accounts and spend:**
+- Everything about expenses with no home is in one place, **Accounting › Budgets › Cost accounts**: [Cost accounts: where every expense belongs](/projects/finance/cost-accounts/cost-accounts/).
+- Expense lines must be on a project or department cost account before they are posted, reconciled, approved or confirmed: first a warning, then a block, from the dates in Delivery Settings. Finance staff with the new **Post without a cost account** role can post with a reason. See [Cost accounts at posting](/projects/finance/cost-accounts/cost-accounts-at-posting/).
+- **Cost Account Gaps** shows orders and bills without a cost account in six tiles with a suggested account each; **Orders without a cost account** and **Bills without a cost account** replace *Open Orders Without a Cost Account*. See [Find and tag orders and bills without a cost account](/projects/finance/cost-accounts/find-orders-and-bills-without-a-cost-account/).
+- **Untagged Spend** (was Untagged Bank Spend) now covers bills and journal entries, learns from tagged lines every night and splits salaries by department; spend taggers and heads of department tag it in **Budgets › Untagged Spend**. See [Tag untagged spend](/projects/finance/cost-accounts/tag-untagged-spend/) and [Spend taggers and heads of department](/projects/finance/budgets/spend-taggers/).
+- Also new: [Split salaries by department](/projects/finance/cost-accounts/split-salaries-by-department/), [Fix customer mismatches](/projects/finance/cost-accounts/fix-customer-mismatches/), [Unlink a cost account from a project](/projects/finance/cost-accounts/unlink-a-cost-account/) and [Split a tender across its projects](/projects/finance/cost-accounts/split-a-tender-across-projects/). **Cost Accounts to Sort Out** shows this year's spend with a suggested tender and project, and can **Create Project** for an old job. **Assign Cost Accounts** now works on bills too: [Set the cost account on order lines and bills](/projects/how-to/approvers/assign-cost-accounts/).
+- **Open Delivery Project** and **Link to Won Tender** list the customer's own projects, tenders and cost accounts first; tick **All customers** for others. Bills show a **Project** button, and on the project **Contract value** is now **Tender value**, next to the project's own **Contract sum**.
+
+**Payments and cash:**
+- Each project linked to a tender has a **Payment Schedule** tab: advances, work payments, retentions and recurring fees. Project managers build it and finance confirms it. See [Payment milestones and the payment schedule](/projects/finance/payments/payment-milestones/) and [Build the payment schedule](/projects/finance/payments/build-a-payment-schedule/).
+- Project managers mark payment milestones **Reached**; finance invoices them from **Accounting › Customers › Milestones to Invoice**. Recurring payments are reached automatically on their date. See [Mark a payment milestone reached](/projects/finance/payments/mark-a-payment-milestone-reached/) and [Invoice a reached payment milestone](/projects/finance/payments/invoice-a-payment-milestone/).
+- Odoo suggests the milestone each customer invoice pays, and one invoice can be shared across several milestones: [Link invoices to payment milestones](/projects/finance/payments/link-invoices-to-milestones/). When part of a milestone will never be delivered, the project manager asks to **Close the Rest** and finance confirms it: [Close the rest of a payment milestone](/projects/finance/payments/close-the-rest-of-a-milestone/).
+- The [Payment Milestones](/projects/finance/payments/payment-milestones-board/) board shows cash waiting on us and on the client, and the [Cash Outlook](/projects/finance/payments/cash-outlook/) shows cash in and out month by month from today's bank balance. Retention now falls due a set number of days after the confirmed handover: [Handover and close-out](/projects/concepts/handover-and-close-out/).
+
+**Gap Closure:** finance, the Head of Delivery and the MD can follow 21 kinds of record that need fixing (orders and bills without a cost account, unmatched payments, projects without a schedule, budget or payment schedule, unsigned employee contracts) on the **Gap Closure** board. Each gap is counted on its own rhythm, shows what closed and what is new since its starting point, and its owner gets a summary every Monday. See [Gap Closure](/projects/finance/gap-closure/gap-closure/), [Read the Gap Closure board](/projects/finance/gap-closure/gap-closure-board/) and [Own a gap](/projects/finance/gap-closure/own-a-gap/).
+
+**AR Collections (new to the guides):** [AR Collections](/tenders/collections/ar-collections/) shows what customers owe, aged **Current**, **1–30**, **31–60**, **61–90** and **90+** days and grouped by account manager, and the **Tender Pipeline** of won tenders with **Collected**, **Outstanding** and **To Invoice**. Account managers see their own customers; the Head of Commercial, Tender administrators and accounting administrators see everyone. Won tenders now have a **Collections** tab. See also [Chase overdue invoices](/tenders/collections/chase-overdue-invoices/), [Work the collections pipeline](/tenders/collections/the-collections-pipeline/) and [Schedule the AR snapshot email](/tenders/collections/schedule-ar-snapshots/).
+
+### Projects: schedules carry the completion date
+
+A delivery project's completion date now belongs to the project, not its budget. The project manager sets it with **Set First Schedule** on the project's new **Schedule** tab and the Head of Delivery approves it; the first Delivery Budget can be submitted only after that. Later the date moves only through **Request Schedule Change**, with a reason; the MD also approves when the project would end more than 30 days (the Delivery Settings limit) after its first approved date. Milestone dates are edited on the **Schedule** tab. Delivery Budgets no longer have a **Milestones** tab: they run to the approved completion date, the Head of Delivery approves every budget with **Approve (Head of Delivery)**, and the MD rule on revisions is about money only.
+- For project managers: [Set the project's first schedule](/projects/how-to/delivery-pm/set-the-first-schedule/), [Request a schedule change](/projects/how-to/delivery-pm/request-a-schedule-change/), [The project schedule](/projects/concepts/project-schedule/).
+- For the Head of Delivery and the MD: [Approve a schedule change](/projects/how-to/approvers/approve-a-schedule-change/) (**Project › Delivery › To approve › Schedule Changes**, or **Schedule changes to approve** in My Actions).
+- "Set the completion date and milestones" and "Approve a Delivery Budget's dates" were retired; their addresses take you to the new pages.
+
+### Accountability: scoring reviews and target setting
+
+- **For line managers:** [Conduct a review](/accountability/how-to/line-managers/conduct-a-review/) has been rewritten. The **Targets** tab has three layouts (**Split**, **Cards** and **Table**) and a **Focus mode** that shows one target at a time. Metric targets are fetched for you (**Fetch all**, **Fetch**, or **Override…** with a reason the employee sees), you can confirm or send back milestone stages with **Stages**, and **Reopen Targets** of a submitted review before the employee responds. **Review Sessions** has a **New** button on the board.
+- On weighted milestone targets, **Confirm** now opens **Confirm and Score Stage**: you score the work out of 100 and the stage earns that share of its weight. See [How a milestone target is scored](/accountability/calculations/milestone-scores/).
+- New screen **Organisation › Target Setting** shows who has agreed targets for the new period, with reminders and escalations to managers who are behind, and a **Target setting** group in My Actions. See [Track target setting](/accountability/how-to/line-managers/track-target-setting/).
+- **For everyone:** your review shows where each target's figure came from, and the stages as they stood when the review was made: [Respond to my review](/accountability/how-to/everyone/respond-to-my-review/). Metric targets can't be updated by hand any more, including on the portal.
+- **For HR and administrators:** each period has a target-setting rule (minimum agreed targets, joiners, reminder days, chasing and escalation): [Open and close a period](/accountability/how-to/hr-admin/open-and-close-periods/#set-the-target-setting-rule). There is a new metric, **Target-setting compliance (direct reports)**.
+- **For the board:** while target setting for a new period is under way, a target-setting card on the **Performance** tab shows coverage by department: [Read the Performance tab](/board/how-to/read-performance/).
+
+### The portal home and Time Off
+
+- **The portal home (/my) is now a launcher**: one tile per portal you may open, under **Me** (My Actions, My Leave, My Performance, My Documents) and **Work** (Commercial, Project Summaries, Board, MD Review, Recruitment), with numbers for what is waiting. Pick **Start on** to open one portal every time, and switch with the **Portals** button on any portal page; **All portals** replaces **My Account** in the menu under your name. Board members and anyone with a single portal still land straight on it. See [The portal home](/getting-started/logging-in/#the-portal-home).
+- **Leave balances now show "Not covered"**: approved days that no allocation covers. **Requested** now counts only requests waiting for approval, and Balance = Allocated − Taken − Requested − Not covered. See [Balances](/leave/concepts/balances/#not-covered-by-an-allocation).
+- **For HR (Time Off officers):** new **Time Off › Reporting › Leave Not Covered**, with **Cover it** to add the missing allocation in one click, a **Leave not covered by an allocation** group in My Actions and a weekly to-do. See [Cover leave that no allocation covers](/leave/how-to/hr/cover-leave-not-covered/).
+
+### Organogram
+
+On the full-screen organogram, the **−** under a card hides that person's team (*4 hidden*) and **+** shows it again; the **−** / **+** at the top still zoom. The side panel opens when you click a card and closes when you click it again (or use **Hide panel**). See [Map a customer's organogram](/tenders/how-to/account-plans/map-the-customer-organogram/).
 
 ## 20 November 2026: Account plans
 

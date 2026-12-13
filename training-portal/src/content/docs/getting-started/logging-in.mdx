@@ -1,20 +1,27 @@
 ---
 title: Logging in
-description: The two ways into Tritel's systems — the back office and the portal — and which one you'll use.
+description: The two ways into Tritel's systems — the back office and the portal — and the portal home with a tile for each portal you may open.
 module: general
 pageType: concept
 roles: [everyone]
 tags: [start here, portal]
-keywords: [login, log in, sign in, password, portal, back office, backend, /my, website]
+keywords: [login, log in, sign in, password, portal, back office, backend, /my, website, portal home, launcher, all portals, my account, my portal, start on, switch portal]
 sidebar: { order: 1 }
 sources:
   - tritel_portal_home/controllers/main.py
   - tritel_portal_home/models/res_users.py
+  - tritel_portal_home/views/portal_launcher_templates.xml
+  - tritel_portal_home/views/portal_switcher_templates.xml
+  - tritel_portal_home/static/src/user_menu/my_portal.js
+  - tritel_hr_leave/models/leave_home.py
+  - tritel_accountability_framework/models/res_users.py
+  - tritel_hr/models/employee_document_register.py
+  - tritel_recruitment_cockpit/models/portal_home.py
   - e_board/models/res_users.py
   - tritel_tender_tracker/models/portal_home.py
   - e_board/controllers/e_board_controller.py
   - tritel_tender_tracker/controllers/portal_tender.py
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../components/Illustration.astro';
 
@@ -34,28 +41,62 @@ Most staff use both: the back office for detailed work, the portal for a quick l
 2. Enter your work email and password, then click **Log in**.
 3. You land on the back office home screen with the app icons.
 
+<Illustration name="general/odoo-screen-parts" caption="The back office after you log in: pick an app, then use its top menu." />
+
 Forgotten your password? Click **Reset Password** on the login page and follow the email.
 
-## Where the portal sends you
+## The portal home
 
-When you open **/my**, the portal takes you straight to your own workspace. If more than one applies, the first in this list wins:
+Open **/my** and you see the portal home: one tile for each portal you may open. Above the tiles:
 
-```mermaid
-flowchart TD
-%% docs-sync: shows (no tracked code element)
-  A([You open /my]) --> B{Are you a board member?}
-  B -- Yes --> C[Board portal<br/>/my/board]
-  B -- No --> D{Do you have a tender role?<br/>Account Manager, Bid Liaison,<br/>Technical Presales, Head of Commercial,<br/>Head of Channel}
-  D -- Yes --> E[Commercial Dashboard<br/>/my/dashboard]
-  D -- No --> F{Are you a recruitment reviewer<br/>or recruitment officer?}
-  F -- Yes --> G[Recruitment workspace<br/>/my/recruitment]
-  F -- No --> H[The standard portal tiles]
-```
+- **Your portals** and *Hello, Employee A*, then *You can use **6 portals**.* If you have none yet, it says *You have no portals yet. Your documents are below.*
+- The waiting line, for example *5 things waiting for you: My Actions 3, My Performance 1, Recruitment 1*. Each name opens that portal. When nothing is waiting it says *Nothing is waiting for you.*
+- **Start on** (only if you have more than one tile): choose the portal to open each time you go to **/my**, or **This page** to keep the portal home. It saves as soon as you pick.
 
-To see all the portal tiles instead, open **/my?tiles=1**.
+<Illustration name="general/portal-launcher" caption="The portal home for someone with six portals. The numbers match the list below the table." />
+
+The tiles come in two groups, **Me** and **Work**. Click anywhere on a tile to open its portal, or use the quick links at its foot to go straight to a page inside it. A number in the corner counts what is waiting for you there.
+
+| Group | Tile | What it opens | Quick links | Who sees it | Number |
+|---|---|---|---|---|---|
+| Me | **My Actions** | *Everything waiting for you* (**/my/actions**) | — | Every member of staff with a back-office login | **to do** |
+| Me | **My Leave** | *Balance, requests and time off* (**/my/leave**) | **Team Leave** (if people report to you, or you see the company-wide list), **Team Presence** | Anyone linked to an employee record | **to approve**: requests waiting for your decision |
+| Me | **My Performance** | *Scorecard, rating and reviews* (**/my/performance**) | **Team** (if people report to you), **Reviews** | Anyone linked to an employee record | **waiting**: reviews to respond to and targets waiting for review |
+| Me | **My Documents** | *Contracts, payslips and job description* (**/my/documents**): see [View and download My Documents](/hr/how-to/everyone/my-documents/) | — | Anyone linked to an employee record | — |
+| Work | **Commercial** | *Dashboard, targets and achievements* (**/my/dashboard**) | **Tenders**, **Pipeline**, **Customers** | Tender roles linked to an employee record | — |
+| Work | **Project Summaries** | *Write, review and read summaries* (**/my/summaries**) | — | Staff without the Commercial tile who can read the summary library, or who write the summary of a won tender | — |
+| Work | **Board** | *Board pack, payroll and profitability* (**/my/board**) | **Cheques**, **MD Review** (if you have a review) | Board members and system administrators | **to sign** (cheques waiting for your signature) or **waiting** (with MD reviews) |
+| Work | **MD Review** | *The managing director's quarterly review* (**/my/board/md-review**) | — | Someone with an MD review who cannot open the Board portal | **waiting** |
+| Work | **Recruitment** | *Jobs, candidates and rankings* (**/my/recruitment**) | **My Interviews**, **Pipeline** | Interview panellists and recruitment officers | **today**: interviews you sit on today |
+
+In the picture:
+
+1. The greeting and how many portals you can use.
+2. What is waiting for you, portal by portal.
+3. **Start on**: the portal **/my** opens for you.
+4. A number on a tile: here, two time off requests waiting for your approval.
+5. Quick links to the main pages inside a portal.
+6. The **Work** group: the portals of your job.
+
+Odoo's own document tiles (quotations, invoices and so on) follow under **Other** when there is something in them.
+
+### Who goes straight to a page
+
+From outside the portal (a bookmark, an email link, the login page), **/my** skips the portal home in two cases:
+
+- You picked a portal under **Start on**: you land there.
+- You have exactly one tile: you land in that portal. A board member, for example, goes straight to the Board portal, and an external interview panellist to the Recruitment portal.
+
+Everyone else sees the portal home. Opening **/my** from a portal page (the **Home** link in the breadcrumb bar, for example) always shows the portal home, and so does **/my/home?tiles=1**.
+
+### Moving between portals
+
+- **Portals**: if you have more than one tile, every portal page has a **Portals** button at the right of the breadcrumb bar (tooltip *Switch portal*). It lists your tiles under **Me** and **Work**, and **All portals** opens the portal home.
+- **All portals**: in the menu under your name, top right, on the portal. It opens the portal home. (It used to be called **My Account**.) **My Leave**, **Team Presence**, **My Performance** and **My Documents** are in the same menu.
+- **My Portal**: in the menu under your name, top right, in the back office. It opens **/my** in the same tab, so your **Start on** choice still applies.
 
 :::note[Good to know]
-The Commercial Dashboard needs your user to be linked to an employee record. If you have a tender role but land on the tiles instead, ask HR to link your employee record to your user.
+- The **My Leave** number also counts in **My Actions** (the same requests are there), so it joins the waiting line only if you have no My Actions tile.
+- If a number can't be worked out, the tile shows without one; the rest of the page still works.
+- The Commercial tile needs your user to be linked to an employee record. If you have a tender role but no Commercial tile, ask HR to link your employee record to your user.
 :::
-
-<Illustration name="general/odoo-screen-parts" caption="The back office after you log in: pick an app, then use its top menu." />

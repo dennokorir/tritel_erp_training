@@ -120,6 +120,37 @@ export default defineConfig({
             { label: 'FAQ', link: '/leave/faq/' },
           ],
         },
+        {
+          label: 'HR',
+          collapsed: true,
+          items: [
+            { label: 'Overview', link: '/hr/' },
+            group('Concepts', 'hr/concepts', true),
+            group('Workflows', 'hr/workflows', true),
+            group('How-to: everyone', 'hr/how-to/everyone', true),
+            group('How-to: line managers', 'hr/how-to/line-managers', true),
+            group('How-to: HR', 'hr/how-to/hr', true),
+            group('How-to: Board', 'hr/how-to/board', true),
+            group("How it's calculated", 'hr/calculations', true),
+            { label: 'Who can do what', link: '/hr/who-can-do-what/' },
+            { label: 'HR menus', link: '/hr/menus/' },
+            { label: 'FAQ', link: '/hr/faq/' },
+          ],
+        },
+        {
+          // Pages live in the projects/ and tenders/ folders (their code is Project Delivery's and the Tender
+          // Tracker's), but finance readers find them here.
+          label: 'Finance and budgets',
+          collapsed: true,
+          items: [
+            { label: 'Overview', link: '/finance/' },
+            group('Budgets', 'projects/finance/budgets', true),
+            group('Cost accounts and spend', 'projects/finance/cost-accounts', true),
+            group('Payments and cash', 'projects/finance/payments', true),
+            group('Gap Closure', 'projects/finance/gap-closure', true),
+            group('AR Collections', 'tenders/collections', true),
+          ],
+        },
         group('End-to-end journeys', 'end-to-end', true),
         group('Learning paths by role', 'roles', true),
         group('Reference', 'reference', true),

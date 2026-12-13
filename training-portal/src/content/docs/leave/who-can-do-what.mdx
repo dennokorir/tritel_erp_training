@@ -24,7 +24,9 @@ sources:
   - tritel_hr_leave/views/menus_by_role.xml
   - tritel_hr_leave/views/leave_coverage_views.xml
   - tritel_hr_leave/models/leave_coverage.py
-verified_commit: 83d4cd69791094ea2f3440c9ee07e2d7ff0e7a02
+  - tritel_hr_leave/models/leave_uncovered.py
+  - tritel_hr_leave/views/leave_uncovered_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../components/Illustration.astro';
 
@@ -58,7 +60,7 @@ A waiting request can be decided by the person whose turn it is: the time-off ap
 
 ## Allocations and HR menus
 
-- **Time Off › Manage** (**Leave Coverage**, **All Allocations**, **All Leave Requests**, **Company Calendar**) and **Time Off › Reporting** are for Time Off officers and administrators. Only they can allocate leave and adjust balances in Leave Coverage. See [Find and fill allocation gaps with Leave Coverage](/leave/how-to/hr/leave-coverage/).
+- **Time Off › Manage** (**Leave Coverage**, **All Allocations**, **All Leave Requests**, **Company Calendar**) and **Time Off › Reporting** are for Time Off officers and administrators. Only they can allocate leave and adjust balances in Leave Coverage, and cover leave that no allocation covers (**Time Off › Reporting › Leave Not Covered**, **Cover it**). Anyone else gets *Only Time Off Officers can cover leave or see the Leave Not Covered list.* Anyone who may see a person's time off can still open the requests behind their **Not covered** figure. See [Find and fill allocation gaps with Leave Coverage](/leave/how-to/hr/leave-coverage/) and [Cover leave that no allocation covers](/leave/how-to/hr/cover-leave-not-covered/).
 - Approvers no longer get the allocations list: allocations are approved by Time Off officers.
 - For every menu and who sees it, see [Time Off menus](/leave/menus/).
 

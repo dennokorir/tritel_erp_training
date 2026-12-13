@@ -1,0 +1,33 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:wizard:delivery.salary.split, tritel_project_delivery:wizard:delivery.salary.split.line, tritel_project_delivery:view_ext:account.view_move_form:button:split-by-department
+# docs-sync: shows tritel_project_delivery:field:hr.department.delivery_cost_account_id, tritel_project_delivery:field:hr.department.delivery_cost_account_used_id, tritel_project_delivery:menu:menu_acc_pb_department_cost_accounts
+type: screen
+title: Split by Department
+desc: The Departments and cost accounts list with each department's Cost account and Cost account used, a draft salary entry with the Split by Department button, and the Split by Department window with the shares by contract wages and Apply split, numbered 1 to 5.
+source: tritel_project_delivery/views/cost_lock_salaries_views.xml (hr_department_cost_account_tree, view_move_form_salary_split, salary_split_form), models/cost_lock_salaries.py
+frame:
+  grid: true
+  app: Accounting
+  menu: [Dashboard, Customers, Vendors, {label: Accounting, active: true}, Budgets, Reporting, Configuration]
+  breadcrumb: [Journal Entries, SAL/2026/11/0001]
+blocks:
+  - table:
+      columns: [Department, Cost account, Cost account used, Employees]
+      widths: [2, 2, 2, 1]
+      rows:
+        - {cells: [Department A, Department A, Department A, "12"], n: 1}
+        - [Department A / Field team, "", Department A, "8"]
+        - [Department B, Department B, Department B, "6"]
+  - buttons: [{label: Split by Department, primary: true, n: 2}, {label: Post}]
+  - dialog:
+      title: Split by Department
+      blocks:
+        - note: {text: "The salary lines of SAL/2026/11/0001 are shared across department cost accounts by the wages of the contracts running in November 2026. 1 salary line(s), 1,300,000 in all, each get the same shares.", tone: muted, n: 3}
+        - table:
+            columns: [Cost account, Departments, Contract wages, Share (%), Amount]
+            widths: [1.6, 2.6, 1.3, 1, 1.2]
+            rows:
+              - [Department A, "Department A, Department A / Field team", "1,000,000", "76.92", "1,000,000"]
+              - [Department B, Department B, "300,000", "23.08", "300,000"]
+            n: 4
+        - buttons: [{label: Apply split, primary: true, n: 5}, {label: Cancel}]

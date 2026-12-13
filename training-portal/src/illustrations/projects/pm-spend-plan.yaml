@@ -1,4 +1,4 @@
-# docs-sync: verified_commit 5d691a8dca64
+# docs-sync: verified_commit ce84633e2abd
 # docs-sync: shows tritel_project_delivery:menu:menu_delivery_config, tritel_project_delivery:menu:menu_delivery_projects, tritel_project_delivery:menu:menu_delivery_root
 # docs-sync: shows tritel_project_delivery:selection:project.project.delivery_baseline_state, tritel_project_delivery:view_ext:project.edit_project:button:draft-budget
 type: screen
@@ -11,7 +11,7 @@ frame:
   menu: [Projects, My Tasks, My Actions, {label: Delivery, active: true}, Reporting]
   breadcrumb: [My Delivery Projects, P26-049 · Data Centre Upgrade, P26-049 · Data Centre Upgrade · budget v1]
 blocks:
-  - tabs: {items: [Costs, Summary by category, Milestones, Approvals], active: Summary by category}
+  - tabs: {items: [Costs, Summary by category, Approvals], active: Summary by category}
   - table:
       columns: [Category, What goes in, Amount (before VAT)]
       widths: [2.4, 4.6, 1.8]

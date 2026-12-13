@@ -1,0 +1,33 @@
+# docs-sync: verified_commit ce84633e2abd
+# docs-sync: shows tritel_project_delivery:menu:menu_budgets_root, tritel_project_delivery:menu:menu_budgets_company_spend, tritel_project_delivery:menu:menu_budgets_department, tritel_project_delivery:menu:menu_budgets_untagged_spend, tritel_project_delivery:menu:menu_budgets_setup
+# docs-sync: shows tritel_project_delivery:menu:menu_acc_project_budgets, tritel_project_delivery:menu:menu_acc_pb_to_approve, tritel_project_delivery:menu:menu_acc_pb_budgets_to_approve, tritel_project_delivery:menu:menu_acc_pb_dept_to_approve, tritel_project_delivery:menu:menu_acc_pb_costs_after_close
+# docs-sync: shows tritel_project_delivery:menu:menu_acc_pb_overview, tritel_project_delivery:menu:menu_acc_pb_company_spend, tritel_project_delivery:menu:menu_acc_pb_budget_vs_actual, tritel_project_delivery:menu:menu_acc_pb_tracking, tritel_project_delivery:menu:menu_acc_pb_budgets_plans, tritel_project_delivery:menu:menu_acc_pb_commitments
+# docs-sync: shows tritel_project_delivery:menu:menu_acc_pb_departments, tritel_project_delivery:menu:menu_acc_pb_department_budgets, tritel_project_delivery:menu:menu_acc_pb_spend, tritel_project_delivery:menu:menu_acc_pb_bank_spend, tritel_project_delivery:menu:menu_acc_pb_bill_order_match
+# docs-sync: shows tritel_project_delivery:menu:menu_acc_pb_config, tritel_project_delivery:menu:menu_acc_pb_settings, tritel_project_delivery:menu:menu_acc_pb_categories, tritel_project_delivery:menu:menu_acc_pb_starter_items, tritel_project_delivery:menu:menu_budgets_owners, tritel_project_delivery:menu:menu_budgets_categories
+# docs-sync: shows tritel_project_delivery:menu:menu_delivery_budget_overview, tritel_project_delivery:menu:menu_purchase_bill_order_match
+type: matrix
+title: Budget menus by role
+desc: Which budget menu items heads of department, the MD, spend taggers, Delivery Project Managers, the Head of Delivery, Delivery Finance, accounting managers and purchase managers see, in the Budgets app, Accounting › Budgets, Accounting › Configuration › Budgets, Project › Delivery and Purchase › Reporting.
+source: tritel_project_delivery/views/budget_menus.xml, views/accounting_menus.xml, views/department_budget_views.xml, views/spend_coverage_views.xml, views/spend_tagger_views.xml, views/budget_overview_views.xml, views/bill_budget_views.xml, views/cost_account_gaps_views.xml, views/purchase_budget_views.xml, views/tender_link_views.xml
+columns: [Head of department, MD, Spend tagger, Delivery Project Manager, Head of Delivery, Delivery Finance, Accounting manager, Purchase manager]
+labelWidth: 330
+rows:
+  - {group: "Budgets app"}
+  - {action: "Company Spend", cells: [n, y, n, n, y, n, n, n]}
+  - {action: "Department Budgets", cells: [p, p, n, n, y, n, n, n]}
+  - {action: "Untagged Spend", cells: [p, n, y, n, y, n, n, n]}
+  - {group: "Accounting › Budgets"}
+  - {action: "To approve › Delivery Budgets to Approve, Department Budgets to Approve, Costs After Close", cells: [n, n, n, n, n, y, n, n]}
+  - {action: "Overview › Company Spend", cells: [n, n, n, n, n, y, y, n]}
+  - {action: "Overview › Budget Overview", cells: [n, n, n, n, n, y, n, n]}
+  - {action: "Projects › Delivery Budgets, Budget Commitments, Link Projects to Tenders", cells: [n, n, n, n, n, y, n, n]}
+  - {action: "Departments › Department Budgets", cells: [n, n, n, n, n, y, y, n]}
+  - {action: "Spend › Untagged Spend", cells: [n, n, n, n, n, y, y, n]}
+  - {action: "Cost accounts › Orders vs Bills", cells: [n, n, n, n, n, y, n, n]}
+  - {group: "Accounting › Configuration › Budgets"}
+  - {action: "Delivery Settings, Budget Categories, Starter Items, Department Accounts, Operating Categories", cells: [n, n, n, n, n, y, n, n]}
+  - {group: "Project › Delivery › Projects"}
+  - {action: "Budget Overview", cells: [n, n, n, p, y, y, n, n]}
+  - {group: "Purchase › Reporting"}
+  - {action: "Orders vs Bills", cells: [n, n, n, n, n, n, n, y]}
+legend: {p: "Own departments or own projects only (the MD sees the department budgets they approve)"}

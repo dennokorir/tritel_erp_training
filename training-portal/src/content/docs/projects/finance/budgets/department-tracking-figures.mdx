@@ -1,0 +1,67 @@
+---
+title: Department budget tracking figures
+description: How Expected to date, Committed, Actual, Left and the status (On track, Ahead of plan, Nearly used, Over, Not budgeted) are worked out on a department budget, and when an order over a department budget needs the MD, with worked examples.
+module: projects
+pageType: calculation
+roles: [head-department, delivery-finance, md, head-delivery]
+tags: [budgets, tracking]
+keywords: [expected to date, year to date, committed, actual, left, ahead of plan, nearly used, over budget, not budgeted, 15 percent, 90 percent, MD threshold, over budget order, department budget formula]
+related: [projects/finance/budgets/track-a-department-budget, projects/finance/budgets/approve-an-order-over-a-department-budget, projects/finance/budgets/department-budgets, projects/finance/budgets/company-spend]
+sidebar: { order: 30 }
+sources:
+  - tritel_project_delivery/models/department_tracking.py
+  - tritel_project_delivery/models/department_budget.py
+  - tritel_project_delivery/models/purchase_budget.py
+  - tritel_project_delivery/views/department_tracking_views.xml
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+An approved department budget is measured category by category, for its year. All figures are in KES, before VAT.
+
+## The figures
+
+- **Budget**: the category's amount on the approved budget.
+- **Expected to date**: the category's monthly spread added up from January to the current month, inclusive. For a past year it is the whole budget; for a future year it is 0.
+- **Committed**: confirmed purchase order lines on the department account not yet billed, whose expense account is in the category and whose order date falls in the year: (quantity ordered − quantity billed) × price, at the department's share of the line. Requests for quotation don't count.
+- **Actual**: everything posted on the department account in the year on the category's expense accounts: bills, bank and petty-cash spend, journal entries.
+- **Left** = **Budget** − **Committed** − **Actual**.
+- **Expected by today (%)** (totals only) = total **Expected to date** ÷ total **Budget** × 100.
+
+## The status
+
+"Used" is **Committed** + **Actual**. The checks run in this order; the first that fits wins:
+
+| Status | When |
+|---|---|
+| (none) | Nothing budgeted and nothing used |
+| **Not budgeted** | Budget is 0 and something is used |
+| **Over** | Used is more than Budget (by over 0.50) |
+| **Nearly used** | Used is at least 90% of Budget |
+| **Ahead of plan** | **Expected to date** is above 0 and used is more than **Expected to date** × 1.15 |
+| **On track** | Anything else |
+
+The budget's total row and Budget Overview use the same checks on the totals.
+
+<Illustration name="projects/fin-calc-dept-tracking" caption="Department A's travel at the end of March: 85,000 used against 60,000 expected, so Ahead of plan." />
+
+## When an order needs the MD
+
+When a request for quotation is on a department account, the system works out **Left after** for each category it touches, the same way as on the order's **Budget impact** tab:
+
+**Left after** = Planned − Actual − Committed (other orders) − This order
+
+If **Left after** is below zero, the category is over by that amount. The share over is the amount over ÷ the category's Planned × 100 (100% when the category plans nothing). If any category's share is more than **Department budgets: MD approves orders over by (%)** in Delivery Settings (10 unless changed), the order needs the MD's **Approve over budget** before **Confirm Order** works. Otherwise the order shows the amber **Over a department budget** warning and can be confirmed.
+
+<Illustration name="projects/fin-calc-dept-order-gate" caption="A 60,000 order leaves Department B's travel 30,000 (25%) over, more than the 10% limit." />
+
+## Edge cases
+
+- **Before approval** there is no accounting budget, so **Committed** and **Actual** are 0 and **Committed** can't be opened (*Committed amounts start once the budget is approved.*).
+- **A category at 0** stays on the approved budget. Spending on it shows **Not budgeted**, and any order on it needs the MD.
+- **Untagged spend** (no cost account) counts in no category.
+- **An expense account in no category** counts in none. The **Other** category takes every expense account no other category has, so this happens only if Delivery Finance takes an account out of **Other**.
+
+:::note[Good to know]
+**Company Spend** and the board's **Spend against budget** card list a department as **Ahead of plan** on **Actual** alone, without **Committed**. See [Company Spend](/projects/finance/budgets/company-spend/).
+:::

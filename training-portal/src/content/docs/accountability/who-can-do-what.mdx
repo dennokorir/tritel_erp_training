@@ -38,11 +38,13 @@ sources:
   - tritel_accountability_framework/static/src/session_coverage/accountability_session_coverage.xml
   - tritel_accountability_framework/static/src/cascade/accountability_cascade_dashboard.xml
   - tritel_accountability_framework/tests/test_menus_by_role.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_accountability_framework/models/accountability_target_setting.py
+  - tritel_accountability_framework/models/accountability_review_reopen.py
+verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
 ---
 import Illustration from '../../../components/Illustration.astro';
 
-Accountability follows the org chart in the Employees app. Most people never need access to be set by hand.
+Accountability follows the org chart in the Employees app (see [Positions, reporting lines and dotted lines](/hr/concepts/positions-and-reporting-lines/)). Most people never need access to be set by hand.
 
 ## The roles
 
@@ -79,7 +81,7 @@ Notes on the "partly" marks:
 
 - **Conduct a single review** and **Plan and run a review session**: only for your own **direct reports**. An administrator can run a session for any reviewer.
 - **See review sessions and Team Reviews**: line managers see their own sessions and those of managers below them. HR can see every session and review, under **People › Review Sessions** and **People › All Reviews**, but cannot change them.
-- **Send a reminder** and **Answer a concern**: the reviewer of that review.
+- **Send a reminder**, **Answer a concern** and **Reopen targets of a submitted review**: the reviewer of that review (any accountability administrator can also reopen one).
 - **Decide an escalation**: the reviewer's own manager, or the **Review Escalation Contacts** named in Settings, or, if neither exists, HR. HR and administrators can also decide any escalation, as long as they are not the employee or the reviewer.
 - **Freeze a snapshot**: line managers for the people below them, never themselves.
 - **Raise a concern or escalate my review**: only the employee. Nobody, administrators included, can do it on their behalf.
@@ -95,7 +97,7 @@ Notes on the "partly" marks:
 - **My Team menu** for HR: only if the HR user also manages people. HR uses **People** instead: **Review Sessions** (every session), **All Reviews**, **Scores** (with the **Everyone** scope), **Scorecard Changes**, **Priority Changes** and **Next Year's Targets**. HR who also manage people see both menus, **My Team** first.
 - **People menu**: HR only. An administrator without HR rights reaches scorecard and priority changes under **My Team › Approve**.
 - **Organisation › Objectives**: line managers and administrators. HR who doesn't manage anyone doesn't see it.
-- **Review Coverage** and **See someone's score on their employee form**: line managers for their own reporting line.
+- **Target Setting**, **Review Coverage** and **See someone's score on their employee form**: line managers for their own reporting line. On **Target Setting**, HR and administrators see everyone and can remind any manager; a line manager can remind managers in their own branch.
 - **Organisation › Board Reviews** and the **Configuration** menu (**Periods**, **Metrics**, **Settings**): administrators only.
 
 [Accountability menus](/accountability/menus/) lists every menu by role.
