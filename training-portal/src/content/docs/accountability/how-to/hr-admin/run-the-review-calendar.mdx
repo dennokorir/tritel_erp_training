@@ -1,0 +1,73 @@
+---
+title: Run the review calendar
+description: Switch on the monthly review calendar, keep public holidays up to date, follow each month's cycle, and fix tiers when a reporting line was wrong.
+module: accountability
+pageType: how-to
+roles: [hr, accountability-admin]
+tags: [reviews, review calendar, settings]
+keywords: [switch on review calendar, review deadlines, public holidays, working days, tiers, work out tiers again, open sessions, review cycle, monthly reviews, HR]
+where: [Accountability, Configuration, Settings]
+before:
+  - You are an Accountability administrator (to change settings and cycles) or HR (to follow them).
+  - The company's public holidays for the year are entered in the working calendar, so working days are counted correctly.
+related: [accountability/concepts/review-calendar, accountability/workflows/review-cycle, accountability/reports/review-compliance, accountability/how-to/hr-admin/settings]
+sidebar: { order: 9 }
+sources:
+  - tritel_accountability_framework/models/accountability_workdays.py
+  - tritel_accountability_framework/models/accountability_review_cycle.py
+  - tritel_accountability_framework/models/accountability_review_chase.py
+  - tritel_accountability_framework/models/accountability_review_month.py
+  - tritel_accountability_framework/views/accountability_review_calendar_views.xml
+  - tritel_accountability_framework/static/src/review_month/review_month.xml
+  - tritel_accountability_framework/data/ir_cron_data.xml
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+The [monthly review calendar](/accountability/concepts/review-calendar/) runs itself once it is on: a cycle opens on the 1st, sessions are opened for every reviewer, and reminders go out every morning. HR's job is to switch it on, keep the holidays right, and follow up the exceptions.
+
+<Illustration name="accountability/hr-review-calendar-settings" caption="The Monthly Review Calendar section of the settings. The numbers match the steps below." />
+
+## Steps
+
+### Switch it on
+
+1. Open **Accountability › Configuration › Settings** and find **Monthly Review Calendar**. Tick **Monthly Review Calendar**.
+2. In **First Cycle Opens On**, enter the 1st of the month whose cycle should run first. *1 February 2027 opens the cycle that reviews January 2027.*
+3. Check **All Reviews Done By (working day)** (15) and **Minimum Window per Tier (working days)** (2).
+4. Leave **Allow Early Start**, **Thin-Chain Shortcut**, **Leave-Aware Deadlines** and **Friday Pulse** ticked unless you have agreed otherwise. What each does is in [The monthly review calendar](/accountability/concepts/review-calendar/#how-the-dates-are-worked-out).
+5. Under **Cascade Notifications**, check **Accept Cascades Within (working days)** (5), and fill in **Review Escalation Contacts**: reminders for reviewers at the top go to them. Save.
+
+Once it is on, **My Month** appears on the portal under **My Performance**, and the MD's quarterly board review gets **Submit By** and **Board Sign-off By** dates. See [The MD's quarterly review](/board/concepts/md-quarterly-review/).
+
+### Follow a cycle
+
+- **People › Review Calendar** lists the cycles. Open one to see its tier table, **People Reviewed** and **Chase Trail**.
+- **People › Review Compliance**, **Review Calendar** tab: **This cycle by tier**, one bar per tier (on time, late, overdue), and **On time by department**, a heatmap of the last 12 months. The top of the organisation sees the same tab under **My Team › Review › My Month**.
+- **People › Review Compliance**: every reviewer and the exceptions. See [Review Compliance](/accountability/reports/review-compliance/).
+- Every Friday, HR and the top of the organisation get the **Friday Pulse** email.
+
+### Fix a cycle (administrators)
+
+- If a reporting line was wrong when the cycle opened, correct it, open the cycle and click **Work Out Tiers Again**. Tiers, windows and deadlines are worked out again from today's reporting lines; reviews already submitted keep their deadline.
+- If a reviewer is missing a session, click **Open Sessions**. It opens a session for every reviewer who has none for the month.
+
+## What happens next
+
+- **Early every morning** the **Accountability: Monthly Review Calendar** job opens the month's cycle (once, on or after the first cycle date) and closes last month's.
+- **A little later each morning** the **Accountability: Review Calendar Reminders** job sends the reminders in the [review cycle workflow](/accountability/workflows/review-cycle/#reminders-and-chasing).
+- The cycle posts a note such as *Tiers fixed for 12 people in 3 tier(s); every review due by Fri 19 Feb 2027.*, and *4 session(s) opened, 0 joined.*
+- A metric target's review is created, with the figure as it stands, once the reviewer's window opens, instead of waiting for the metric's settle period.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *Only accountability administrators can change the review calendar.* | Someone without the administrator role clicked **Work Out Tiers Again** or **Open Sessions**. | Ask an administrator. |
+| *4 tiers do not fit 6 working days at 2 days each: the reviews run to 9 Feb.* (a note on the cycle) | The span is too short for the number of tiers. | Nothing: every tier still gets the minimum. Consider a longer span. |
+
+:::note[Good to know]
+- Public holidays come from the company's working calendar. Enter next year's holidays before January, including the substitute days, or the deadlines will fall on holidays.
+- If no accountability period covers the month just ended, no cycle opens that month. Make sure next year's period exists before the 1st.
+- The festive closure booked as annual leave counts as time off: with **Leave-Aware Deadlines** on, reviews whose window falls mostly in it are moved.
+:::

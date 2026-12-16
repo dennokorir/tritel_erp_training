@@ -5,10 +5,12 @@ module: accountability
 pageType: workflow
 roles: [everyone, line-manager]
 tags: [cascading, targets, workflows]
-keywords: [cascade, push down, pull, share, split target, adopt, decline, approve pull, deny, status, stage, sub-target]
+keywords: [accept by, acceptance chase, cascade, push down, pull, share, split target, adopt, decline, approve pull, deny, status, stage, sub-target]
 related: [accountability/concepts/cascading, accountability/how-to/line-managers/push-and-pull-targets, accountability/workflows/target, accountability/workflows/scorecard-change-request]
 sidebar: { order: 4 }
 sources:
+  - tritel_accountability_framework/models/accountability_cascade_calendar.py
+  - tritel_accountability_framework/views/wizard_cascade_push_views.xml
   - tritel_accountability_framework/models/accountability_target.py
   - tritel_accountability_framework/models/accountability_scorecard_request.py
   - tritel_accountability_framework/models/accountability_withdrawn.py
@@ -23,14 +25,14 @@ sources:
   - tritel_accountability_framework/security/ir_groups.xml
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/wizard/target_weight_wizard.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 
 **Cascading** passes part of a manager's target down to the people in their team. A manager can **push** a share down, or a team member can **pull** one up by asking for it. Either way, the team member gets a new target of their own (a "share"), which starts as a draft. Its **Cascade Status** tracks where the hand-over has got to.
 
 ```mermaid
 stateDiagram-v2
-%% docs-sync: shows tritel_accountability_framework:group:group_accountability_supervisor, tritel_accountability_framework:selection:accountability.target.cascade_state, tritel_accountability_framework:wizard:accountability.cascade.decline.wizard, tritel_accountability_framework:wizard:accountability.cascade.pull.wizard, tritel_accountability_framework:wizard:accountability.cascade.push.wizard
+%% docs-sync: shows tritel_accountability_framework:group:group_accountability_supervisor, tritel_accountability_framework:selection:accountability.target.cascade_state, tritel_accountability_framework:wizard:accountability.cascade.decline.wizard, tritel_accountability_framework:wizard:accountability.cascade.pull.wizard, tritel_accountability_framework:wizard:accountability.cascade.push.wizard, tritel_accountability_framework:selection:accountability.target.cascade_chased
   state "Pull Requested" as pull
   state "Pending Adoption" as pending
   state "Adopted" as adopted
@@ -43,6 +45,11 @@ stateDiagram-v2
   pending --> declined: Decline then Confirm Decline (employee)
   pending --> [*]: Source target withdrawn, share removed (the system)
   pull --> [*]: Source target withdrawn, request removed (the system)
+  note right of pending
+    Due on the Accept By date.
+    Reminded 2 working days before and on the day.
+    The working day after, the manager who cascaded is told.
+  end note
 ```
 
 | Status | What it means | Moves to | Who moves it |
@@ -55,13 +62,14 @@ stateDiagram-v2
 
 ## What the system does automatically
 
-- **Push:** the team member gets an **Adopt Cascade** to-do and a notice. The to-do is due after the **Cascade Action Deadline (days)** setting (3 days by default).
-- **Pull request:** the manager gets a **Review Pull Request** to-do. When they approve it, the team member gets an **Adopt Cascade** to-do.
+- **Push:** the team member gets an **Adopt Cascade** to-do and a notice, both due on the **Accept By** date chosen in the push window (the team's tier date during the annual cascade, otherwise 5 working days ahead).
+- **Pull request:** the manager gets a **Review Pull Request** to-do. When they approve it, the team member gets an **Adopt Cascade** to-do, with **Accept By** 5 working days ahead.
 - **Adopt:** the share becomes **Active**, and the source owner gets a message. If the period has started and the team member now has two or more live targets, their manager is asked to review the balance of weights.
 - **Adopt after the target-setting deadline:** adopting becomes a scorecard change of the kind **Adopt a cascade**, which is sent for approval. The share stays **Pending Adoption** until it is approved. See the [scorecard change request workflow](/accountability/workflows/scorecard-change-request/).
 - **Decline:** the reason is posted on the source target, and the source owner gets a **Resolve Declined Cascade** to-do. Pushing to the same person again closes that to-do.
 - **Push again to someone who already holds a share:** the existing share is topped up instead of creating a second one. If the share is already live, the top-up goes through a scorecard change request.
-- **Reminders:** every day, shares that have waited longer than the **Cascade Reminder Interval (days)** setting (3 by default; 0 switches it off) get a reminder. The team member is reminded to adopt or decline; the manager is reminded about pull requests. Each item is reminded at most once per interval. Managers can also remind people themselves: **Remind** in **My Actions**, **Send Reminder** on **Compliance** (administrators), or **Remind All** on **Cascades**.
+- **Acceptance reminders:** for a share with an **Accept By** date, the team member gets *Accept or decline by 12 Feb: …* two working days before, and *Accept or decline today: …* on the day. The working day after, the manager who cascaded it gets *Cascade not yet accepted: …*. The target's **Acceptance Chase** shows **Reminded**, **Reminded on the day** or **Manager told**. A share with an open scorecard change request is not chased. In My Actions the item shows *Accept by 12 Feb*, or *Overdue since 12 Feb*.
+- **Other reminders:** pull requests, and older shares with no **Accept By** date, are reminded every **Cascade Reminder Interval (days)** (3 by default; 0 switches it off). Managers can also remind people themselves: **Remind** in **My Actions**, **Send Reminder** on **Compliance** (administrators), or **Remind All** on **Cascades**.
 - **Source target withdrawn:** shares still waiting (pending adoption or pull requested, with no reviews) are removed, and the team member is told.
 
 :::note[Good to know]

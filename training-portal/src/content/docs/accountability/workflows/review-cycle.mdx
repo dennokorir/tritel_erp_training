@@ -1,0 +1,93 @@
+---
+title: Review cycle workflow
+description: The statuses of a review on the monthly review calendar, from Window Not Open to Submitted on Time or Late, and the reminders, manager copies, HR summary and nudges sent along the way.
+module: accountability
+pageType: workflow
+roles: [everyone, line-manager, hr, accountability-admin]
+tags: [reviews, review calendar, reminders]
+keywords: [review reminder, overdue review, late review, chase, escalation, nudge my reviewer, final call, HR summary, Friday pulse, review deadline]
+related: [accountability/concepts/review-calendar, accountability/how-to/everyone/my-month, accountability/how-to/line-managers/my-month, accountability/reports/review-compliance]
+sidebar: { order: 9 }
+sources:
+  - tritel_accountability_framework/models/accountability_review_cycle.py
+  - tritel_accountability_framework/models/accountability_review_chase.py
+  - tritel_accountability_framework/models/accountability_review_calendar.py
+  - tritel_accountability_framework/views/accountability_review_calendar_views.xml
+  - tritel_accountability_framework/data/ir_cron_data.xml
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
+---
+
+Each person on the [monthly review calendar](/accountability/concepts/review-calendar/) has one review per cycle, with a window and a deadline. Its status shows where it has got to. The status changes by itself as the dates pass and when the reviewer submits.
+
+```mermaid
+stateDiagram-v2
+%% docs-sync: shows tritel_accountability_framework:selection:accountability.review.cycle.member.status, tritel_accountability_framework:selection:accountability.review.cycle.state, tritel_accountability_framework:cron:cron_review_calendar
+  state "Window Not Open" as upcoming
+  state "In Window" as open
+  state "Overdue" as overdue
+  state "Submitted on Time" as ontime
+  state "Submitted Late" as late
+  state "Nothing to Review" as nothing
+  [*] --> upcoming: Cycle opens on the 1st (the system)
+  [*] --> nothing: No review lines (the system)
+  upcoming --> open: Window opens (the system)
+  upcoming --> ontime: Submit early (reviewer)
+  open --> ontime: Submit (reviewer)
+  open --> overdue: Deadline passes (the system)
+  overdue --> late: Submit (reviewer)
+```
+
+| Status | What it means | Moves to | Who moves it |
+|---|---|---|---|
+| **Window Not Open** | The cycle has opened but this person's window hasn't started. | **In Window** when it starts; **Submitted on Time** if the reviewer submits early (when **Allow Early Start** is on) | The system, or the reviewer |
+| **In Window** | The reviewer should review this person now. | **Submitted on Time** with **Submit**; **Overdue** after the deadline | The reviewer, or the system |
+| **Overdue** | The deadline has passed and the review hasn't been submitted. | **Submitted Late** with **Submit** | The reviewer |
+| **Submitted on Time** | The review was first submitted on or before its deadline. | — | — |
+| **Submitted Late** | The review was first submitted after its deadline. | — | — |
+| **Nothing to Review** | The person is in the cycle but had nothing to score in their review. | — | — |
+
+The **first** submission counts. If the review is reopened and submitted again later, it keeps its first date.
+
+The cycle itself is **Open** from the 1st until the end of that month, then **Closed**.
+
+## Reminders and chasing
+
+A scheduled job runs early every morning and sends each step once, to the reviewer, about all their reviews that are due on the same day:
+
+```mermaid
+flowchart TD
+%% docs-sync: shows tritel_accountability_framework:model:accountability.review.chase, tritel_accountability_framework:selection:accountability.review.chase.kind, tritel_accountability_framework:cron:cron_review_chase
+  A["Window of 3 working days or less: Window Open note on its first day"] --> C
+  B["Longer window: Reminder 2 working days before the deadline"] --> C
+  C["On the deadline: Final Call"] --> D
+  D["1 working day late: Overdue, the reviewer's manager is copied"] --> E
+  E["3 working days late: HR Summary to HR"]
+```
+
+| Step on the **Chase Trail** | When | Who gets it |
+|---|---|---|
+| **Window Open** | First day of a short window (3 working days or less) | The reviewer |
+| **Reminder** | 2 working days before the deadline | The reviewer, with every review still open in their session |
+| **Final Call** | On the deadline: *Due today: … review(s)* | The reviewer. It says their manager is copied if the reviews are still open tomorrow. |
+| **Overdue: Manager Copied** | 1 working day after the deadline | The reviewer and their manager (or the **Review Escalation Contacts** at the top of the organisation) |
+| **HR Summary** | 3 working days after the deadline | HR: one list of every reviewer still late |
+| **Team Ready** | When everyone a person reviews has been reviewed | That person's reviewer: *… is ready for review* |
+| **Nudge from Person Reviewed** | When the person reviewed clicks **Nudge my reviewer** | The reviewer only |
+| **Friday Pulse** | Every Friday, when **Friday Pulse** is on | HR and the top of the organisation get each tier's progress and who is overdue; each reviewer with open reviews gets their own list |
+
+Every message is logged on the **Chase Trail** tab of the cycle and of the reviewer's session, with **Sent**, the step, the **Reviewer**, the **Review Due** date, the **People Still Open** and **Sent To**.
+
+## Nudge my reviewer
+
+From the day after their deadline, the person waiting for a review can click **Nudge my reviewer** on **My Month**. The reviewer gets *Employee A is waiting for their review*. Nobody is copied, it can be used once a day, and it never counts against anyone. HR sees how many nudges each reviewer got on [Review Compliance](/accountability/reports/review-compliance/).
+
+:::note[Good to know]
+- A reviewer with no user can't get reminders: they go to the **Review Escalation Contacts** instead, and Review Compliance lists them as *Reviewer has no user*.
+- The reminders follow the deadline on each review. When time off moves a deadline, the reminders move with it.
+:::
+
+## Related tasks
+
+- [See my month](/accountability/how-to/everyone/my-month/)
+- [Follow my reviews in My Month](/accountability/how-to/line-managers/my-month/)
+- [Run the review calendar](/accountability/how-to/hr-admin/run-the-review-calendar/)

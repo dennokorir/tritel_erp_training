@@ -1,11 +1,11 @@
 ---
 title: Review Coverage
-description: A grid of managers against review windows showing who ran their review sessions, who is late and who hasn't started, with each manager's on-time record.
+description: A grid of managers against review windows showing who ran their review sessions, who is late and who hasn't started, with each manager's on-time record and days late.
 module: accountability
 pageType: report
 roles: [line-manager, hr, accountability-admin]
 tags: [review sessions, reports]
-keywords: [session coverage, review compliance, missed reviews, late reviews, managers not reviewing, review discipline, appraisal completion, review coverage]
+keywords: [days late, on-time reviews, session coverage, review compliance, missed reviews, late reviews, managers not reviewing, review discipline, appraisal completion, review coverage]
 where: [Accountability, Organisation, Review Coverage]
 related: [accountability/how-to/line-managers/plan-a-review-session, accountability/how-to/hr-admin/compliance-and-coverage, accountability/workflows/review-session, accountability/reports/review-analysis]
 sidebar: { order: 3 }
@@ -19,7 +19,8 @@ sources:
   - tritel_accountability_framework/models/accountability_target_library.py
   - tritel_accountability_framework/security/ir_groups.xml
   - tritel_accountability_framework/views/menu.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+  - tritel_accountability_framework/models/accountability_review_ontime.py
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -32,20 +33,21 @@ import Illustration from '../../../../components/Illustration.astro';
 1. **Period.** Choose the period.
 2. **Cadence.** **Monthly**, **Quarterly**, **Semi-annual** or **Annual**. The columns follow it: one per month, quarter, half or year.
 3. **A manager's row.** **Manager** (with job title), **Team** (how many direct reports), then one cell per window:
-   - **✓ Done**, with the session's average score.
-   - **◔ … scored**: the session is in progress, with the share of targets scored so far, and *late … days* once it is more than 7 days past the cutoff.
+   - **✓ Done**, with the session's average score, or *… days late* if it was late.
+   - **◔ … scored**: the session is in progress, with the share of targets scored so far, and *… days late* once it is past its deadline.
    - **✎ Draft**: created but not started.
-   - **✕ Not run**: the window has finished and the manager has no session for it.
+   - **✕ Not run**: the window has finished and the manager has no session for it, with how many days late.
    - **not yet due**: the window hasn't finished.
    - **—**: none of the manager's team had a target due in that window, so no session is expected.
-4. **Run on time.** Finished windows whose session was done within 7 days of the cutoff, out of all finished windows that needed one (missing sessions count against it). Green from 80%, amber from 50%, red below.
+4. **Run on time** and **Days late.** **Run on time** counts finished windows whose reviews were all submitted by their [review calendar](/accountability/concepts/review-calendar/) deadline (or, for months before the calendar, whose session was done within 7 days of the cutoff), out of all finished windows that needed one. Missing sessions count against it. Green from 80%, amber from 50%, red below. **Days late** adds up the days past the deadline over all the windows: each review against its own deadline, or the session against its cutoff plus 7 days before the calendar.
 5. **Hover or click a cell.** Hovering shows the details, for example *done 9 day(s) after the cutoff · average 72%*. Clicking a session cell opens it. Clicking **✕ Not run** in your own row starts a session already filled in with you, the cadence and the cutoff.
 
 ## What the numbers depend on
 
 - A window is expected only when at least one direct report had a live target at that cadence, or a finer one, due in it.
 - "Done" means the session reached **Done**, which happens when every review in it has been submitted (or the reviewer used **Mark Done**).
-- The 7-day limit is fixed and is the same one that marks sessions **Late** on the Review Sessions board.
+- With the review calendar on, each review has its own deadline, so a session counts as on time only when every review in it was in by its deadline. Before the calendar, the fixed 7-day limit applies: the same one that marks sessions **Late** on the Review Sessions board.
+- The same on-time measure can go on a manager's own scorecard: see [How on-time review coverage is worked out](/accountability/calculations/review-on-time/).
 
 :::note[Good to know]
 Only the manager themselves (or an administrator) can start a missing session from this grid. Managers higher up see the **✕** but can't click it: they follow up with the manager instead. To act on a gap, see [Plan a review session](/accountability/how-to/line-managers/plan-a-review-session/).

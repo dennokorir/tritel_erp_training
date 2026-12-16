@@ -1,0 +1,39 @@
+# docs-sync: verified_commit cb5f3733a642
+# docs-sync: shows tritel_accountability_framework:menu:menu_accountability_review_month, tritel_accountability_framework:client_action:accountability_review_month_action
+type: screen
+title: My Month for a line manager
+desc: The My Month screen in Accountability for a line manager, with the My Month tab and month selector, the cycle summary, the People you review table with each person's window, due date, status and days late, the Below you table of reviewers further down, and the chase trail, numbered 1 to 6.
+source: tritel_accountability_framework/static/src/review_month/review_month.xml (tritel_accountability_framework.ReviewMonth)
+frame:
+  grid: true
+  app: Accountability
+  menu: [Company Overview, My Performance, {label: My Team, active: true}, My Actions, Organisation]
+  breadcrumb: [My Month]
+blocks:
+  - buttons: [{label: My Month, primary: true, n: 1}, {label: January 2027, n: 2}]
+  - text: "Reviewing January 2027 · opens Mon 1 Feb · all due Fri 19 Feb · 3 tier(s)"
+  - note: {text: "Your review by Employee M · Window Mon 15 Feb – Fri 19 Feb · due Fri 19 Feb", tone: muted, n: 3}
+  - heading: People you review
+  - table:
+      n: 4
+      columns: [Person, Window, Due, Status, Days late]
+      widths: [1.8, 2.4, 1.3, 1.8, 1]
+      rows:
+        - [Employee B, "Mon 8 Feb – Fri 12 Feb", Fri 12 Feb, {text: Overdue, badge: true, tone: bad}, "3"]
+        - [Employee F, "Mon 8 Feb – Fri 12 Feb", Fri 12 Feb, {text: Submitted on Time, badge: true, tone: good}, ""]
+  - heading: Below you
+  - table:
+      n: 5
+      columns: [Reviewer, Reviews, In, On time, Overdue, Last due, Days late]
+      widths: [1.8, 1, 0.8, 1, 1, 1.4, 1]
+      rows:
+        - [Employee B, "4", "4", "3", "0", Wed 10 Feb, "1"]
+        - [Employee F, "3", "2", "2", {text: "1", tone: bad, bold: true}, Fri 5 Feb, "8"]
+  - heading: Chase trail
+  - table:
+      n: 6
+      columns: [Sent, Step, People]
+      widths: [1.2, 2.2, 2.6]
+      rows:
+        - [Mon 15 Feb, "Overdue: Manager Copied", Employee B]
+        - [Fri 12 Feb, Final Call, Employee B]

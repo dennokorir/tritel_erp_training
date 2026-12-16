@@ -5,7 +5,7 @@ module: accountability
 pageType: how-to
 roles: [accountability-admin]
 tags: [periods, year end]
-keywords: [financial year, FY, new year, year end, activate, close, target-setting deadline, minimum agreed targets, reminders, roll over, Configuration menu]
+keywords: [annual cascade calendar, tier dates, financial year, FY, new year, year end, activate, close, target-setting deadline, minimum agreed targets, reminders, roll over, Configuration menu]
 where: [Accountability, Configuration, Periods]
 before:
   - You are an accountability administrator. Only administrators see <strong>Configuration › Periods</strong>.
@@ -13,6 +13,7 @@ before:
 related: [accountability/workflows/period, accountability/concepts/periods-and-objectives, accountability/how-to/hr-admin/objectives, accountability/how-to/line-managers/propose-next-years-targets]
 sidebar: { order: 1 }
 sources:
+  - tritel_accountability_framework/models/accountability_cascade_calendar.py
   - tritel_accountability_framework/views/accountability_period_views.xml
   - tritel_accountability_framework/models/accountability_period.py
   - tritel_accountability_framework/models/accountability_target_proposal.py
@@ -26,7 +27,7 @@ sources:
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/models/accountability_target_setting.py
   - tritel_accountability_framework/tests/test_menus_by_role.py
-verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -53,17 +54,31 @@ The **Target setting** group on the period decides who counts as covered on [Tar
 6. Fill in **Minimum Agreed Targets** (3 by default): a person is covered once this many of their targets are agreed (**Active** or later). Then **Joiners Due After (days)** (30 by default): someone who starts after the period opens is due this many days after their start date, or on the deadline if that is later. Then **Remind Managers (days before)**, for example *14, 7, 1*: the days before each person's due date when their manager gets a digest.
 7. Tick **Chase Target Setting** to send the reminders and show the My Actions items for this period, and **Escalate to the Next Manager Up** to tell each manager's manager once the due date has passed. Save. Reminders need a **Target-Setting Deadline**. Untick **Chase Target Setting** once target setting is over.
 
+### Set the annual cascade calendar
+
+Targets for a new year go down the hierarchy, top first. The **Annual cascade calendar** group gives each layer its own date for agreed targets, ending on the **Target-Setting Deadline**.
+
+8. Tick **Annual Cascade Calendar**. **Top Agreed By**, **Heads Agreed By** and **Managers Agreed By** fill in a working week apart, ending on the deadline: for a deadline of Tue 21 Dec, the managers' date is 14 Dec, the heads' 6 Dec and the top's 29 Nov. Change them if you need to.
+   - **Top**: the person with no manager, for example the MD.
+   - **Heads**: people who report to the top and have reports of their own.
+   - **Managers**: every other manager.
+   - **Everyone else** (people without reports) is due on the **Target-Setting Deadline**.
+9. Check the table beside the dates: how many people are in each tier and when they are due. Save.
+
 ## What happens next
 
 - **Activate**: the period becomes the default on every screen. Managers can set and activate targets in it.
 - **Close**: the system freezes a final snapshot for everyone who had a target in the period, as at its last day (**Period close**). Any scorecard change still open is cancelled, and the people involved are told. Objective scores are frozen as they stand. Nobody can rebalance, withdraw, add or reorder targets in it any more.
 - **Target setting**: while **Chase Target Setting** is on (and the period has a deadline and isn't closed), the daily job reminds managers, escalates and sends HR a summary on the last reminder day. See [Track target setting](/accountability/how-to/line-managers/track-target-setting/#what-happens-next).
+- **Annual cascade calendar**: reminders, escalations and the target-setting compliance metric follow each person's tier date instead of the deadline. On the deadline, HR and the top of the organisation get a list of everyone still without agreed targets (*FY 2028 target setting: 3 still open on the deadline*), or *everyone covered*.
 - **Copy Last Year's Objectives**: a message says how many objectives were copied as drafts. Activate them, or let owners do it, under **Organisation › Objectives**. See [Set up objectives](/accountability/how-to/hr-admin/objectives/).
 
 ## Common mistakes
 
 | Message | Why it happens | What to do |
 |---|---|---|
+| *The cascade calendar needs a target-setting deadline: it is the last tier's date.* | **Annual Cascade Calendar** is ticked but the period has no deadline. | Fill in **Target-Setting Deadline** first. |
+| *Cascade dates go top down: top, then heads, then managers, then the target-setting deadline, each on or after the one before.* | A tier date is earlier than the one above it. | Put the dates in order. |
 | *Only one period can be active at a time per company. "FY 2026" is currently active.* | You clicked **Activate** while last year is still active. | Close the old period first. |
 | *End date must be after start date.* | The dates are the wrong way round. | Correct the **Start Date** or **End Date**. |
 | *There is no earlier period to copy objectives from.* | No period ends before this one starts. | Create objectives by hand. |

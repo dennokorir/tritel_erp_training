@@ -13,6 +13,9 @@ before:
 related: [accountability/concepts/reviews, accountability/workflows/review-pack, accountability/workflows/review-concern, accountability/calculations/review-averages, accountability/how-to/line-managers/team-reviews-board]
 sidebar: { order: 7 }
 sources:
+  - tritel_accountability_framework/models/accountability_review_calendar.py
+  - tritel_accountability_framework/models/accountability_review_cycle.py
+  - tritel_accountability_framework/views/accountability_review_calendar_views.xml
   - tritel_accountability_framework/views/accountability_review_session_views.xml
   - tritel_accountability_framework/models/accountability_review_session.py
   - tritel_accountability_framework/views/wizard_review_concern_views.xml
@@ -48,7 +51,7 @@ sources:
   - tritel_accountability_framework/views/review_stages_views.xml
   - tritel_accountability_framework/views/metric_override_views.xml
   - tritel_accountability_framework/views/review_reopen_views.xml
-verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -150,12 +153,14 @@ When a team member clicks **Request Review** on one target, it moves to **Pendin
 - **After Keep the scores:** the employee gets a new deadline to acknowledge, or to **Escalate** the review to your own manager (or HR) to decide.
 - **After Reopen:** the employee's to-do is closed and they get an email, *Your review is being revised: Q3 2026 — Quarterly Review*, naming the targets and your reason. Their review shows *Your manager reopened some targets to revise them:* with the reason, and yours shows *You reopened them:*.
 - **After Resubmit Review:** the employee is told the review was revised (*by your manager*, or *after your concern*) and gets a new acknowledgment window.
+- **On the review calendar,** your submission date is checked against the review's **Review Due** date. The first submission counts, even if you reopen the review later: it becomes **Submitted on Time** or **Submitted Late** on [My Month](/accountability/how-to/line-managers/my-month/) and in your on-time record. If HR has turned off early start, you can't submit before the review's window opens.
 - **Metric targets in a session** are not reviewed twice: the daily automatic metric review skips a window that an open review line already covers. When you load targets, a draft automatic review for the same window is replaced by the line; if the automatic review was already submitted, the line is dropped. The session's log notes this under *Metric targets —*.
 
 ## Common mistakes
 
 | Message | Why it happens | What to do |
 |---|---|---|
+| *The review window for Employee A opens on Mon 15 Feb. Early start is turned off in the accountability settings.* | The review calendar gives this review a later window, and early start is off. | Wait for the window to open. |
 | *Employee A: 1 target(s) are still pending. Enter a value (or press Done to accept 0), skip them or mark them not applicable before submitting: • Pipeline coverage* | A line is still **Pending**. | Enter the figure, click **Done**, **Fetch** or **Skip** on the targets listed. |
 | *Some reviews were not submitted* — *Still pending targets for: Employee C. Finish their lines, then submit again.* | **Submit All Reviews** skipped reviews with pending lines. | Finish those reviews, then submit again. |
 | *'Pipeline coverage' is calculated by its metric (Pipeline value). Use Fetch, or Override with a reason to enter a different figure.* | You typed a figure on a metric target. | Click **Fetch**, or **Override…** and give the reason. |

@@ -8,7 +8,7 @@ tags: [reviews, portal]
 keywords: [MD appraisal, managing director review, board sign-off, sign off, quarterly review, board reviewer, approve results, governance, directors, CEO review]
 where: [Board portal, MD Review]
 before:
-  - You are named as <strong>Board Reviewer</strong> in Accountability Settings, or as <strong>Backup Board Reviewer</strong> and the review has waited 14 days.
+  - You are named as <strong>Board Reviewer</strong> in Accountability Settings, or as <strong>Backup Board Reviewer</strong> and the review has waited 14 days (with the review calendar, once the <strong>Board Sign-off By</strong> date has passed).
   - The MD has submitted the quarter. You get an email <em>Board review to sign off</em> with an <strong>Open the review</strong> link.
 related: [board/concepts/md-quarterly-review, board/workflows/md-review, board/calculations/md-review-figures, board/faq]
 sidebar: { order: 3 }
@@ -20,7 +20,7 @@ sources:
   - e_board/data/md_review_cron.xml
   - e_board/models/accountability_extensions.py
   - e_board/security/security.xml
-verified_commit: eec18b485b6c6d644069f73427c97d5c535646fc
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -63,5 +63,5 @@ Cards marked **Nothing to measure** need nothing from you.
 - The score in each **Result** label is for the proposed figure. If you change the result, the new score shows after you sign off.
 - The **MD Review** tab appears only when a review is waiting for you or you have signed one. Other board members don't see it.
 - Once you click **Sign Off** the review can't be reopened, so check every card first.
-- After 14 days the Backup Board Reviewer, if one is named, can sign off too. Whoever signs first closes the review.
+- With the review calendar on, the portal shows *Sign off by …* and you are reminded two working days before and on that date. The working day after, the Backup Board Reviewer, if one is named, can sign off too. Without the calendar, that happens after 14 days. Whoever signs first closes the review.
 :::

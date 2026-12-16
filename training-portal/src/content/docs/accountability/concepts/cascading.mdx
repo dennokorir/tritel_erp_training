@@ -5,10 +5,12 @@ module: accountability
 pageType: concept
 roles: [everyone, line-manager, head-commercial, head-delivery, head-channel]
 tags: [cascading, targets]
-keywords: [cascade, split target, share, allocate, delegate target, push down, pull, adopt, decline, apportion, team target, Cascade Management]
+keywords: [annual cascade, accept by, cascade, split target, share, allocate, delegate target, push down, pull, adopt, decline, apportion, team target, Cascade Management]
 related: [accountability/workflows/cascade, accountability/how-to/line-managers/push-and-pull-targets, accountability/how-to/everyone/my-targets, accountability/how-to/hr-admin/compliance-and-coverage]
 sidebar: { order: 6 }
 sources:
+  - tritel_accountability_framework/models/accountability_cascade_calendar.py
+  - tritel_accountability_framework/views/accountability_period_views.xml
   - tritel_accountability_framework/models/accountability_target.py
   - tritel_accountability_framework/models/accountability_scorecard_request.py
   - tritel_accountability_framework/wizard/cascade_push_wizard.py
@@ -24,7 +26,7 @@ sources:
   - tritel_accountability_framework/security/ir_groups.xml
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/wizard/cascade_line_mixin.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 
 **Cascading** is how a target travels down the reporting line. A manager with a KES 10,000,000 revenue target can hand KES 4,000,000 of it to Employee A. Employee A then holds a target of their own, linked to the manager's. Each target in the chain is scored on its holder.
@@ -54,7 +56,12 @@ stateDiagram-v2
 - **Adopt.** The employee clicks **Adopt** on the pushed target. It becomes **Active** on their scorecard and the manager's own figure shrinks by that amount.
 - **Decline.** The employee clicks **Decline**, writes a reason under **Decline Reason**, and clicks **Confirm Decline**. The manager gets a *Resolve Declined Cascade* to-do and can push again.
 
-The **Cascade Status** on a target shows where it is: **Not Cascaded**, **Pull Requested**, **Pending Adoption**, **Adopted** or **Declined**. Reminders go out every few days while a cascade waits. After the period's target-setting deadline, adopting a cascade adds a target to a live scorecard, so it waits for approval like any other scorecard change.
+The **Cascade Status** on a target shows where it is: **Not Cascaded**, **Pull Requested**, **Pending Adoption**, **Adopted** or **Declined**. Each pushed cascade has an **Accept By** date, set by the manager who pushed it; the recipient is reminded before it and the manager is told if it passes. After the period's target-setting deadline, adopting a cascade adds a target to a live scorecard, so it waits for approval like any other scorecard change.
+
+## When cascades happen
+
+- **The annual cascade.** Before a new year, targets go down the hierarchy top first, in about four weeks ending on the period's target-setting deadline. With the period's **Annual Cascade Calendar** on, each tier has its own date: **Top Agreed By**, **Heads Agreed By**, **Managers Agreed By**, and the deadline for everyone else. A push during this time defaults **Accept By** to the team's tier date. See [Open and close a period](/accountability/how-to/hr-admin/open-and-close-periods/#set-the-annual-cascade-calendar).
+- **Cascades during the year.** Managers can still cascade at any time for new targets or changed priorities. **Accept By** defaults to 5 working days ahead (**Accept Cascades Within (working days)** in the settings). The recipient is reminded two working days before and on the day; the working day after, only the manager who cascaded is told. These cascades don't count in the target-setting figures.
 
 ## What it does to the manager's target
 

@@ -5,7 +5,7 @@ module: accountability
 pageType: how-to
 roles: [line-manager]
 tags: [cascading, targets]
-keywords: [cascade, cascade down, push target, split target, share target, allocate target, pull request, request cascade, adopt, Cascade Management, Cascades]
+keywords: [accept by, acceptance date, cascade, cascade down, push target, split target, share target, allocate target, pull request, request cascade, adopt, Cascade Management, Cascades]
 where: [Accountability, My Performance, My Targets]
 before:
   - The target you push from is yours, belongs to an objective, and that objective belongs to a period.
@@ -13,6 +13,7 @@ before:
 related: [accountability/concepts/cascading, accountability/workflows/cascade, accountability/reports/compliance, accountability/how-to/line-managers/set-team-targets]
 sidebar: { order: 3 }
 sources:
+  - tritel_accountability_framework/models/accountability_cascade_calendar.py
   - tritel_accountability_framework/views/wizard_cascade_push_views.xml
   - tritel_accountability_framework/wizard/cascade_push_wizard.py
   - tritel_accountability_framework/wizard/cascade_line_mixin.py
@@ -30,7 +31,7 @@ sources:
   - tritel_accountability_framework/wizard/target_weight_wizard.py
   - tritel_accountability_framework/views/menu_people.xml
   - tritel_accountability_framework/tests/test_menus_by_role.py
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -49,9 +50,10 @@ When a target is delivered by your team, you **cascade** it. A **share** hands p
    2. Type the **Value** for a share. Leave the target name blank to use your target's name.
    3. Click a line to change its **Type**, **Link** (**Share of source** or **Supporting target**) and **Cadence**. A supporting SLA needs its floor and ideal; a supporting milestone target needs its **Milestone Stages**, one per line.
    4. People shown in grey already hold this cascade. For a share, tick one to **top up** their share by the value you enter.
-4. Add a **Note to Team (optional)** explaining the cascade.
-5. Click **Push Cascade**.
-6. Optional: before pushing, **Split Remaining Evenly** divides what is left equally across the ticked share lines.
+4. Check **Accept By**: the date your team should adopt or decline by. During the annual cascade it is your team's tier date; during the year it is 5 working days from today. Move it if you need to.
+5. Add a **Note to Team (optional)** explaining the cascade.
+6. Click **Push Cascade**.
+7. Optional: before pushing, **Split Remaining Evenly** divides what is left equally across the ticked share lines.
 
 ### Follow adoption
 
@@ -69,11 +71,11 @@ You can also approve or deny from your own target: the **Cascade Recipients** ta
 
 ## What happens next
 
-- **After a push:** each person gets a draft target with **Cascade Status** **Pending Adoption**, a message, and an **Adopt Cascade** to-do. They **Adopt** it (it becomes active) or **Decline** it with a reason. Reminders go out automatically every few days while it waits.
+- **After a push:** each person gets a draft target with **Cascade Status** **Pending Adoption**, a message, and an **Adopt Cascade** to-do due on the **Accept By** date. They **Adopt** it (it becomes active) or **Decline** it with a reason. They are reminded two working days before the date and on the day. If it is still waiting the working day after, you are told (*Cascade not yet accepted: …*), not their manager or HR. The target's **Acceptance Chase** shows how far the reminders have gone.
 - **When a share is adopted**, your own target is measured on what you keep: **Measured On** = your target minus the adopted shares. If everything is adopted, your target is fully cascaded and is reviewed through the shares. You may also get a **Review the Balance** to-do to keep or rebalance the person's weights.
 - **When someone declines**, you get a **Resolve Declined Cascade** to-do. Push to that person again, or leave it.
 - **After the target-setting deadline**, adopting a cascade is a scorecard change that needs approval by your manager or HR.
-- **After Approve Pull**, the share moves to **Pending Adoption** and the person gets an **Adopt Cascade** to-do. **After Deny Pull**, it is **Declined** and the person is told.
+- **After Approve Pull**, the share moves to **Pending Adoption** and the person gets an **Adopt Cascade** to-do, due 5 working days later. **After Deny Pull**, it is **Declined** and the person is told.
 
 ## Common mistakes
 
@@ -86,6 +88,9 @@ You can also approve or deny from your own target: the **Cascade Recipients** ta
 | *'Grow qualified pipeline' for Employee A: a share of the source must be quantitative.* | A share line is set to SLA or milestone. | Change the **Link** to **Supporting target**. |
 | *'Grow qualified pipeline' for Employee A: this source can't be shared — mark the line as a supporting target.* | Your target is not set to be split into shares. | Use **Supporting target** for that line. |
 | *Nothing left to allocate — this target is already fully allocated.* | You clicked **Split Remaining Evenly** with nothing left. | Type the values by hand. |
+| *The acceptance date can't be in the past.* | **Accept By** is before today. | Pick today or later. |
+| *The acceptance date can't be after the end of FY 2027.* | **Accept By** is after the period ends. | Pick a date inside the period. |
+| *The acceptance date is set by whoever cascaded the target. Ask them to move it.* | The person you cascaded to tried to change **Accept By**. | Move the date yourself on their target, if you agree. |
 
 :::note[Good to know]
 The **Adopt** and **Decline** buttons on a share appear for anyone who can open it, not only the person it was sent to. Leave adopting and declining to the recipient so the decision is theirs.

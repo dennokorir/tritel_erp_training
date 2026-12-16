@@ -9,6 +9,9 @@ keywords: [appraisal, performance review, quarterly review, monthly review, one-
 related: [accountability/workflows/review-session, accountability/workflows/review-pack, accountability/workflows/review-concern, accountability/how-to/everyone/respond-to-my-review, accountability/how-to/line-managers/plan-a-review-session, accountability/how-to/line-managers/conduct-a-review, accountability/calculations/review-averages]
 sidebar: { order: 7 }
 sources:
+  - tritel_accountability_framework/models/accountability_review_calendar.py
+  - tritel_accountability_framework/models/accountability_review_cycle.py
+  - tritel_accountability_framework/views/accountability_review_calendar_views.xml
   - tritel_accountability_framework/models/accountability_review.py
   - tritel_accountability_framework/models/accountability_review_session.py
   - tritel_accountability_framework/models/accountability_review_concern.py
@@ -29,7 +32,7 @@ sources:
   - tritel_accountability_framework/models/accountability_review_reopen.py
   - tritel_accountability_framework/models/accountability_review_metric_lines.py
   - tritel_accountability_framework/models/accountability_review_stages.py
-verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 
 A **review** records one result for one target over one window, such as *Invoiced revenue, Q3 2026: KES 9,000,000*. When a review is signed off, its result is written to the target and the scores are worked out again. Reviews are the only way a result enters a score.
@@ -88,10 +91,15 @@ The sums behind the averages are in [Review and session averages](/accountabilit
 - **Mark Done** on a session closes it at once, without checking the packs. Packs still in Draft stay in Draft and the employees are not told. Use **Submit All Reviews** instead, unless you mean to abandon the remaining packs.
 :::
 
+## When reviews are due
+
+With the [monthly review calendar](/accountability/concepts/review-calendar/) on, sessions open on the 1st of each month and every review gets its own deadline, bottom of the reporting line first, all by working day 15. Reminders and chasing follow the [review cycle workflow](/accountability/workflows/review-cycle/), and everyone can see their dates on **My Month**.
+
 ## Tasks that use this
 
 - [Respond to my review](/accountability/how-to/everyone/respond-to-my-review/)
 - [Plan a review session](/accountability/how-to/line-managers/plan-a-review-session/)
+- [Follow my reviews in My Month](/accountability/how-to/line-managers/my-month/)
 - [Conduct a review](/accountability/how-to/line-managers/conduct-a-review/)
 - [Track reviews on the Team Reviews board](/accountability/how-to/line-managers/team-reviews-board/)
 - [Decide scorecard changes and escalations](/accountability/how-to/hr-admin/decide-changes-and-escalations/)

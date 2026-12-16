@@ -1,4 +1,4 @@
-# docs-sync: verified_commit ce84633e2abd
+# docs-sync: verified_commit cb5f3733a642
 # docs-sync: shows tritel_accountability_framework:group:group_accountability_admin, tritel_accountability_framework:menu:menu_accountability_my_review_packs, tritel_accountability_framework:menu:menu_accountability_review_sessions
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_root, tritel_accountability_framework:menu:menu_accountability_team_reviews, tritel_accountability_framework:model:accountability.progress.brief
 # docs-sync: shows tritel_accountability_framework:model:accountability.review, tritel_accountability_framework:model:accountability.review.session, tritel_accountability_framework:model:accountability.snapshot.line
@@ -16,6 +16,7 @@ rows:
   - {action: Read my reviews, briefs and snapshots, cells: [y, y, y, y, n]}
   - {action: Acknowledge my review, cells: [y, y, y, y, n]}
   - {action: Raise a concern or escalate my review, cells: [y, y, y, y, n]}
+  - {action: See my month and nudge my late reviewer, cells: [y, y, y, y, n]}
   - {group: Reviewing others}
   - {action: Conduct a single review, cells: [n, p, n, y, n]}
   - {action: Plan and run a review session, cells: [n, p, n, y, n]}
@@ -24,6 +25,9 @@ rows:
   - {action: Answer a concern, cells: [n, p, n, y, n]}
   - {action: Reopen targets of a submitted review, cells: [n, p, n, y, n]}
   - {action: Decide an escalation, cells: [n, p, y, y, n]}
+  - {action: See review deadlines and the chase trail, cells: [n, p, y, y, n]}
+  - {action: Review Compliance and its export, cells: [n, n, y, y, n]}
+  - {action: Work out tiers again or open sessions, cells: [n, n, n, y, n]}
   - {action: Acknowledge a review for someone else, cells: [n, n, n, y, n]}
   - {action: Review the Managing Director each quarter, cells: [n, n, n, n, y]}
   - {group: Snapshots and briefs}

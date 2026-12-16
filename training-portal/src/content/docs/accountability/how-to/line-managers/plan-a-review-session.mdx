@@ -14,6 +14,9 @@ before:
 related: [accountability/concepts/reviews, accountability/workflows/review-session, accountability/how-to/line-managers/conduct-a-review, accountability/reports/session-coverage]
 sidebar: { order: 6 }
 sources:
+  - tritel_accountability_framework/models/accountability_review_calendar.py
+  - tritel_accountability_framework/models/accountability_review_cycle.py
+  - tritel_accountability_framework/views/accountability_review_calendar_views.xml
   - tritel_accountability_framework/views/accountability_review_session_views.xml
   - tritel_accountability_framework/models/accountability_review_session.py
   - tritel_accountability_framework/models/cadence.py
@@ -29,7 +32,7 @@ sources:
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/views/menu_people.xml
   - tritel_accountability_framework/tests/test_menus_by_role.py
-verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -48,11 +51,15 @@ A **review session** is one sitting in which you review all your direct reports 
 
 **Launch Session** starts the session without loading targets. Use **Refresh Targets** later to load them.
 
+:::note[With the monthly review calendar]
+Once HR has switched on the [monthly review calendar](/accountability/concepts/review-calendar/), you don't need to start monthly sessions yourself: on the 1st of each month your session is opened and started for you, with your reports' targets loaded. Each review in it has its own **Review Due** date, and the session shows **Review Calendar** and **Next Review Due**. You still create sessions by hand for anything outside the calendar. See [Follow my reviews in My Month](/accountability/how-to/line-managers/my-month/).
+:::
+
 ## What happens next
 
 - The session stays **In Progress** while you score. **Refresh Targets** adds any targets added since, and drops lines for targets that were withdrawn or fully cascaded.
 - The session moves to **Done** by itself once every person's review has been submitted.
-- A session that is not **Done** more than 7 days after the cutoff is marked **Late** (the card shows, for example, *Late · 10 days*). Managers above you and HR see this on **Review Coverage**.
+- A session that is not **Done** more than 7 days after the cutoff is marked **Late** (the card shows, for example, *Late · 10 days*). Managers above you and HR see this on **Review Coverage**. On the review calendar, each review is also held to its own deadline, and you are reminded as it nears; see [Review cycle workflow](/accountability/workflows/review-cycle/).
 - While nothing has been submitted you can still use **Back to Draft** to change the cadence, cutoff or scope. Changing the cutoff or cadence clears the figures already entered.
 - People exempt from accountability on the cutoff date are left out of **All my direct reports**. If you pick one under **Selected direct reports** you get the warning *Exempt from accountability*: only their development targets are reviewed, and they never count.
 

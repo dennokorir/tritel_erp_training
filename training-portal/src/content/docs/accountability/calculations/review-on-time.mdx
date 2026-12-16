@@ -1,0 +1,46 @@
+---
+title: How on-time review coverage is worked out
+description: The On-time review coverage metric - the share of a manager's direct reports whose monthly review was submitted by its review calendar deadline - with a worked example and the edge cases.
+module: accountability
+pageType: calculation
+roles: [line-manager, hr, accountability-admin]
+tags: [metrics, reviews, review calendar]
+keywords: [on-time review, review KPI, review deadline KPI, review coverage, late reviews, manager KPI, review discipline, on time percentage]
+related: [accountability/calculations/metric-families, accountability/concepts/review-calendar, accountability/reports/session-coverage, accountability/how-to/hr-admin/targets-library]
+sidebar: { order: 11 }
+sources:
+  - tritel_accountability_framework/models/accountability_review_ontime.py
+  - tritel_accountability_framework/models/accountability_review_calendar.py
+  - tritel_accountability_framework/migrations/16.0.1.133.0/post-migrate.py
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+**On-time review coverage (direct reports)** sits beside **Team review coverage (direct reports)**. Team review coverage asks *were my team reviewed?*; on-time review coverage asks *were they reviewed by their deadline?*
+
+For each finished month in the target's window: count the direct reports who were due a review that month, and how many of those reviews were first submitted on or before their deadline. Add the months together, then divide.
+
+**On time ÷ due × 100**
+
+<Illustration name="accountability/calc-review-on-time" caption="A manager with four direct reports over two months." />
+
+## What counts
+
+- **Who is due.** The same people as for Team review coverage: a direct report with a target due that month (monthly targets every month; quarterly, half-yearly and annual ones in the month their window ends). Fully cascaded and development targets are left out.
+- **The deadline.** The review's **Review Due** date on the [review calendar](/accountability/concepts/review-calendar/), including a deadline moved for time off. For months before the calendar was switched on, 7 days after the month end.
+- **The submission.** The **first** time the review was submitted. Reopening and submitting again doesn't change it. If a person has several reviews in a month, the last of them to be submitted counts.
+- **Still open.** A review not yet submitted isn't counted until its deadline has passed; after that it counts as late.
+
+## Edge cases
+
+- If no month in the window has ended yet, there is no figure: *No month in 1 Feb – 31 Mar 2027 has ended yet.*
+- If nobody was due in any month, there is no figure either, and the worksheet says why.
+- The worksheet (**How it's calculated**) has a **By month** table (**Month**, **Due**, **On time**, **On time %**) and a list of every review with its **Deadline**, **Submitted**, **Days late** and **Status**.
+
+## In the targets library
+
+The library has an entry *Submit ≥80% of your team's monthly reviews by their review calendar deadline* next to each Team review coverage entry, for the same roles, with a floor of 80 and a target of 100. Its weight is half that of the coverage entry. **Propose Targets** offers both.
+
+:::note[Good to know]
+The metric looks at the manager's **direct reports** only. To see the whole line, use **My Month** (**Below you**) or [Review Compliance](/accountability/reports/review-compliance/).
+:::

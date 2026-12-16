@@ -1,0 +1,35 @@
+# docs-sync: verified_commit cb5f3733a642
+# docs-sync: shows tritel_accountability_framework:route:/my/month, tritel_accountability_framework:route:/my/month/calendar.ics
+type: screen
+title: My Month on the portal
+desc: The My Month page on the portal for the cycle reviewing January 2027, with the month selector and Add to calendar, your review card with its four steps and the Nudge my reviewer button, the targets reviewed and messages, and your last 12 months, numbered 1 to 6.
+source: tritel_accountability_framework/views/portal_my_month_templates.xml (portal_my_month)
+frame:
+  app: Tritel portal
+  menu: [Home, {label: My Month, active: true}]
+  breadcrumb: [Home, My Month]
+blocks:
+  - heading: Reviewing January 2027
+  - buttons: [{label: January 2027, n: 1}, {label: Add to calendar, n: 2}]
+  - note: {text: "Your review by Employee B · Window Mon 8 Feb – Fri 12 Feb · due Fri 12 Feb", tone: bad, n: 3}
+  - buttons: [{label: Overdue}, {label: Nudge my reviewer, n: 4}]
+  - table:
+      columns: [Window opens, Review due, Submitted, Acknowledged]
+      widths: [1, 1, 1, 1]
+      rows:
+        - [Mon 8 Feb, Fri 12 Feb, "", ""]
+  - columns:
+      - panel: true
+        blocks:
+          - heading: Targets reviewed this month
+          - text: "Customer visits per month · monthly"
+          - text: "Grow qualified pipeline · quarterly"
+      - panel: true
+        blocks:
+          - heading: Messages
+          - text: "11 Feb · Employee B was sent: reminder."
+          - text: "15 Feb · You nudged Employee B."
+  - heading: Your last 12 months
+  - tiles:
+      - {label: "On time", value: "9 of 10", tone: good, n: 5}
+      - {label: "Dec 2026", value: "Late", tone: bad, n: 6}

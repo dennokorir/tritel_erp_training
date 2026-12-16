@@ -1,0 +1,21 @@
+# docs-sync: verified_commit cb5f3733a642
+# docs-sync: shows tritel_accountability_framework:cron:cron_review_calendar, tritel_accountability_framework:cron:cron_review_chase
+type: screen
+title: Monthly Review Calendar settings
+desc: The Monthly Review Calendar section of the Accountability settings, with the switch, the first cycle date, the span and minimum window, and the early start, thin-chain, leave-aware and Friday pulse options, numbered 1 to 5.
+source: tritel_accountability_framework/views/accountability_review_calendar_views.xml (accountability_config_view_form_review_calendar)
+frame:
+  grid: true
+  app: Accountability
+  menu: [Company Overview, My Performance, My Team, People, My Actions, Organisation, {label: Configuration, active: true}]
+  breadcrumb: [Settings]
+blocks:
+  - heading: Monthly Review Calendar
+  - fields:
+      - [{label: Monthly Review Calendar, value: "☑", n: 1}, {label: Allow Early Start, value: "☑", n: 4}]
+      - [{label: First Cycle Opens On, value: 01/02/2027, n: 2}, {label: Thin-Chain Shortcut, value: "☑"}]
+      - [{label: All Reviews Done By (working day), value: "15", n: 3}, {label: Leave-Aware Deadlines, value: "☑"}]
+      - [{label: Minimum Window per Tier (working days), value: "2"}, {label: Friday Pulse, value: "☑"}]
+  - heading: Cascade Notifications
+  - fields:
+      - [{label: Accept Cascades Within (working days), value: "5", n: 5}, {label: Review Escalation Contacts, value: Employee M}]

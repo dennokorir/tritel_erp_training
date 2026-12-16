@@ -5,7 +5,7 @@ module: board
 pageType: concept
 roles: [md, board, accountability-admin]
 tags: [reviews, portal]
-keywords: [MD appraisal, managing director review, CEO review, quarterly review, board review, board sign-off, top-level employee, governance, performance review, directors]
+keywords: [submit by, sign-off date, board deadline, MD appraisal, managing director review, CEO review, quarterly review, board review, board sign-off, top-level employee, governance, performance review, directors]
 related: [board/workflows/md-review, board/how-to/prepare-the-md-review, board/how-to/review-the-md, board/how-to/acknowledge-the-board-review, board/how-to/name-the-board-reviewer, board/calculations/md-review-figures, accountability/concepts/reviews]
 sidebar: { order: 2 }
 sources:
@@ -19,7 +19,7 @@ sources:
   - e_board/controllers/md_review.py
   - e_board/security/security.xml
   - tritel_accountability_framework/views/menu.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 
 Every employee's targets are normally reviewed by their line manager. The **Managing Director** has no line manager, so their targets are reviewed by the board instead. Once an Accountability administrator names a **Board Reviewer** in Accountability Settings, the MD's targets are reviewed only this way, once a quarter.
@@ -39,6 +39,22 @@ flowchart TD
   F --> A["MD acknowledges"]
 ```
 
+## When it is due
+
+When HR has switched on the [monthly review calendar](/accountability/concepts/review-calendar/), the MD's quarter fits the month after it, and the review carries two dates:
+
+| On screen | Date | Example for Q1 2027 |
+|---|---|---|
+| **Submit By** | The MD submits by the end of the month's review span (working day 15), after reviewing their own team. | Wed 21 Apr 2027 |
+| **Board Sign-off By** | The board signs off by the last working day of the month after the quarter. | Fri 30 Apr 2027 |
+
+Reminders follow those dates:
+
+- **The MD** gets *Board review due …* two working days before **Submit By** and *Submit your board review today* on the day. If it is still not submitted the working day after, the Board Reviewer is told: *Board review not yet submitted: …*.
+- **The Board Reviewer** gets *Board review due …* two working days before **Board Sign-off By** and *Board review due today* on the day. The working day after, the review opens to the Backup Board Reviewer, if one is named.
+
+Without the review calendar, there are no dates: the Board Reviewer is reminded 7 days after submission, and the backup can sign off after 14 days.
+
 ## What goes into a review
 
 - **The quarter.** The review is named after it, for example *Board review · Employee A · Q3 2026*, and covers 1 July to 30 September 2026 (**Quarter From** and **Quarter To**). There is one review per quarter.
@@ -54,7 +70,7 @@ flowchart TD
 |---|---|
 | **The MD** | Prepares the review in Accountability (through **My Actions** or the to-do), submits it, and acknowledges the board's sign-off. |
 | **Board Reviewer** | A board member named in Accountability Settings. Gets the review on the portal under **MD Review**, checks it and signs off. |
-| **Backup Board Reviewer** | Optional, named in the same place. Can sign off too once a review has waited 14 days. Whoever signs first closes it. |
+| **Backup Board Reviewer** | Optional, named in the same place. Can sign off too once a review has waited 14 days, or, with the review calendar, from the working day after **Board Sign-off By**. Whoever signs first closes it. |
 | **Accountability administrators** | Name the reviewers and can read every board review under **Accountability › Organisation › Board Reviews**. |
 
 ## Key terms

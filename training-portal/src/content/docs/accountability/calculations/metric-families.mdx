@@ -9,6 +9,7 @@ keywords: [metric, KPI, automatic review, revenue, attribution, pipeline, covera
 related: [accountability/concepts/metrics, accountability/how-to/hr-admin/metrics, accountability/calculations/target-scores, accountability/calculations/account-manager-kpi, accountability/how-to/line-managers/conduct-a-review]
 sidebar: { order: 9 }
 sources:
+  - tritel_accountability_framework/models/accountability_review_ontime.py
   - tritel_accountability_framework/models/accountability_metric.py
   - tritel_accountability_framework/models/accountability_target.py
   - tritel_accountability_framework/models/metric_hook_pipeline.py
@@ -40,7 +41,7 @@ sources:
   - tritel_project_delivery/models/closeout.py
   - tritel_project_delivery/models/project.py
   - tritel_project_delivery/views/buttons_views.xml
-verified_commit: bba3de2bf860ace0628f097292a717042a6e6f68
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -191,6 +192,7 @@ Each is met ÷ counted × 100. *Example:* 4 projects handed over and closed in Q
 | Metric | What it counts | Waits |
 |---|---|---|
 | **Team review coverage (direct reports)** | For each finished month: direct reports whose due targets were all reviewed (submitted or signed off) ÷ direct reports due. Monthly, weekly and daily targets are due every month; quarterly, half-yearly and annual ones in the month their window ends. Months are added together. | 14 days |
+| **On-time review coverage (direct reports)** | For each finished month: direct reports whose review was first submitted by its review calendar deadline (7 days after the month end before the calendar) ÷ direct reports due. Same people as Team review coverage; months are added together. See [How on-time review coverage is worked out](/accountability/calculations/review-on-time/). | No wait |
 | **Review acknowledgment rate** | The employee's reviews acknowledged by them ÷ their reviews closed in the window. Signed off automatically or closed after escalation count as not acknowledged. | 7 days |
 | **Review acknowledgment turnaround** | Average days from submission to close for reviews closed in the window. **Lower is better.** | 7 days |
 | **Review concern response time** | Average days a reviewer took to answer concerns answered in the window. Answers after 3 days are flagged. **Lower is better.** | 3 days |
