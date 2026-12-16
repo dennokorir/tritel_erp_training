@@ -9,7 +9,7 @@ keywords: [MD appraisal, managing director, quarterly review, board review, self
 where: [Accountability, My Actions]
 before:
   - You are the top-level employee (the MD) and a Board Reviewer is named in Accountability Settings.
-  - A quarter has ended. You get a <em>Prepare Board Review</em> to-do, due in 7 days, and an email when the review opens.
+  - A quarter has ended. You get a <em>Prepare Board Review</em> to-do and an email when the review opens. With the review calendar on, the review shows the date to submit by, <strong>Submit By</strong>.
 related: [board/concepts/md-quarterly-review, board/workflows/md-review, board/how-to/acknowledge-the-board-review, board/calculations/md-review-figures]
 sidebar: { order: 1 }
 sources:
@@ -22,7 +22,7 @@ sources:
   - e_board/data/md_review_cron.xml
   - e_board/security/security.xml
   - tritel_accountability_framework/views/menu.xml
-verified_commit: 5d691a8dca6440f5aae8679f6ab7c74dbc0de07a
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 import Illustration from '../../../../components/Illustration.astro';
 
@@ -49,7 +49,8 @@ After each quarter the system opens a review of your targets for the board. Resu
 
 - The review moves to **With the board** and can no longer be changed. Your to-do is marked done.
 - The Board Reviewer gets an email with a link to the review on the portal. They accept or change each result and sign off.
-- If they have not signed off after 7 days they are reminded. After 14 days the Backup Board Reviewer, if one is named, can sign off too.
+- With the review calendar on, they are reminded before their **Board Sign-off By** date, and the working day after it the Backup Board Reviewer, if one is named, can sign off too. Without it, they are reminded after 7 days and the backup can sign off after 14 days.
+- If you haven't submitted by **Submit By**, you are reminded two working days before and on the day, and the working day after, the Board Reviewer is told.
 - When the board signs off, you get an **Acknowledge Board Review** to-do. See [Acknowledge the board's sign-off](/board/how-to/acknowledge-the-board-review/).
 
 ## Common mistakes

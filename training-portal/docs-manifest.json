@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2.1.0",
+  "version": "2.2.0",
   "modules": {
     "accountability": {
       "title": "Accountability Framework",
@@ -1986,6 +1986,7 @@
           "file": "tritel_accountability_framework/models/accountability_metric.py",
           "pages": [
             "accountability/calculations/metric-families",
+            "accountability/calculations/review-on-time",
             "accountability/concepts/metrics",
             "accountability/concepts/targets",
             "accountability/how-to/hr-admin/metrics",
@@ -2002,6 +2003,7 @@
           "illustrations": [
             "accountability/calc-activity-coverage",
             "accountability/calc-ratio-metric",
+            "accountability/calc-review-on-time",
             "accountability/concept-metric-data-source",
             "accountability/concept-target-form",
             "accountability/howto-metric-form",
@@ -4627,6 +4629,256 @@
             "accountability/matrix-targets",
             "accountability/mgr-rebalance",
             "accountability/mgr-withdraw"
+          ]
+        },
+        "tritel_accountability_framework:cron:cron_review_calendar": {
+          "kind": "cron",
+          "label": "Accountability: Monthly Review Calendar",
+          "file": "tritel_accountability_framework/data/ir_cron_data.xml",
+          "pages": [
+            "accountability/concepts/review-calendar",
+            "accountability/how-to/hr-admin/run-the-review-calendar",
+            "accountability/workflows/review-cycle"
+          ],
+          "illustrations": [
+            "accountability/hr-review-calendar-settings",
+            "accountability/workflows/review-cycle#mermaid-1"
+          ]
+        },
+        "tritel_accountability_framework:cron:cron_review_chase": {
+          "kind": "cron",
+          "label": "Accountability: Review Calendar Reminders",
+          "file": "tritel_accountability_framework/data/ir_cron_data.xml",
+          "pages": [
+            "accountability/how-to/hr-admin/run-the-review-calendar",
+            "accountability/workflows/review-cycle"
+          ],
+          "illustrations": [
+            "accountability/hr-review-calendar-settings",
+            "accountability/workflows/review-cycle#mermaid-2"
+          ]
+        },
+        "tritel_accountability_framework:menu:menu_accountability_review_calendar": {
+          "kind": "menu",
+          "label": "Review Calendar",
+          "file": "tritel_accountability_framework/views/accountability_review_calendar_views.xml",
+          "pages": [
+            "accountability/concepts/review-calendar",
+            "accountability/how-to/hr-admin/access-rights",
+            "accountability/how-to/line-managers/my-month",
+            "accountability/menus"
+          ],
+          "illustrations": [
+            "accountability/matrix-menus",
+            "accountability/review-calendar-cycle"
+          ]
+        },
+        "tritel_accountability_framework:menu:menu_accountability_review_deadlines": {
+          "kind": "menu",
+          "label": "Review Deadlines",
+          "file": "tritel_accountability_framework/views/accountability_review_calendar_views.xml",
+          "pages": [
+            "accountability/how-to/hr-admin/access-rights",
+            "accountability/how-to/line-managers/my-month",
+            "accountability/menus"
+          ],
+          "illustrations": [
+            "accountability/matrix-menus"
+          ]
+        },
+        "tritel_accountability_framework:menu:menu_accountability_people_review_calendar": {
+          "kind": "menu",
+          "label": "Review Calendar",
+          "file": "tritel_accountability_framework/views/accountability_review_calendar_views.xml",
+          "pages": [
+            "accountability/how-to/hr-admin/access-rights",
+            "accountability/how-to/hr-admin/run-the-review-calendar",
+            "accountability/menus"
+          ],
+          "illustrations": [
+            "accountability/matrix-menus",
+            "accountability/review-calendar-cycle"
+          ]
+        },
+        "tritel_accountability_framework:menu:menu_accountability_review_month": {
+          "kind": "menu",
+          "label": "My Month",
+          "file": "tritel_accountability_framework/views/accountability_review_month_views.xml",
+          "pages": [
+            "accountability/how-to/hr-admin/access-rights",
+            "accountability/how-to/line-managers/my-month",
+            "accountability/menus"
+          ],
+          "illustrations": [
+            "accountability/matrix-menus",
+            "accountability/mgr-my-month"
+          ]
+        },
+        "tritel_accountability_framework:menu:menu_accountability_people_review_compliance": {
+          "kind": "menu",
+          "label": "Review Compliance",
+          "file": "tritel_accountability_framework/views/accountability_review_month_views.xml",
+          "pages": [
+            "accountability/how-to/hr-admin/access-rights",
+            "accountability/menus",
+            "accountability/reports/review-compliance"
+          ],
+          "illustrations": [
+            "accountability/matrix-menus",
+            "accountability/report-review-compliance"
+          ]
+        },
+        "tritel_accountability_framework:client_action:accountability_review_month_action": {
+          "kind": "client_action",
+          "label": "My Month",
+          "file": "tritel_accountability_framework/views/accountability_review_month_views.xml",
+          "pages": [
+            "accountability/how-to/hr-admin/run-the-review-calendar",
+            "accountability/how-to/line-managers/my-month"
+          ],
+          "illustrations": [
+            "accountability/mgr-my-month"
+          ]
+        },
+        "tritel_accountability_framework:client_action:accountability_review_compliance_action": {
+          "kind": "client_action",
+          "label": "Review Compliance",
+          "file": "tritel_accountability_framework/views/accountability_review_month_views.xml",
+          "pages": [
+            "accountability/reports/review-compliance"
+          ],
+          "illustrations": [
+            "accountability/report-review-compliance"
+          ]
+        },
+        "tritel_accountability_framework:route:/my/month": {
+          "kind": "route",
+          "label": "/my/month",
+          "file": "tritel_accountability_framework/controllers/review_month.py",
+          "pages": [
+            "accountability/how-to/everyone/my-month"
+          ],
+          "illustrations": [
+            "accountability/portal-my-month"
+          ]
+        },
+        "tritel_accountability_framework:route:/my/month/calendar.ics": {
+          "kind": "route",
+          "label": "/my/month/calendar.ics",
+          "file": "tritel_accountability_framework/controllers/review_month.py",
+          "pages": [
+            "accountability/how-to/everyone/my-month"
+          ],
+          "illustrations": [
+            "accountability/portal-my-month"
+          ]
+        },
+        "tritel_accountability_framework:route:/accountability/review-compliance/<int:cycle_id>/export": {
+          "kind": "route",
+          "label": "/accountability/review-compliance/<int:cycle_id>/export",
+          "file": "tritel_accountability_framework/controllers/review_month.py",
+          "pages": [
+            "accountability/reports/review-compliance"
+          ],
+          "illustrations": [
+            "accountability/report-review-compliance"
+          ]
+        },
+        "tritel_accountability_framework:selection:accountability.target.cascade_chased": {
+          "kind": "selection",
+          "label": "Acceptance Chase",
+          "file": "tritel_accountability_framework/models/accountability_cascade_calendar.py",
+          "pages": [
+            "accountability/how-to/line-managers/push-and-pull-targets",
+            "accountability/workflows/cascade"
+          ],
+          "illustrations": [
+            "accountability/workflows/cascade#mermaid-1"
+          ]
+        },
+        "tritel_accountability_framework:model:accountability.review.chase": {
+          "kind": "model",
+          "label": "Review Calendar Chase Trail",
+          "file": "tritel_accountability_framework/models/accountability_review_chase.py",
+          "pages": [
+            "accountability/how-to/line-managers/my-month",
+            "accountability/workflows/review-cycle"
+          ],
+          "illustrations": [
+            "accountability/mgr-my-month",
+            "accountability/workflows/review-cycle#mermaid-2"
+          ]
+        },
+        "tritel_accountability_framework:selection:accountability.review.chase.kind": {
+          "kind": "selection",
+          "label": "kind",
+          "file": "tritel_accountability_framework/models/accountability_review_chase.py",
+          "pages": [
+            "accountability/workflows/review-cycle"
+          ],
+          "illustrations": [
+            "accountability/workflows/review-cycle#mermaid-2"
+          ]
+        },
+        "tritel_accountability_framework:model:accountability.review.cycle": {
+          "kind": "model",
+          "label": "Review Calendar Cycle",
+          "file": "tritel_accountability_framework/models/accountability_review_cycle.py",
+          "pages": [
+            "accountability/concepts/review-calendar",
+            "accountability/how-to/hr-admin/run-the-review-calendar"
+          ],
+          "illustrations": [
+            "accountability/review-calendar-cycle"
+          ]
+        },
+        "tritel_accountability_framework:selection:accountability.review.cycle.cadence": {
+          "kind": "selection",
+          "label": "cadence",
+          "file": "tritel_accountability_framework/models/accountability_review_cycle.py",
+          "pages": [
+            "accountability/concepts/review-calendar"
+          ],
+          "illustrations": [
+            "accountability/review-calendar-cycle"
+          ]
+        },
+        "tritel_accountability_framework:selection:accountability.review.cycle.state": {
+          "kind": "selection",
+          "label": "state",
+          "file": "tritel_accountability_framework/models/accountability_review_cycle.py",
+          "pages": [
+            "accountability/concepts/review-calendar",
+            "accountability/workflows/review-cycle"
+          ],
+          "illustrations": [
+            "accountability/review-calendar-cycle",
+            "accountability/workflows/review-cycle#mermaid-1"
+          ]
+        },
+        "tritel_accountability_framework:model:accountability.review.cycle.member": {
+          "kind": "model",
+          "label": "Review Calendar: Person Reviewed",
+          "file": "tritel_accountability_framework/models/accountability_review_cycle.py",
+          "pages": [
+            "accountability/concepts/review-calendar",
+            "accountability/how-to/line-managers/my-month"
+          ],
+          "illustrations": [
+            "accountability/review-calendar-cycle"
+          ]
+        },
+        "tritel_accountability_framework:selection:accountability.review.cycle.member.status": {
+          "kind": "selection",
+          "label": "status",
+          "file": "tritel_accountability_framework/models/accountability_review_cycle.py",
+          "pages": [
+            "accountability/concepts/review-calendar",
+            "accountability/workflows/review-cycle"
+          ],
+          "illustrations": [
+            "accountability/review-calendar-cycle",
+            "accountability/workflows/review-cycle#mermaid-1"
           ]
         }
       },

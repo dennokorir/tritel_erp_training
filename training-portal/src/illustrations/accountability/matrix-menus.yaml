@@ -1,9 +1,10 @@
-# docs-sync: verified_commit ce84633e2abd
+# docs-sync: verified_commit cb5f3733a642
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_root, tritel_accountability_framework:menu:menu_accountability_dashboard, tritel_accountability_framework:client_action:accountability_cascade_dashboard_action
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_my_performance, tritel_accountability_framework:menu:menu_accountability_my_targets, tritel_accountability_framework:menu:menu_accountability_my_review_packs, tritel_accountability_framework:menu:menu_accountability_snapshots, tritel_accountability_framework:menu:menu_accountability_progress_briefs
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_my_team, tritel_accountability_framework:menu:menu_accountability_team_set_targets, tritel_accountability_framework:menu:menu_accountability_team_targets, tritel_accountability_framework:menu:menu_accountability_my_cascades, tritel_accountability_framework:menu:menu_accountability_milestone_timeline, tritel_accountability_framework:menu:menu_accountability_propose_targets
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_team_review, tritel_accountability_framework:menu:menu_accountability_review_sessions, tritel_accountability_framework:menu:menu_accountability_team_reviews, tritel_accountability_framework:menu:menu_accountability_team_scores
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_team_approve, tritel_accountability_framework:menu:menu_accountability_scorecard_requests, tritel_accountability_framework:menu:menu_accountability_priority_changes
+# docs-sync: shows tritel_accountability_framework:menu:menu_accountability_review_month, tritel_accountability_framework:menu:menu_accountability_review_calendar, tritel_accountability_framework:menu:menu_accountability_review_deadlines, tritel_accountability_framework:menu:menu_accountability_people_review_calendar, tritel_accountability_framework:menu:menu_accountability_people_review_compliance
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_people, tritel_accountability_framework:menu:menu_accountability_people_review_sessions, tritel_accountability_framework:menu:menu_accountability_people_all_reviews, tritel_accountability_framework:menu:menu_accountability_people_scores
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_people_scorecard, tritel_accountability_framework:menu:menu_accountability_people_priority, tritel_accountability_framework:menu:menu_accountability_people_next_year, tritel_accountability_framework:client_action:accountability_people_scores_action
 # docs-sync: shows tritel_accountability_framework:menu:menu_accountability_my_actions, tritel_accountability_framework:menu:menu_accountability_organisation, tritel_accountability_framework:menu:menu_accountability_objectives, tritel_accountability_framework:menu:menu_accountability_session_coverage, tritel_accountability_framework:menu:menu_accountability_target_setting
@@ -23,9 +24,11 @@ rows:
   - {action: Progress Briefs, cells: [p, p, p, p]}
   - {group: My Team}
   - {action: "Set targets › Team Targets, Cascades, Milestones, Next Year's Targets", cells: [n, y, p, y]}
+  - {action: "Review › My Month, Review Calendar, Review Deadlines", cells: [n, y, p, y]}
   - {action: "Review › Review Sessions, Team Reviews, Team Scores", cells: [n, y, p, y]}
   - {action: "Approve › Scorecard Changes, Priority Changes", cells: [n, y, p, y]}
   - {group: People}
+  - {action: "Review Compliance, Review Calendar", cells: [n, n, y, n]}
   - {action: "Review Sessions, All Reviews, Scores", cells: [n, n, y, n]}
   - {action: "Scorecard Changes, Priority Changes, Next Year's Targets", cells: [n, n, y, n]}
   - {group: My Actions}

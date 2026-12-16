@@ -1,0 +1,58 @@
+---
+title: See my month
+description: Open My Month on the portal to see when your review is due, who reviews you, which targets are reviewed, the reminders sent, and your on-time record; nudge your reviewer when the review is late.
+module: accountability
+pageType: how-to
+roles: [everyone]
+tags: [reviews, review calendar, portal]
+keywords: [when is my review, review due date, my month, nudge reviewer, late review, review calendar, appraisal date, add to calendar, ics, chase my manager]
+where: [Portal, My Performance, My Month]
+before:
+  - HR has switched on the monthly review calendar. Until then the page says there is no review cycle yet.
+  - You have targets to review this month and a manager who reviews you.
+related: [accountability/concepts/review-calendar, accountability/workflows/review-cycle, accountability/how-to/everyone/respond-to-my-review]
+sidebar: { order: 6 }
+sources:
+  - tritel_accountability_framework/views/portal_my_month_templates.xml
+  - tritel_accountability_framework/controllers/review_month.py
+  - tritel_accountability_framework/models/accountability_review_month.py
+  - tritel_accountability_framework/models/accountability_review_chase.py
+  - tritel_accountability_framework/models/res_users.py
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+**My Month** shows your part of this month's [review calendar](/accountability/concepts/review-calendar/): when your manager should review you, what is being reviewed, what reminders have gone out, and whether your reviews have come in on time over the last year.
+
+<Illustration name="accountability/portal-my-month" caption="My Month on the portal while your review is overdue. The numbers match the steps below." />
+
+## Steps
+
+1. On the portal home, open **My Performance** and click **My Month** (or go to **/my/month**). It opens on the latest month. To look at an earlier one, pick it from the month list.
+2. Optional: click **Add to calendar** to download your review windows as a calendar file, and open it in Outlook or Google Calendar.
+3. Read **Your review**: who reviews you, your **Window** and the date it is **due**. If time off moved the date, it says why after *moved:*. The four steps below it (**Window opens**, **Review due**, **Submitted**, **Acknowledged**) tick off as they happen. **Targets reviewed this month** lists your targets in this review; **Messages** lists the reminders your reviewer was sent.
+4. If the review is past its due date, the card turns red and shows **Nudge my reviewer**. Click it to remind your reviewer. You see *Employee B has been nudged.*
+5. **Your last 12 months** shows **On time: … of …**: how many of your reviews came in by their deadline.
+6. Each month is a badge: green on time, red late. Hover over it for the status and how many days late.
+
+If you review people yourself, **People you review** lists them with their window, due date and status.
+
+When your manager submits the review, respond to it as usual: see [Respond to my review](/accountability/how-to/everyone/respond-to-my-review/).
+
+## What happens next
+
+- **After a nudge**, only your reviewer gets a message, *Employee A is waiting for their review*. Nobody else is copied. It appears under **Messages** and on the chase trail HR can see.
+- **While your annual targets are being set** (from three weeks before the top tier's date until the target-setting deadline), a card **Setting FY 2028 targets** appears at the top, with each tier's date, the date yours are due, and whether they are agreed.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *You have no review in this cycle (no live targets, or exempt).* | You have nothing to review this month, or you are exempt. | Nothing. |
+| *You can nudge your reviewer once your review is past its deadline (Fri 12 Feb).* | The review isn't late yet. | Wait until the day after the deadline. |
+| *You already nudged your reviewer today.* | You can nudge once a day. | Try again tomorrow. |
+| *Your user is not linked to an employee.* | Your login isn't linked to an employee record. | Ask HR to link it. |
+
+:::note[Good to know]
+Your on-time record is about your **reviewer** getting your review in on time, not about you. It is seen by you, the people above you and HR.
+:::

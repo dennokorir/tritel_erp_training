@@ -1,0 +1,33 @@
+# docs-sync: verified_commit cb5f3733a642
+# docs-sync: shows tritel_accountability_framework:menu:menu_accountability_people_review_compliance, tritel_accountability_framework:client_action:accountability_review_compliance_action
+# docs-sync: shows tritel_accountability_framework:route:/accountability/review-compliance/<int:cycle_id>/export
+type: screen
+title: Review Compliance
+desc: The Review Compliance screen for the cycle reviewing January 2027, with the tabs, month selector and Export button, the Reviewers table with reviews, in, on time, late, overdue, days late and nudges, and the Exceptions table, numbered 1 to 5.
+source: tritel_accountability_framework/static/src/review_month/review_month.xml (tritel_accountability_framework.ReviewMonth, compliance)
+frame:
+  grid: true
+  app: Accountability
+  menu: [Company Overview, My Performance, {label: People, active: true}, My Actions, Organisation]
+  breadcrumb: [Review Compliance]
+blocks:
+  - buttons: [{label: My Month}, {label: Review Calendar}, {label: Compliance, primary: true, n: 1}, {label: January 2027, n: 2}, {label: Export, n: 3}]
+  - text: "Reviewing January 2027 · opens Mon 1 Feb · all due Fri 19 Feb · 3 tier(s)"
+  - heading: Reviewers
+  - table:
+      n: 4
+      columns: [Reviewer, Reviews, In, On time, Late, Overdue, Days late, Nudges]
+      widths: [2, 1, 0.8, 1, 0.8, 1, 1, 1]
+      rows:
+        - [Employee F, "3", "2", "1", "1", {text: "1", tone: bad, bold: true}, "8", "2"]
+        - [Employee B, "4", "4", "3", "1", "0", "2", ""]
+        - [Employee K  no user, "2", "2", "2", "0", "0", "", ""]
+  - heading: Exceptions
+  - table:
+      n: 5
+      columns: [What, Person, Reviewer, Detail]
+      widths: [1.8, 1.4, 1.4, 2.6]
+      rows:
+        - [Deadline moved, Employee D, Employee B, "Person reviewed away until 8 Feb"]
+        - [Reviewer has no user, Employee L, Employee K, Reminders go to the escalation users instead.]
+        - [Overdue 3+ working days, Employee G, Employee F, "Due Fri 5 Feb, 8 days ago"]

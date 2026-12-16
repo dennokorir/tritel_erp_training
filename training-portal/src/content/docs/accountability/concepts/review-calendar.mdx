@@ -1,0 +1,71 @@
+---
+title: The monthly review calendar
+description: How the monthly review calendar gives every review a tier, a window and a deadline, so reviews climb the reporting line from the bottom and are all done by working day 15.
+module: accountability
+pageType: concept
+roles: [everyone, line-manager, hr, accountability-admin]
+tags: [reviews, review calendar]
+keywords: [review deadline, review calendar, monthly review, when is my review due, tier, review window, appraisal schedule, review timetable, late review, working day 15]
+related: [accountability/workflows/review-cycle, accountability/how-to/everyone/my-month, accountability/how-to/line-managers/my-month, accountability/how-to/hr-admin/run-the-review-calendar, accountability/concepts/reviews]
+sidebar: { order: 7 }
+sources:
+  - tritel_accountability_framework/models/accountability_review_cycle.py
+  - tritel_accountability_framework/models/accountability_review_calendar.py
+  - tritel_accountability_framework/models/accountability_workdays.py
+  - tritel_accountability_framework/views/accountability_review_calendar_views.xml
+  - tritel_accountability_framework/data/ir_cron_data.xml
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+Reviews **climb the reporting line**. A manager can only judge their own month fairly once their team has been reviewed, so the people at the bottom are reviewed first and the people at the top last. The **monthly review calendar** turns that into dates.
+
+On the 1st of each month, once HR has switched the calendar on, the system opens a **cycle** for the month that has just ended. The cycle reviewing January opens on 1 February. Everyone with targets to review that month is given:
+
+- a **tier**: how many layers of people sit below them. Someone with no team is **tier 1**; a manager whose team are all tier 1 is **tier 2**, and so on;
+- a **window**: the working days in which their reviewer should review them;
+- a **deadline** (**Review Due**): the last day of the window, unless time off moved it.
+
+The cycle also opens a review session for every reviewer, already filled in, so nobody has to start one by hand.
+
+<Illustration name="accountability/review-calendar-cycle" caption="The cycle reviewing January 2027: three tiers share 15 working days. The numbers match the list below." />
+
+1. **The cycle** is named after the month it reviews. In a month that ends a quarter, half-year or year, the name adds that window, because quarterly, half-yearly and annual targets are reviewed in the same cycle.
+2. **Opens On** is the 1st of the next month; **All Reviews Due By** is the end of the last tier's window.
+3. **The tier table** shows each tier's window, how many people are in it, how many reviews are in, and how many deadlines were moved for time off.
+4. **People Reviewed** lists every person, their reviewer, window, deadline and status. **Chase Trail** lists every reminder sent.
+5. **Deadline Moved** explains a later deadline, for example *Person reviewed away until 8 Feb*.
+
+## How the dates are worked out
+
+- **The span.** All reviews are due by working day 15 of the month (**All Reviews Done By (working day)** in the settings). Working days skip weekends and the company's public holidays.
+- **Sharing the span.** The tiers share the span, bottom tier first, with the bottom tiers getting any extra days: 3 tiers in 15 days get 5 days each; 4 tiers get 4, 4, 4 and 3. No tier gets fewer than 2 working days (**Minimum Window per Tier**). If there are too many tiers to fit, every tier gets 2 days and the cycle runs past day 15; the form then shows **Runs Past the Span**.
+- **Short reporting chains.** With **Thin-Chain Shortcut** on, a manager whose whole team is one other manager is reviewed in that manager's window, as soon as that manager has been reviewed. A single link in the chain doesn't cost a whole tier.
+- **Time off.** With **Leave-Aware Deadlines** on, if approved time off of the reviewer or of the person reviewed covers more than half of the window, that review is due two working days after they are back. The manager above them then gets at least the minimum window after it.
+- **Starting early.** With **Allow Early Start** on, a reviewer can submit before the window opens, as soon as their part is ready. When everyone a person reviews has been reviewed, that person's own reviewer is told they can go ahead.
+
+The Managing Director has no line manager, so they are not in the cycle: the board reviews the MD once a quarter. See [The MD's quarterly review](/board/concepts/md-quarterly-review/).
+
+## Key terms
+
+| On screen | What it means |
+|---|---|
+| **Review Calendar** | The list of cycles, one per month reviewed. |
+| **Review Deadlines** | Every person in every cycle, one row each, with their tier, window, deadline and status. |
+| **Tier** | Layers below the person. Tier 1 (no team) is reviewed first. |
+| **Window Opens** / **Review Due** | The start and end of the person's window. **Review Due** also shows on the review itself. |
+| **Deadline Moved** | Why a deadline is later than the end of the window. |
+| **Team Reviewed** | Everyone this person reviews has been reviewed. |
+| **Window Not Open**, **In Window**, **Overdue**, **Submitted on Time**, **Submitted Late**, **Nothing to Review** | The statuses of one person's review. See the [review cycle workflow](/accountability/workflows/review-cycle/). |
+
+:::note[Good to know]
+Tiers are fixed when the cycle opens, from the reporting lines on the last day of the month reviewed. If a reporting line was wrong, an administrator fixes it and clicks **Work Out Tiers Again**. Reviews already submitted keep their deadline. Someone who joins a session after the tiers were fixed shows *Added after the tiers were fixed*.
+:::
+
+## Tasks that use this
+
+- [See my month](/accountability/how-to/everyone/my-month/) (everyone)
+- [Follow my reviews in My Month](/accountability/how-to/line-managers/my-month/) (line managers)
+- [Run the review calendar](/accountability/how-to/hr-admin/run-the-review-calendar/) (HR and administrators)
+- [Review Compliance](/accountability/reports/review-compliance/) (HR)
+- [Plan a review session](/accountability/how-to/line-managers/plan-a-review-session/)

@@ -1,0 +1,17 @@
+# docs-sync: verified_commit cb5f3733a642
+# docs-sync: shows tritel_accountability_framework:model:accountability.metric
+type: calc
+title: On-time review coverage
+desc: Worked example of on-time review coverage for a manager with four direct reports over two months, where 3 of 4 and 4 of 4 reviews were submitted by their deadline, giving 87.5%.
+source: tritel_accountability_framework/models/accountability_review_ontime.py (_hook_team_review_on_time)
+heading: On-time review coverage (direct reports), Feb–Mar 2027
+inputs:
+  - {label: "February · due", value: "4"}
+  - {label: "February · on time", value: "3"}
+  - {label: "March · due", value: "4"}
+  - {label: "March · on time", value: "4"}
+steps:
+  - {label: "Add the months together (team member-months)", value: "7 of 8"}
+  - {label: "7 ÷ 8 × 100", value: "87.5%"}
+result: {label: Fetched value, value: "87.5%", tone: good}
+note: "A review counts as on time when it was first submitted on or before its review calendar deadline. Before the calendar, the deadline is 7 days after the month end."

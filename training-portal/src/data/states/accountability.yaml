@@ -418,3 +418,47 @@
   meaning: "Not acknowledged by the deadline, so the system accepted it. Scores are not affected."
   next: "—"
   who: "—"
+
+# ── Review cycle (monthly review calendar) ───────────────────────────────
+- module: accountability
+  workflow: "Review cycle"
+  link: "/accountability/workflows/review-cycle/"
+  state: "Window Not Open"
+  meaning: "The cycle has opened but this person's review window hasn't started."
+  next: "In Window; Submitted on Time (early start)"
+  who: "The system, or the reviewer"
+- module: accountability
+  workflow: "Review cycle"
+  link: "/accountability/workflows/review-cycle/"
+  state: "In Window"
+  meaning: "The reviewer should review this person now."
+  next: "Submitted on Time (Submit); Overdue (deadline passes)"
+  who: "The reviewer, or the system"
+- module: accountability
+  workflow: "Review cycle"
+  link: "/accountability/workflows/review-cycle/"
+  state: "Overdue"
+  meaning: "The deadline has passed and the review hasn't been submitted. The person reviewed can nudge their reviewer."
+  next: "Submitted Late (Submit)"
+  who: "The reviewer"
+- module: accountability
+  workflow: "Review cycle"
+  link: "/accountability/workflows/review-cycle/"
+  state: "Submitted on Time"
+  meaning: "The review was first submitted on or before its deadline."
+  next: "—"
+  who: "—"
+- module: accountability
+  workflow: "Review cycle"
+  link: "/accountability/workflows/review-cycle/"
+  state: "Submitted Late"
+  meaning: "The review was first submitted after its deadline."
+  next: "—"
+  who: "—"
+- module: accountability
+  workflow: "Review cycle"
+  link: "/accountability/workflows/review-cycle/"
+  state: "Nothing to Review"
+  meaning: "The person had nothing to score in their review this month."
+  next: "—"
+  who: "—"

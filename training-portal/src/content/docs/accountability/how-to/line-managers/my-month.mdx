@@ -1,0 +1,60 @@
+---
+title: Follow my reviews in My Month
+description: Use My Month in Accountability to see when each of your reviews is due, who is overdue, how the reviewers below you are doing, and every reminder sent this month.
+module: accountability
+pageType: how-to
+roles: [line-manager, head-department, md]
+tags: [reviews, review calendar]
+keywords: [review deadlines, my month, overdue reviews, who is late, team reviews due, review calendar, reminders, chase, days late, review timetable]
+where: [Accountability, My Team, Review, My Month]
+before:
+  - HR has switched on the monthly review calendar, and a cycle has opened (on the 1st of the month).
+  - You review at least one person, or someone below you does.
+related: [accountability/concepts/review-calendar, accountability/workflows/review-cycle, accountability/how-to/line-managers/plan-a-review-session, accountability/how-to/line-managers/conduct-a-review]
+sidebar: { order: 8 }
+sources:
+  - tritel_accountability_framework/static/src/review_month/review_month.xml
+  - tritel_accountability_framework/static/src/review_month/review_month.js
+  - tritel_accountability_framework/models/accountability_review_month.py
+  - tritel_accountability_framework/views/accountability_review_month_views.xml
+  - tritel_accountability_framework/views/accountability_review_calendar_views.xml
+  - tritel_accountability_framework/security/ir_rules.xml
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
+---
+import Illustration from '../../../../../components/Illustration.astro';
+
+On the [monthly review calendar](/accountability/concepts/review-calendar/), each person you review has their own window and deadline, and the people below you review their teams before you. **My Month** puts all of that on one screen: your own review, the people you review, the reviewers further down your line, and the reminders sent.
+
+<Illustration name="accountability/mgr-my-month" caption="My Month for a manager with one overdue review. The numbers match the steps below." />
+
+## Steps
+
+1. Open **Accountability › My Team › Review › My Month**. It opens on the **My Month** tab. (The top of the organisation, HR and administrators also see **Review Calendar** and **Compliance** tabs.)
+2. Pick the month from the list. The line under it shows the month reviewed, when the cycle opened, when every review is due and how many tiers there are.
+3. **Your review** shows who reviews you, your window and due date, with the same four steps as on the portal.
+4. **People you review** lists each person with their **Window**, **Due** date (and why it moved), **Status** and **Days late**. Click a name to open their review. Your session was opened for you on the 1st; see [Conduct a review](/accountability/how-to/line-managers/conduct-a-review/).
+5. **Below you** lists every reviewer further down your line: their **Reviews**, how many are **In**, **On time** and **Overdue**, the **Last due** date and **Days late**. Click a name to see that person's month; **Back to mine** returns to yours.
+6. **Chase trail** lists the reminders sent about your reviews this month. **Last 12 months** shows your own on-time record.
+
+You can also see the dates in lists:
+
+- **My Team › Review › Review Deadlines**: every review you are part of, or that sits in your reporting line, grouped by month. Filter on **Overdue**, **Submitted Late** or **Deadline Moved**, or group by **Tier** or **Reviewer**.
+- **My Team › Review › Review Calendar**: the cycles, each with its tier table, its **People Reviewed** and its **Chase Trail**.
+- On a review session, **Next Review Due** shows the earliest deadline still open, and on a review **Review Due** shows its deadline.
+
+## What happens next
+
+- **Reminders** come to you by email as the deadline nears: a reminder two working days before, a final call on the day, and from the next working day your manager is copied. See [Review cycle workflow](/accountability/workflows/review-cycle/).
+- **When your whole team has been reviewed**, your own reviewer is told you are ready for review.
+- **When you submit a review**, its status becomes **Submitted on Time** or **Submitted Late** for good, even if you reopen it later.
+
+## Common mistakes
+
+| Message | Why it happens | What to do |
+|---|---|---|
+| *The review window for Employee A opens on Mon 15 Feb. Early start is turned off in the accountability settings.* | You tried to submit a review before its window, and HR has turned off early start. | Wait for the window, or ask HR. |
+| *You can only see your own month, or the month of people below you.* | You opened the month of someone outside your reporting line. | Click **Back to mine**. |
+
+:::note[Good to know]
+**Days late** counts calendar days past the deadline. For a reviewer in **Below you**, it shows their most late review: a reviewer 2 days late on one review and 5 days late on another shows 5. (On **Review Coverage** the days late are added up instead.)
+:::

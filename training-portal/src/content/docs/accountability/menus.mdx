@@ -5,10 +5,12 @@ module: accountability
 pageType: reference
 roles: [everyone, line-manager, hr, accountability-admin]
 tags: [access]
-keywords: [accountability menu, where is, menu missing, can't see My Team, People menu, Performance Overview, Performance Snapshots, Propose Targets, Cascade Management, Milestone Timeline, Scorecard Change Requests, Session Coverage, Seed Targets Library, renamed menu]
+keywords: [My Month, Review Calendar, Review Deadlines, Review Compliance, accountability menu, where is, menu missing, can't see My Team, People menu, Performance Overview, Performance Snapshots, Propose Targets, Cascade Management, Milestone Timeline, Scorecard Change Requests, Session Coverage, Seed Targets Library, renamed menu]
 related: [accountability/who-can-do-what, accountability/index, accountability/reports/performance-overview, accountability/how-to/hr-admin/targets-library, accountability/how-to/hr-admin/decide-changes-and-escalations, accountability/faq]
 sidebar: { order: 3 }
 sources:
+  - tritel_accountability_framework/views/accountability_review_month_views.xml
+  - tritel_accountability_framework/views/accountability_review_calendar_views.xml
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/views/menu_people.xml
   - tritel_accountability_framework/views/accountability_snapshot_views.xml
@@ -17,7 +19,7 @@ sources:
   - tritel_accountability_framework/views/accountability_target_library_views.xml
   - tritel_accountability_framework/tests/test_menus_by_role.py
   - e_board/views/md_review_views.xml
-verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 import Illustration from '../../../components/Illustration.astro';
 
@@ -59,6 +61,9 @@ Line managers and accountability administrators see this menu. Its items sit und
 | **Set targets › Cascades** | Following the targets you pushed down to your team, and the shares your team asked for. See [Push a target down, or approve a pull](/accountability/how-to/line-managers/push-and-pull-targets/). |
 | **Set targets › Milestones** | Your team's milestone stages on a timeline. See [Set milestone dates and confirm milestones](/accountability/how-to/line-managers/milestone-dates-and-confirmations/). |
 | **Set targets › Next Year's Targets** | Next year's targets proposed from this year's, ready to turn into drafts. See [Propose next year's targets](/accountability/how-to/line-managers/propose-next-years-targets/). |
+| **Review › My Month** | Your month on the review calendar: your review, the people you review, the reviewers below you and the reminders sent. The top of the organisation also sees the **Review Calendar** tab. See [Follow my reviews in My Month](/accountability/how-to/line-managers/my-month/). |
+| **Review › Review Calendar** | The monthly cycles, each with its tiers, people and chase trail. See [The monthly review calendar](/accountability/concepts/review-calendar/). |
+| **Review › Review Deadlines** | Every review in your reporting line with its tier, window, deadline and status. See [Follow my reviews in My Month](/accountability/how-to/line-managers/my-month/). |
 | **Review › Review Sessions** | Review sessions, opening on **My Sessions**. See [Plan a review session](/accountability/how-to/line-managers/plan-a-review-session/). |
 | **Review › Team Reviews** | Your team's reviews, grouped by whose move it is. See [Track reviews on the Team Reviews board](/accountability/how-to/line-managers/team-reviews-board/). |
 | **Review › Team Scores** | Own, team and overall scores for everyone in your team. See [See my team's scores](/accountability/how-to/line-managers/team-scores/). |
@@ -71,6 +76,8 @@ Only HR sees this menu: the same screens as **My Team**, for the whole company.
 
 | Item | What it opens |
 |---|---|
+| **Review Compliance** | One month of the review calendar from HR's side: every reviewer, exceptions and an export. See [Review Compliance](/accountability/reports/review-compliance/). |
+| **Review Calendar** | Every monthly cycle. See [Run the review calendar](/accountability/how-to/hr-admin/run-the-review-calendar/). |
 | **Review Sessions** | Every review session, with no **My Sessions** filter. See [Review session workflow](/accountability/workflows/review-session/). |
 | **All Reviews** | Every review except your own, on the same board and with the same filters as **Team Reviews**. See [Track reviews on the Team Reviews board](/accountability/how-to/line-managers/team-reviews-board/). |
 | **Scores** | The **Team Scores** screen, titled **Scores**, with the **Everyone** scope. See [See my team's scores](/accountability/how-to/line-managers/team-scores/). |

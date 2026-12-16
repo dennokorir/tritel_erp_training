@@ -13,6 +13,7 @@ before:
 related: [accountability/how-to/line-managers/propose-next-years-targets, accountability/how-to/line-managers/set-team-targets, accountability/how-to/hr-admin/open-and-close-periods, accountability/concepts/periods-and-objectives, accountability/how-to/hr-admin/metrics]
 sidebar: { order: 2 }
 sources:
+  - tritel_accountability_framework/models/accountability_cascade_calendar.py
   - tritel_accountability_framework/models/accountability_target_setting.py
   - tritel_accountability_framework/static/src/target_setting/accountability_target_setting.xml
   - tritel_accountability_framework/static/src/target_setting/accountability_target_setting.js
@@ -22,7 +23,7 @@ sources:
   - tritel_accountability_framework/views/menu.xml
   - tritel_accountability_framework/data/ir_cron_data.xml
   - tritel_accountability_framework/models/metric_hook_target_setting.py
-verified_commit: ce84633e2abd9fcc5cd5c3e14931937960f148c0
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
 ---
 import Illustration from '../../../../../components/Illustration.astro';
 
@@ -54,6 +55,8 @@ The daily **Target-Setting Reminders** job chases managers, never employees, for
 - **My Actions:** a manager with people not covered sees *Set FY 2027 targets for your team*, with an **Open targets** button per person. A manager whose own managers' teams are past their due date sees *Teams behind on FY 2027 target setting*, with **Open team**. Both clear themselves once everyone is covered.
 - **My Targets:** an employee who isn't covered sees a note, for example *2 target(s) drafted for you, waiting for your manager to agree them. They are due by 15 Jan.*
 - Each reminder goes out once. **Remind** from the screen sends one straight away, whatever the schedule, and updates *Reminded today*.
+
+With the period's **Annual Cascade Calendar** on, each person's due date is their tier's date: the top first, then heads, then managers, and everyone without reports on the deadline. The reminders, escalations and late flags follow those dates, and the digests show each person's tier. On the deadline itself, HR and the top of the organisation get one list of everyone still open, with their tier, manager and status. Everyone sees their own tier date, and their team's, on **My Month** while the cascade is running.
 
 Joiners who start after the period opens are due **Joiners Due After (days)** after their start date (30 by default), or on the deadline if that is later. They show as **Joiner: due …** until then.
 

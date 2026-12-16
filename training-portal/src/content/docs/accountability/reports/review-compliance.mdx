@@ -1,0 +1,44 @@
+---
+title: Review Compliance
+description: HR's view of one month on the review calendar - every reviewer's reviews in, on time, late and overdue, nudges received, the exceptions to follow up, and a CSV export.
+module: accountability
+pageType: report
+roles: [hr, accountability-admin]
+tags: [reviews, review calendar, reports]
+keywords: [review compliance, late reviewers, overdue reviews, review deadlines report, export reviews, nudges, exceptions, HR follow up, on-time reviews, review discipline]
+where: [Accountability, People, Review Compliance]
+related: [accountability/concepts/review-calendar, accountability/workflows/review-cycle, accountability/reports/session-coverage, accountability/how-to/hr-admin/run-the-review-calendar]
+sidebar: { order: 4 }
+sources:
+  - tritel_accountability_framework/static/src/review_month/review_month.xml
+  - tritel_accountability_framework/models/accountability_review_month.py
+  - tritel_accountability_framework/controllers/review_month.py
+  - tritel_accountability_framework/views/accountability_review_month_views.xml
+verified_commit: cb5f3733a642f100f2a5c18afb25d71d4ceead23
+---
+import Illustration from '../../../../components/Illustration.astro';
+
+**Accountability › People › Review Compliance** shows one cycle of the [monthly review calendar](/accountability/concepts/review-calendar/) from HR's side: who has their reviews in, who is late, and what needs following up. Only HR and Accountability administrators can open it.
+
+<Illustration name="accountability/report-review-compliance" caption="Review Compliance for the cycle reviewing January 2027. The numbers match the list below." />
+
+## Reading the screen
+
+1. **Tabs.** The screen opens on **Compliance**. **Review Calendar** shows the cycle by tier and **On time by department**; **My Month** shows your own month.
+2. **Month.** Pick the cycle. The line under it shows when it opened, when everything is due and how many tiers it has.
+3. **Export** downloads every review in the cycle as a CSV file, one row per person: **Month**, **Person**, **Department**, **Reviewer**, **Tier**, **Window opens**, **Window ends**, **Review due**, **Deadline moved**, **Submitted**, **Status** and **Days late**.
+4. **Reviewers.** One row per reviewer, most overdue first: **Reviews**, how many are **In**, **On time**, **Late** and **Overdue**, their **Days late** (their most late review) and **Nudges** (how often the people waiting nudged them). A **no user** badge means the reviewer can't get reminders. Click a name to see that reviewer's month.
+5. **Exceptions.** What needs a look:
+   - **Deadline moved**: time off moved a deadline, with the reason.
+   - **Reviewer has no user**: *Reminders go to the escalation users instead.* Give the reviewer a user, or follow up yourself.
+   - **Overdue 3+ working days**: the review is still open three working days after its deadline, for example *Due Fri 5 Feb, 8 days ago*. HR also gets these in the **HR Summary** email.
+
+   *Nothing out of the ordinary.* means there are none.
+
+## On time by department
+
+The **Review Calendar** tab's heatmap shows, for each department and each of the last 12 months, the share of reviews in by their deadline, out of those finished (on time, late or overdue). Hover over a cell for *3 of 4 on time*; a blank cell means nothing was due.
+
+:::note[Good to know]
+**Review Coverage** under **Organisation** measures review sessions per manager over the whole period, and now shows **Days late** too. Review Compliance looks at one month at a time, person by person. See [Review Coverage](/accountability/reports/session-coverage/).
+:::

@@ -332,3 +332,39 @@
   definition: An account manager metric. It compares the person's attributed awarded value in a window with the same window a year earlier, as a percentage.
   module: accountability
   see: [accountability/calculations/account-manager-kpi]
+- term: Review calendar
+  aliases: [monthly review calendar, review cycle]
+  definition: The monthly timetable for reviews. On the 1st each person with targets to review gets a tier, a window and a deadline, bottom of the reporting line first, all due by working day 15.
+  module: accountability
+  see: [accountability/concepts/review-calendar, accountability/workflows/review-cycle]
+- term: Review tier
+  definition: On the review calendar, how many layers of people sit below someone. People with no team are tier 1 and are reviewed first.
+  module: accountability
+  see: [accountability/concepts/review-calendar]
+- term: Review Due
+  aliases: [review deadline]
+  definition: The date a review must be submitted by on the review calendar; the end of the person's window, or later when time off moved it.
+  module: accountability
+  see: [accountability/concepts/review-calendar, accountability/how-to/everyone/my-month]
+- term: My Month
+  definition: The screen (in Accountability and on the portal) showing your review, the people you review, the reminders sent and your on-time record for one month of the review calendar.
+  module: accountability
+  see: [accountability/how-to/everyone/my-month, accountability/how-to/line-managers/my-month]
+- term: Nudge my reviewer
+  aliases: [nudge]
+  definition: A button on My Month the person reviewed can use once a day after their deadline to remind their reviewer. Only the reviewer is told.
+  module: accountability
+  see: [accountability/workflows/review-cycle]
+- term: Accept By
+  aliases: [acceptance date]
+  definition: The date someone should adopt or decline a cascaded target by. They are reminded before it; the day after, the manager who cascaded it is told.
+  module: accountability
+  see: [accountability/workflows/cascade, accountability/how-to/line-managers/push-and-pull-targets]
+- term: Annual cascade calendar
+  definition: Tier dates on a period for agreeing next year's targets top down (top, heads, managers), ending on the target-setting deadline.
+  module: accountability
+  see: [accountability/how-to/hr-admin/open-and-close-periods, accountability/concepts/cascading]
+- term: On-time review coverage
+  definition: A manager metric - the share of their direct reports whose monthly review was first submitted by its review calendar deadline.
+  module: accountability
+  see: [accountability/calculations/review-on-time]
